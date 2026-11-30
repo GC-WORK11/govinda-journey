@@ -147,7 +147,7 @@ export function mergePrims(items: Prim[]): THREE.BufferGeometry {
     let g: THREE.BufferGeometry =
       it.g === 'box' ? new THREE.BoxGeometry(1, 1, 1) :
       it.g === 'cone' ? new THREE.ConeGeometry(0.5, 1, 8) :
-      it.g === 'pyr' ? new THREE.ConeGeometry(0.707, 1, 4) :
+      it.g === 'pyr' ? new THREE.ConeGeometry(0.707, 1, 4).rotateY(Math.PI / 4) :
       it.g === 'dod' ? new THREE.DodecahedronGeometry(0.5, 0) :
       it.g === 'cyl' ? new THREE.CylinderGeometry(a / 2, c / 2, b, 9) :
       new THREE.SphereGeometry(0.5, 14, 10)

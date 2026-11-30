@@ -48,6 +48,9 @@ export default function Obstacle({ id, active, complete, done }: core.ObstaclePr
       core.playerEmote.name = 'use'
       setTimeout(() => { if (core.playerEmote.name === 'use') core.playerEmote.name = null }, 1100)
       setOpen(true)
+      // the gate is behind the player's shoulder here — say what happened,
+      // otherwise the world's first interaction reads as dead
+      say('The gate ahead swings open.', 3600)
     },
     enabled: () => !used.current,
   }), [id, at])

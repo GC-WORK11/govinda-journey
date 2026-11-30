@@ -171,9 +171,9 @@ const GRAV = 24, JUMP_V = 6.6
 const COYOTE = 0.12, BUFFER = 0.12
 const RADIUS = 0.3, STEP = 0.45
 const TURN = 13
-const PITCH_MIN = 0.08, PITCH_MAX = 1.22, DIST_MIN = 3.0, DIST_MAX = 24.0
+const PITCH_MIN = 0.2, PITCH_MAX = 1.22, DIST_MIN = 3.0, DIST_MAX = 24.0
 // Follow distance that keeps the ~0.95 m student at ~1/8 of the screen height (fov ~38deg).
-const BASE_DIST = 9.5
+const BASE_DIST = 8.6
 
 const DBG = typeof location !== 'undefined' && /[?&](qa|sandbox)/.test(location.search)
 const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3()
@@ -301,8 +301,8 @@ export default function Player({ start }: { start?: THREE.Vector3 }) {
     groundObj: null as THREE.Object3D | null,
     bridge: { on: false, obj: null as THREE.Object3D | null, line: null as BridgeLine | null, s: 0, lat: 0, t: 0 },
     lastSafe: seed(), hist: [] as THREE.Vector3[], histT: 0,
-    stepAcc: 0, camYaw: 0, camPitch: 0.42, camDist: BASE_DIST, camDistT: BASE_DIST, zoomMul: 1.0,
-    targetSm: new THREE.Vector3(), first: true, respawnT: 0,
+    stepAcc: 0, camYaw: 0, camPitch: 0.58, camDist: BASE_DIST, camDistT: BASE_DIST, zoomMul: 1.0,
+    targetSm: new THREE.Vector3(), first: true, respawnT: 0, manualT: -1e9, pitchEff: 0.58,
   })
 
   // spawn point: island 0 entry — unless WORLD/QA already placed us (e.g. ?at=
@@ -518,7 +518,7 @@ export default function Player({ start }: { start?: THREE.Vector3 }) {
         const moveDir = _v1.set(s.vel.x / hSpeed, 0, s.vel.z / hSpeed)
         near(blockers, s.pos, RADIUS + 1.4, nearA)
         if (nearA.length) {
-          for (const hy of [0.28, 0.66]) {
+          for (const hy of [0.12, 0.28, 0.66]) {
             const org = _v2.set(s.pos.x, s.pos.y + hy, s.pos.z)
             for (const ang of [0, 0.65, -0.65, 1.2, -1.2]) {
               const c = Math.cos(ang), sn = Math.sin(ang)
@@ -696,8 +696,16 @@ export default function Player({ start }: { start?: THREE.Vector3 }) {
     }
 
     /* ---- camera: orbit + zoom + pull-in, critically damped ---- */
+    if (input.camDX !== 0 || input.camDY !== 0) s.manualT = t
     s.camYaw -= input.camDX * 0.0052
     s.camPitch = THREE.MathUtils.clamp(s.camPitch + input.camDY * 0.0044, PITCH_MIN, PITCH_MAX)
+    // follow-cam: while moving with the camera left alone for a couple of
+    // seconds, swing gently behind the direction of travel so the view always
+    // opens onto where the player is going (never into a wall beside them).
+    if (!cine && hSpeed > 0.55 && t - s.manualT > 2200) {
+      const behind = Math.atan2(s.vel.x, s.vel.z) + Math.PI
+      s.camYaw = dampAngle(s.camYaw, behind, 1.1, dt)
+    }
     s.zoomMul = THREE.MathUtils.clamp(s.zoomMul * Math.exp(input.zoom * 0.001), 0.25, 2.5)
     // Portrait screens pull back further so the island still reads (aspect = w/h).
     const aspect = (camera as THREE.PerspectiveCamera).aspect || 1.6
@@ -710,19 +718,52 @@ export default function Player({ start }: { start?: THREE.Vector3 }) {
       else { s.targetSm.x = THREE.MathUtils.damp(s.targetSm.x, _v1.x, 13, dt); s.targetSm.y = THREE.MathUtils.damp(s.targetSm.y, _v1.y, 13, dt); s.targetSm.z = THREE.MathUtils.damp(s.targetSm.z, _v1.z, 13, dt) }
       // portrait phones: look from higher up so roofs and walls between the camera
       // and the player can't hide them (the narrow frame has no room to show around them)
-      const pitch = aspect < 1 ? Math.max(s.camPitch, 0.78) : s.camPitch
-      const cp = Math.cos(pitch), sp = Math.sin(pitch)
-      const dir = _v2.set(Math.sin(s.camYaw) * cp, sp, Math.cos(s.camYaw) * cp)
-      // pull-in: ray toward desired camera spot, stop before the first thing in the way
-      _v3.copy(s.targetSm).addScaledVector(dir, s.camDistT)
-      let eff = s.camDistT
-      const blockCand = nearSeg(walkables, s.targetSm, _v3, 0.6, nearA)
-      nearSeg(blockers, s.targetSm, _v3, 0.6, nearB).forEach((o) => { if (!blockCand.includes(o)) blockCand.push(o) })
+      const pitchUser = aspect < 1 ? Math.max(s.camPitch, 0.78) : s.camPitch
+      /* occlusion response = RISE, then pull in. Pulling the camera to just
+         in front of a roof leaves the roof in front of the player — the frame
+         is still all terracotta. Instead find the gentlest pitch whose sight
+         line clears everything (fan of three rays: the frame has width), and
+         only if even the steepest pitch is blocked do we pull the camera in. */
+      const dirY = (p: number, out: THREE.Vector3) => { const cp = Math.cos(p), sp = Math.sin(p); return out.set(Math.sin(s.camYaw) * cp, sp, Math.cos(s.camYaw) * cp) }
+      // candidate gather uses the widest possible camera spot (user pitch, full dist)
+      const dir0 = dirY(pitchUser, _v2)
+      _v3.copy(s.targetSm).addScaledVector(dir0, s.camDistT)
+      const blockCand = nearSeg(walkables, s.targetSm, _v3, 1.6, nearA)
+      nearSeg(blockers, s.targetSm, _v3, 1.6, nearB).forEach((o) => { if (!blockCand.includes(o)) blockCand.push(o) })
+      const fanHit = (dir: THREE.Vector3, far: number) => {
+        let best: THREE.Intersection | undefined
+        for (const off of [0, 0.16, -0.16]) {
+          const c = Math.cos(off), sn = Math.sin(off)
+          _v3.set(dir.x * c - dir.z * sn, dir.y, dir.x * sn + dir.z * c).normalize()
+          _ray.set(s.targetSm, _v3); _ray.far = far
+          hits.length = 0
+          const hit = _ray.intersectObjects(blockCand, true, hits)[0]
+          if (hit && (!best || hit.distance < best.distance)) best = hit
+        }
+        return best
+      }
+      let pitch = pitchUser
+      let hit: THREE.Intersection | undefined
+      let dir = dir0
       if (blockCand.length) {
-        _ray.set(s.targetSm, dir); _ray.far = s.camDistT
-        hits.length = 0
-        const hit = _ray.intersectObjects(blockCand, true, hits)[0]
-        if (hit) eff = THREE.MathUtils.clamp(hit.distance - 0.22, 0.55, s.camDistT)
+        hit = fanHit(dir0, s.camDistT)
+        if (hit) {
+          for (pitch = pitchUser + 0.2; pitch <= 1.16 && hit; pitch += 0.2) {
+            dir = dirY(Math.min(pitch, 1.15), _v2)
+            hit = fanHit(dir, s.camDistT)
+          }
+          pitch = Math.min(pitch - 0.2, 1.15) // the step that cleared (or the cap)
+          dir = dirY(pitch, _v2)
+        }
+      }
+      // rise fast when blocked, settle back gently when the view opens
+      s.pitchEff = THREE.MathUtils.damp(s.pitchEff, pitch, pitch > s.pitchEff ? 9 : 2.2, dt)
+      dir = dirY(s.pitchEff, _v2)
+      // pull-in fallback: only for whatever still blocks the risen sight line
+      let eff = s.camDistT
+      if (blockCand.length) {
+        const h2 = fanHit(dir, s.camDistT)
+        if (h2) eff = THREE.MathUtils.clamp(h2.distance - 0.22, 0.55, s.camDistT)
       }
       s.camDist = THREE.MathUtils.damp(s.camDist, eff, eff < s.camDist ? 26 : 6, dt)
       camera.position.copy(s.targetSm).addScaledVector(dir, s.camDist)
@@ -732,7 +773,7 @@ export default function Player({ start }: { start?: THREE.Vector3 }) {
       ;(window as any).__pldbg = {
         pos: [+s.pos.x.toFixed(2), +s.pos.y.toFixed(2), +s.pos.z.toFixed(2)],
         cam: [+camera.position.x.toFixed(2), +camera.position.y.toFixed(2), +camera.position.z.toFixed(2)],
-        pitch: +s.camPitch.toFixed(2), dist: +s.camDist.toFixed(2), grounded: s.grounded,
+        pitch: +s.camPitch.toFixed(2), peff: +s.pitchEff.toFixed(2), dist: +s.camDist.toFixed(2), grounded: s.grounded,
         anim, scale: body.current ? +body.current.scale.x.toFixed(3) : -1,
         flying: riding, it: bestIt?.id ?? null, useDt: +(t - input.useAt).toFixed(0),
       }
