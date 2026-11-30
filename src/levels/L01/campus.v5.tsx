@@ -23,7 +23,9 @@ export function CampusBlock({ position, yaw = 0, warm }: {
 }) {
   const puffs = useRef<(THREE.Mesh | null)[]>([])
   const blk = useRef<THREE.Mesh>(null)
+  const roofOcc = useRef<THREE.Mesh>(null)
   core.useBlocker(blk)
+  core.useBlocker(roofOcc)
   const puffMats = useMemo(
     () => [0, 1, 2].map(() => new THREE.MeshStandardMaterial({ color: '#f1e7d7', transparent: true, opacity: 0, roughness: 1 })),
     [])
@@ -32,7 +34,7 @@ export function CampusBlock({ position, yaw = 0, warm }: {
     { g: 'box', p: [0, 0.08, 0], s: [2.7, 0.16, 1.8], c: C.stone },           // plinth
     { g: 'box', p: [0, 0.72, 0], s: [2.4, 1.15, 1.6], c: C.cream },          // main volume
     { g: 'box', p: [0, 1.33, 0], s: [2.5, 0.12, 1.7], c: C.sand },           // sand band
-    { g: 'pyr', p: [0, 2.08, 0], s: [3.6, 0.72, 2.6], r: [0, Math.PI / 4, 0], c: C.terracotta }, // hip roof
+    { g: 'pyr', p: [0, 2.08, 0], s: [3.6, 0.72, 2.6], c: C.terracotta }, // hip roof
     { g: 'box', p: [0, 0.56, 0.78], s: [0.34, 0.62, 0.1], c: C.wood },       // door
     { g: 'box', p: [0, 0.05, 0.9], s: [0.64, 0.08, 0.26], c: C.sand },       // threshold step
     { g: 'box', p: [0.78, 1.98, -0.2], s: [0.2, 0.46, 0.2], c: C.brick },    // chimney
@@ -69,6 +71,12 @@ export function CampusBlock({ position, yaw = 0, warm }: {
       <mesh ref={blk} position={[0, 1.05, 0]} visible={false}>
         <boxGeometry args={[2.5, 2.1, 1.75]} />
       </mesh>
+      {/* camera-only roof occluder: floats above the movement rays, covers the
+          hip roof's real overhang so the follow cam rises over the terracotta
+          instead of waking up inside it */}
+      <mesh ref={roofOcc} position={[0, 1.85, 0]} visible={false}>
+        <boxGeometry args={[3.5, 1.5, 2.55]} />
+      </mesh>
       {/* porch glow once warm */}
       {warm && <pointLight position={[0, 0.9, 1.0]} color="#ffc27e" intensity={2.4} distance={5} decay={2} />}
     </group>
@@ -78,12 +86,18 @@ export function CampusBlock({ position, yaw = 0, warm }: {
 /** The courtyard tree the desk sits under — broad oak canopy + trunk collider. */
 export function BigTree({ position, s = 1 }: { position: [number, number, number]; s?: number }) {
   const blk = useRef<THREE.Mesh>(null)
+  const crown = useRef<THREE.Mesh>(null)
   core.useBlocker(blk)
+  core.useBlocker(crown)
   return (
     <group position={position} scale={s}>
       <Prop name="tree_oak" scale={1.9} />
       <mesh ref={blk} position={[0, 0.9, 0]} visible={false}>
         <cylinderGeometry args={[0.26, 0.34, 1.8, 8]} />
+      </mesh>
+      {/* camera-only crown occluder: leaves start well above the movement rays */}
+      <mesh ref={crown} position={[0, 2.6, 0]} visible={false}>
+        <sphereGeometry args={[1.45, 8, 6]} />
       </mesh>
     </group>
   )
