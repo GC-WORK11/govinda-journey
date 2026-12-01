@@ -748,11 +748,11 @@ export default function Player({ start }: { start?: THREE.Vector3 }) {
       if (blockCand.length) {
         hit = fanHit(dir0, s.camDistT)
         if (hit) {
-          for (pitch = pitchUser + 0.2; pitch <= 1.16 && hit; pitch += 0.2) {
-            dir = dirY(Math.min(pitch, 1.15), _v2)
+          for (pitch = pitchUser + 0.2; pitch <= 1.34 && hit; pitch += 0.2) {
+            dir = dirY(Math.min(pitch, 1.32), _v2)
             hit = fanHit(dir, s.camDistT)
           }
-          pitch = Math.min(pitch - 0.2, 1.15) // the step that cleared (or the cap)
+          pitch = Math.min(pitch - 0.2, 1.32) // the step that cleared (or the cap)
           dir = dirY(pitch, _v2)
         }
       }
@@ -763,7 +763,7 @@ export default function Player({ start }: { start?: THREE.Vector3 }) {
       let eff = s.camDistT
       if (blockCand.length) {
         const h2 = fanHit(dir, s.camDistT)
-        if (h2) eff = THREE.MathUtils.clamp(h2.distance - 0.22, 0.55, s.camDistT)
+        if (h2) eff = THREE.MathUtils.clamp(h2.distance - 0.22, 2.1, s.camDistT)
       }
       s.camDist = THREE.MathUtils.damp(s.camDist, eff, eff < s.camDist ? 26 : 6, dt)
       camera.position.copy(s.targetSm).addScaledVector(dir, s.camDist)

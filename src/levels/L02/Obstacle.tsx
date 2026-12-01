@@ -108,12 +108,22 @@ function LetterRunner({ slot, player, onPickup, onLanded }: {
     const m = g.current
     if (!m || slot.state === 'gone') return
     if (slot.state === 'idle') {
-      if (!REDUCED) m.rotation.z = Math.sin(s.clock.elapsedTime * 1.6 + slot.seed * 9) * 0.035
+      // hover + slow turn: lying flat on the grass the paper was invisible from
+      // the play camera — a gently floating, slowly turning letter reads as
+      // interactive from anywhere on the island (motion drops out for reduced-motion)
+      const el = s.clock.elapsedTime
+      if (!REDUCED) {
+        m.position.y = slot.pos.y + 0.34 + Math.sin(el * 1.7 + slot.seed * 7) * 0.05
+        m.rotation.y = slot.baseRy + el * 0.7
+        m.rotation.z = Math.sin(el * 1.6 + slot.seed * 9) * 0.035
+      } else {
+        m.position.y = slot.pos.y + 0.34
+      }
       if (player.distanceTo(slot.pos) < 0.62) {
         slot.seat = onPickup()
         slot.state = 'flying'
         slot.t = 0
-        from.copy(slot.pos)
+        from.copy(m.position)
         const to = STEP_POS[slot.seat]
         ctrl.copy(from).lerp(to, 0.5)
         ctrl.y = Math.max(from.y, to.y) + 1.7
@@ -141,8 +151,12 @@ function LetterRunner({ slot, player, onPickup, onLanded }: {
   })
   if (slot.state === 'gone') return null
   return (
-    <group ref={g} position={[slot.pos.x, slot.pos.y, slot.pos.z]} rotation={[0, slot.baseRy, 0]}>
+    <group ref={g} position={[slot.pos.x, slot.pos.y, slot.pos.z]} rotation={[0, slot.baseRy, 0]} scale={[1.45, 1.45, 1.45]}>
       <PaperLetter />
+      {/* warm clay ring on the grass beneath — the eye finds the beacon, then the letter */}
+      <mesh position={[0, -0.31, 0]} rotation={[-Math.PI / 2, 0, 0]} material={clay(C.terracotta)}>
+        <ringGeometry args={[0.16, 0.24, 20]} />
+      </mesh>
     </group>
   )
 }
