@@ -124,6 +124,9 @@ const CITY_PARTS: BPart[] = (() => {
 
 const ACCEL = 8.0, DAMP = 2.3, VMAX = 4.4, ALT_K = 3.2
 const BOUND = 11.5, Y_MIN = 0.4, Y_MAX = 5.6
+const RM =
+  typeof matchMedia !== 'undefined' &&
+  matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /* ---------------------------------- obstacle ---------------------------------- */
 
@@ -216,8 +219,8 @@ export default function Obstacle({ id, active, complete, done }: core.ObstaclePr
       h.rotation.x = -Math.sin(s.yaw) * s.vel.dot(_f) * 0.028 - lean * 0.4
       h.rotation.z = Math.cos(s.yaw) * s.vel.dot(_r) * 0.03
     }
-    if (rotor.current) rotor.current.rotation.y += dt * (4 + s.rotor * 34)
-    if (tailRotor.current) tailRotor.current.rotation.z -= dt * (4 + s.rotor * 34) * 5
+    if (!RM && rotor.current) rotor.current.rotation.y += dt * (4 + s.rotor * 34)
+    if (!RM && tailRotor.current) tailRotor.current.rotation.z -= dt * (4 + s.rotor * 34) * 5
 
     /* ------------------------------- flying ------------------------------- */
     if (ph === 'fly') {
@@ -371,10 +374,10 @@ export default function Obstacle({ id, active, complete, done }: core.ObstaclePr
     ringsG.current?.children.forEach((g, i) => {
       const isNext = i === passedRef.current
       g.visible = i >= passedRef.current
-      const k = isNext ? 1 + Math.sin(t * 4) * 0.07 : 1
+      const k = isNext && !RM ? 1 + Math.sin(t * 4) * 0.07 : 1
       g.scale.setScalar(k)
-      g.position.y = RINGS[i][1] + Math.sin(t * 0.9 + i) * 0.07
-      g.rotation.y = t * 0.25 + i
+      g.position.y = RINGS[i][1] + (RM ? 0 : Math.sin(t * 0.9 + i) * 0.07)
+      g.rotation.y = (RM ? 0 : t * 0.25) + i
     })
     // bridge planks unfold (one InstancedMesh — matrices carry the stagger)
     if (bridgeG.current) {

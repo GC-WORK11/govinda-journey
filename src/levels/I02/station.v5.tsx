@@ -14,6 +14,10 @@ import type { Lit } from '../L04/street.v5'
 type V3 = [number, number, number]
 type P = { position?: V3; rotation?: V3; scale?: number | V3 }
 
+const RM =
+  typeof matchMedia !== 'undefined' &&
+  matchMedia('(prefers-reduced-motion: reduce)').matches
+
 /** Platform slab + terracotta lip. Walkable — you can step up onto it. */
 export function Platform({ w = 1.9, ...p }: P & { w?: number }) {
   const slab = useRef<THREE.Mesh>(null)
@@ -274,9 +278,9 @@ export function Train({ track, uRef }: { track: TrackSpec; uRef: React.MutableRe
       const uc = Math.min(0.999, Math.max(0.001, uu))
       track.curve.getPointAt(uc, tmpP)
       track.curve.getTangentAt(uc, tmpT)
-      g.position.set(tmpP.x, tmpP.y + 0.02 + Math.sin(t * 7 + uu * 40) * 0.004 * bob, tmpP.z)
+      g.position.set(tmpP.x, tmpP.y + 0.02 + (RM ? 0 : Math.sin(t * 7 + uu * 40) * 0.004 * bob), tmpP.z)
       g.rotation.y = Math.atan2(tmpT.x, tmpT.z)
-      g.rotation.z = Math.sin(t * 2.1 + uu * 30) * 0.01
+      g.rotation.z = RM ? 0 : Math.sin(t * 2.1 + uu * 30) * 0.01
     }
     place(loco.current, u, 0)
     const spacing = 0.062
@@ -327,7 +331,7 @@ function TrainSteam({ track, uRef }: { track: TrackSpec; uRef: React.MutableRefO
   const tmp = useMemo(() => new THREE.Vector3(), [])
   useFrame((s) => {
     const u = uRef.current
-    const moving = u > 0.02 && u < 0.98
+    const moving = !RM && u > 0.02 && u < 0.98
     const t = s.clock.elapsedTime
     sprites.current.forEach((sp, i) => {
       if (!sp) return

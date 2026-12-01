@@ -29,6 +29,9 @@ const WHY = 'There is no Wispr Flow for Linux, so the phone becomes the mic.'
 const ALIAS: Record<string, string[]> = { hello: ['hallo'], my: ['mai'], phone: ['fone'] }
 const heardAs = (tok: string, word: string) => tok === word || !!ALIAS[word]?.includes(tok)
 const smooth = (k: number) => k * k * (3 - 2 * k)
+const RM =
+  typeof matchMedia !== 'undefined' &&
+  matchMedia('(prefers-reduced-motion: reduce)').matches
 
 type Flight = { t0: number; curve: THREE.QuadraticBezierCurve3 }
 
@@ -113,8 +116,8 @@ export default function Obstacle({ id, active, complete, done }: core.ObstaclePr
         g.rotation.y = k * Math.PI * 2
         if (k >= 1) { flights.current[i] = null; land(i) }
       } else {
-        g.position.copy(CHIP[i]); g.position.y += Math.sin(et * 1.6 + i * 1.9) * 0.05
-        g.rotation.y = Math.sin(et * 0.9 + i) * 0.08
+        g.position.copy(CHIP[i]); g.position.y += RM ? 0 : Math.sin(et * 1.6 + i * 1.9) * 0.05
+        g.rotation.y = RM ? 0 : Math.sin(et * 0.9 + i) * 0.08
         const want = i === sent.current ? 1.12 : 1
         g.scale.setScalar(g.scale.x + (want - g.scale.x) * Math.min(1, dt * 6))
       }

@@ -21,6 +21,9 @@ const TRACK_PTS: [number, number, number][] = [
   [9.6, -0.75, 1.2], [7.3, -0.55, -0.9], [4.6, -0.5, -3.5], [2.7, -0.6, -7.4], [1.9, -0.85, -10.8],
 ]
 const CYCLE = 22 // seconds between passes
+const RM =
+  typeof matchMedia !== 'undefined' &&
+  matchMedia('(prefers-reduced-motion: reduce)').matches
 const PASS_AT = 3.5 // when in the cycle the train enters
 const PASS_LEN = 8 // crossing duration
 const SAY = ['The little train comes past every so often.', 'A calm stop here, then on to the next island.']
@@ -74,7 +77,7 @@ export default function Obstacle({ id, active, complete, done }: core.ObstaclePr
     // the little train: long quiet gap, then a slow crossing
     const c = t % CYCLE
     const p = (c - PASS_AT) / PASS_LEN
-    u.current = p <= 0 ? -0.1 : p >= 1 ? 1.1 : p * p * (3 - 2 * p) * 0.96 + 0.02
+    u.current = RM ? 0.38 : p <= 0 ? -0.1 : p >= 1 ? 1.1 : p * p * (3 - 2 * p) * 0.96 + 0.02
     // reaching the exit half completes the stop
     if (active && !arrived.current && local.z < -1.15 && local.y > -1) arrived.current = true
     if (arrived.current && !completed.current) {
