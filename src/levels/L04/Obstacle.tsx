@@ -164,6 +164,28 @@ export default function Obstacle({ id, active, complete, done }: core.ObstaclePr
   }), [id])
   core.useInteractable(towerInter)
 
+  // The tower is inert until the sensor is powered — say so, or the player
+  // finds a silent object and reads it as broken. Same dead-state pattern as
+  // L05's 'The dark lift'.
+  const capTok = useRef(0)
+  const towerHintInter = useMemo<core.Interactable>(() => ({
+    id: `${id}-tower-hint`,
+    at: objAt(towerRef),
+    radius: 1.5,
+    label: 'The dark tower',
+    use: () => {
+      const s = 'It sleeps until the sensor is powered.'
+      useV5.getState().setCaption(s)
+      const tok = ++capTok.current
+      setTimeout(() => {
+        if (capTok.current === tok && useV5.getState().caption === s)
+          useV5.getState().setCaption(completed.current ? null : LREG.line)
+      }, 3400)
+    },
+    enabled: () => active && !powered.current,
+  }), [id, active])
+  core.useInteractable(towerHintInter)
+
   const talk = (lines: string[]) => {
     const R = reading.current, tok = ++R.tok
     R.on = true
