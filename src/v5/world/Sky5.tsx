@@ -139,7 +139,13 @@ export default function Sky5() {
     const dt = Math.min(rawDt, 0.1)
     const cIdx = pathProgress(player.pos)
     skyDebug.cIdx = cIdx; skyDebug.p = cIdx / LAST
-    const idx = Math.min(LAST, Math.max(0, Math.round(cIdx)))
+    // hysteresis: island entries sit near the rounding boundary of cIdx, so a
+    // standing traveller's projection can jitter across it — flipping idx every
+    // few frames and re-firing the arrival caption of the wrong island. Commit
+    // to a new island only when the projection clears the old one decisively.
+    const raw = Math.min(LAST, Math.max(0, Math.round(cIdx)))
+    const prev = useWorldUI.getState().idx
+    const idx = raw !== prev && Math.abs(cIdx - prev) < 0.62 ? prev : raw
     useWorldUI.getState().setIdx(idx)
     // per-level body class for level-specific caption tuning (v5.css body.gj-lvl-*)
     if (typeof document !== 'undefined' && lvlCls.current !== V5_ORDER[idx]) {
