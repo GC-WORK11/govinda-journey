@@ -152,7 +152,7 @@ export default function Obstacle({ id, active, complete, done }: core.ObstaclePr
 
   const climbAt = useAt(root, WALL_AT.x, WALL_AT.y + 0.5, WALL_AT.z)
   const climbIt = useMemo<core.Interactable>(() => ({
-    id: 'l03-climb', at: climbAt, radius: 1.1, label: 'climb the handholds',
+    id: 'l03-climb', at: climbAt, radius: 1.1, label: 'Climb the handholds',
     use: () => {
       if (climb.current.on) return
       if (!core.has('climb')) { caption('the holds are too high — I can’t reach them') ; return }
@@ -168,7 +168,7 @@ export default function Obstacle({ id, active, complete, done }: core.ObstaclePr
   const rdx = Math.cos(RACK_YAW), rdz = -Math.sin(RACK_YAW)
   const blockAts = [0, 1, 2].map((i) => useAt(root, RACK.x + (i - 1) * 0.34 * rdx, RACK.y + 0.5, RACK.z + (i - 1) * 0.34 * rdz))
   const blockIts = useMemo<core.Interactable[]>(() => blocks.map((b, i) => ({
-    id: `l03-page-${i}`, at: blockAts[i], radius: 1.0, label: 'take a page',
+    id: `l03-page-${i}`, at: blockAts[i], radius: 1.0, label: 'Take a page',
     enabled: () => b.state === 'rack' && !core.player.carrying && !doneRef.current,
     use: () => {
       if (b.state !== 'rack' || core.player.carrying) return
@@ -182,7 +182,7 @@ export default function Obstacle({ id, active, complete, done }: core.ObstaclePr
   const gapAts = GAPS.map((g) => useAt(root, g.c.x, g.c.y + 0.15, g.c.z))
   const gapIts = useMemo<core.Interactable[]>(() => GAPS.map((g, j) => ({
     id: `l03-gap-${j}`, at: gapAts[j], radius: 1.35,
-    label: 'lay a page in the gap',
+    label: 'Lay a page in the gap',
     enabled: () => !doneRef.current && !blocks.some((b) => (b as any).slot === j && (b.state === 'placed' || b.state === 'placing')),
     use: () => {
       const bi = blocks.findIndex((b) => b.state === 'carried')

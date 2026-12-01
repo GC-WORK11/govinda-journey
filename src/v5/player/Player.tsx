@@ -672,6 +672,11 @@ export default function Player({ start }: { start?: THREE.Vector3 }) {
     })
     currentUse.it = bestIt
     usePlayerUI.getState().setPrompt(!riding && bestIt ? { id: bestIt.id, label: bestIt.label } : null)
+    // A press buffered during a freeze (climb hop, seat animation, cutscene
+    // lerp) must not expire inside the animation — hold it at the edge of the
+    // window until control returns. Riding is excluded: E mid-flight is not a
+    // queued board. ~1 in 5 presses used to die this way in real play.
+    if (frozen && !riding && input.useAt > -1e8 && t - input.useAt < 160) input.useAt = t + 1
     if (bestIt && t - input.useAt < 160 && !frozen && !riding) { bestIt.use(); input.useAt = -1e9 }
 
     /* ---- animation pick ---- */

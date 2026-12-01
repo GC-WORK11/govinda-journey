@@ -41,7 +41,7 @@ export default function Obstacle({ id, active, complete, done }: core.ObstaclePr
     id: `${id}-laptop`,
     at: () => (laptopRef.current ? laptopRef.current.getWorldPosition(at) : at),
     radius: 2.1, // a little more forgiving for phone visitors (was 1.7)
-    label: 'sit at the laptop',
+    label: 'Sit at the laptop',
     use: () => {
       if (used.current) return
       used.current = true

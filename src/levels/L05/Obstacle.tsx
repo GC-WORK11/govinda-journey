@@ -578,7 +578,7 @@ export default function Obstacle({ id, active, complete, done }: ObstacleProps) 
               boxShadow: '0 2px 12px rgba(60, 45, 30, 0.22), 0 1px 0 rgba(255,255,255,0.5) inset',
             }}
           >
-            {poweredUI ? 'Step aboard the lift' : LREG.hint}
+            {poweredUI ? 'Step aboard the lift' : 'Carry each share to the laptop that fits it'}
           </div>
         </Html>
       )}
