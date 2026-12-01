@@ -81,9 +81,12 @@
 /* the portfolio summary — the projects you just walked through */
 .v5-fin .card { max-height: 86vh; overflow-y: auto; position: relative; }
 /* soft warm-dark scrim behind the words only — the finale plays over the lit
-   islands, so a tight radial fade keeps the text readable on mobile too */
+   islands, so a tight radial fade keeps the text readable on mobile too.
+   Sizing is 100% 100%, not closest-side: on the tall scrolling card a
+   closest-side radial fades out vertically long before the bottom rows,
+   leaving the last projects reading cream-on-cream over the lit world. */
 .v5-fin .card::before { content: ""; position: absolute; inset: -34px -70px; z-index: -1; pointer-events: none;
-  background: radial-gradient(closest-side,
+  background: radial-gradient(100% 100% at 50% 50%,
     rgba(38, 28, 22, .52) 0%,
     rgba(38, 28, 22, .34) 55%,
     transparent 100%); }
