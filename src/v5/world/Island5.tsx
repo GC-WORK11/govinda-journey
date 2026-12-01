@@ -218,12 +218,16 @@ export function purgeIsland(i: number) {
 
 /* ---------- the island ---------- */
 
+/* islands whose v5 obstacle already builds the full scene — mounting the
+   legacy v4 diorama too duplicates the landmark (L01 had two campus blocks). */
+const DIO_SKIP = new Set<string>(['L01'])
+
 export function Island5({ id, i }: { id: IslandId; i: number }) {
   const done = useV5((s) => s.done.includes(id))
   const idx = useWorldUI((s) => s.idx)
   const finale = useWorldUI((s) => s.finale)
   const Obstacle = OBSTACLES[id]
-  const Diorama = DIORAMAS[id]
+  const Diorama = DIO_SKIP.has(id) ? undefined : DIORAMAS[id]
   // If the obstacle module crashes (Guard caught it), don't let its gate
   // strand the traveller — the path stays walkable (bridge too, via `broken`).
   const broken = useWorldUI((s) => s.broken[id])

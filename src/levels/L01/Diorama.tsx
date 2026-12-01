@@ -28,7 +28,7 @@ const BLOCK: Prim[] = [
   { g: 'box', p: [0, 0.07, 0], s: [1.92, 0.14, 1.22], c: C.stone },          // plinth
   { g: 'box', p: [0, 0.57, 0], s: [1.7, 0.86, 1.02], c: C.cream },          // walls
   { g: 'box', p: [0, 1.03, 0], s: [1.78, 0.1, 1.1], c: C.sand },            // cornice
-  { g: 'pyr', p: [0, 1.62, 0], s: [2.66, 0.56, 1.65], r: [0, Math.PI / 4, 0], c: C.terracotta }, // hip roof
+  { g: 'pyr', p: [0, 1.62, 0], s: [2.66, 0.56, 1.65], c: C.terracotta }, // hip roof
   { g: 'box', p: [0, 0.42, 0.49], s: [0.3, 0.52, 0.07], c: C.wood },        // door
   { g: 'box', p: [0, 0.035, 0.64], s: [0.5, 0.07, 0.2], c: C.sand },        // step
   { g: 'box', p: [0.55, 1.5, -0.14], s: [0.15, 0.34, 0.15], c: C.brick },   // chimney
