@@ -29,6 +29,9 @@ const L08H = LEVELS.find((l) => l.id === 'L08')!
 
 const HOME = new THREE.Vector3(0, 0, -1.95)
 const ASIDE = new THREE.Vector3(2.2, 0, -4.0)
+const RM =
+  typeof matchMedia !== 'undefined' &&
+  matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /** A standing stone tablet that rises and shows the engraved sign once the guardian wakes. */
 function Tablet({ shown }: { shown: boolean }) {
@@ -108,7 +111,7 @@ export default function Obstacle({ active, complete, done }: ObstacleProps) {
     const d = pos.current.distanceTo(target)
     pos.current.x = damp(pos.current.x, target.x, 1.9, dt)
     pos.current.z = damp(pos.current.z, target.z, 1.9, dt)
-    if (d > 0.12) walkBob.current = Math.abs(Math.sin(t * 9)) * 0.045
+    if (!RM && d > 0.12) walkBob.current = Math.abs(Math.sin(t * 9)) * 0.045
     else walkBob.current = damp(walkBob.current, 0, 8, dt)
     if (gRef.current) {
       gRef.current.position.set(pos.current.x, walkBob.current, pos.current.z)

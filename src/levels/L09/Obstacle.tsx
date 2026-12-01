@@ -24,6 +24,9 @@ const WALL_Z = 2.0
 const PORCH = { x0: -2.1, x1: 0.3, z0: -2.62, z1: -1.6, h: 0.5 }
 const GAP = { x0: -1.35, x1: -0.45 } // the missing-plank notch in the porch lip
 const PLANK_HOME = new THREE.Vector3(-2.5, 0, 0.95)
+const RM =
+  typeof matchMedia !== 'undefined' &&
+  matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /** Invisible blocker panel. */
 function Panel({ p, s }: { p: [number, number, number]; s: [number, number, number] }) {
@@ -190,7 +193,7 @@ function Chalkboard() {
 function Fireflies() {
   const refs = useRef<(THREE.Mesh | null)[]>([])
   useFrame((s) => {
-    const t = s.clock.elapsedTime
+    const t = RM ? 0 : s.clock.elapsedTime
     refs.current.forEach((m, i) => {
       if (!m) return
       const a = i * 1.7 + t * (0.14 + i * 0.02)
@@ -200,7 +203,7 @@ function Fireflies() {
         -1.6 + Math.cos(a * 0.83) * (1.2 + (i % 2) * 0.8),
       )
       const k = 0.5 + 0.5 * Math.sin(t * 2.1 + i * 3.1)
-      m.scale.setScalar(0.55 + k * 0.9)
+      m.scale.setScalar(RM ? 1 : 0.55 + k * 0.9)
     })
   })
   return (

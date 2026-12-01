@@ -24,6 +24,9 @@ const _v = new THREE.Vector3()
 const _w = new THREE.Vector3()
 const _a = new THREE.Vector3()
 const sm01 = (x: number) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t) }
+const RM =
+  typeof matchMedia !== 'undefined' &&
+  matchMedia('(prefers-reduced-motion: reduce)').matches
 const ease = (t: number) => 1 - (1 - t) ** 3
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
 const beats = (s: string) => (s.match(/[^.]+\.?/g) ?? []).map((x) => x.trim())
@@ -392,8 +395,8 @@ export default function Obstacle({ id, active, complete, done }: ObstacleProps) 
         case 'home': {
           cg.position.x += (ch.home.x - cg.position.x) * Math.min(1, dtm * 5)
           cg.position.z += (ch.home.z - cg.position.z) * Math.min(1, dtm * 5)
-          cg.position.y = ch.home.y + Math.sin(t * 1.5 + ci * 1.9) * 0.045
-          cg.rotation.y += dtm * 0.5
+          cg.position.y = ch.home.y + (RM ? 0 : Math.sin(t * 1.5 + ci * 1.9) * 0.045)
+          if (!RM) cg.rotation.y += dtm * 0.5
           cg.rotation.x += (0 - cg.rotation.x) * Math.min(1, dtm * 6)
           break
         }
@@ -456,7 +459,7 @@ export default function Obstacle({ id, active, complete, done }: ObstacleProps) 
         bm.visible = true
         for (let i = 0; i < 4; i++) {
           const on = sm01((S2.powerT - 0.3 * i) / 0.55) > 0.6
-          if (on) { const p = curves[i].getPointAt((S2.powerT * 0.4 + i * 0.29) % 1); _beadM.makeTranslation(p.x, p.y, p.z) }
+          if (on) { const p = curves[i].getPointAt(RM ? i * 0.29 : (S2.powerT * 0.4 + i * 0.29) % 1); _beadM.makeTranslation(p.x, p.y, p.z) }
           else _beadM.makeScale(0, 0, 0)
           bm.setMatrixAt(i, _beadM)
         }
@@ -469,7 +472,9 @@ export default function Obstacle({ id, active, complete, done }: ObstacleProps) 
       const sim = screensIM.current
       if (sim) {
         for (let i = 0; i < 4; i++) {
-          const target = S2.loaded[i] ? 0.9 + Math.sin(t * 2 + i * 1.3) * 0.12 : 0.32 + Math.sin(t * 1.4 + i * 0.9) * 0.07
+          const target = S2.loaded[i]
+            ? 0.9 + (RM ? 0 : Math.sin(t * 2 + i * 1.3) * 0.12)
+            : 0.32 + (RM ? 0 : Math.sin(t * 1.4 + i * 0.9) * 0.07)
           scrI[i] += (target - scrI[i]) * Math.min(1, dtm * 6)
           scrCol[i].lerp(S2.loaded[i] ? SCREEN_HUES[i] : SCREEN_WARM, Math.min(1, dtm * 3))
           _c.copy(SCR_DARK).lerp(scrCol[i], Math.min(1, scrI[i] * 1.15))
@@ -493,12 +498,14 @@ export default function Obstacle({ id, active, complete, done }: ObstacleProps) 
     const pl = g.worldToLocal(_pl.copy(player.pos))
     const near = active && reading.current.done && Math.hypot(pl.x - STORY_P[0], pl.z - STORY_P[2]) < 3.4
     if (near !== linksOn.current) { linksOn.current = near; setLinks(near) }
-    mats.rackLed.emissiveIntensity = 0.35 + (Math.sin(t * 6.3 + 1.7) > 0.1 ? 0.5 : 0.05)
+    mats.rackLed.emissiveIntensity = RM ? 0.6 : 0.35 + (Math.sin(t * 6.3 + 1.7) > 0.1 ? 0.5 : 0.05)
     mats.trim.emissiveIntensity += ((S2.phase === 'idle' ? 0 : 0.9) - mats.trim.emissiveIntensity) * Math.min(1, dtm * 3)
     mats.callLit.emissiveIntensity += ((S2.powered ? 0.85 : 0.12) - mats.callLit.emissiveIntensity) * Math.min(1, dtm * 4)
     mats.lantern.emissiveIntensity += ((S2.phase === 'top' || done ? 0.9 : 0) - mats.lantern.emissiveIntensity) * Math.min(1, dtm * 2.5)
     mats.wifi.opacity += ((S2.powered ? 0.85 : 0) - mats.wifi.opacity) * Math.min(1, dtm * 2)
-    mats.led.emissiveIntensity = S2.powered ? 0.5 + (Math.sin(t * 6) > 0 ? 0.6 : 0.1) : 0.5 + Math.sin(t * 2.5) * 0.15
+    mats.led.emissiveIntensity = S2.powered
+      ? (RM ? 0.85 : 0.5 + (Math.sin(t * 6) > 0 ? 0.6 : 0.1))
+      : 0.5 + (RM ? 0 : Math.sin(t * 2.5) * 0.15)
 
     const pad = padRef.current
     if (pad) {

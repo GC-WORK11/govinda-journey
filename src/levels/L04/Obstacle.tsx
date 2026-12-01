@@ -38,6 +38,9 @@ const AQI: { p: [number, number, number]; aqi: number }[] = [
 ]
 const PULSE_WINDOW = 4.0
 const LREG = LEVELS.find((l) => l.id === 'L04')!
+const RM =
+  typeof matchMedia !== 'undefined' &&
+  matchMedia('(prefers-reduced-motion: reduce)').matches
 const READER: [number, number, number] = [-1.95, 0.5, 0.85]
 const beats = (s: string) => (s.match(/[^.]+\.?/g) ?? []).map((x) => x.trim())
 
@@ -467,7 +470,7 @@ function AqiTag({ aqi, position, reveal }: { aqi: number; position: [number, num
     mat.opacity = t.current * 0.92
     if (sp.current) {
       sp.current.visible = t.current > 0.02
-      sp.current.position.y = position[1] + t.current * 0.12 + Math.sin(s.clock.elapsedTime * 1.2 + aqi) * 0.02
+      sp.current.position.y = position[1] + t.current * 0.12 + (RM ? 0 : Math.sin(s.clock.elapsedTime * 1.2 + aqi) * 0.02)
     }
   })
   return <sprite ref={sp} position={position} scale={[0.42, 0.32, 1]} material={mat} visible={false} renderOrder={9} />
@@ -524,9 +527,9 @@ function Smog({ clearT, pulses, clockRef }: {
     grp.children.forEach((child, i) => {
       const pl = planes[i]
       const mesh = child as THREE.Mesh
-      mesh.position.x = pl.p.x + Math.sin(t * 0.12 + pl.ph) * 0.35
-      mesh.position.z = pl.p.z + Math.cos(t * 0.1 + pl.ph * 1.3) * 0.3
-      mesh.rotation.z += pl.spin * dt
+      mesh.position.x = pl.p.x + (RM ? 0 : Math.sin(t * 0.12 + pl.ph) * 0.35)
+      mesh.position.z = pl.p.z + (RM ? 0 : Math.cos(t * 0.1 + pl.ph * 1.3) * 0.3)
+      if (!RM) mesh.rotation.z += pl.spin * dt
       let dip = 0
       for (const pu of pulses.current) {
         const age = clockRef.current - pu.t0
@@ -537,7 +540,7 @@ function Smog({ clearT, pulses, clockRef }: {
       }
       const delay = Math.hypot(pl.p.x - TOWER.x, pl.p.z - TOWER.z) / 9 * 0.5
       const f = smooth(delay, delay + 0.42, c)
-      mesh.position.y = pl.p.y + f * pl.rise + Math.sin(t * 0.25 + pl.ph) * 0.05
+      mesh.position.y = pl.p.y + f * pl.rise + (RM ? 0 : Math.sin(t * 0.25 + pl.ph) * 0.05)
       const op = pl.op * (1 - f) * (1 - dip * 0.8)
       mats[i].opacity = Math.max(0, op)
       mesh.visible = op > 0.015
