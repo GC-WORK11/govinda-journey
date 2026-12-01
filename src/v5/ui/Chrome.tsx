@@ -26,7 +26,19 @@ function useProgression() {
       useWorldUI.setState({ capEyebrow: L.place })
       useV5.getState().setCaption(L.line)
     }
-    const unsubIdx = useWorldUI.subscribe((s, p) => { if (s.idx !== p.idx) arrive(s.idx) })
+    // idx follows the capsule's smoothed position — a goto/deep-link transit
+    // sweeps through every intermediate island in a second, firing each copy in
+    // turn. Walkers hold an island for seconds, so only speak the index that
+    // settles: anything still standing after a short pause is the real arrival.
+    let arriveT = 0
+    const unsubIdx = useWorldUI.subscribe((s, p) => {
+      if (s.idx === p.idx) return
+      window.clearTimeout(arriveT)
+      const idx = s.idx
+      arriveT = window.setTimeout(() => {
+        if (useWorldUI.getState().idx === idx) arrive(idx)
+      }, 380)
+    })
     const unsubDone = useV5.subscribe((s, p) => {
       if (s.done.length === p.done.length) return
       const id = s.done[s.done.length - 1]
@@ -43,7 +55,7 @@ function useProgression() {
       if (id === 'L09') { cinematic.on = true; useWorldUI.setState({ finale: true }) }
     })
     arrive(useWorldUI.getState().idx)
-    return () => { unsubIdx(); unsubDone(); window.clearTimeout(techTimer) }
+    return () => { unsubIdx(); unsubDone(); window.clearTimeout(techTimer); window.clearTimeout(arriveT) }
   }, [])
 }
 
