@@ -119,7 +119,7 @@ function LetterRunner({ slot, player, onPickup, onLanded }: {
       } else {
         m.position.y = slot.pos.y + 0.34
       }
-      if (player.distanceTo(slot.pos) < 0.62) {
+      if (player.distanceTo(slot.pos) < 1.15) {
         slot.seat = onPickup()
         slot.state = 'flying'
         slot.t = 0
