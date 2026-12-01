@@ -50,7 +50,7 @@ export default function Obstacle({ id, active, complete, done }: core.ObstaclePr
 
   const benchAt = useAt(root, BENCH.x - 0.4, 0.45, BENCH.z)
   const sitIt = useMemo<core.Interactable>(() => ({
-    id: 'i01-bench', at: benchAt, radius: 1.25, label: 'sit for a moment',
+    id: 'i01-bench', at: benchAt, radius: 1.25, label: 'Sit for a moment',
     enabled: () => !sit.current.on,
     use: () => {
       if (sit.current.on) return

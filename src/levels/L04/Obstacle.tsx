@@ -118,7 +118,7 @@ export default function Obstacle({ id, active, complete, done }: core.ObstaclePr
     id: `${id}-post`,
     at: objAt(postRef),
     radius: 1.6,
-    label: hasPower ? 'power the sensor' : 'a silent sensor',
+    label: hasPower ? 'Power the sensor' : 'A silent sensor',
     use: () => {
       if (powered.current) return
       if (!core.has('power')) { shakeT.current = 1; return }
@@ -138,7 +138,7 @@ export default function Obstacle({ id, active, complete, done }: core.ObstaclePr
     id: `${id}-pulse`,
     at: pulseAt,
     radius: 1.0,
-    label: 'pulse',
+    label: 'Pulse',
     use: () => firePulse(new THREE.Vector3(local.x, 0, local.z)),
     enabled: () =>
       powered.current && !clearing.current && active &&
@@ -152,7 +152,7 @@ export default function Obstacle({ id, active, complete, done }: core.ObstaclePr
     id: `${id}-tower`,
     at: objAt(towerRef),
     radius: 1.5,
-    label: 'power the tower',
+    label: 'Power the tower',
     use: () => {
       if (!powered.current || clearing.current || !core.has('power')) return
       clearing.current = true
