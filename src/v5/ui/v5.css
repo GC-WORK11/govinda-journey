@@ -16,6 +16,9 @@
 .v5-mark { position: absolute; top: max(18px, env(safe-area-inset-top)); left: 26px; font: 500 15px var(--serif); letter-spacing: .01em; opacity: .8; }
 .v5-mark small { display: block; font: 500 10.5px var(--sans); letter-spacing: .13em; text-transform: uppercase; color: var(--ink2); opacity: .85; margin-top: 1px; }
 .v5-mark .v5-prog { margin-left: 14px; font: 500 12px var(--sans); letter-spacing: .08em; color: var(--ink2); font-style: normal; }
+.v5-mark .v5-src { display: block; width: fit-content; margin-top: 3px; font: 500 10.5px var(--sans); letter-spacing: .13em; text-transform: uppercase; color: var(--ink2); opacity: .55; text-decoration: none; transition: opacity .3s; }
+.v5-mark .v5-src:hover, .v5-mark .v5-src:focus-visible { opacity: 1; }
+.v5-mark .v5-src::after { content: "\2197"; margin-left: 3px; font-size: 9px; }
 
 /* ---- ribbon ---- */
 .v5-ribbon { position: absolute; top: calc(max(18px, env(safe-area-inset-top)) + 56px); left: 50%; transform: translateX(-50%); width: min(520px, 68vw); }

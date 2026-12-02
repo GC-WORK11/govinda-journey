@@ -64,7 +64,7 @@ export default function Chrome() {
   const idx = useWorldUI((s) => s.idx)
   return (
     <div className="v5">
-      <span className="v5-mark">Govinda<em className="v5-prog">{String(idx + 1).padStart(2, '0')} / {V5_ORDER.length}</em><small>The Journey</small></span>
+      <span className="v5-mark">Govinda<em className="v5-prog">{String(idx + 1).padStart(2, '0')} / {V5_ORDER.length}</em><small>The Journey</small><a className="v5-src" href="https://github.com/GC-WORK11/govinda-journey" target="_blank" rel="noreferrer">source</a></span>
       <Ribbon />
       <Caption />
       <Glyphs />
