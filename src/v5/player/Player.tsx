@@ -714,11 +714,13 @@ export default function Player({ start }: { start?: THREE.Vector3 }) {
     s.zoomMul = THREE.MathUtils.clamp(s.zoomMul * Math.exp(input.zoom * 0.001), 0.25, 2.5)
     // Portrait screens pull back further so the island still reads (aspect = w/h).
     const aspect = (camera as THREE.PerspectiveCamera).aspect || 1.6
-    const baseDist = BASE_DIST * (aspect < 1 ? 1 + (1 - aspect) * 0.45 : 1) * (riding ? 1.5 : 1)
+    const baseDist = BASE_DIST * (aspect < 1 ? 1 + (1 - aspect) * 0.6 : 1) * (riding ? 1.5 : 1)
     s.camDistT = THREE.MathUtils.clamp(baseDist * s.zoomMul, DIST_MIN, DIST_MAX)
     input.camDX = input.camDY = input.zoom = 0
     if (!cine) {
-      _v1.copy(s.pos).add(_v2.set(0, 1.05, 0))
+      // portrait: aim higher above the feet so the narrow frame centers the
+      // mid-ground — otherwise the bottom third is dead cream below the island edge
+      _v1.copy(s.pos).add(_v2.set(0, aspect < 1 ? 1.35 : 1.05, 0))
       if (s.first || _v1.distanceToSquared(s.targetSm) > 36) { s.targetSm.copy(_v1); s.first = false }
       else { s.targetSm.x = THREE.MathUtils.damp(s.targetSm.x, _v1.x, 13, dt); s.targetSm.y = THREE.MathUtils.damp(s.targetSm.y, _v1.y, 13, dt); s.targetSm.z = THREE.MathUtils.damp(s.targetSm.z, _v1.z, 13, dt) }
       // portrait phones: look from higher up so roofs and walls between the camera
