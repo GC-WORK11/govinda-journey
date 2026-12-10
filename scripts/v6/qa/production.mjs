@@ -646,7 +646,7 @@ async function interactTarget(cdp, mobile, chapter, target, recorder, scope, opt
   for (const candidate of approachCandidates(chapter, target)) {
     const nav = await navigateTo(cdp, mobile, candidate, recorder, scope, `${target.id}:${candidate.side}`)
     if (!nav.pass) {
-      attempts.push({ side: candidate.side, nav: false, navDetails: { end: nav.end, remaining: nav.remaining, clearRemaining: nav.clearRemaining, reason: nav.reason || null } })
+      attempts.push({ side: candidate.side, nav: false, navDetails: { end: nav.end, remaining: nav.remaining, clearRemaining: nav.clearRemaining, reason: nav.reason || null, navigationAttempts: nav.attempts || null } })
       continue
     }
     await faceWorldPoint(cdp, mobile, center)
