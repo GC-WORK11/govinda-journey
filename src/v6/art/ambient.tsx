@@ -49,7 +49,7 @@ export function AmbientMotion({
       node.scale.setScalar(Math.max(0.001, s))
     }
   })
-  return <group ref={group}>{children}</group>
+  return <group ref={group} userData={{ noMerge: true }}>{children}</group>
 }
 
 /** A warm clay scene light rig sized for small first-person sets. */

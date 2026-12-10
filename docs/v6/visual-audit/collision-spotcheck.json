@@ -1,0 +1,161 @@
+{
+  "capturedAt": "2026-12-10T20:52:45.978Z",
+  "results": [
+    {
+      "kind": "origin-center",
+      "x0": 0,
+      "before": {
+        "x": 0,
+        "z": 9.5
+      },
+      "after": {
+        "x": 0,
+        "z": -11.167
+      },
+      "crossed": true
+    },
+    {
+      "kind": "origin-center",
+      "x0": 0.5,
+      "before": {
+        "x": 0.5,
+        "z": 9.5
+      },
+      "after": {
+        "x": 0.5,
+        "z": -10.996
+      },
+      "crossed": true
+    },
+    {
+      "kind": "origin-center",
+      "x0": -0.5,
+      "before": {
+        "x": -0.5,
+        "z": 9.5
+      },
+      "after": {
+        "x": -0.5,
+        "z": -11.174
+      },
+      "crossed": true
+    },
+    {
+      "kind": "iit-center",
+      "x0": 0,
+      "before": {
+        "x": 0,
+        "z": -34.5
+      },
+      "after": {
+        "x": 0,
+        "z": -55.265
+      },
+      "crossed": true
+    },
+    {
+      "kind": "iit-center",
+      "x0": 0.5,
+      "before": {
+        "x": 0.5,
+        "z": -34.5
+      },
+      "after": {
+        "x": 0.5,
+        "z": -54.981
+      },
+      "crossed": true
+    },
+    {
+      "kind": "iit-center",
+      "x0": -0.5,
+      "before": {
+        "x": -0.5,
+        "z": -34.5
+      },
+      "after": {
+        "x": -0.5,
+        "z": -55.021
+      },
+      "crossed": true
+    },
+    {
+      "kind": "alive-road",
+      "x0": 0,
+      "before": {
+        "x": 0,
+        "z": -121.8
+      },
+      "after": {
+        "x": 0,
+        "z": -142.492
+      },
+      "crossed": true
+    },
+    {
+      "kind": "alive-road",
+      "x0": 0.7,
+      "before": {
+        "x": 0.7,
+        "z": -121.8
+      },
+      "after": {
+        "x": 0.7,
+        "z": -142.389
+      },
+      "crossed": true
+    },
+    {
+      "kind": "alive-road",
+      "x0": -0.7,
+      "before": {
+        "x": -0.7,
+        "z": -121.8
+      },
+      "after": {
+        "x": -0.7,
+        "z": -142.355
+      },
+      "crossed": true
+    },
+    {
+      "kind": "future-gate",
+      "x0": 0,
+      "before": {
+        "x": 0,
+        "z": -319.55
+      },
+      "after": {
+        "x": 0,
+        "z": -323.04
+      },
+      "crossed": true
+    },
+    {
+      "kind": "future-gate",
+      "x0": 0.3,
+      "before": {
+        "x": 0.3,
+        "z": -319.55
+      },
+      "after": {
+        "x": 0.3,
+        "z": -323.036
+      },
+      "crossed": true
+    },
+    {
+      "kind": "future-gate",
+      "x0": -0.3,
+      "before": {
+        "x": -0.3,
+        "z": -319.55
+      },
+      "after": {
+        "x": -0.3,
+        "z": -323.036
+      },
+      "crossed": true
+    }
+  ]
+}

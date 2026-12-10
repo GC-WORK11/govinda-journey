@@ -468,15 +468,15 @@ export function InteractionNode({ chapter, interaction }: { chapter: ChapterDef;
 function LampVisual({ active, accent }: { active: boolean; accent: string }) {
   return (
     <group>
-      <mesh position={[0, -0.34, 0]} castShadow>
-        <cylinderGeometry args={[0.045, 0.06, 0.72, 8]} />
-        <V6Mat color={C.wood} roughness={0.88} />
+      <mesh position={[0, -0.25, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[0.24, 0.026, 8, 30]} />
+        <meshBasicMaterial color={active ? accent : C.stoneLight} transparent opacity={active ? 0.9 : 0.42} depthWrite={false} toneMapped={false} />
       </mesh>
       <mesh castShadow>
-        <sphereGeometry args={[0.17, 14, 10]} />
-        <V6Mat color={active ? accent : C.stoneLight} emissive={active ? accent : '#000000'} emissiveIntensity={active ? 0.75 : 0} roughness={0.75} />
+        <sphereGeometry args={[0.085, 12, 8]} />
+        <V6Mat color={active ? accent : C.stoneLight} emissive={active ? accent : '#000000'} emissiveIntensity={active ? 0.9 : 0} roughness={0.75} />
       </mesh>
-      {active && <pointLight color={accent} intensity={0.65} distance={4.2} />}
+      {active && <pointLight color={accent} intensity={0.7} distance={4.2} />}
     </group>
   )
 }
@@ -496,6 +496,12 @@ function SensorVisual({ active, accent }: { active: boolean; accent: string }) {
         <cylinderGeometry args={[0.018, 0.018, 0.22, 8]} />
         <V6Mat color={active ? accent : C.stoneLight} roughness={0.82} />
       </mesh>
+      {[-0.055, 0, 0.055].map((x) => (
+        <mesh key={x} position={[x, 0.025, -0.096]}>
+          <sphereGeometry args={[0.016, 8, 6]} />
+          <meshBasicMaterial color={active ? accent : '#e7eee2'} transparent opacity={active ? 0.95 : 0.62} toneMapped={false} />
+        </mesh>
+      ))}
     </group>
   )
 }

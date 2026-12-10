@@ -1,0 +1,371 @@
+{
+  "baseline": "v6-life-game@406c96e",
+  "capturedAt": "2026-12-10T20:47:29.837Z",
+  "shots": [
+    {
+      "name": "v406-origin-notebook-desk",
+      "file": "screenshots/v406-origin-notebook-desk.png",
+      "area": "origin",
+      "check": "notebook-on-desk",
+      "position": {
+        "x": -5.35,
+        "z": 1.45,
+        "yaw": 0.664
+      },
+      "perf": null
+    },
+    {
+      "name": "v406-origin-lamp-alignment",
+      "file": "screenshots/v406-origin-lamp-alignment.png",
+      "area": "origin",
+      "check": "lamp-alignment",
+      "perf": {
+        "fpsP50": 22.8,
+        "frameMsP95": 49.44,
+        "drawCallsP50": 59,
+        "trianglesP50": 53636
+      },
+      "position": {
+        "x": -2.9,
+        "z": 6.15,
+        "yaw": 1.068
+      }
+    },
+    {
+      "name": "v406-continuity-origin-iit",
+      "file": "screenshots/v406-continuity-origin-iit.png",
+      "area": "bridge origin/iit",
+      "check": "zone-continuity",
+      "position": {
+        "x": 0,
+        "z": -17.8,
+        "yaw": 0
+      },
+      "perf": null
+    },
+    {
+      "name": "v406-iit-terminal-grounding",
+      "file": "screenshots/v406-iit-terminal-grounding.png",
+      "area": "iit",
+      "check": "terminal-grounding",
+      "perf": {
+        "fpsP50": 26.3,
+        "frameMsP95": 45.22,
+        "drawCallsP50": 128,
+        "trianglesP50": 96712
+      },
+      "position": {
+        "x": 0.55,
+        "z": -45.6,
+        "yaw": -0.523
+      }
+    },
+    {
+      "name": "v406-weekend-threshold",
+      "file": "screenshots/v406-weekend-threshold.png",
+      "area": "weekend",
+      "check": "interior-composition",
+      "perf": {
+        "fpsP50": 14.1,
+        "frameMsP95": 76.75,
+        "drawCallsP50": 139,
+        "trianglesP50": 115698
+      },
+      "position": {
+        "x": 0,
+        "z": -85.75,
+        "yaw": 0
+      }
+    },
+    {
+      "name": "v406-weekend-rear-door",
+      "file": "screenshots/v406-weekend-rear-door.png",
+      "area": "weekend",
+      "check": "rear-portal",
+      "position": {
+        "x": 0,
+        "z": -92.25,
+        "yaw": 0
+      },
+      "perf": null
+    },
+    {
+      "name": "v406-alive-road-sensors-wide",
+      "file": "screenshots/v406-alive-road-sensors-wide.png",
+      "area": "alive",
+      "check": "sensor-edge-placement",
+      "perf": {
+        "fpsP50": 17.1,
+        "frameMsP95": 70.23,
+        "drawCallsP50": 151,
+        "trianglesP50": 108208
+      },
+      "position": {
+        "x": 0,
+        "z": -124.2,
+        "yaw": 0
+      }
+    },
+    {
+      "name": "v406-alive-sensor-zero-edge",
+      "file": "screenshots/v406-alive-sensor-zero-edge.png",
+      "area": "alive",
+      "check": "sensor-zero-edge",
+      "position": {
+        "x": -1.15,
+        "z": -126.75,
+        "yaw": 0.647
+      },
+      "perf": null
+    },
+    {
+      "name": "v406-alive-sensor-one-edge",
+      "file": "screenshots/v406-alive-sensor-one-edge.png",
+      "area": "alive",
+      "check": "sensor-one-edge",
+      "position": {
+        "x": 0,
+        "z": -135.35,
+        "yaw": -0.525
+      },
+      "perf": null
+    },
+    {
+      "name": "v406-continuity-alive-signflow",
+      "file": "screenshots/v406-continuity-alive-signflow.png",
+      "area": "bridge alive/signflow",
+      "check": "zone-continuity",
+      "position": {
+        "x": 0,
+        "z": -150.3,
+        "yaw": 0
+      },
+      "perf": null
+    },
+    {
+      "name": "v406-signflow-threshold",
+      "file": "screenshots/v406-signflow-threshold.png",
+      "area": "signflow",
+      "check": "interior-composition",
+      "perf": {
+        "fpsP50": 16.6,
+        "frameMsP95": 63,
+        "drawCallsP50": 124,
+        "trianglesP50": 103250
+      },
+      "position": {
+        "x": 0,
+        "z": -173.75,
+        "yaw": 0
+      }
+    },
+    {
+      "name": "v406-signflow-rear-door",
+      "file": "screenshots/v406-signflow-rear-door.png",
+      "area": "signflow",
+      "check": "rear-portal",
+      "position": {
+        "x": 0,
+        "z": -180.25,
+        "yaw": 0
+      },
+      "perf": null
+    },
+    {
+      "name": "v406-ent-threshold",
+      "file": "screenshots/v406-ent-threshold.png",
+      "area": "ent",
+      "check": "interior-composition",
+      "perf": {
+        "fpsP50": 15.9,
+        "frameMsP95": 68.6,
+        "drawCallsP50": 122,
+        "trianglesP50": 96420
+      },
+      "position": {
+        "x": 0,
+        "z": -217.75,
+        "yaw": 0
+      }
+    },
+    {
+      "name": "v406-ent-rear-door",
+      "file": "screenshots/v406-ent-rear-door.png",
+      "area": "ent",
+      "check": "rear-portal",
+      "position": {
+        "x": 0,
+        "z": -224.25,
+        "yaw": 0
+      },
+      "perf": null
+    },
+    {
+      "name": "v406-coagent-threshold",
+      "file": "screenshots/v406-coagent-threshold.png",
+      "area": "coagent",
+      "check": "interior-composition",
+      "perf": {
+        "fpsP50": 15.6,
+        "frameMsP95": 71.25,
+        "drawCallsP50": 146,
+        "trianglesP50": 138096
+      },
+      "position": {
+        "x": 0,
+        "z": -261.75,
+        "yaw": 0
+      }
+    },
+    {
+      "name": "v406-coagent-rear-door",
+      "file": "screenshots/v406-coagent-rear-door.png",
+      "area": "coagent",
+      "check": "rear-portal",
+      "position": {
+        "x": 0,
+        "z": -268.25,
+        "yaw": 0
+      },
+      "perf": null
+    },
+    {
+      "name": "v406-workshop-students-composition",
+      "file": "screenshots/v406-workshop-students-composition.png",
+      "area": "workshop",
+      "check": "student-composition",
+      "perf": {
+        "fpsP50": 15.6,
+        "frameMsP95": 67.1,
+        "drawCallsP50": 100,
+        "trianglesP50": 105230
+      },
+      "position": {
+        "x": 0,
+        "z": -305.35,
+        "yaw": 0
+      }
+    },
+    {
+      "name": "v406-workshop-rear-door",
+      "file": "screenshots/v406-workshop-rear-door.png",
+      "area": "workshop",
+      "check": "rear-portal",
+      "position": {
+        "x": 0,
+        "z": -312.25,
+        "yaw": 0
+      },
+      "perf": null
+    },
+    {
+      "name": "v406-future-gate-horizon",
+      "file": "screenshots/v406-future-gate-horizon.png",
+      "area": "future",
+      "check": "gate-horizon",
+      "perf": {
+        "fpsP50": 25.1,
+        "frameMsP95": 49.8,
+        "drawCallsP50": 42,
+        "trianglesP50": 68242
+      },
+      "position": {
+        "x": 0,
+        "z": -318.35,
+        "yaw": 0
+      }
+    },
+    {
+      "name": "v406-mobile-origin-framing-390",
+      "file": "screenshots/v406-mobile-origin-framing-390.png",
+      "mobile": true,
+      "area": "origin",
+      "check": "mobile-framing",
+      "position": {
+        "x": 0,
+        "z": 8.8,
+        "yaw": 0
+      },
+      "perf": null
+    },
+    {
+      "name": "v406-mobile-alive-road-390",
+      "file": "screenshots/v406-mobile-alive-road-390.png",
+      "mobile": true,
+      "area": "alive",
+      "check": "mobile-framing",
+      "position": {
+        "x": 0,
+        "z": -124.2,
+        "yaw": 0
+      },
+      "perf": null
+    }
+  ],
+  "perf": [
+    {
+      "shot": "v406-origin-lamp-alignment",
+      "fpsP50": 22.8,
+      "frameMsP95": 49.44,
+      "drawCallsP50": 59,
+      "trianglesP50": 53636
+    },
+    {
+      "shot": "v406-iit-terminal-grounding",
+      "fpsP50": 26.3,
+      "frameMsP95": 45.22,
+      "drawCallsP50": 128,
+      "trianglesP50": 96712
+    },
+    {
+      "shot": "v406-weekend-threshold",
+      "fpsP50": 14.1,
+      "frameMsP95": 76.75,
+      "drawCallsP50": 139,
+      "trianglesP50": 115698
+    },
+    {
+      "shot": "v406-alive-road-sensors-wide",
+      "fpsP50": 17.1,
+      "frameMsP95": 70.23,
+      "drawCallsP50": 151,
+      "trianglesP50": 108208
+    },
+    {
+      "shot": "v406-signflow-threshold",
+      "fpsP50": 16.6,
+      "frameMsP95": 63,
+      "drawCallsP50": 124,
+      "trianglesP50": 103250
+    },
+    {
+      "shot": "v406-ent-threshold",
+      "fpsP50": 15.9,
+      "frameMsP95": 68.6,
+      "drawCallsP50": 122,
+      "trianglesP50": 96420
+    },
+    {
+      "shot": "v406-coagent-threshold",
+      "fpsP50": 15.6,
+      "frameMsP95": 71.25,
+      "drawCallsP50": 146,
+      "trianglesP50": 138096
+    },
+    {
+      "shot": "v406-workshop-students-composition",
+      "fpsP50": 15.6,
+      "frameMsP95": 67.1,
+      "drawCallsP50": 100,
+      "trianglesP50": 105230
+    },
+    {
+      "shot": "v406-future-gate-horizon",
+      "fpsP50": 25.1,
+      "frameMsP95": 49.8,
+      "drawCallsP50": 42,
+      "trianglesP50": 68242
+    }
+  ],
+  "errors": []
+}

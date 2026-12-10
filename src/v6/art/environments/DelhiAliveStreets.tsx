@@ -80,9 +80,23 @@ export default function DelhiAliveStreets({ quality, densityScale = 1, reducedMo
         ) : null}
 
         {/* small signs of street life kept archetypal */}
-        <ClayTree position={[-1.55, 0.02, 2.05]} height={0.95} color={V6C.leafDark} />
-        <ClayTree position={[1.55, 0.02, 1.25]} height={0.82} color={V6C.moss} />
+        <ClayTree position={[-2.35, 0.02, 2.25]} height={0.88} color={V6C.leafDark} />
+        <ClayTree position={[2.05, 0.02, 1.05]} height={0.78} color={V6C.moss} />
         <StreetLamp position={[1.2, 0.03, -1.6]} height={1.45} lit={quality !== 'low'} />
+
+        {/* embedded mode: flat handmade footpaths explain why the outer sensors stand away from the road */}
+        {!includePlatform ? (
+          <group>
+            {[[-1.05, 1.55], [-1.78, 1.52], [-2.52, 1.58], [-3.25, 1.55], [-3.9, 1.57]].map(([x, z], i) => (
+              <ClayBox key={`crossing-left-${i}`} size={[0.42, 0.025, 0.22]} color={i % 2 ? V6C.sand : V6C.clay} radius={0.035} position={[x, 0.035, z]} rotation={[0, (i - 1.5) * 0.07, 0]} />
+            ))}
+            {[[1.05, 1.86], [1.82, 1.88], [2.58, 1.84], [3.35, 1.9], [3.95, 1.87]].map(([x, z], i) => (
+              <ClayBox key={`crossing-right-${i}`} size={[0.42, 0.025, 0.22]} color={i % 2 ? V6C.clay : V6C.sand} radius={0.035} position={[x, 0.035, z]} rotation={[0, (1.5 - i) * 0.07, 0]} />
+            ))}
+            <ClayTree position={[-4.15, 0.02, 2.15]} height={0.58} color={V6C.leafDark} />
+            <ClayTree position={[4.2, 0.02, 2.45]} height={0.62} color={V6C.moss} />
+          </group>
+        ) : null}
         </>
       )
 

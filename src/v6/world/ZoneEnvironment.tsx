@@ -1,5 +1,6 @@
-import { useMemo } from 'react'
+import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
+import { useFrame } from '@react-three/fiber'
 import { ChapterDef, ZONE_RX, ZONE_RZ } from '../story/chapters'
 import { useGame } from '../state'
 import HomeOriginScene from '../art/environments/HomeOrigin'
@@ -84,13 +85,14 @@ function ChapterDetails({ chapter }: { chapter: ChapterDef }) {
 }
 
 function OriginDetails() {
+  const flags = useGame((state) => state.flags)
   const trees = useMemo(() => treePositions(8, 11), [])
   return (
     <group>
       <Trees items={trees} leaf="#7da95e" />
       <group position={[-4.6, 0, 0.2]} scale={1.55}>
         <AutoMerge>
-          <HomeOriginScene quality="high" reducedMotion includeCharacters={false} includeLights={false} includePlatform={false} />
+          <HomeOriginScene quality="high" reducedMotion includeCharacters={false} includeLights={false} includePlatform={false} lampLit={[!!flags['origin-lamp-0'], !!flags['origin-lamp-1'], !!flags['origin-lamp-2']]} />
         </AutoMerge>
       </group>
       <group position={[6.8, 0, -4.15]}>
@@ -147,7 +149,40 @@ function IitDetails() {
   )
 }
 
+function CompletionWisps({ chapterId, color, points }: { chapterId: ChapterDef['id']; color: string; points: [number, number, number][] }) {
+  const done = useGame((state) => !!state.chapters[chapterId])
+  const refs = useRef<(THREE.Group | null)[]>([])
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime
+    points.forEach((point, index) => {
+      const item = refs.current[index]
+      if (!item) return
+      item.position.y = point[1] + Math.sin(t * 1.25 + index * 1.7) * 0.075
+      item.rotation.y = t * (0.28 + index * 0.04) + index
+      item.rotation.z = Math.sin(t * 0.8 + index) * 0.12
+    })
+  })
+  return (
+    <group userData={{ noMerge: true }} visible={done}>
+      {points.map((point, index) => (
+        <group key={index} ref={(node) => { refs.current[index] = node }} position={point}>
+          <mesh rotation={[0.18, 0.35, 0.08]}>
+            <boxGeometry args={[0.42, 0.028, 0.22]} />
+            <meshBasicMaterial color="#fbf6ee" transparent opacity={0.82} depthWrite={false} toneMapped={false} />
+          </mesh>
+          <mesh position={[0.03, -0.035, 0.01]}>
+            <sphereGeometry args={[0.045, 10, 8]} />
+            <meshBasicMaterial color={color} transparent opacity={0.72} depthWrite={false} toneMapped={false} />
+          </mesh>
+        </group>
+      ))}
+      <pointLight color={color} intensity={0.32} distance={4.4} position={[0, 1.55, points[0]?.[2] ?? 0]} />
+    </group>
+  )
+}
+
 function WeekendDetails() {
+  const completed = useGame((state) => !!state.chapters.weekend)
   const trees = useMemo(() => treePositions(5, 39), [])
   return (
     <group>
@@ -157,19 +192,25 @@ function WeekendDetails() {
           <WeekendBuilderDeskScene quality="high" reducedMotion includeCharacters={false} includeLights={false} />
         </AutoMerge>
       </group>
-      <Label text="weekend desk" position={[0, 2.45, -4.0]} width={2.1} />
-      <ScreenTotem position={[-6.9, 0, -1.8]} title="Doorway" color="#e7eef0" />
-      <ScreenTotem position={[6.6, 0, -1.9]} title="Chalk" color="#f1dfc2" />
+      <Label text="weekend desk" position={[-3.15, 2.42, -4.0]} width={1.75} />
+      <ScreenTotem position={[-6.9, 0, -1.8]} title="Doorway" color="#e7eef0" active={completed} />
+      <ScreenTotem position={[6.6, 0, -1.9]} title="Chalk" color="#f1dfc2" active={completed} />
+      <CompletionWisps chapterId="weekend" color="#e0a458" points={[[-2.25, 1.78, -3.2], [0, 2.05, -3.75], [2.25, 1.78, -3.2]]} />
       <DustPoints count={70} seed={15} color="#ffe0a8" opacity={0.3} />
     </group>
   )
 }
 
-function ScreenTotem({ position, title, color }: { position: [number, number, number]; title: string; color: string }) {
+function ScreenTotem({ position, title, color, active = false }: { position: [number, number, number]; title: string; color: string; active?: boolean }) {
   return (
     <group position={position}>
       <mesh position={[0, 0.75, 0]} castShadow><cylinderGeometry args={[0.09, 0.12, 1.5, 8]} /><V6Mat color={C.wood} roughness={0.88} /></mesh>
       <mesh position={[0, 1.45, 0]} castShadow><boxGeometry args={[1.5, 0.9, 0.1]} /><V6Mat color={color} emissive={color} emissiveIntensity={0.12} roughness={0.78} /></mesh>
+      <mesh position={[0, 1.45, 0.065]}>
+        <planeGeometry args={[1.72, 1.08]} />
+        <meshBasicMaterial color={color} transparent opacity={active ? 0.26 : 0.035} depthWrite={false} toneMapped={false} />
+      </mesh>
+      {active ? <pointLight color={color} intensity={0.45} distance={3.8} position={[0, 1.45, 0.45]} /> : null}
       <Label text={title} position={[0, 1.45, -0.06]} width={1.25} />
     </group>
   )
@@ -179,6 +220,7 @@ function AliveDetails() {
   const flags = useGame((state) => state.flags)
   const placed = ['alive-sensor-0', 'alive-sensor-1', 'alive-sensor-2'].filter((flag) => flags[flag]).length
   const smokeOpacity = Math.max(0.12, 0.52 - placed * 0.13)
+  const hazeScale = Math.max(0.25, 1 - placed * 0.25)
   const routeGeometry = useMemo(() => curveTube([[-0.25, 0.13, 6.4], [-0.42, 0.15, 4.1], [0.3, 0.17, 1.6], [0.1, 0.15, -1.6], [0.42, 0.13, -6.4]], 0.07, '#78a9ad', 56), [])
   return (
     <group>
@@ -190,8 +232,8 @@ function AliveDetails() {
           <meshBasicMaterial vertexColors transparent opacity={placed / 3 * 0.95} depthWrite={false} toneMapped={false} />
         </mesh>
       </group>
-      <HazeVeil width={10.5} height={1.9} opacity={0.16} position={[0, 1.15, -8.2]} />
-      <HazeVeil width={9.0} height={1.45} opacity={0.11} position={[0, 1.05, 4.2]} />
+      <HazeVeil width={10.5} height={1.9} opacity={0.16 * hazeScale} position={[0, 1.15, -8.2]} />
+      <HazeVeil width={9.0} height={1.45} opacity={0.11 * hazeScale} position={[0, 1.05, 4.2]} />
       <Label text="street by street" position={[0, 2.35, -5.3]} width={2.35} />
       <DustPoints count={170} seed={24} color="#b8b2a0" opacity={smokeOpacity} smoke />
     </group>
@@ -199,6 +241,7 @@ function AliveDetails() {
 }
 
 function SignFlowDetails() {
+  const completed = useGame((state) => !!state.chapters.signflow)
   return (
     <group>
       <mesh position={[0, 0.025, 0]} rotation={[-Math.PI / 2, 0, 0]}>
@@ -210,15 +253,17 @@ function SignFlowDetails() {
           <SignFlowLabScene quality="high" reducedMotion includeCharacters={false} includeLights={false} />
         </AutoMerge>
       </group>
-      <ScreenTotem position={[-6.8, 0, 0.8]} title="camera" color="#e6eef0" />
-      <ScreenTotem position={[6.8, 0, 0.6]} title="output" color="#f0dfc8" />
-      <Label text="we sign with you" position={[0, 2.6, -6.8]} width={3.0} />
+      <ScreenTotem position={[-6.8, 0, 0.8]} title="camera" color="#e6eef0" active={completed} />
+      <ScreenTotem position={[6.8, 0, 0.6]} title="output" color="#f0dfc8" active={completed} />
+      <CompletionWisps chapterId="signflow" color="#8aa9bd" points={[[1.0, 1.82, -1.8], [1.9, 2.18, -2.1], [0.0, 1.86, -2.75]]} />
+      <Label text="we sign with you" position={[-3.0, 2.56, -6.8]} width={2.35} />
       <DustPoints count={65} seed={33} color="#fff1dc" opacity={0.28} />
     </group>
   )
 }
 
 function EntDetails() {
+  const completed = useGame((state) => !!state.chapters.ent)
   return (
     <group>
       <mesh position={[0, 0.02, 0]} rotation={[-Math.PI / 2, 0, 0]}>
@@ -230,15 +275,17 @@ function EntDetails() {
           <EntComputeRoomScene quality="high" reducedMotion includeCharacters={false} includeLights={false} />
         </AutoMerge>
       </group>
-      <ScreenTotem position={[-7.1, 0, 0.2]} title="router" color="#e5e0ef" />
-      <ScreenTotem position={[7.0, 0, 0.4]} title="120 / 120" color="#dfe9ee" />
-      <Label text="shared across machines" position={[0, 2.5, -5.0]} width={3.3} />
+      <ScreenTotem position={[-7.1, 0, 0.2]} title="router" color="#e5e0ef" active={completed} />
+      <ScreenTotem position={[7.0, 0, 0.4]} title="120 / 120" color="#dfe9ee" active={completed} />
+      <CompletionWisps chapterId="ent" color="#5f86a8" points={[[-2.0, 1.72, -3.55], [0, 2.0, -4.15], [2.0, 1.72, -3.55]]} />
+      <Label text="shared across machines" position={[-3.25, 2.48, -5.0]} width={2.55} />
       <DustPoints count={80} seed={42} color="#d8eef2" opacity={0.3} />
     </group>
   )
 }
 
 function CoAgentDetails() {
+  const completed = useGame((state) => !!state.chapters.coagent)
   return (
     <group>
       <mesh position={[0, 0.02, 0]} rotation={[-Math.PI / 2, 0, 0]}>
@@ -250,9 +297,10 @@ function CoAgentDetails() {
           <CoAgentStudioScene quality="high" reducedMotion includeCharacters={false} includeLights={false} />
         </AutoMerge>
       </group>
-      <ScreenTotem position={[-6.7, 0, 0.6]} title="voice" color="#eee5d5" />
-      <ScreenTotem position={[6.9, 0, 0.4]} title="private" color="#e5e0ef" />
-      <Label text="evidence before noise" position={[0, 2.55, -5.6]} width={3.1} />
+      <ScreenTotem position={[-6.7, 0, 0.6]} title="voice" color="#eee5d5" active={completed} />
+      <ScreenTotem position={[6.9, 0, 0.4]} title="private" color="#e5e0ef" active={completed} />
+      <CompletionWisps chapterId="coagent" color="#8a6fb0" points={[[-1.9, 1.72, -3.55], [0, 2.02, -4.2], [1.9, 1.72, -3.55]]} />
+      <Label text="evidence before noise" position={[3.05, 2.5, -5.6]} width={2.4} />
       <DustPoints count={75} seed={55} color="#eee1f4" opacity={0.3} />
     </group>
   )
@@ -275,7 +323,8 @@ function WorkshopDetails() {
           <FutureHorizonScene quality="high" reducedMotion includeCharacters={false} includeLights={false} />
         </AutoMerge>
       </group>
-      <Label text="the open classroom" position={[0, 2.75, -6.1]} width={2.9} />
+      <CompletionWisps chapterId="workshop" color="#d9825b" points={[[-1.25, 1.45, -10.25], [0, 1.86, -10.75], [1.25, 1.45, -10.25]]} />
+      <Label text="the open classroom" position={[-3.25, 2.72, -6.1]} width={2.25} />
       <DustPoints count={85} seed={72} color="#fff0ce" opacity={0.34} />
     </group>
   )

@@ -100,6 +100,8 @@ export interface EnvironmentSceneProps {
   includePlatform?: boolean
   /** ALive renders its illustrative route in standalone audits; the game replaces it with state-driven feedback. */
   includeRoute?: boolean
+  /** Home-origin lane lamps can be driven by real game progress in the continuous world. */
+  lampLit?: boolean[]
 }
 
 export interface EnvironmentDefinition {
