@@ -273,20 +273,30 @@ function Backdrop() {
 type PerfSample = {
   frames: number
   elapsed: number
+  minDt: number
   worst: number
   lastAdjust: number
   level: number
 }
 
+const KNOWN_REFRESH_HZ = [60, 75, 90, 120, 144, 165, 240]
+
+function refreshCapHz(minDt: number) {
+  if (!Number.isFinite(minDt) || minDt <= 0) return 0
+  const hz = 1 / minDt
+  return KNOWN_REFRESH_HZ.find((rate) => Math.abs(hz - rate) / rate < 0.12) ?? 0
+}
+
 function PerfGovernor() {
   const { gl, setDpr, scene } = useThree()
   const quality = useGame((state) => state.quality)
-  const sample = useRef<PerfSample>({ frames: 0, elapsed: 0, worst: 0, lastAdjust: 0, level: 0 })
+  const sample = useRef<PerfSample>({ frames: 0, elapsed: 0, minDt: Number.POSITIVE_INFINITY, worst: 0, lastAdjust: 0, level: 0 })
 
   useFrame(({ gl: renderer }, dt) => {
     const s = sample.current
     s.frames++
     s.elapsed += dt
+    if (dt > 0) s.minDt = Math.min(s.minDt, dt)
     s.worst = Math.max(s.worst, dt)
     if (s.elapsed < 1.5) return
 
@@ -303,6 +313,7 @@ function PerfGovernor() {
       }
     })
     ;(window as unknown as { __v6SceneStats?: unknown }).__v6SceneStats = { visibleMeshes, mergedMeshes }
+    const refreshHz = refreshCapHz(s.minDt)
     ;(window as unknown as { __v6Perf?: unknown }).__v6Perf = {
       fps: Math.round(fps * 10) / 10,
       frameMs: Math.round((s.elapsed / s.frames) * 1000 * 100) / 100,
@@ -312,17 +323,21 @@ function PerfGovernor() {
       geometries: info.memory.geometries,
       textures: info.memory.textures,
       quality,
+      refreshHz: refreshHz || null,
     }
 
     if (quality === 'auto' || quality === 'balanced') {
       const now = performance.now()
       if (now - s.lastAdjust > 2500) {
         const base = Math.min(window.devicePixelRatio || 1, quality === 'balanced' ? 1.25 : 1.65)
-        if (fps < 92 && s.level < 2) {
+        const lowerCap = refreshHz > 0 && refreshHz < 100
+        const heavyFps = lowerCap ? refreshHz * 0.82 : 92
+        const recoveredFps = lowerCap ? refreshHz * 0.94 : 112
+        if (fps < heavyFps && s.level < 2) {
           s.level++
           s.lastAdjust = now
           setDpr(Math.max(0.85, base - s.level * 0.25))
-        } else if (fps > 112 && s.level > 0) {
+        } else if (fps > recoveredFps && s.level > 0) {
           s.level--
           s.lastAdjust = now
           setDpr(Math.max(0.85, base - s.level * 0.25))
