@@ -287,3 +287,7 @@ Fresh full real-browser regression on the batch:
 | mobile 390×844 touch emulation | PASS 221/221 | 8/8 | 0/0 |
 
 Hardware renderer remained `ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)` from the live game canvas. Frame-time evidence remained inside the unlocked-headless 120fps engineering budget: desktop p50/p95/p99 `1.60/2.40/2.82ms`; mobile `1.50/2.50/4.09ms`. Draw calls remained modest: desktop p50/p95 `86/111`; mobile `68/95`. These remain unlocked-headless upper bounds, not physical display-vsync proof.
+
+## Follow-up: completion restore and mobile shadow budget
+
+The independent production QA lane added a no-teleport real-input production harness and found one live defect: an eight-chapter completed save restored chapter state and position, but not the completion overlay. `finished` now initializes from the already-persisted `chapters.workshop` invariant. A focused local real-browser reload proof passed with `finished=true`, 8/8 chapters, `phase=playing`, and `.v6-finale` visible after Continue; TypeScript passed. Automatic quality on coarse-pointer/mobile devices now disables dynamic shadow rendering unless the player explicitly chooses `high`, preserving the visual upgrade on desktop while protecting real mobile frame rate.
