@@ -60,6 +60,7 @@ class CDP {
     this.consoleErrors = []
     this.pageErrors = []
     this.dialogs = []
+    this.networkRequests = []
     this.opened = new Promise((resolvePromise, reject) => {
       this.ws.onopen = resolvePromise
       this.ws.onerror = reject
@@ -75,6 +76,15 @@ class CDP {
         this.pageErrors.push(details?.exception?.description || details?.exception?.value || details?.text || 'exception')
       } else if (msg.method === 'Runtime.consoleAPICalled' && msg.params?.type === 'error') {
         this.consoleErrors.push((msg.params.args || []).map((arg) => arg.value ?? arg.description ?? '').join(' '))
+      } else if (msg.method === 'Network.requestWillBeSent') {
+        this.networkRequests.push({
+          requestId: msg.params.requestId,
+          url: msg.params.request?.url || '',
+          type: msg.params.type || null,
+          timestamp: msg.params.timestamp,
+          wallTime: msg.params.wallTime,
+          initiatorType: msg.params.initiator?.type || null,
+        })
       } else if (msg.method === 'Page.javascriptDialogOpening') {
         this.dialogs.push({ type: msg.params.type, message: msg.params.message })
         this.send('Page.handleJavaScriptDialog', { accept: true }).catch(() => {})
@@ -142,7 +152,24 @@ async function connectPage(debugPort) {
   await cdp.opened
   await cdp.send('Runtime.enable')
   await cdp.send('Page.enable')
+  await cdp.send('Network.enable')
   return cdp
+}
+
+function bootNetworkFacts(requests) {
+  const assetRequests = requests.filter((request) => request.url.includes('/assets/')).sort((a, b) => a.timestamp - b.timestamp)
+  const v6 = assetRequests.find((request) => /\/assets\/V6App-[^/]+\.js(?:\?|$)/.test(request.url))
+  const three = assetRequests.find((request) => /\/assets\/three-[^/]+\.js(?:\?|$)/.test(request.url))
+  const studentGlb = requests.filter((request) => request.url.includes('student.glb'))
+  const startDeltaMs = v6 && three ? Math.abs(v6.timestamp - three.timestamp) * 1000 : null
+  return {
+    studentGlbCount: studentGlb.length,
+    studentGlbUrls: studentGlb.map((request) => request.url).slice(0, 4),
+    v6Request: v6 ? { url: v6.url, timestamp: v6.timestamp, type: v6.type, initiatorType: v6.initiatorType } : null,
+    threeRequest: three ? { url: three.url, timestamp: three.timestamp, type: three.type, initiatorType: three.initiatorType } : null,
+    startDeltaMs,
+    firstAssetRequests: assetRequests.slice(0, 10).map((request) => ({ url: request.url, timestamp: request.timestamp, type: request.type, initiatorType: request.initiatorType })),
+  }
 }
 
 function keyInfo(key) {
@@ -1021,6 +1048,9 @@ async function runViewport(viewport, debugPortOffset = 0) {
     await waitEval(cdp, `!!window.__v6?.state && !!document.querySelector('.v6-start')`, 25000, 'production app boot')
     const bootAsset = await cdp.eval(`document.querySelector('script[type="module"]')?.src || null`).catch(() => null)
     recorder.record('boot', 'production-first-load', true, { elapsedMs: Date.now() - navStart, url, asset: bootAsset })
+    const networkFacts = bootNetworkFacts(cdp.networkRequests)
+    recorder.record('boot', 'no-student-glb-request-on-default-v6-load', networkFacts.studentGlbCount === 0, networkFacts)
+    recorder.record('boot', 'v6-three-requests-start-in-parallel', !!networkFacts.v6Request && !!networkFacts.threeRequest && networkFacts.startDeltaMs <= 100, networkFacts)
     await testWebGLAndPerf(cdp, recorder)
     await testInitialMenuAndControls(cdp, mobile, recorder)
     await testSavePauseResetMute(cdp, mobile, recorder)
