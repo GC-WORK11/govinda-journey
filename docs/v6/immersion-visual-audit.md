@@ -105,4 +105,3 @@ The parent-side findings above were applied in the next integration batch:
 - the lane-owned handmade HazeVeil alpha texture was integrated.
 
 Focused follow-up validation on the parent tree: ALive PASS 23/23 desktop and PASS 23/23 mobile with zero errors; full composed playthrough PASS 232/232 desktop and PASS 221/221 mobile; `npm run build` PASS in 8.20s. Renderer remained hardware WebGL2 on `ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)`.
->>>>>>> origin/v6-life-game
