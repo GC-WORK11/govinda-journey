@@ -15,12 +15,23 @@ import {
   Trees, ZoneGround, scatterRing, treePositions, V6Mat, InstancedCones, InstancedSpheres, meadowTufts, pathStones, petalScatter, LifePulses,
 } from './primitives'
 
+
+function insideInteriorFootprint(chapterIndex: number, x: number, z: number) {
+  if (chapterIndex === 2 || chapterIndex === 4) return Math.abs(x) < 4.85 && z < 1.75 && z > -6.35
+  if (chapterIndex === 5) return Math.abs(x) < 5.05 && z < 1.85 && z > -6.85
+  if (chapterIndex === 6) return Math.abs(x) < 5.22 && z < 1.85 && z > -7.0
+  if (chapterIndex === 7) return Math.abs(x) < 4.5 && z < 2.1 && z > -5.1
+  return false
+}
+
 export function ZoneEnvironment({ chapter }: { chapter: ChapterDef }) {
   const currentChapter = useGame((state) => state.currentChapter)
   const visible = Math.abs(chapter.index - currentChapter) <= 1
   const tufts = useMemo(() => {
     const urban = chapter.index >= 3
     return meadowTufts(urban ? 36 : 68, chapter.index * 91 + 17).filter((item) => {
+      if (insideInteriorFootprint(chapter.index, item.position[0], item.position[2])) return false
+      if (insideInteriorFootprint(chapter.index, item.position[0], item.position[2])) return false
       if (!urban) return true
       const nx = item.position[0] / ZONE_RX
       const nz = item.position[2] / ZONE_RZ

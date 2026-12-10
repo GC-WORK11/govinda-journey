@@ -317,7 +317,7 @@ export function Label({ text, position, rotation = [0, 0, 0], width = 2.4, color
   return (
     <mesh position={position} rotation={rotation}>
       <planeGeometry args={[width, height]} />
-      <meshBasicMaterial map={texture} transparent toneMapped={false} side={THREE.DoubleSide} />
+      <meshBasicMaterial map={texture} transparent toneMapped={false} />
     </mesh>
   )
 }

@@ -56,7 +56,12 @@ export function isWalkable(x: number, z: number, chapters: Record<string, true>)
   for (let i = 0; i < ZONE_CENTERS.length; i++) {
     const dx = x / rx
     const dz = (z - ZONE_CENTERS[i]) / rz
-    if (dx * dx + dz * dz <= 1) return true
+    if (dx * dx + dz * dz <= 1) {
+      // The elliptical zone mesh extends slightly past the visual gate plane. A locked
+      // gate owns that whole plane rather than letting the player step through it.
+      if (i < BRIDGES.length && z < gateZ(i) && bridgeLocked(i, chapters)) return false
+      return true
+    }
   }
   for (let i = 0; i < BRIDGES.length; i++) {
     const bridge = BRIDGES[i]

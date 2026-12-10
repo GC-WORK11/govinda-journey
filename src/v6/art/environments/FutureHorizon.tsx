@@ -50,16 +50,16 @@ export default function FutureHorizon({ quality, densityScale = 1, reducedMotion
 
         {/* path to the edge of what is known */}
         <PathStones count={quality === 'low' ? 9 : 15} length={6.0} position={[0, 0.02, 1.45]} rotation={[0, 0.04, 0]} />
-        <ClayPlaque lines={['what next?']} small="the path stays open" size={[1.2, 0.42]} position={[-1.15, 0.92, -1.55]} rotation={[0, 0.35, 0]} />
+        <ClayPlaque lines={['what next?']} small="the path stays open" size={[0.92, 0.34]} position={[-1.82, 0.84, -0.9]} rotation={[0, 0.48, 0]} />
 
         {/* open clay gate, not a finish line */}
         <group position={[0, 0.02, -2.25]}>
           {[-1, 1].map((side) => (
-            <ClayBox key={side} size={[0.24, 1.75, 0.28]} color={V6C.wood} radius={0.06} position={[side * 0.68, 0.86, 0]} />
+            <ClayBox key={side} size={[0.24, 1.75, 0.28]} color={V6C.wood} radius={0.06} position={[side * 1.05, 0.86, 0]} />
           ))}
-          <ClayBox size={[1.65, 0.22, 0.32]} color={V6C.woodLight} radius={0.06} position={[0, 1.76, 0]} />
+          <ClayBox size={[2.45, 0.22, 0.32]} color={V6C.woodLight} radius={0.06} position={[0, 1.76, 0]} />
           {[-1, 1].map((side) => (
-            <ClayBox key={side} size={[0.46, 1.12, 0.08]} color={V6C.terracotta} radius={0.055} position={[side * 0.48, 0.66, 0.1]} rotation={[0, side * 0.55, 0]} />
+            <ClayBox key={side} size={[0.46, 1.12, 0.08]} color={V6C.terracotta} radius={0.055} position={[side * 0.82, 0.66, 0.1]} rotation={[0, side * 1.15, 0]} />
           ))}
         </group>
 

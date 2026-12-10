@@ -26,7 +26,7 @@
 .v6-truth-note { display: block; margin: 22px auto 0; width: min(520px, 88vw); color: rgba(107,95,85,.78); font-size: 11.5px; line-height: 1.45; }
 
 /* HUD frame */
-.v6-hud { position: fixed; inset: 0; z-index: 20; pointer-events: none; }
+.v6-hud { position: fixed; inset: 0; z-index: 24; pointer-events: none; }
 .v6-hud button, .v6-hud a, .v6-hud select { pointer-events: auto; }
 .v6-topline { position: absolute; top: max(16px, env(safe-area-inset-top)); left: 22px; right: 22px; display: grid; grid-template-columns: minmax(170px, 1fr) auto minmax(170px, 1fr); align-items: start; gap: 18px; }
 .v6-topline::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 86px; z-index: -1; pointer-events: none; background: linear-gradient(to bottom, rgba(251,246,238,.72), rgba(251,246,238,.24) 68%, transparent); }
@@ -201,13 +201,13 @@
 .v6-touch-buttons button { width: 72px; height: 52px; border-radius: 20px; background: rgba(251,246,238,.72); border: 1px solid rgba(47,41,37,.16); font-weight: 700; color: var(--ink); backdrop-filter: blur(8px); }
 @media (pointer: coarse) {
   .v6-touch { display: block; }
-  .v6-prompt { bottom: calc(max(24px, env(safe-area-inset-bottom)) + 112px); }
+  .v6-prompt { bottom: calc(max(24px, env(safe-area-inset-bottom)) + 150px); }
 }
 
 @media (max-width: 760px) {
   .v6-topline { left: 14px; right: 14px; grid-template-columns: 1fr auto; }
   .v6-progress { display: none; }
-  .v6-wordmark span { max-width: 52vw; }
+  .v6-wordmark span { display: none; }
   .v6-hud-actions button { padding: 0 9px; font-size: 11px; }
   .v6-objective { top: calc(max(16px, env(safe-area-inset-top)) + 46px); padding: 10px 16px 12px; }
   .v6-objective p { font-size: 11.5px; }

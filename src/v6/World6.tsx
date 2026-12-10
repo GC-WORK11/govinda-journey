@@ -71,14 +71,14 @@ function PlayerHand() {
   useEffect(() => {
     const group = new THREE.Group()
     group.position.set(0, -0.025, 0)
-    group.scale.setScalar(0.42)
+    group.scale.setScalar(0.34)
     const skin = new THREE.MeshStandardMaterial({ color: '#c99468', roughness: 0.86 })
     const paper = new THREE.MeshStandardMaterial({ color: '#fbf6ee', roughness: 0.88 })
     const ink = new THREE.MeshStandardMaterial({ color: '#3b3330', roughness: 0.82 })
     const accent = new THREE.MeshStandardMaterial({ color: '#d9825b', roughness: 0.84 })
 
     const notebook = new THREE.Group()
-    notebook.position.set(-0.43, -0.43, -0.78)
+    notebook.position.set(-0.5, -0.46, -0.86)
     notebook.rotation.set(-0.42, 0.25, -0.1)
     const pages = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.018, 0.17), paper)
     const cover = new THREE.Mesh(new THREE.BoxGeometry(0.255, 0.012, 0.182), accent)
@@ -93,7 +93,7 @@ function PlayerHand() {
     group.add(notebook)
 
     const hand = new THREE.Group()
-    hand.position.set(0.44, -0.44, -0.78)
+    hand.position.set(0.52, -0.47, -0.86)
     hand.rotation.set(-0.18, -0.24, 0.08)
     const palm = new THREE.Mesh(new THREE.SphereGeometry(0.075, 14, 10), skin)
     palm.scale.set(1.0, 0.58, 1.28)

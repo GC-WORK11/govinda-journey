@@ -45,7 +45,26 @@ export function consumeLook() {
 }
 
 export function queueInteract() {
-  if (performance.now() >= input.suppressUntil) input.interactQueued = true
+  if (performance.now() < input.suppressUntil) return
+  // TouchControls calls this on pointerdown. Opening dialogue immediately lets the
+  // browser's synthesized tap/click pass through to the dialogue button beneath the
+  // Use control, instantly advancing or closing the dialogue. Arm the interaction
+  // after the real finger lift (with a fallback for cancelled/lost pointer events).
+  if (typeof window === 'undefined') {
+    input.interactQueued = true
+    return
+  }
+  let armed = false
+  const arm = () => {
+    if (armed) return
+    armed = true
+    window.setTimeout(() => {
+      if (performance.now() >= input.suppressUntil) input.interactQueued = true
+    }, 25)
+  }
+  window.addEventListener('pointerup', arm, { once: true })
+  window.addEventListener('pointercancel', arm, { once: true })
+  window.setTimeout(arm, 320)
 }
 
 export function suppressInteraction(ms = 90) {
