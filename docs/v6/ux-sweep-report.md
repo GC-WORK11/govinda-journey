@@ -12,6 +12,7 @@ Coordinates below are chapter-local `(x,z)` unless explicitly marked otherwise. 
 - Mobile HUD DOM measurements: **15** samples; joystick rect `(24,688,112x112)`, touch buttons rect `(296,682,72x114)`, objective rect starts `(23.4,62)`; **zero positive overlap areas** for objective/topline, prompt/joystick, prompt/buttons, objective/chapter-card.
 - Renderer samples: 44 perf-bearing captures. Draw calls ranged **32–174**; triangles ranged **35,186–138,096**. Highest draw-call captures were origin entrance **174/112,642** and ALive entrance **172/109,732**. FPS numbers are not meaningful as GPU evidence because this audit browser is software-rasterized; use draw calls/triangles.
 - Metadata: `docs/v6/ux-sweep/ux-sweep-metadata.json`; screenshots: `docs/v6/ux-sweep/screenshots/`.
+- Validation: TypeScript passed; production `corepack pnpm build` passed in **15.59s**.
 
 Re-run locally with the Vite dev server on `http://localhost:5190` and Chrome CDP on `http://localhost:29229`:
 
