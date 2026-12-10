@@ -96,6 +96,7 @@ export function FirstPersonPlayer() {
   const fixedSteps = useRef(0)
   const lastTeleportVersion = useRef(playerRuntime.teleportVersion)
   const lastNearest = useRef(-1)
+  const reducedMotion = useMemo(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches, [])
 
   useEffect(() => {
     camera.rotation.order = 'YXZ'
@@ -260,7 +261,7 @@ export function FirstPersonPlayer() {
     const alpha = Math.min(1, accumulator.current / FIXED_DT)
 
     const horizontalSpeed = Math.hypot(vel.current.x, vel.current.z)
-    const bobY = Math.sin(bob.current) * Math.min(0.035, horizontalSpeed * 0.006)
+    const bobY = reducedMotion ? 0 : Math.sin(bob.current) * Math.min(0.035, horizontalSpeed * 0.006)
     renderPos.current.set(
       prevPos.current.x + (pos.current.x - prevPos.current.x) * alpha,
       prevPos.current.y + (pos.current.y - prevPos.current.y) * alpha,
@@ -274,7 +275,7 @@ export function FirstPersonPlayer() {
 
     const perspective = camera as THREE.PerspectiveCamera
     const runBlend = THREE.MathUtils.clamp((horizontalSpeed - WALK) / (RUN - WALK), 0, 1)
-    const targetFov = 68 + runBlend * 4.5
+    const targetFov = reducedMotion ? 68 : 68 + runBlend * 4.5
     if (Math.abs(perspective.fov - targetFov) > 0.01) {
       perspective.fov += (targetFov - perspective.fov) * Math.min(1, frameDt * 5.5)
       perspective.updateProjectionMatrix()
