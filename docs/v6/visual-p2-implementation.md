@@ -71,3 +71,26 @@ UX_FOCUS=origin,ent,coagent,workshop UX_OUT_DIR=docs/v6/ux-sweep-focused UX_BASE
 ```
 
 Measured focused workload range: 32–174 draw calls and 35,906–138,096 triangles. The high end remains the origin entrance, consistent with the earlier full sweep rather than a regression from these art edits.
+
+## Post-parent-merge validation at `4519a27`
+
+Parent quality/mobile-control/shadow commits landed while this lane was in progress (`e3d69d3`, `e84f1b5`, `4519a27`). They were integrated into the public lane history as merge `a75d2c1`; rebasing the long-lived public branch would have required rewriting already-pushed audit history. The three lane art fixes survived the merge unchanged.
+
+Focused sweep rerun: `docs/v6/ux-sweep-focused-4519a27/`.
+
+- 27 shots: 16 desktop pass captures and 11 mobile pass captures.
+- Runtime errors: 0.
+- Positive mobile HUD overlap areas: 0 across 10 measurements.
+- Renderer workload: 32–174 draw calls and 35,906–138,096 triangles, unchanged at the origin-entrance high end.
+- Ent plaque/label separation remains fixed after dynamic-shadow changes.
+- Co-Agent edge-prop composition remains improved.
+- Mobile start copy is improved by parent and no longer reads as desktop keyboard-first instructions.
+- Workshop students remain invisible in the same mobile mechanic view; this is unchanged and still parent-owned.
+- Mobile origin still crops most of the home cluster/younger echo; the lane tree mitigation remains visible but partial.
+
+Representative post-merge evidence:
+- `docs/v6/ux-sweep-focused-4519a27/screenshots/desktop-ux-ent-mechanic-closeup.png`
+- `docs/v6/ux-sweep-focused-4519a27/screenshots/desktop-ux-coagent-mechanic-closeup.png`
+- `docs/v6/ux-sweep-focused-4519a27/screenshots/mobile-ux-mobile-origin-entrance-hud.png`
+- `docs/v6/ux-sweep-focused-4519a27/screenshots/mobile-ux-mobile-workshop-students.png`
+- `docs/v6/ux-sweep-focused-4519a27/screenshots/mobile-ux-start-menu.png`
