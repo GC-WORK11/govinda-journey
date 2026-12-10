@@ -253,7 +253,7 @@ function compileSolids() {
       if (obstacle.kind === 'circle') solids.push({ kind: 'circle', x: obstacle.x, z: cz + obstacle.z, r: obstacle.r })
       else solids.push({ kind: 'box', x: obstacle.x, z: cz + obstacle.z, hx: obstacle.hx, hz: obstacle.hz })
     }
-    for (const character of chapter.characters) solids.push({ kind: 'circle', x: character.position[0], z: cz + character.position[2], r: 0.48 })
+    for (const character of chapter.characters) solids.push({ kind: 'circle', x: character.position[0], z: cz + character.position[2], r: 0.48 * (character.scale ?? 1) })
     return solids
   })
 }
