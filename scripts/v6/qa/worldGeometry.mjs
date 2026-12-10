@@ -13,7 +13,7 @@ export async function loadWorldGeometry(root) {
   await build({
     stdin: {
       contents: `
-        export { gateZ, nearestChapterIndex } from './src/v6/engine/collision.ts'
+        export { gateZ, nearestChapterIndex, isWalkable } from './src/v6/engine/collision.ts'
         export { CHAPTERS, CHAPTER_SPACING, ZONE_RX, ZONE_RZ, BRIDGE_HALF_WIDTH, chapterZ } from './src/v6/story/chapters.ts'
         export { OBSTACLES } from './src/v6/world/collisionData.ts'
       `,
