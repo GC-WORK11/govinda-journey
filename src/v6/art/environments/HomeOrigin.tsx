@@ -48,7 +48,7 @@ export default function HomeOrigin({ quality, densityScale = 1, reducedMotion = 
         ))}
 
         {/* courtyard planting */}
-        <ClayTree position={[2.15, 0.02, -1.2]} height={1.35} color={V6C.leafDark} />
+        <ClayTree position={[2.15, 0.02, -1.2]} height={0.95} color={V6C.leafDark} />
         <ClayTree position={[-2.45, 0.02, 1.25]} height={1.1} color={V6C.moss} />
         <group position={[1.85, 0.02, 0.95]} rotation={[0, -0.45, 0]}>
           <ClayBox size={[0.8, 0.26, 0.36]} color={V6C.terracotta} radius={0.07} position={[0, 0.15, 0]} />
