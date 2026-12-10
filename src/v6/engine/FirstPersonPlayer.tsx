@@ -311,7 +311,12 @@ function stepPlayerFixed(
     moveZ /= len
   }
 
-  const speed = input.sprint ? RUN : WALK
+  const joyAmount = Math.hypot(input.joyX, input.joyY)
+  const speed = input.sprint
+    ? RUN
+    : input.usingTouch && joyAmount > 0.05
+      ? WALK + (RUN - WALK) * Math.min(1, joyAmount)
+      : WALK
   const sin = Math.sin(playerRuntime.yaw)
   const cos = Math.cos(playerRuntime.yaw)
   const desiredX = (cos * moveX - sin * moveZ) * speed
