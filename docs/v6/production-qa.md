@@ -1,33 +1,40 @@
-# V6 production real-user QA — live `_rYI8toB` → `DzGuctlt` assets
+# V6 production real-user QA — final `c140da8` / `index-BZMSOKAQ`
 
-Date: 2026-12-10
-Target: <https://govinda-journey.vercel.app>
-Current observed production asset: `assets/index-DzGuctlt.js`, loading game chunk `assets/V6App-C17a7fTz.js`
+Date: 2026-12-11
+Tested deployment: <https://govinda-journey-lugkscbyg-govindasince2004-6895s-projects.vercel.app/>
+Promoted production URL checked afterward: <https://govinda-journey.vercel.app> serves the same entry asset
+Observed entry asset: `assets/index-BZMSOKAQ.js`
+Runtime upstream: `c140da8` (`Stabilize production perf probe`)
+QA branch baseline: `d3eb26d` (`Match QA pathing to scaled characters`; harness-only)
 Harness: `scripts/v6/qa/production.mjs`
-Current evidence JSON: `docs/v6/qa-evidence/production-DzGuctlt-desktop.json`, `docs/v6/qa-evidence/production-DzGuctlt-mobile.json`, `docs/v6/qa-evidence/production-DzGuctlt-desktop-play-again.json`, `docs/v6/qa-evidence/production-DzGuctlt-mobile-play-again.json`
+Evidence JSON: `docs/v6/qa-evidence/production-c140da8-desktop.json`, `docs/v6/qa-evidence/production-c140da8-mobile.json`, `docs/v6/qa-evidence/production-c140da8-desktop-play-again.json`, `docs/v6/qa-evidence/production-c140da8-mobile-play-again.json`
+Focused workshop evidence: `docs/v6/qa-evidence/workshop-focused-desktop.json`, `docs/v6/qa-evidence/workshop-focused-mobile.json`
 
-## Method and mutation boundary
+## Mutation boundary
 
-The production harness uses fresh Chrome profiles and raw CDP input. It does **not** call `window.__v6.teleport` or any game-state mutator, and it does not seed or edit localStorage. All movement is produced by real keyboard/pointer-lock mouse input on desktop or real touch joystick/lookpad input on mobile. Route selection is only a QA-side planner over the same static collision data; the browser still performs the actual movement, collision, prompting, dialogue, mechanics, saving, and reloading.
+The production harness uses fresh Chrome profiles and raw CDP input. It does **not** call `window.__v6.teleport` or any game-state mutator, and it does not seed or edit localStorage. All production movement is produced by real keyboard/pointer-lock mouse input on desktop or real touch joystick/lookpad input on mobile. Route selection is only a QA-side planner over static collision data; the browser still performs the actual movement, collision, prompting, mechanics, saving, and reloading.
 
 Read-only production probes are limited to `window.__v6.state()`, `window.__v6.position()`, `window.__v6.chapters()`, `window.__v6.perf()`, `window.__v6EnginePerf.state()`, DOM state, and localStorage values. Dialog confirmations are accepted through CDP's JavaScript-dialog handling, matching a user pressing OK.
 
-## Exact current-production results
+The focused local workshop harness is allowed to teleport into nearby test setups, but its movement across the rear passage is still real keyboard/joystick input and runtime collision.
+
+## Exact final production results
 
 | viewport and finale action | checks | passed | failed | chapters/mechanics | elapsed |
 |---|---:|---:|---:|---:|---:|
-| desktop 1440×900, keep-walking | 62 | 62 | 0 | 28/28 checks, 8/8 chapters complete | 191.0s |
-| mobile 390×844, keep-walking | 61 | 61 | 0 | 28/28 checks, 8/8 chapters complete | 148.8s |
-| desktop 1440×900, play-again | 57 | 57 | 0 | 28/28 checks, 8/8 chapters complete | 157.0s |
-| mobile 390×844, play-again | 56 | 56 | 0 | 28/28 checks, 8/8 chapters complete | 147.1s |
-| all current production runs | 236 | 236 | 0 | 112/112 chapter/mechanic checks | — |
+| desktop 1440×900, keep-walking | 62 | 62 | 0 | 28/28 checks, 8/8 chapters complete | 189.9s |
+| mobile 390×844, keep-walking | 61 | 61 | 0 | 28/28 checks, 8/8 chapters complete | 149.7s |
+| desktop 1440×900, play-again | 57 | 57 | 0 | 28/28 checks, 8/8 chapters complete | 160.0s |
+| mobile 390×844, play-again | 56 | 56 | 0 | 28/28 checks, 8/8 chapters complete | 149.4s |
+| all final production runs | 236 | 236 | 0 | 112/112 chapter/mechanic checks | — |
 
-Every check passes on the current live `DzGuctlt` asset. There are zero console errors and zero page errors in all four fresh-profile real-input runs.
+Every check passes on the final `index-BZMSOKAQ.js` production asset. There are zero console errors and zero page errors in all four fresh-profile no-teleport runs.
 
 | area | desktop | mobile |
 |---|---:|---:|
 | production first load/boot | PASS | PASS |
 | hardware WebGL renderer | PASS | PASS |
+| engine perf/fixed-step probe | PASS | PASS |
 | first-load menu/control copy | PASS 3/3 | PASS 3/3 |
 | movement/jump/look controls | PASS 3/3 | PASS 3/3 |
 | immediate pointer-lock reacquisition error handling | PASS | N/A |
@@ -44,9 +51,9 @@ Every check passes on the current live `DzGuctlt` asset. There are zero console 
 | console errors | 0 | 0 |
 | page errors | 0 | 0 |
 
-Production first-load app boot was 1,071ms desktop and 960ms mobile in the primary fresh-headless runs. Both viewports used the live game canvas with hardware WebGL2 renderer `ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)`.
+Primary production first-load app boot was 1,129ms desktop and 914ms mobile. Both viewports used the live game canvas with hardware WebGL2 renderer `ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)`.
 
-## Real end-to-end path validation
+## Real end-to-end production path
 
 Every fresh profile completed the critical journey through real input:
 
@@ -60,60 +67,57 @@ Every fresh profile completed the critical journey through real input:
 - workshop question completion,
 - final completion overlay and final journal.
 
-This also exercises real bridge/gate traversal because the harness never teleports: after each chapter completes, subsequent movement must physically cross the newly opened bridge into the next zone.
+Because production QA never teleports, this also proves real gate/bridge traversal after each chapter on the production runtime. Widened workshop rear-passage offsets are covered separately by the focused local validation below.
 
 ## Finale buttons and reload-resume integrity
 
-**Keep walking** passed on desktop and mobile. **Play again** also passed on desktop and mobile in the current live asset: after the real button click/tap, the overlay disappeared, phase returned to `playing`, `finished=false`, flags/chapters were both empty, and the player reset exactly to `(x=0, z=10.5)`.
+**Keep walking** passed on desktop and mobile. **Play again** also passed on desktop and mobile: after the real button click/tap, the overlay disappeared, phase returned to `playing`, `finished=false`, flags/chapters were both empty, and the player reset exactly to `(x=0, z=10.5)`.
 
-Completion-state restoration passes on both viewports:
+Completion-state restoration passes on both primary runs:
 
-- desktop: 8/8 chapters restored exactly at `(x=-0.04511823030400473, z=-310.86622958138327)`; `finishedBefore=true`, `finishedAfter=true`, finale visible after reload;
-- mobile: 8/8 chapters restored exactly at `(x=-0.050000098322127796, z=-311.0190265319519)`; `finishedBefore=true`, `finishedAfter=true`, finale visible after reload.
+- desktop: 8/8 chapters restored exactly at `(x=-0.05403756539712101, z=-310.73156583942546, yaw=75.3975)`; `finishedBefore=true`, `finishedAfter=true`, finale visible after reload;
+- mobile: 8/8 chapters restored exactly at `(x=-0.05000003965834093, z=-311.0189473048593, yaw=-0.06591905441284174)`; `finishedBefore=true`, `finishedAfter=true`, finale visible after reload.
+
+## Focused workshop validation on `d3eb26d`
+
+Focused local real-input validation passed **23/23 desktop** and **23/23 mobile**, with zero console/log errors and zero page exceptions. Evidence confirms:
+
+- Student A prompt opens/closes correctly at `(-1.1, 0, -5.2)`; first approach prompt was exactly `workshop-student-a`.
+- Student B prompt opens/closes correctly at `(1.1, 0, -5.2)`; first approach prompt was exactly `workshop-student-b`.
+- Student scale is `0.78`; scaled character-plus-player collision radius is exactly `0.7144`.
+- The center aisle crosses front-to-rear.
+- Rear-passage real-input crossings pass at x `0`, `±0.12`, `±0.2`, `±0.25`, and `±0.3` on both desktop and mobile.
+- Negative control x `±0.4` is correctly blocked by the scaled students, stopping at local z `-5.0571` desktop and `-5.0542` mobile rather than reaching target z `-5.5`.
+
+This exactly matches the intended widened center passage: mobile-sized/player-width movement fits through the center, while the scaled students remain solid rather than decorative.
 
 ## Defect classification
 
 ### Open defects
 
-None. No blocker, major, or minor defect remains open in the current live `DzGuctlt` asset.
+None. No blocker, major, or minor production defect remains open in `index-BZMSOKAQ.js`.
 
-### Fixed minor defect — immediate pointer-lock reacquisition SecurityError
+### Harness-only correction made in this lane
 
-The prior `_rYI8toB` live asset reproduced a deterministic minor desktop defect: clicking the canvas within about 100ms after pointer-lock exit produced an unhandled `SecurityError: Pointer lock cannot be acquired immediately after the user has exited the lock.` Direct inspection of that older game chunk confirmed unguarded `requestPointerLock` calls.
+`production.mjs` had a conservative stale QA-planner radius for characters (`0.48` unscaled) after runtime moved to scaled character collision. The four passing production runs were executed with that stricter planner, so their runtime evidence remains valid; the planner was then corrected to `0.48 * (character.scale ?? 1)` to match runtime exactly. This was a QA-harness mismatch, not a game bug.
 
-The current `DzGuctlt` asset contains guarded best-effort acquisition at both call sites:
+## Harness additions in this lane
 
-```ts
-const request = dom.requestPointerLock?.()
-request?.catch?.(() => {})
-```
-
-The deterministic real-input production regression now passes exactly: `lockedBeforeEscape=true`, `exitedPointerLock=true`, `errors=[]`; final zero-console-error and zero-page-error rollups also pass on desktop and mobile.
-
-## Harness fixes in this lane
-
-These were harness/documentation fixes, not production-behavior changes:
-
-- mobile menu control-copy validation now expects the mobile-specific copy (`Left stick`, `Drag right side`, `Journal`) instead of desktop Shift/J copy;
-- production boot evidence records the deployed asset URL;
-- desktop navigation retries pointer-lock acquisition like a real user clicking again, preventing one expected browser rejection from cascading into false navigation failures;
-- interaction failures retain navigation endpoint/remaining-distance diagnostics;
-- an explicit deterministic immediate-reacquisition regression check keeps the pointer-lock issue covered;
-- the engine performance probe waits briefly for first render instead of racing application startup.
+- Added `--workshop-only` focused validation to `scripts/v6/qa/playthrough.mjs`.
+- Added exact rear-passage offset coverage for x `0`, `±0.12`, `±0.2`, `±0.25`, `±0.3`, plus negative x `±0.4` collision controls.
+- Added focused workshop evidence JSON for desktop and mobile.
+- Corrected production QA pathing to scaled character collision.
 
 ## Lane validation
 
+- `node --check scripts/v6/qa/playthrough.mjs`: PASS
 - `node --check scripts/v6/qa/production.mjs`: PASS
 - `npx tsc -p . --noEmit`: PASS
-- `npm run build`: PASS in 6.39s after rebasing onto `11b3962`
-- `node scripts/v6/perf/collision-contracts.mjs`: PASS — 14,000/14,000 exact samples, 2,921,940 resolutions/s while parallel production browser QA was active
-- focused local real-CDP pointer-lock proof before deployment: PASS (`lockedBefore=true`, `exited=true`, `immediateErrors=[]`); current production now proves the same behavior live
+- `npm run build`: PASS in 6.50s
+- `node scripts/v6/perf/collision-contracts.mjs`: PASS — 14,000/14,000 exact samples, zero mismatches, 3,934,279 resolutions/s, 0.254µs/resolution
 
-## Harness notes and baseline gap
+## Diagnostic note
 
-- `window.__v6.perf()` is still `null` during the first instant after boot because `PerfGovernor` publishes only after its first sampling window; `window.__v6EnginePerf.state()` is available and confirms fixed-step state. This is diagnostic visibility only, not a user-facing failure.
-- Mobile pause/journal/use/jump/lookpad hit targeting passed in production with real touch input.
-- No interaction-density prompt blockage reproduced during the real no-teleport path.
-- Exact upstream commit for the `DzGuctlt` asset is not confirmed from the hash alone. Direct asset inspection confirms guarded pointer-lock acquisition, mobile affordance copy (`Tap Use`, `Tap to close`), and pause copy including `P — pause`.
-- `origin/v6-life-game` is at `11b3962` (`Honor reduced camera motion`), which was committed after the observed production deployment timestamp; whether equivalent reduced-motion behavior is in the asset is not asserted. The evidence above is an exact measurement of the live asset, not a claim about the newest undeployed upstream commit.
-- Historical `_rYI8toB` evidence remains in `production-rYI8toB-*.json`: those runs were 232/236 with the four failures all caused by the now-fixed pointer-lock defect. Earlier `66bae62`/`2066096` evidence also remains; the former major completion-restore defect is fixed and passing in the current live asset.
+`window.__v6.perf()` can still be `null` during the first instant after boot because the higher-level perf governor publishes only after its first sampling window. `window.__v6EnginePerf.state()` is available and passed on both production viewports, including fixed timestep `0.008333333333333333`. This is diagnostic visibility only, not a user-facing failure.
+
+Historical `DzGuctlt` evidence remains in `production-DzGuctlt-*.json`; it also passed 236/236 after the pointer-lock fix. The current final evidence above supersedes it for the `c140da8` production runtime.
