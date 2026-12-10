@@ -1,0 +1,1231 @@
+{
+  "deployment": "https://govinda-journey.vercel.app/",
+  "asset": "assets/index-D9E0jogL.js",
+  "capturedAt": "2026-12-10T23:50:27.142Z",
+  "shots": [
+    {
+      "file": "desktop-origin-entrance.png",
+      "viewport": "desktop",
+      "chapter": "origin",
+      "id": "origin-entrance",
+      "intended": {
+        "x": 0,
+        "z": 8.2,
+        "yaw": 0
+      },
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": 8.2,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 16.8,
+        "frameMs": 59.51,
+        "worstMs": 159.8,
+        "drawCalls": 174,
+        "triangles": 112642,
+        "geometries": 311,
+        "textures": 10,
+        "quality": "high",
+        "refreshHz": null
+      },
+      "positionExact": true
+    },
+    {
+      "file": "desktop-origin-echo.png",
+      "viewport": "desktop",
+      "chapter": "origin",
+      "id": "origin-echo",
+      "intended": {
+        "x": 0.2,
+        "z": 7.6,
+        "yaw": 0.7853981633974483
+      },
+      "pos": {
+        "x": 0.2,
+        "y": 1.62,
+        "z": 7.6,
+        "yaw": 0.7853981633974483
+      },
+      "perf": {
+        "fps": 19,
+        "frameMs": 52.57,
+        "worstMs": 67.6,
+        "drawCalls": 142,
+        "triangles": 97068,
+        "geometries": 312,
+        "textures": 11,
+        "quality": "high",
+        "refreshHz": null
+      },
+      "positionExact": true
+    },
+    {
+      "file": "desktop-iit-entrance.png",
+      "viewport": "desktop",
+      "chapter": "iit",
+      "id": "iit-entrance",
+      "intended": {
+        "x": 0,
+        "z": -35.8,
+        "yaw": 0
+      },
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -35.8,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 17.1,
+        "frameMs": 58.57,
+        "worstMs": 71.2,
+        "drawCalls": 158,
+        "triangles": 113518,
+        "geometries": 479,
+        "textures": 24,
+        "quality": "high",
+        "refreshHz": null
+      },
+      "positionExact": true
+    },
+    {
+      "file": "desktop-iit-terminal.png",
+      "viewport": "desktop",
+      "chapter": "iit",
+      "id": "iit-terminal",
+      "intended": {
+        "x": 0,
+        "z": -45.2,
+        "yaw": -0.5771922138734612
+      },
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -45.2,
+        "yaw": -0.5771922138734612
+      },
+      "perf": {
+        "fps": 18.7,
+        "frameMs": 53.61,
+        "worstMs": 75.7,
+        "drawCalls": 132,
+        "triangles": 96612,
+        "geometries": 479,
+        "textures": 24,
+        "quality": "high",
+        "refreshHz": null
+      },
+      "positionExact": true
+    },
+    {
+      "file": "desktop-weekend-mechanic.png",
+      "viewport": "desktop",
+      "chapter": "weekend",
+      "id": "weekend-mechanic",
+      "intended": {
+        "x": 0,
+        "z": -87.65,
+        "yaw": 0
+      },
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -87.65,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 10.6,
+        "frameMs": 94.51,
+        "worstMs": 117.1,
+        "drawCalls": 158,
+        "triangles": 117138,
+        "geometries": 502,
+        "textures": 27,
+        "quality": "high",
+        "refreshHz": null
+      },
+      "positionExact": true
+    },
+    {
+      "file": "desktop-weekend-rear-door.png",
+      "viewport": "desktop",
+      "chapter": "weekend",
+      "id": "weekend-rear-door",
+      "intended": {
+        "x": 0,
+        "z": -92.25,
+        "yaw": 0
+      },
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -92.25,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 11.9,
+        "frameMs": 83.92,
+        "worstMs": 102.7,
+        "drawCalls": 139,
+        "triangles": 114348,
+        "geometries": 502,
+        "textures": 27,
+        "quality": "high",
+        "refreshHz": null
+      },
+      "positionExact": true
+    },
+    {
+      "file": "desktop-alive-entrance.png",
+      "viewport": "desktop",
+      "chapter": "alive",
+      "id": "alive-entrance",
+      "intended": {
+        "x": 0,
+        "z": -124.2,
+        "yaw": 0
+      },
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -124.2,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 11.7,
+        "frameMs": 85.33,
+        "worstMs": 140.4,
+        "drawCalls": 172,
+        "triangles": 109732,
+        "geometries": 496,
+        "textures": 35,
+        "quality": "high",
+        "refreshHz": null
+      },
+      "positionExact": true
+    },
+    {
+      "file": "desktop-alive-sensor-crossing.png",
+      "viewport": "desktop",
+      "chapter": "alive",
+      "id": "alive-sensor-crossing",
+      "intended": {
+        "x": 0,
+        "z": -126.8,
+        "yaw": 0.8960553845713457
+      },
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -126.8,
+        "yaw": 0.8960553845713457
+      },
+      "perf": {
+        "fps": 13.8,
+        "frameMs": 72.72,
+        "worstMs": 83.7,
+        "drawCalls": 102,
+        "triangles": 75130,
+        "geometries": 496,
+        "textures": 35,
+        "quality": "high",
+        "refreshHz": null
+      },
+      "positionExact": true
+    },
+    {
+      "file": "desktop-signflow-mechanic.png",
+      "viewport": "desktop",
+      "chapter": "signflow",
+      "id": "signflow-mechanic",
+      "intended": {
+        "x": 0,
+        "z": -175.65,
+        "yaw": 0
+      },
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -175.65,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 11.1,
+        "frameMs": 89.98,
+        "worstMs": 212.8,
+        "drawCalls": 126,
+        "triangles": 103206,
+        "geometries": 482,
+        "textures": 39,
+        "quality": "high",
+        "refreshHz": null
+      },
+      "positionExact": true
+    },
+    {
+      "file": "desktop-signflow-rear-door.png",
+      "viewport": "desktop",
+      "chapter": "signflow",
+      "id": "signflow-rear-door",
+      "intended": {
+        "x": 0,
+        "z": -180.25,
+        "yaw": 0
+      },
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -180.25,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 14.5,
+        "frameMs": 68.98,
+        "worstMs": 86.4,
+        "drawCalls": 112,
+        "triangles": 89332,
+        "geometries": 482,
+        "textures": 39,
+        "quality": "high",
+        "refreshHz": null
+      },
+      "positionExact": true
+    },
+    {
+      "file": "desktop-ent-mechanic.png",
+      "viewport": "desktop",
+      "chapter": "ent",
+      "id": "ent-mechanic",
+      "intended": {
+        "x": 0,
+        "z": -219.55,
+        "yaw": 0
+      },
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -219.55,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 11.3,
+        "frameMs": 88.26,
+        "worstMs": 171.8,
+        "drawCalls": 124,
+        "triangles": 96232,
+        "geometries": 463,
+        "textures": 44,
+        "quality": "high",
+        "refreshHz": null
+      },
+      "positionExact": true
+    },
+    {
+      "file": "desktop-ent-rear-door.png",
+      "viewport": "desktop",
+      "chapter": "ent",
+      "id": "ent-rear-door",
+      "intended": {
+        "x": 0,
+        "z": -224.25,
+        "yaw": 0
+      },
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -224.25,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 13.3,
+        "frameMs": 75.4,
+        "worstMs": 95.5,
+        "drawCalls": 115,
+        "triangles": 85118,
+        "geometries": 463,
+        "textures": 44,
+        "quality": "high",
+        "refreshHz": null
+      },
+      "positionExact": true
+    },
+    {
+      "file": "desktop-coagent-mechanic.png",
+      "viewport": "desktop",
+      "chapter": "coagent",
+      "id": "coagent-mechanic",
+      "intended": {
+        "x": 0,
+        "z": -263.55,
+        "yaw": 0
+      },
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -263.55,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 11.4,
+        "frameMs": 87.84,
+        "worstMs": 174.9,
+        "drawCalls": 148,
+        "triangles": 138096,
+        "geometries": 497,
+        "textures": 52,
+        "quality": "high",
+        "refreshHz": null
+      },
+      "positionExact": true
+    },
+    {
+      "file": "desktop-coagent-rear-door.png",
+      "viewport": "desktop",
+      "chapter": "coagent",
+      "id": "coagent-rear-door",
+      "intended": {
+        "x": 0,
+        "z": -268.25,
+        "yaw": 0
+      },
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -268.25,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 12.9,
+        "frameMs": 77.76,
+        "worstMs": 88.5,
+        "drawCalls": 137,
+        "triangles": 131042,
+        "geometries": 497,
+        "textures": 52,
+        "quality": "high",
+        "refreshHz": null
+      },
+      "positionExact": true
+    },
+    {
+      "file": "desktop-workshop-students.png",
+      "viewport": "desktop",
+      "chapter": "workshop",
+      "id": "workshop-students",
+      "intended": {
+        "x": 0,
+        "z": -307.55,
+        "yaw": 0
+      },
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -307.55,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 11.6,
+        "frameMs": 86.3,
+        "worstMs": 104.4,
+        "drawCalls": 101,
+        "triangles": 105230,
+        "geometries": 353,
+        "textures": 52,
+        "quality": "high",
+        "refreshHz": null
+      },
+      "positionExact": true
+    },
+    {
+      "file": "desktop-workshop-rear-door.png",
+      "viewport": "desktop",
+      "chapter": "workshop",
+      "id": "workshop-rear-door",
+      "intended": {
+        "x": 0,
+        "z": -310.65,
+        "yaw": 0
+      },
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -310.65,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 11,
+        "frameMs": 90.96,
+        "worstMs": 109.7,
+        "drawCalls": 91,
+        "triangles": 102622,
+        "geometries": 353,
+        "textures": 52,
+        "quality": "high",
+        "refreshHz": null
+      },
+      "positionExact": true
+    },
+    {
+      "file": "desktop-final-horizon-wide.png",
+      "viewport": "desktop",
+      "chapter": "workshop",
+      "id": "final-horizon-wide",
+      "intended": {
+        "x": 0,
+        "z": -316.15,
+        "yaw": 0
+      },
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -316.15,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 14.2,
+        "frameMs": 70.54,
+        "worstMs": 102.4,
+        "drawCalls": 43,
+        "triangles": 71254,
+        "geometries": 353,
+        "textures": 52,
+        "quality": "high",
+        "refreshHz": null
+      },
+      "positionExact": true
+    },
+    {
+      "file": "mobile-origin-entrance.png",
+      "viewport": "mobile",
+      "chapter": "origin",
+      "id": "origin-entrance",
+      "intended": {
+        "x": 0,
+        "z": 8.2,
+        "yaw": 0
+      },
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": 8.2,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 46.7,
+        "frameMs": 21.43,
+        "worstMs": 26.4,
+        "drawCalls": 113,
+        "triangles": 82608,
+        "geometries": 285,
+        "textures": 5,
+        "quality": "high",
+        "refreshHz": 60
+      },
+      "positionExact": true
+    },
+    {
+      "file": "mobile-origin-echo.png",
+      "viewport": "mobile",
+      "chapter": "origin",
+      "id": "origin-echo",
+      "intended": {
+        "x": 0.2,
+        "z": 7.6,
+        "yaw": 0.7853981633974483
+      },
+      "pos": {
+        "x": 0.2,
+        "y": 1.62,
+        "z": 7.6,
+        "yaw": 0.7853981633974483
+      },
+      "perf": {
+        "fps": 47,
+        "frameMs": 21.29,
+        "worstMs": 36.5,
+        "drawCalls": 57,
+        "triangles": 52518,
+        "geometries": 295,
+        "textures": 10,
+        "quality": "high",
+        "refreshHz": 60
+      },
+      "positionExact": true
+    },
+    {
+      "file": "mobile-iit-entrance.png",
+      "viewport": "mobile",
+      "chapter": "iit",
+      "id": "iit-entrance",
+      "intended": {
+        "x": 0,
+        "z": -35.8,
+        "yaw": 0
+      },
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -35.8,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 39.8,
+        "frameMs": 25.12,
+        "worstMs": 69.9,
+        "drawCalls": 131,
+        "triangles": 104748,
+        "geometries": 462,
+        "textures": 23,
+        "quality": "high",
+        "refreshHz": 60
+      },
+      "positionExact": true
+    },
+    {
+      "file": "mobile-iit-terminal.png",
+      "viewport": "mobile",
+      "chapter": "iit",
+      "id": "iit-terminal",
+      "intended": {
+        "x": 0,
+        "z": -45.2,
+        "yaw": -0.5771922138734612
+      },
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -45.2,
+        "yaw": -0.5771922138734612
+      },
+      "perf": {
+        "fps": 51.5,
+        "frameMs": 19.42,
+        "worstMs": 27,
+        "drawCalls": 41,
+        "triangles": 36922,
+        "geometries": 462,
+        "textures": 23,
+        "quality": "high",
+        "refreshHz": 75
+      },
+      "positionExact": true
+    },
+    {
+      "file": "mobile-weekend-mechanic.png",
+      "viewport": "mobile",
+      "chapter": "weekend",
+      "id": "weekend-mechanic",
+      "intended": {
+        "x": 0,
+        "z": -87.65,
+        "yaw": 0
+      },
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -87.65,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 41.3,
+        "frameMs": 24.19,
+        "worstMs": 131.2,
+        "drawCalls": 141,
+        "triangles": 114162,
+        "geometries": 495,
+        "textures": 26,
+        "quality": "high",
+        "refreshHz": 75
+      },
+      "positionExact": true
+    },
+    {
+      "file": "mobile-weekend-rear-door.png",
+      "viewport": "mobile",
+      "chapter": "weekend",
+      "id": "weekend-rear-door",
+      "intended": {
+        "x": 0,
+        "z": -92.25,
+        "yaw": 0
+      },
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -92.25,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 40.9,
+        "frameMs": 24.42,
+        "worstMs": 45.7,
+        "drawCalls": 126,
+        "triangles": 108484,
+        "geometries": 495,
+        "textures": 26,
+        "quality": "high",
+        "refreshHz": 75
+      },
+      "positionExact": true
+    },
+    {
+      "file": "mobile-alive-entrance.png",
+      "viewport": "mobile",
+      "chapter": "alive",
+      "id": "alive-entrance",
+      "intended": {
+        "x": 0,
+        "z": -124.2,
+        "yaw": 0
+      },
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -124.2,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 34.8,
+        "frameMs": 28.74,
+        "worstMs": 117.7,
+        "drawCalls": 124,
+        "triangles": 96652,
+        "geometries": 490,
+        "textures": 34,
+        "quality": "high",
+        "refreshHz": 75
+      },
+      "positionExact": true
+    },
+    {
+      "file": "mobile-alive-sensor-crossing.png",
+      "viewport": "mobile",
+      "chapter": "alive",
+      "id": "alive-sensor-crossing",
+      "intended": {
+        "x": 0,
+        "z": -126.8,
+        "yaw": 0.8960553845713457
+      },
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -126.8,
+        "yaw": 0.8960553845713457
+      },
+      "perf": {
+        "fps": 36.8,
+        "frameMs": 27.16,
+        "worstMs": 31.5,
+        "drawCalls": 47,
+        "triangles": 52300,
+        "geometries": 490,
+        "textures": 34,
+        "quality": "high",
+        "refreshHz": 75
+      },
+      "positionExact": true
+    },
+    {
+      "file": "mobile-signflow-mechanic.png",
+      "viewport": "mobile",
+      "chapter": "signflow",
+      "id": "signflow-mechanic",
+      "intended": {
+        "x": 0,
+        "z": -175.65,
+        "yaw": 0
+      },
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -175.65,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 27.9,
+        "frameMs": 35.83,
+        "worstMs": 170.2,
+        "drawCalls": 109,
+        "triangles": 90458,
+        "geometries": 476,
+        "textures": 38,
+        "quality": "high",
+        "refreshHz": 75
+      },
+      "positionExact": true
+    },
+    {
+      "file": "mobile-signflow-rear-door.png",
+      "viewport": "mobile",
+      "chapter": "signflow",
+      "id": "signflow-rear-door",
+      "intended": {
+        "x": 0,
+        "z": -180.25,
+        "yaw": 0
+      },
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -180.25,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 37.8,
+        "frameMs": 26.46,
+        "worstMs": 34.2,
+        "drawCalls": 99,
+        "triangles": 87926,
+        "geometries": 476,
+        "textures": 38,
+        "quality": "high",
+        "refreshHz": 75
+      },
+      "positionExact": true
+    },
+    {
+      "file": "mobile-ent-mechanic.png",
+      "viewport": "mobile",
+      "chapter": "ent",
+      "id": "ent-mechanic",
+      "intended": {
+        "x": 0,
+        "z": -219.55,
+        "yaw": 0
+      },
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -219.55,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 31.9,
+        "frameMs": 31.33,
+        "worstMs": 40.5,
+        "drawCalls": 110,
+        "triangles": 88518,
+        "geometries": 457,
+        "textures": 43,
+        "quality": "high",
+        "refreshHz": 75
+      },
+      "positionExact": true
+    },
+    {
+      "file": "mobile-ent-rear-door.png",
+      "viewport": "mobile",
+      "chapter": "ent",
+      "id": "ent-rear-door",
+      "intended": {
+        "x": 0,
+        "z": -224.25,
+        "yaw": 0
+      },
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -224.25,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 37.8,
+        "frameMs": 26.49,
+        "worstMs": 34.4,
+        "drawCalls": 103,
+        "triangles": 82426,
+        "geometries": 457,
+        "textures": 43,
+        "quality": "high",
+        "refreshHz": 75
+      },
+      "positionExact": true
+    },
+    {
+      "file": "mobile-coagent-mechanic.png",
+      "viewport": "mobile",
+      "chapter": "coagent",
+      "id": "coagent-mechanic",
+      "intended": {
+        "x": 0,
+        "z": -263.55,
+        "yaw": 0
+      },
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -263.55,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 30.3,
+        "frameMs": 32.98,
+        "worstMs": 126.2,
+        "drawCalls": 133,
+        "triangles": 133728,
+        "geometries": 491,
+        "textures": 51,
+        "quality": "high",
+        "refreshHz": 75
+      },
+      "positionExact": true
+    },
+    {
+      "file": "mobile-coagent-rear-door.png",
+      "viewport": "mobile",
+      "chapter": "coagent",
+      "id": "coagent-rear-door",
+      "intended": {
+        "x": 0,
+        "z": -268.25,
+        "yaw": 0
+      },
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -268.25,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 31.8,
+        "frameMs": 31.43,
+        "worstMs": 35.3,
+        "drawCalls": 126,
+        "triangles": 129640,
+        "geometries": 491,
+        "textures": 51,
+        "quality": "high",
+        "refreshHz": 75
+      },
+      "positionExact": true
+    },
+    {
+      "file": "mobile-workshop-students.png",
+      "viewport": "mobile",
+      "chapter": "workshop",
+      "id": "workshop-students",
+      "intended": {
+        "x": 0,
+        "z": -307.55,
+        "yaw": 0
+      },
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -307.55,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 28.5,
+        "frameMs": 35.07,
+        "worstMs": 43.4,
+        "drawCalls": 84,
+        "triangles": 103232,
+        "geometries": 347,
+        "textures": 51,
+        "quality": "high",
+        "refreshHz": 75
+      },
+      "positionExact": true
+    },
+    {
+      "file": "mobile-workshop-rear-door.png",
+      "viewport": "mobile",
+      "chapter": "workshop",
+      "id": "workshop-rear-door",
+      "intended": {
+        "x": 0,
+        "z": -310.65,
+        "yaw": 0
+      },
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -310.65,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 29,
+        "frameMs": 34.45,
+        "worstMs": 41.7,
+        "drawCalls": 63,
+        "triangles": 98784,
+        "geometries": 347,
+        "textures": 51,
+        "quality": "high",
+        "refreshHz": 75
+      },
+      "positionExact": true
+    },
+    {
+      "file": "mobile-final-horizon-wide.png",
+      "viewport": "mobile",
+      "chapter": "workshop",
+      "id": "final-horizon-wide",
+      "intended": {
+        "x": 0,
+        "z": -316.15,
+        "yaw": 0
+      },
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -316.15,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 33.8,
+        "frameMs": 29.57,
+        "worstMs": 39.2,
+        "drawCalls": 33,
+        "triangles": 69854,
+        "geometries": 347,
+        "textures": 51,
+        "quality": "high",
+        "refreshHz": 75
+      },
+      "positionExact": true
+    }
+  ],
+  "hud": [
+    {
+      "shot": "mobile-origin-entrance",
+      "objectiveTopline": {
+        "x": 343.1875,
+        "y": 0,
+        "area": 0
+      },
+      "promptStick": null,
+      "promptTouchButtons": null,
+      "coarse": true
+    },
+    {
+      "shot": "mobile-origin-echo",
+      "objectiveTopline": {
+        "x": 343.1875,
+        "y": 0,
+        "area": 0
+      },
+      "promptStick": null,
+      "promptTouchButtons": null,
+      "coarse": true
+    },
+    {
+      "shot": "mobile-iit-entrance",
+      "objectiveTopline": {
+        "x": 343.1875,
+        "y": 0,
+        "area": 0
+      },
+      "promptStick": {
+        "x": 35.1171875,
+        "y": 0,
+        "area": 0
+      },
+      "promptTouchButtons": {
+        "x": 0,
+        "y": 0,
+        "area": 0
+      },
+      "coarse": true
+    },
+    {
+      "shot": "mobile-iit-terminal",
+      "objectiveTopline": {
+        "x": 343.1875,
+        "y": 0,
+        "area": 0
+      },
+      "promptStick": null,
+      "promptTouchButtons": null,
+      "coarse": true
+    },
+    {
+      "shot": "mobile-weekend-mechanic",
+      "objectiveTopline": {
+        "x": 343.1875,
+        "y": 0,
+        "area": 0
+      },
+      "promptStick": null,
+      "promptTouchButtons": null,
+      "coarse": true
+    },
+    {
+      "shot": "mobile-weekend-rear-door",
+      "objectiveTopline": {
+        "x": 343.1875,
+        "y": 0,
+        "area": 0
+      },
+      "promptStick": {
+        "x": 35.078125,
+        "y": 0,
+        "area": 0
+      },
+      "promptTouchButtons": {
+        "x": 0,
+        "y": 0,
+        "area": 0
+      },
+      "coarse": true
+    },
+    {
+      "shot": "mobile-alive-entrance",
+      "objectiveTopline": {
+        "x": 343.1875,
+        "y": 0,
+        "area": 0
+      },
+      "promptStick": null,
+      "promptTouchButtons": null,
+      "coarse": true
+    },
+    {
+      "shot": "mobile-alive-sensor-crossing",
+      "objectiveTopline": {
+        "x": 343.1875,
+        "y": 0,
+        "area": 0
+      },
+      "promptStick": null,
+      "promptTouchButtons": null,
+      "coarse": true
+    },
+    {
+      "shot": "mobile-signflow-mechanic",
+      "objectiveTopline": {
+        "x": 343.1875,
+        "y": 0,
+        "area": 0
+      },
+      "promptStick": null,
+      "promptTouchButtons": null,
+      "coarse": true
+    },
+    {
+      "shot": "mobile-signflow-rear-door",
+      "objectiveTopline": {
+        "x": 343.1875,
+        "y": 0,
+        "area": 0
+      },
+      "promptStick": null,
+      "promptTouchButtons": null,
+      "coarse": true
+    },
+    {
+      "shot": "mobile-ent-mechanic",
+      "objectiveTopline": {
+        "x": 343.1875,
+        "y": 0,
+        "area": 0
+      },
+      "promptStick": null,
+      "promptTouchButtons": null,
+      "coarse": true
+    },
+    {
+      "shot": "mobile-ent-rear-door",
+      "objectiveTopline": {
+        "x": 343.1875,
+        "y": 0,
+        "area": 0
+      },
+      "promptStick": {
+        "x": 38.5,
+        "y": 0,
+        "area": 0
+      },
+      "promptTouchButtons": {
+        "x": 0,
+        "y": 0,
+        "area": 0
+      },
+      "coarse": true
+    },
+    {
+      "shot": "mobile-coagent-mechanic",
+      "objectiveTopline": {
+        "x": 343.1875,
+        "y": 0,
+        "area": 0
+      },
+      "promptStick": null,
+      "promptTouchButtons": null,
+      "coarse": true
+    },
+    {
+      "shot": "mobile-coagent-rear-door",
+      "objectiveTopline": {
+        "x": 343.1875,
+        "y": 0,
+        "area": 0
+      },
+      "promptStick": {
+        "x": 35.0234375,
+        "y": 0,
+        "area": 0
+      },
+      "promptTouchButtons": {
+        "x": 0,
+        "y": 0,
+        "area": 0
+      },
+      "coarse": true
+    },
+    {
+      "shot": "mobile-workshop-students",
+      "objectiveTopline": {
+        "x": 343.1875,
+        "y": 0,
+        "area": 0
+      },
+      "promptStick": null,
+      "promptTouchButtons": null,
+      "coarse": true
+    },
+    {
+      "shot": "mobile-workshop-rear-door",
+      "objectiveTopline": {
+        "x": 343.1875,
+        "y": 0,
+        "area": 0
+      },
+      "promptStick": {
+        "x": 38.5,
+        "y": 0,
+        "area": 0
+      },
+      "promptTouchButtons": {
+        "x": 0,
+        "y": 0,
+        "area": 0
+      },
+      "coarse": true
+    },
+    {
+      "shot": "mobile-final-horizon-wide",
+      "objectiveTopline": {
+        "x": 343.1875,
+        "y": 0,
+        "area": 0
+      },
+      "promptStick": null,
+      "promptTouchButtons": null,
+      "coarse": true
+    }
+  ],
+  "errors": [],
+  "desktopAssets": [
+    "https://govinda-journey.vercel.app/assets/index-D9E0jogL.js",
+    "https://govinda-journey.vercel.app/assets/index-BR8XZYJi.css"
+  ],
+  "mobileAssets": [
+    "https://govinda-journey.vercel.app/assets/index-D9E0jogL.js",
+    "https://govinda-journey.vercel.app/assets/index-BR8XZYJi.css"
+  ]
+}

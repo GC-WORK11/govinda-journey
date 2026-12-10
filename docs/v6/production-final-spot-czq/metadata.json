@@ -1,0 +1,101 @@
+{
+  "deployment": "https://govinda-journey.vercel.app/",
+  "asset": "assets/index-CzqF_ZCL.js",
+  "shots": [
+    {
+      "file": "desktop-start-menu.png",
+      "assets": [
+        "https://govinda-journey.vercel.app/assets/index-CzqF_ZCL.js",
+        "https://govinda-journey.vercel.app/assets/index-BR8XZYJi.css"
+      ]
+    },
+    {
+      "file": "desktop-ent.png",
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -219.55,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 12,
+        "frameMs": 83.38,
+        "worstMs": 90.4,
+        "drawCalls": 124,
+        "triangles": 96232,
+        "geometries": 302,
+        "textures": 16,
+        "quality": "high",
+        "refreshHz": null
+      }
+    },
+    {
+      "file": "desktop-finale.png",
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -316.15,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 19.2,
+        "frameMs": 52.09,
+        "worstMs": 70,
+        "drawCalls": 44,
+        "triangles": 71974,
+        "geometries": 305,
+        "textures": 17,
+        "quality": "high",
+        "refreshHz": null
+      }
+    },
+    {
+      "file": "mobile-start-menu.png",
+      "assets": [
+        "https://govinda-journey.vercel.app/assets/index-CzqF_ZCL.js",
+        "https://govinda-journey.vercel.app/assets/index-BR8XZYJi.css"
+      ]
+    },
+    {
+      "file": "mobile-ent.png",
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -219.55,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 31.4,
+        "frameMs": 31.81,
+        "worstMs": 36.9,
+        "drawCalls": 110,
+        "triangles": 88518,
+        "geometries": 291,
+        "textures": 10,
+        "quality": "high",
+        "refreshHz": null
+      }
+    },
+    {
+      "file": "mobile-finale.png",
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -316.15,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 43.8,
+        "frameMs": 22.83,
+        "worstMs": 27.9,
+        "drawCalls": 34,
+        "triangles": 70574,
+        "geometries": 299,
+        "textures": 11,
+        "quality": "high",
+        "refreshHz": null
+      }
+    }
+  ],
+  "errors": []
+}
