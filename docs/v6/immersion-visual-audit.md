@@ -91,3 +91,18 @@ FPS remains a software-rasterizer floor in this audit browser, not a valid GPU m
 | Workshop/future completion | 50 | 72,430 |
 
 No new runtime errors appeared after the reactive-world integration or the lane haze-texture change.
+
+## Parent follow-up after the audit
+
+The parent-side findings above were applied in the next integration batch:
+
+- sensor indicator dots now render on both faces, so the detail is visible from either approach direction;
+- ALive haze starts stronger (`0.24`/`0.17` before scaling) so the thinning is legible while still clearing after all three sensors;
+- Sign-Flow wisps moved wider/back away from the meaning-bearing sign plaques;
+- Co-Agent wisps moved closer to the rear doorway and their purple dots were reduced to quiet accents;
+- the ALive commuter archetype moved from `[-2.8,0,5.2]` to `[-4.0,0,3.8]` so the chapter entrance no longer crops it heavily;
+- the lane-owned Future Horizon gate/depth and weekend chair-composition improvements were integrated;
+- the lane-owned handmade HazeVeil alpha texture was integrated.
+
+Focused follow-up validation on the parent tree: ALive PASS 23/23 desktop and PASS 23/23 mobile with zero errors; full composed playthrough PASS 232/232 desktop and PASS 221/221 mobile; `npm run build` PASS in 8.20s. Renderer remained hardware WebGL2 on `ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)`.
+>>>>>>> origin/v6-life-game

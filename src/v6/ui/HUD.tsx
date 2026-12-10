@@ -177,7 +177,7 @@ function PauseMenu() {
           <button onClick={() => useGame.getState().toggleJournal(true)}>Open journal</button>
           <button className="danger" onClick={() => { if (window.confirm('Reset the saved journey?')) useGame.getState().reset() }}>Reset journey</button>
         </div>
-        <p className="v6-controls-note">WASD or arrows move · Mouse looks · E interacts · Space jumps · J opens journal</p>
+        <p className="v6-controls-note">WASD or arrows move · Shift sprints · Mouse looks · E interacts · Space jumps · J opens journal</p>
       </div>
     </div>
   )

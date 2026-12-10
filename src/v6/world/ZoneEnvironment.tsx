@@ -149,7 +149,7 @@ function IitDetails() {
   )
 }
 
-function CompletionWisps({ chapterId, color, points }: { chapterId: ChapterDef['id']; color: string; points: [number, number, number][] }) {
+function CompletionWisps({ chapterId, color, points, dotOpacity = 0.72 }: { chapterId: ChapterDef['id']; color: string; points: [number, number, number][]; dotOpacity?: number }) {
   const done = useGame((state) => !!state.chapters[chapterId])
   const refs = useRef<(THREE.Group | null)[]>([])
   useFrame(({ clock }) => {
@@ -172,7 +172,7 @@ function CompletionWisps({ chapterId, color, points }: { chapterId: ChapterDef['
           </mesh>
           <mesh position={[0.03, -0.035, 0.01]}>
             <sphereGeometry args={[0.045, 10, 8]} />
-            <meshBasicMaterial color={color} transparent opacity={0.72} depthWrite={false} toneMapped={false} />
+            <meshBasicMaterial color={color} transparent opacity={dotOpacity} depthWrite={false} toneMapped={false} />
           </mesh>
         </group>
       ))}
@@ -232,8 +232,8 @@ function AliveDetails() {
           <meshBasicMaterial vertexColors transparent opacity={placed / 3 * 0.95} depthWrite={false} toneMapped={false} />
         </mesh>
       </group>
-      <HazeVeil width={10.5} height={1.9} opacity={0.16 * hazeScale} position={[0, 1.15, -8.2]} />
-      <HazeVeil width={9.0} height={1.45} opacity={0.11 * hazeScale} position={[0, 1.05, 4.2]} />
+      <HazeVeil width={10.5} height={1.9} opacity={0.24 * hazeScale} position={[0, 1.15, -8.2]} />
+      <HazeVeil width={9.0} height={1.45} opacity={0.17 * hazeScale} position={[0, 1.05, 4.2]} />
       <Label text="street by street" position={[0, 2.35, -5.3]} width={2.35} />
       <DustPoints count={170} seed={24} color="#b8b2a0" opacity={smokeOpacity} smoke />
     </group>
@@ -255,7 +255,7 @@ function SignFlowDetails() {
       </group>
       <ScreenTotem position={[-6.8, 0, 0.8]} title="camera" color="#e6eef0" active={completed} />
       <ScreenTotem position={[6.8, 0, 0.6]} title="output" color="#f0dfc8" active={completed} />
-      <CompletionWisps chapterId="signflow" color="#8aa9bd" points={[[1.0, 1.82, -1.8], [1.9, 2.18, -2.1], [0.0, 1.86, -2.75]]} />
+      <CompletionWisps chapterId="signflow" color="#8aa9bd" points={[[-1.8, 1.78, -3.2], [0, 2.05, -3.8], [1.8, 1.78, -3.2]]} />
       <Label text="we sign with you" position={[-3.0, 2.56, -6.8]} width={2.35} />
       <DustPoints count={65} seed={33} color="#fff1dc" opacity={0.28} />
     </group>
@@ -299,7 +299,7 @@ function CoAgentDetails() {
       </group>
       <ScreenTotem position={[-6.7, 0, 0.6]} title="voice" color="#eee5d5" active={completed} />
       <ScreenTotem position={[6.9, 0, 0.4]} title="private" color="#e5e0ef" active={completed} />
-      <CompletionWisps chapterId="coagent" color="#8a6fb0" points={[[-1.9, 1.72, -3.55], [0, 2.02, -4.2], [1.9, 1.72, -3.55]]} />
+      <CompletionWisps chapterId="coagent" color="#8a6fb0" points={[[-1.8, 1.82, -5.05], [0, 2.08, -5.45], [1.8, 1.82, -5.05]]} dotOpacity={0.22} />
       <Label text="evidence before noise" position={[3.05, 2.5, -5.6]} width={2.4} />
       <DustPoints count={75} seed={55} color="#eee1f4" opacity={0.3} />
     </group>

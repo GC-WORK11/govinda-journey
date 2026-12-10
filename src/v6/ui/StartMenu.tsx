@@ -45,9 +45,9 @@ export function StartMenu() {
           ))}
         </div>
         <div className="v6-controls">
-          <span>WASD / arrows — move</span>
-          <span>Mouse — look</span>
-          <span>E — interact</span>
+          <span>WASD / arrows — move · Shift — sprint</span>
+          <span>Mouse — look · Space — jump</span>
+          <span>E — interact · J — journal</span>
           <span>Touch controls appear on mobile</span>
         </div>
         <small className="v6-truth-note">
