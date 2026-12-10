@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { CHAPTER_ORDER, CHAPTERS, ChapterId, MechanicType, chapterById } from './story/chapters'
-import { playerRuntime } from './engine/playerRuntime'
+import { playerRuntime, spawnYaw } from './engine/playerRuntime'
 import { chime } from './engine/audio'
 
 export type GamePhase = 'menu' | 'playing' | 'paused'
@@ -130,7 +130,7 @@ export const useGame = create<GameState>((set, get) => ({
   resume: () => set({ phase: 'playing' }),
   reset: () => {
     try { window.localStorage.removeItem(SAVE_KEY) } catch { /* ignore */ }
-    playerRuntime.teleport(0, 10.5, 0)
+    playerRuntime.teleport(0, 10.5, spawnYaw())
     set({
       phase: 'playing', flags: {}, chapters: {}, currentChapter: 0, furthestChapter: 0,
       prompt: null, dialogue: null, mechanic: null, mechanicChapter: null, journalOpen: false,

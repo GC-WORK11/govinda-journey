@@ -59,7 +59,7 @@ export function StartMenu() {
             <>
               <span>WASD / arrows — move · Shift — sprint</span>
               <span>Mouse — look · Space — jump</span>
-              <span>E — interact · J — journal</span>
+              <span>E — interact · J — journal · P — pause</span>
             </>
           )}
         </div>
