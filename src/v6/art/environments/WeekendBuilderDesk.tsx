@@ -2,12 +2,12 @@ import { useMemo } from 'react'
 import { V6C } from '../palette'
 import { ClayLightRig, AmbientMotion } from '../ambient'
 import { BookStack, NoticeBoard, StickyNotes, TileFloor } from '../props'
-import { ClayBox, ClayCable, ClayCylinder, ClayPlaque, ClaySphere, ClayTree, Desk, Laptop, PaperSheet, Chair } from '../primitives'
+import { ClayBox, ClayCable, ClayCylinder, ClayPlaque, ClaySphere, ClayTree, Desk, Laptop, PaperSheet, Chair, RearDoorwayWall } from '../primitives'
 import { InstancedBoxes } from '../instancing'
 import type { EnvironmentSceneProps } from '../../world/types'
 
 /** Weekend-builder desk: the small indoor cockpit where the weekend web products take shape. */
-export default function WeekendBuilderDesk({ quality, reducedMotion = false }: EnvironmentSceneProps) {
+export default function WeekendBuilderDesk({ quality, reducedMotion = false, includeLights = true }: EnvironmentSceneProps) {
   const productCards = useMemo(
     () => [
       { title: 'CEO Hunt', x: -0.78, color: V6C.moss },
@@ -28,10 +28,10 @@ export default function WeekendBuilderDesk({ quality, reducedMotion = false }: E
   )
   return (
     <group>
-      <ClayLightRig indoor intensity={0.95} />
+      {includeLights ? <ClayLightRig indoor intensity={0.95} /> : null}
       {/* compact room shell, open toward the player camera */}
       <TileFloor width={5.6} depth={4.6} tile={0.48} />
-      <ClayBox size={[5.6, 2.35, 0.16]} color={V6C.cream} radius={0.035} position={[0, 1.17, -2.22]} receiveShadow />
+      <RearDoorwayWall width={5.6} height={2.35} doorWidth={1.75} doorHeight={1.65} color={V6C.cream} position={[0, 0, -2.22]} />
       <ClayBox size={[0.16, 2.35, 4.6]} color={V6C.paperDim} radius={0.035} position={[-2.72, 1.17, 0]} receiveShadow />
       <ClayBox size={[0.16, 2.35, 4.6]} color={V6C.paperDim} radius={0.035} position={[2.72, 1.17, 0]} receiveShadow />
 
@@ -58,7 +58,7 @@ export default function WeekendBuilderDesk({ quality, reducedMotion = false }: E
       </group>
 
       {/* product wall: four small launch cards, no inflated claims */}
-      <group position={[0, 1.42, -2.11]}>
+      <group position={[0, 1.9, -2.11]}>
         {productCards.map((card, i) => (
           <group key={card.title} position={[card.x, 0, 0]} rotation={[0, 0, (i - 1.5) * 0.015]}>
             <ClayBox size={[0.43, 0.52, 0.045]} color={card.color} radius={0.045} />

@@ -1,14 +1,14 @@
 import { useMemo } from 'react'
 import { V6C } from '../palette'
 import { ClayLightRig, AmbientMotion } from '../ambient'
-import { ClayBox, ClayCable, ClayPlaque, ClaySphere, Desk, Laptop } from '../primitives'
+import { ClayBox, ClayCable, ClayPlaque, ClaySphere, Desk, Laptop, RearDoorwayWall } from '../primitives'
 import { CableWeb, StickyNotes, TileFloor } from '../props'
 import { ClayCharacter, CHARACTER_SKINS } from '../characters'
 import { InstancedBoxes } from '../instancing'
 import type { EnvironmentSceneProps } from '../../world/types'
 
 /** Ent distributed-compute room: four ordinary laptops visibly sharing one large model. */
-export default function EntComputeRoom({ quality, reducedMotion = false }: EnvironmentSceneProps) {
+export default function EntComputeRoom({ quality, reducedMotion = false, includeCharacters = true, includeLights = true }: EnvironmentSceneProps) {
   const shardInstances = useMemo(() => {
     const colors = [V6C.entCopper, V6C.brass, V6C.signBlue, V6C.moss]
     return Array.from({ length: quality === 'low' ? 16 : 28 }, (_, i) => {
@@ -33,9 +33,9 @@ export default function EntComputeRoom({ quality, reducedMotion = false }: Envir
   )
   return (
     <group>
-      <ClayLightRig indoor intensity={0.92} />
+      {includeLights ? <ClayLightRig indoor intensity={0.92} /> : null}
       <TileFloor width={5.8} depth={4.7} tile={0.5} colorA={V6C.paperDim} colorB={V6C.sand} />
-      <ClayBox size={[5.8, 2.4, 0.16]} color={V6C.cream} radius={0.03} position={[0, 1.2, -2.28]} receiveShadow />
+      <RearDoorwayWall width={5.8} height={2.4} doorWidth={1.75} doorHeight={1.65} color={V6C.cream} position={[0, 0, -2.28]} />
       <ClayBox size={[0.16, 2.4, 4.7]} color={V6C.paperDim} radius={0.03} position={[-2.82, 1.2, 0]} receiveShadow />
       <ClayBox size={[0.16, 2.4, 4.7]} color={V6C.paperDim} radius={0.03} position={[2.82, 1.2, 0]} receiveShadow />
 
@@ -85,7 +85,7 @@ export default function EntComputeRoom({ quality, reducedMotion = false }: Envir
           <ClaySphere radius={0.09} color={V6C.marigold} position={[0, 1.34, -0.92]} castShadow={false} />
         </AmbientMotion>
       ) : null}
-      <ClayCharacter archetype="teammate" pose="typing" position={[-1.25, 0.03, 0.72]} rotation={[0, 2.45, 0]} scale={0.76} skin={CHARACTER_SKINS[0]} reducedMotion={reducedMotion} />
+      {includeCharacters ? <ClayCharacter archetype="teammate" pose="typing" position={[-1.25, 0.03, 0.72]} rotation={[0, 2.45, 0]} scale={0.76} skin={CHARACTER_SKINS[0]} reducedMotion={reducedMotion} /> : null}
     </group>
   )
 }

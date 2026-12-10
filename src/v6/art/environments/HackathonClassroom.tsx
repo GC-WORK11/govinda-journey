@@ -1,14 +1,14 @@
 import { useMemo } from 'react'
 import { V6C } from '../palette'
 import { ClayLightRig, AmbientMotion } from '../ambient'
-import { ClayBox, ClayPlaque, ClaySphere, Desk, PaperSheet } from '../primitives'
+import { ClayBox, ClayPlaque, ClaySphere, Desk, PaperSheet, RearDoorwayWall } from '../primitives'
 import { NoticeBoard, StickyNotes, TileFloor } from '../props'
 import { ClayCharacter, CHARACTER_SKINS } from '../characters'
 import { InstancedBoxes, InstancedCylinders, type InstanceTransform } from '../instancing'
 import type { EnvironmentSceneProps } from '../../world/types'
 
 /** Hackathon/workshop classroom: teaching, building and judging in one warm tactile room. */
-export default function HackathonClassroom({ quality, reducedMotion = false }: EnvironmentSceneProps) {
+export default function HackathonClassroom({ quality, reducedMotion = false, includeCharacters = true, includeLights = true }: EnvironmentSceneProps) {
   const cups = useMemo(
     () =>
       Array.from({ length: quality === 'low' ? 4 : 8 }, (_, i) => ({
@@ -57,18 +57,18 @@ export default function HackathonClassroom({ quality, reducedMotion = false }: E
   }, [])
   return (
     <group>
-      <ClayLightRig indoor intensity={1.02} />
+      {includeLights ? <ClayLightRig indoor intensity={1.02} /> : null}
       <TileFloor width={6.2} depth={4.9} tile={0.52} colorA={V6C.paperDim} colorB={V6C.sand} />
-      <ClayBox size={[6.2, 2.45, 0.16]} color={V6C.cream} radius={0.03} position={[0, 1.22, -2.38]} receiveShadow />
+      <RearDoorwayWall width={6.2} height={2.45} doorWidth={1.75} doorHeight={1.65} color={V6C.cream} position={[0, 0, -2.38]} />
       <ClayBox size={[0.16, 2.45, 4.9]} color={V6C.paperDim} radius={0.03} position={[-3.02, 1.22, 0]} receiveShadow />
       <ClayBox size={[0.16, 2.45, 4.9]} color={V6C.paperDim} radius={0.03} position={[3.02, 1.22, 0]} receiveShadow />
       <InstancedBoxes instances={floorMarks} color={V6C.sand} castShadow={false} />
 
       {/* teaching wall: agenda, workshop notes, projector blank enough for story UI to own content */}
-      <group position={[0, 1.28, -2.28]}>
-        <ClayBox size={[2.2, 1.02, 0.08]} color={V6C.screenPaper} radius={0.045} />
-        <ClayPlaque lines={['build, test, explain']} small="workshop board" size={[1.45, 0.32]} position={[0, 0.16, 0.055]} />
-        <ClayBox size={[0.7, 0.08, 0.11]} color={V6C.woodLight} radius={0.02} position={[0, -0.55, 0.03]} />
+      <group position={[0, 2.02, -2.28]}>
+        <ClayBox size={[1.65, 0.48, 0.08]} color={V6C.screenPaper} radius={0.045} />
+        <ClayPlaque lines={['build, test, explain']} small="workshop board" size={[1.25, 0.24]} position={[0, 0.03, 0.055]} />
+        <ClayBox size={[0.7, 0.055, 0.11]} color={V6C.woodLight} radius={0.02} position={[0, -0.28, 0.03]} />
       </group>
       <group position={[-2.35, 1.3, -2.27]}><NoticeBoard title="hackathon" notes={['team', 'scope', 'demo', 'questions']} /></group>
       <group position={[2.98, 1.3, -0.65]} rotation={[0, -Math.PI / 2, 0]}><StickyNotes count={quality === 'low' ? 9 : 16} width={1.25} height={1.1} seed={52} /></group>
@@ -91,10 +91,10 @@ export default function HackathonClassroom({ quality, reducedMotion = false }: E
       </group>
 
       {/* archetype figures only */}
-      <ClayCharacter archetype="teacher" pose="presenting" position={[-0.55, 0.02, -1.82]} rotation={[0, 0.28, 0]} scale={0.82} skin={CHARACTER_SKINS[0]} reducedMotion={reducedMotion} />
-      <ClayCharacter archetype="hackathon-judge" pose="seated" position={[0.72, 0.13, -1.48]} rotation={[0, -2.75, 0]} scale={0.74} skin={CHARACTER_SKINS[1]} reducedMotion={reducedMotion} />
-      <ClayCharacter archetype="workshop-student" pose="typing" position={[-1.35, 0.13, 0.03]} rotation={[0, Math.PI, 0]} scale={0.72} skin={CHARACTER_SKINS[2]} reducedMotion={reducedMotion} />
-      {quality !== 'low' ? (
+      {includeCharacters ? <ClayCharacter archetype="teacher" pose="presenting" position={[-0.55, 0.02, -1.82]} rotation={[0, 0.28, 0]} scale={0.82} skin={CHARACTER_SKINS[0]} reducedMotion={reducedMotion} /> : null}
+      {includeCharacters ? <ClayCharacter archetype="hackathon-judge" pose="seated" position={[0.72, 0.13, -1.48]} rotation={[0, -2.75, 0]} scale={0.74} skin={CHARACTER_SKINS[1]} reducedMotion={reducedMotion} /> : null}
+      {includeCharacters ? <ClayCharacter archetype="workshop-student" pose="typing" position={[-1.35, 0.13, 0.03]} rotation={[0, Math.PI, 0]} scale={0.72} skin={CHARACTER_SKINS[2]} reducedMotion={reducedMotion} /> : null}
+      {includeCharacters && quality !== 'low' ? (
         <ClayCharacter archetype="teammate" pose="typing" position={[1.35, 0.13, 1.23]} rotation={[0, Math.PI, 0]} scale={0.72} skin={CHARACTER_SKINS[3]} reducedMotion={reducedMotion} />
       ) : null}
 

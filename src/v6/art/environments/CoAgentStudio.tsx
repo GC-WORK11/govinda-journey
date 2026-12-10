@@ -1,22 +1,28 @@
 import { useMemo } from 'react'
 import { V6C } from '../palette'
 import { ClayLightRig, AmbientMotion } from '../ambient'
-import { ClayBox, ClayCable, ClayCylinder, ClayPlaque, ClaySphere, Desk, Laptop, PaperSheet } from '../primitives'
+import { ClayBox, ClayCable, ClayCylinder, ClayPlaque, ClaySphere, Desk, Laptop, PaperSheet, RearDoorwayWall } from '../primitives'
 import { StickyNotes, TileFloor } from '../props'
 import { ClayCharacter, CHARACTER_SKINS } from '../characters'
 import { InstancedBoxes } from '../instancing'
 import type { EnvironmentSceneProps } from '../../world/types'
 
 /** Co-Agent market/news studio: editorial source flow becomes a tactile broadcast-room diorama. */
-export default function CoAgentStudio({ quality, reducedMotion = false }: EnvironmentSceneProps) {
+export default function CoAgentStudio({ quality, reducedMotion = false, includeCharacters = true, includeLights = true }: EnvironmentSceneProps) {
   const sourceCards = useMemo(
     () =>
-      Array.from({ length: quality === 'low' ? 10 : 18 }, (_, i) => ({
-        position: [-1.55 + (i % 6) * 0.62, 1.0 + Math.floor(i / 6) * 0.34, -2.08] as [number, number, number],
-        rotation: [0, 0, ((i * 17) % 7 - 3) * 0.01] as [number, number, number],
-        scale: [0.42, 0.22, 0.025] as [number, number, number],
-        color: [V6C.paper, V6C.screenPaper, V6C.moss, V6C.marigold][i % 4],
-      })),
+      Array.from({ length: quality === 'low' ? 10 : 18 }, (_, i) => {
+        const side = i % 2 === 0 ? -1 : 1
+        const lane = Math.floor(i / 2)
+        const col = lane % 3
+        const row = Math.floor(lane / 3)
+        return {
+          position: [side * (1.25 + col * 0.5), 1.0 + row * 0.34, -2.08] as [number, number, number],
+          rotation: [0, 0, ((i * 17) % 7 - 3) * 0.01] as [number, number, number],
+          scale: [0.42, 0.22, 0.025] as [number, number, number],
+          color: [V6C.paper, V6C.screenPaper, V6C.moss, V6C.marigold][i % 4],
+        }
+      }),
     [quality],
   )
   const tickerBlocks = useMemo(
@@ -30,9 +36,9 @@ export default function CoAgentStudio({ quality, reducedMotion = false }: Enviro
   )
   return (
     <group>
-      <ClayLightRig indoor intensity={1.04} />
+      {includeLights ? <ClayLightRig indoor intensity={1.04} /> : null}
       <TileFloor width={6.0} depth={4.8} tile={0.5} colorA={V6C.paperDim} colorB={V6C.sand} />
-      <ClayBox size={[6.0, 2.45, 0.16]} color={V6C.cream} radius={0.03} position={[0, 1.22, -2.32]} receiveShadow />
+      <RearDoorwayWall width={6.0} height={2.45} doorWidth={1.75} doorHeight={1.65} color={V6C.cream} position={[0, 0, -2.32]} />
       <ClayBox size={[0.16, 2.45, 4.8]} color={V6C.paperDim} radius={0.03} position={[-2.92, 1.22, 0]} receiveShadow />
       <ClayBox size={[0.16, 2.45, 4.8]} color={V6C.paperDim} radius={0.03} position={[2.92, 1.22, 0]} receiveShadow />
 
@@ -79,7 +85,7 @@ export default function CoAgentStudio({ quality, reducedMotion = false }: Enviro
           <ClaySphere radius={0.06} color={V6C.terracotta} position={[1.55, 1.86, -2.03]} castShadow={false} />
         </AmbientMotion>
       ) : null}
-      <ClayCharacter archetype="client-team-member" pose="typing" position={[1.02, 0.03, 0.5]} rotation={[0, -2.7, 0]} scale={0.76} skin={CHARACTER_SKINS[2]} reducedMotion={reducedMotion} />
+      {includeCharacters ? <ClayCharacter archetype="client-team-member" pose="typing" position={[1.02, 0.03, 0.5]} rotation={[0, -2.7, 0]} scale={0.76} skin={CHARACTER_SKINS[2]} reducedMotion={reducedMotion} /> : null}
     </group>
   )
 }
