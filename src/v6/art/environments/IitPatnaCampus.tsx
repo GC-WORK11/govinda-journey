@@ -59,7 +59,7 @@ export default function IitPatnaCampus({ quality, densityScale = 1, reducedMotio
         <ClayTree position={[-2.35, 0.02, 2.1]} height={1.28} color={V6C.moss} />
         {[-1.55, 1.55].map((x, i) => (
           <AmbientMotion key={x} spec={{ id: `campus-lamp-${i}`, type: 'flicker', targetHint: 'campus lamp', amplitude: 0.018, speed: 1.7 + i * 0.25, phase: i }} reducedMotion={reducedMotion}>
-            <StreetLamp position={[x, 0.02, 1.95]} height={1.65} />
+            <StreetLamp position={[x * 0.62, 0.02, 1.95]} height={1.08} />
           </AmbientMotion>
         ))}
 

@@ -41,7 +41,7 @@ export default function SignFlowLab({ quality, reducedMotion = false, includeCha
       </group>
 
       {/* sculptural hand landmark diagram: soft clay, instructional rather than realistic */}
-      <group position={[1.12, 0, 0.28]} rotation={[0, -0.38, 0]} scale={0.78}>
+      <group position={[1.25, 0, 0.05]} rotation={[0, -0.38, 0]} scale={0.66}>
         <ClaySphere radius={0.28} color="#d4a586" position={[0.06, 0.8, 0]} scale={[0.9, 1.12, 0.38]} />
         {[-0.18, -0.05, 0.08, 0.2, 0.31].map((x, i) => (
           <group key={x} position={[x, 1.02 + (i === 0 ? -0.08 : 0), 0]} rotation={[0, 0, (i - 2) * -0.14]}>
