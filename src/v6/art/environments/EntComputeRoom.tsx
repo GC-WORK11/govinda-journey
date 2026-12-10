@@ -57,7 +57,7 @@ export default function EntComputeRoom({ quality, reducedMotion = false, include
 
       {/* memory/routing wall: tactile meter blocks, no invented numbers */}
       <group position={[-1.95, 0, -2.18]}>
-        <ClayPlaque lines={['Ent']} small="four laptops · one 27B model" size={[1.25, 0.44]} position={[0.25, 1.65, 0.08]} />
+        <ClayPlaque lines={['Ent']} small="four laptops · one 27B model" size={[1.05, 0.4]} position={[0.95, 1.72, 0.08]} />
         <ClayBox size={[1.35, 0.9, 0.08]} color={V6C.paper} radius={0.045} position={[0, 0.86, 0]} />
         <InstancedBoxes instances={gaugeTicks} color={V6C.moss} castShadow={false} />
       </group>
