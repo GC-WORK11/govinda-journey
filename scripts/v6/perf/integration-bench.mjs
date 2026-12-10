@@ -119,6 +119,22 @@ async function controlEvidence(cdp, mobile) {
   const quickTapZDelta = afterQuick.z - beforeQuick.z
   const quickTapPass = quickTapZDelta < -0.05
 
+  await cdp.eval('window.__v6.teleport(-8.3, -1.4, 0); true')
+  await sleep(180)
+  await key(cdp, 'keyDown')
+  await sleep(760)
+  await key(cdp, 'keyUp')
+  await sleep(100)
+  const blocked = await cdp.eval('window.__v6.position()')
+  await key(cdp, 'keyDown', 'KeyD', 'd', 68)
+  await sleep(420)
+  await key(cdp, 'keyUp', 'KeyD', 'd', 68)
+  await sleep(100)
+  const slid = await cdp.eval('window.__v6.position()')
+  const collisionZ = blocked.z
+  const collisionXDelta = slid.x - blocked.x
+  const collisionPass = collisionZ > -2.48 && collisionZ < -1.75 && collisionXDelta > 0.15
+
   await cdp.eval('window.__v6.teleport(4, 8.5, 0); true')
   await sleep(220)
   const promptId = await cdp.eval('window.__v6.state().prompt?.id || null')
@@ -176,7 +192,7 @@ async function controlEvidence(cdp, mobile) {
     touchZDelta = afterTouch.z - beforeTouch.z
     touchPass = !!stick && touchZDelta < -0.2
   }
-  return { keyboardZDelta, keyboardPass, quickTapZDelta, quickTapPass, promptId, interactionPass, interactionDetails, jumpRise, jumpPass, mouseYawDelta, pointerLocked, mouseLookPass, touchZDelta, touchPass }
+  return { keyboardZDelta, keyboardPass, quickTapZDelta, quickTapPass, collisionZ, collisionXDelta, collisionPass, promptId, interactionPass, interactionDetails, jumpRise, jumpPass, mouseYawDelta, pointerLocked, mouseLookPass, touchZDelta, touchPass }
 }
 
 async function measureViewport(cdp, name, width, height, mobile) {
@@ -240,8 +256,8 @@ try {
       desktop.summary.frameMsP95 < 8.33 && mobile.summary.frameMsP95 < 8.33 &&
       desktop.summary.drawCallsP50 > 0 && mobile.summary.drawCallsP50 > 0 &&
       desktop.movementZDelta < -0.5 && mobile.movementZDelta < -0.5 &&
-      desktop.controls.keyboardPass && desktop.controls.quickTapPass && desktop.controls.interactionPass && desktop.controls.jumpPass && desktop.controls.mouseLookPass &&
-      mobile.controls.keyboardPass && mobile.controls.quickTapPass && mobile.controls.interactionPass && mobile.controls.jumpPass && mobile.controls.touchPass,
+      desktop.controls.keyboardPass && desktop.controls.quickTapPass && desktop.controls.collisionPass && desktop.controls.interactionPass && desktop.controls.jumpPass && desktop.controls.mouseLookPass &&
+      mobile.controls.keyboardPass && mobile.controls.quickTapPass && mobile.controls.collisionPass && mobile.controls.interactionPass && mobile.controls.jumpPass && mobile.controls.touchPass,
   }
   mkdirSync(dirname(outPath), { recursive: true })
   writeFileSync(outPath, JSON.stringify(result, null, 2))
