@@ -1,0 +1,605 @@
+{
+  "baseline": "v6-life-game@77e2b54",
+  "capturedAt": "2026-12-10T19:32:18.421Z",
+  "shots": [
+    {
+      "name": "regression-alive-sensor-grounded",
+      "file": "screenshots/regression-alive-sensor-grounded.png",
+      "chapter": "alive",
+      "zLocal": 3.4,
+      "perf": {
+        "fpsP50": 26.6,
+        "frameMsP95": 55.78,
+        "drawCallsP50": 27,
+        "trianglesP50": 12182
+      },
+      "position": {
+        "x": -5.4,
+        "z": -128.6,
+        "yaw": 1.249
+      }
+    },
+    {
+      "name": "regression-workshop-students-inside",
+      "file": "screenshots/regression-workshop-students-inside.png",
+      "chapter": "workshop",
+      "zLocal": 3.2,
+      "perf": {
+        "fpsP50": 17.2,
+        "frameMsP95": 106.54,
+        "drawCallsP50": 84,
+        "trianglesP50": 94458
+      },
+      "position": {
+        "x": 0,
+        "z": -304.8,
+        "yaw": 0
+      }
+    },
+    {
+      "name": "regression-workshop-front-threshold",
+      "file": "screenshots/regression-workshop-front-threshold.png",
+      "chapter": "workshop",
+      "zLocal": 2.48,
+      "position": {
+        "x": 0,
+        "z": -305.52,
+        "yaw": 0
+      },
+      "perf": null
+    },
+    {
+      "name": "regression-workshop-center-aisle",
+      "file": "screenshots/regression-workshop-center-aisle.png",
+      "chapter": "workshop",
+      "zLocal": 0.2,
+      "perf": {
+        "fpsP50": 15.6,
+        "frameMsP95": 68.46,
+        "drawCallsP50": 82,
+        "trianglesP50": 92250
+      },
+      "position": {
+        "x": 0,
+        "z": -307.8,
+        "yaw": 0
+      }
+    },
+    {
+      "name": "regression-workshop-judge-aisle",
+      "file": "screenshots/regression-workshop-judge-aisle.png",
+      "chapter": "workshop",
+      "zLocal": -2.55,
+      "position": {
+        "x": 0,
+        "z": -310.55,
+        "yaw": 0
+      },
+      "perf": null
+    },
+    {
+      "name": "regression-workshop-rear-door-approach",
+      "file": "screenshots/regression-workshop-rear-door-approach.png",
+      "chapter": "workshop",
+      "zLocal": -4.28,
+      "perf": {
+        "fpsP50": 23.1,
+        "frameMsP95": 50.19,
+        "drawCallsP50": 66,
+        "trianglesP50": 89360
+      },
+      "position": {
+        "x": 0,
+        "z": -312.28,
+        "yaw": 0
+      }
+    },
+    {
+      "name": "regression-workshop-through-door",
+      "file": "screenshots/regression-workshop-through-door.png",
+      "chapter": "workshop",
+      "zLocal": -5.2,
+      "position": {
+        "x": 0,
+        "z": -313.2,
+        "yaw": 0
+      },
+      "perf": null
+    },
+    {
+      "name": "regression-future-gate-approach",
+      "file": "screenshots/regression-future-gate-approach.png",
+      "chapter": "workshop/future",
+      "zLocal": -10.35,
+      "perf": {
+        "fpsP50": 27.7,
+        "frameMsP95": 37.7,
+        "drawCallsP50": 39,
+        "trianglesP50": 60286
+      },
+      "position": {
+        "x": 0,
+        "z": -318.35,
+        "yaw": 0
+      }
+    },
+    {
+      "name": "regression-future-gate-threshold",
+      "file": "screenshots/regression-future-gate-threshold.png",
+      "chapter": "workshop/future",
+      "zLocal": -12,
+      "position": {
+        "x": 0,
+        "z": -320,
+        "yaw": 0
+      },
+      "perf": null
+    },
+    {
+      "name": "regression-future-beyond-gate",
+      "file": "screenshots/regression-future-beyond-gate.png",
+      "chapter": "workshop/future",
+      "zLocal": -13.4,
+      "position": {
+        "x": 0,
+        "z": -321.4,
+        "yaw": 0
+      },
+      "perf": null
+    },
+    {
+      "name": "regression-signflow-front-threshold",
+      "file": "screenshots/regression-signflow-front-threshold.png",
+      "chapter": "signflow",
+      "zLocal": 1.89,
+      "perf": {
+        "fpsP50": 12.6,
+        "frameMsP95": 159.73,
+        "drawCallsP50": 124,
+        "trianglesP50": 104658
+      },
+      "position": {
+        "x": 0,
+        "z": -174.11,
+        "yaw": 0
+      }
+    },
+    {
+      "name": "regression-signflow-mechanic-close",
+      "file": "screenshots/regression-signflow-mechanic-close.png",
+      "chapter": "signflow",
+      "zLocal": -1.25,
+      "position": {
+        "x": 0.55,
+        "z": -177.25,
+        "yaw": 0.161
+      },
+      "perf": null
+    },
+    {
+      "name": "regression-signflow-around-table-left",
+      "file": "screenshots/regression-signflow-around-table-left.png",
+      "chapter": "signflow",
+      "zLocal": -2.1,
+      "perf": {
+        "fpsP50": 13.4,
+        "frameMsP95": 80.1,
+        "drawCallsP50": 72,
+        "trianglesP50": 52190
+      },
+      "position": {
+        "x": -2.55,
+        "z": -178.1,
+        "yaw": -1.054
+      }
+    },
+    {
+      "name": "regression-weekend-grass-check",
+      "file": "screenshots/regression-weekend-grass-check.png",
+      "chapter": "weekend",
+      "zLocal": -2.05,
+      "position": {
+        "x": -2.55,
+        "z": -90.05,
+        "yaw": -1.054
+      },
+      "perf": null
+    },
+    {
+      "name": "regression-mobile-origin-hud-touch-390",
+      "file": "screenshots/regression-mobile-origin-hud-touch-390.png",
+      "mobile": true,
+      "position": {
+        "x": 0,
+        "z": 5.8,
+        "yaw": 0
+      },
+      "perf": null
+    },
+    {
+      "name": "regression-mobile-workshop-door-390",
+      "file": "screenshots/regression-mobile-workshop-door-390.png",
+      "mobile": true,
+      "chapter": "workshop",
+      "zLocal": -4.28,
+      "position": {
+        "x": 0,
+        "z": -312.28,
+        "yaw": 0
+      },
+      "perf": null
+    }
+  ],
+  "collision": [
+    {
+      "kind": "workshop-center-aisle-front-to-rear",
+      "x0": 0,
+      "z0": -306.4,
+      "before": {
+        "x": 0,
+        "z": -306.4
+      },
+      "after": {
+        "x": 0,
+        "z": -315.817
+      },
+      "crossed": true,
+      "shot": "screenshots/regression-collision-workshop-center-after.png"
+    },
+    {
+      "kind": "workshop-center-aisle-front-to-rear",
+      "x0": 0.25,
+      "z0": -306.4,
+      "before": {
+        "x": 0.25,
+        "z": -306.4
+      },
+      "after": {
+        "x": 0.25,
+        "z": -315.719
+      },
+      "crossed": true,
+      "shot": null
+    },
+    {
+      "kind": "workshop-center-aisle-front-to-rear",
+      "x0": -0.25,
+      "z0": -306.4,
+      "before": {
+        "x": -0.25,
+        "z": -306.4
+      },
+      "after": {
+        "x": -0.25,
+        "z": -315.719
+      },
+      "crossed": true,
+      "shot": null
+    },
+    {
+      "kind": "workshop-center-aisle-front-to-rear",
+      "x0": 0.4,
+      "z0": -306.4,
+      "before": {
+        "x": 0.4,
+        "z": -306.4
+      },
+      "after": {
+        "x": 0.4,
+        "z": -315.753
+      },
+      "crossed": true,
+      "shot": null
+    },
+    {
+      "kind": "workshop-center-aisle-front-to-rear",
+      "x0": -0.4,
+      "z0": -306.4,
+      "before": {
+        "x": -0.4,
+        "z": -306.4
+      },
+      "after": {
+        "x": -0.4,
+        "z": -315.758
+      },
+      "crossed": true,
+      "shot": null
+    },
+    {
+      "kind": "future-gate-offset",
+      "x0": 0,
+      "z0": -319.55,
+      "before": {
+        "x": 0,
+        "z": -319.55
+      },
+      "after": {
+        "x": 0,
+        "z": -323.04
+      },
+      "crossed": true,
+      "shot": null
+    },
+    {
+      "kind": "future-gate-offset",
+      "x0": 0.3,
+      "z0": -319.55,
+      "before": {
+        "x": 0.3,
+        "z": -319.55
+      },
+      "after": {
+        "x": 0.3,
+        "z": -323.036
+      },
+      "crossed": true,
+      "shot": "screenshots/regression-collision-future-offset-after.png"
+    },
+    {
+      "kind": "future-gate-offset",
+      "x0": -0.3,
+      "z0": -319.55,
+      "before": {
+        "x": -0.3,
+        "z": -319.55
+      },
+      "after": {
+        "x": -0.3,
+        "z": -323.036
+      },
+      "crossed": true,
+      "shot": null
+    },
+    {
+      "kind": "future-gate-offset",
+      "x0": 0.4,
+      "z0": -319.55,
+      "before": {
+        "x": 0.4,
+        "z": -319.55
+      },
+      "after": {
+        "x": 0.4,
+        "z": -323.03
+      },
+      "crossed": true,
+      "shot": null,
+      "note": "manual follow-up probe after generated run"
+    },
+    {
+      "kind": "future-gate-offset",
+      "x0": -0.4,
+      "z0": -319.55,
+      "before": {
+        "x": -0.4,
+        "z": -319.55
+      },
+      "after": {
+        "x": -0.4,
+        "z": -323.03
+      },
+      "crossed": true,
+      "shot": null,
+      "note": "manual follow-up probe after generated run"
+    },
+    {
+      "kind": "future-gate-offset",
+      "x0": 0.45,
+      "z0": -319.55,
+      "before": {
+        "x": 0.45,
+        "z": -319.55
+      },
+      "after": {
+        "x": 0.45,
+        "z": -320.01
+      },
+      "crossed": false,
+      "shot": null
+    },
+    {
+      "kind": "future-gate-offset",
+      "x0": -0.45,
+      "z0": -319.55,
+      "before": {
+        "x": -0.45,
+        "z": -319.55
+      },
+      "after": {
+        "x": -0.45,
+        "z": -320.01
+      },
+      "crossed": false,
+      "shot": null
+    }
+  ],
+  "dom": {
+    "mobileOrigin390": {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "coarse": true
+      },
+      "topLine": {
+        "x": 14,
+        "y": 16,
+        "width": 362,
+        "height": 38,
+        "right": 376,
+        "bottom": 54,
+        "display": "grid",
+        "visible": true
+      },
+      "objective": {
+        "x": 23.40625,
+        "y": 62,
+        "width": 343.1875,
+        "height": 87.15625,
+        "right": 366.59375,
+        "bottom": 149.15625,
+        "display": "block",
+        "visible": true
+      },
+      "prompt": {
+        "x": 112.9765625,
+        "y": 627.859375,
+        "width": 164.046875,
+        "height": 42.140625,
+        "right": 277.0234375,
+        "bottom": 670,
+        "display": "flex",
+        "visible": true
+      },
+      "stick": {
+        "x": 24,
+        "y": 688,
+        "width": 112,
+        "height": 112,
+        "right": 136,
+        "bottom": 800,
+        "display": "grid",
+        "visible": true
+      },
+      "touchButtons": {
+        "x": 296,
+        "y": 682,
+        "width": 72,
+        "height": 114,
+        "right": 368,
+        "bottom": 796,
+        "display": "grid",
+        "visible": true
+      },
+      "hudActions": {
+        "x": 195.609375,
+        "y": 16,
+        "width": 180.390625,
+        "height": 32,
+        "right": 376,
+        "bottom": 48,
+        "display": "flex",
+        "visible": true
+      }
+    },
+    "mobileWorkshop390": {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "coarse": true
+      },
+      "topLine": {
+        "x": 14,
+        "y": 16,
+        "width": 362,
+        "height": 38,
+        "right": 376,
+        "bottom": 54,
+        "display": "grid",
+        "visible": true
+      },
+      "objective": {
+        "x": 23.40625,
+        "y": 62,
+        "width": 343.1875,
+        "height": 87.15625,
+        "right": 366.59375,
+        "bottom": 149.15625,
+        "display": "block",
+        "visible": true
+      },
+      "prompt": {
+        "x": 114,
+        "y": 627.859375,
+        "width": 162,
+        "height": 42.140625,
+        "right": 276,
+        "bottom": 670,
+        "display": "flex",
+        "visible": true
+      },
+      "stick": {
+        "x": 24,
+        "y": 688,
+        "width": 112,
+        "height": 112,
+        "right": 136,
+        "bottom": 800,
+        "display": "grid",
+        "visible": true
+      },
+      "touchButtons": {
+        "x": 296,
+        "y": 682,
+        "width": 72,
+        "height": 114,
+        "right": 368,
+        "bottom": 796,
+        "display": "grid",
+        "visible": true
+      },
+      "hudActions": {
+        "x": 195.609375,
+        "y": 16,
+        "width": 180.390625,
+        "height": 32,
+        "right": 376,
+        "bottom": 48,
+        "display": "flex",
+        "visible": true
+      }
+    }
+  },
+  "perf": [
+    {
+      "shot": "regression-alive-sensor-grounded",
+      "fpsP50": 26.6,
+      "frameMsP95": 55.78,
+      "drawCallsP50": 27,
+      "trianglesP50": 12182
+    },
+    {
+      "shot": "regression-workshop-students-inside",
+      "fpsP50": 17.2,
+      "frameMsP95": 106.54,
+      "drawCallsP50": 84,
+      "trianglesP50": 94458
+    },
+    {
+      "shot": "regression-workshop-center-aisle",
+      "fpsP50": 15.6,
+      "frameMsP95": 68.46,
+      "drawCallsP50": 82,
+      "trianglesP50": 92250
+    },
+    {
+      "shot": "regression-workshop-rear-door-approach",
+      "fpsP50": 23.1,
+      "frameMsP95": 50.19,
+      "drawCallsP50": 66,
+      "trianglesP50": 89360
+    },
+    {
+      "shot": "regression-future-gate-approach",
+      "fpsP50": 27.7,
+      "frameMsP95": 37.7,
+      "drawCallsP50": 39,
+      "trianglesP50": 60286
+    },
+    {
+      "shot": "regression-signflow-front-threshold",
+      "fpsP50": 12.6,
+      "frameMsP95": 159.73,
+      "drawCallsP50": 124,
+      "trianglesP50": 104658
+    },
+    {
+      "shot": "regression-signflow-around-table-left",
+      "fpsP50": 13.4,
+      "frameMsP95": 80.1,
+      "drawCallsP50": 72,
+      "trianglesP50": 52190
+    }
+  ],
+  "errors": []
+}
