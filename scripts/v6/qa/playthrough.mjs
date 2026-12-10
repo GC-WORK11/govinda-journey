@@ -6,6 +6,8 @@ import { writeFileSync, mkdirSync, rmSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { inflateSync } from 'node:zlib'
 import { fileURLToPath } from 'node:url'
+import { loadWorldGeometry } from './worldGeometry.mjs'
+import { planChapterCenterRoute } from './pathing.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const root = resolve(here, '../../..')
@@ -13,11 +15,15 @@ const cliArgs = process.argv.slice(2)
 let outPath = '/tmp/v6-playthrough-qa.json'
 let measureSeconds = 3
 let cliViewport = ''
+let connectivityOnly = false
+let aliveOnly = false
 const positional = []
 for (const arg of cliArgs) {
   if (arg.startsWith('--out=')) outPath = arg.slice('--out='.length)
   else if (arg.startsWith('--mode=')) cliViewport = arg.slice('--mode='.length)
   else if (arg.startsWith('--seconds=')) measureSeconds = Number(arg.slice('--seconds='.length))
+  else if (arg === '--connectivity-only') connectivityOnly = true
+  else if (arg === '--alive-only') aliveOnly = true
   else positional.push(arg)
 }
 if (positional[0] && !cliArgs.some((arg) => arg.startsWith('--out='))) outPath = positional[0]
@@ -26,6 +32,18 @@ const vitePort = Number(process.env.V6_VITE_PORT || 5195)
 const debugPort = Number(process.env.V6_CDP_PORT || 9229)
 const onlyViewport = cliViewport && cliViewport !== 'both' ? cliViewport : (process.env.V6_QA_VIEWPORT || '')
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+const worldGeometry = await loadWorldGeometry(root)
+const PLAYER_RADIUS = 0.34
+
+function chapterObstacles(chapterId) {
+  return worldGeometry.OBSTACLES.filter((obstacle) => obstacle.chapter === chapterId)
+}
+
+function requireObstacle(chapterId, predicate, label) {
+  const obstacle = chapterObstacles(chapterId).find(predicate)
+  if (!obstacle) throw new Error(`missing ${label} obstacle for ${chapterId}`)
+  return obstacle
+}
 
 async function waitHttp(url, timeoutMs = 20000) {
   const t0 = Date.now()
@@ -209,7 +227,9 @@ async function captureAliveVisual(cdp, label) {
 }
 
 async function teleportAliveView(cdp, chapter) {
-  await teleport(cdp, 0, chapter.z + 0.5, Math.PI)
+  const sensors = chapter.interactions.filter((item) => item.id.startsWith('alive-sensor-'))
+  const meanSensorZ = sensors.length ? sensors.reduce((sum, item) => sum + item.position[2], 0) / sensors.length : 0
+  await teleport(cdp, 0, chapter.z + meanSensorZ + 0.4, Math.PI)
   await sleep(420)
 }
 
@@ -628,8 +648,10 @@ async function validateJournal(cdp, mobile, recorder, final = false) {
   }
 }
 
-async function testControls(cdp, mobile, recorder) {
-  await teleport(cdp, 4, 10.5, 0)
+async function testControls(cdp, mobile, recorder, chapters, startLocalZ) {
+  const origin = chapters.find((chapter) => chapter.id === 'origin') || chapters[0]
+  const startZ = origin.z + startLocalZ
+  await teleport(cdp, 4, startZ, 0)
   const before = await position(cdp)
   if (mobile) {
     const stick = await rectFor(cdp, '.v6-stick')
@@ -641,7 +663,7 @@ async function testControls(cdp, mobile, recorder) {
     const after = await position(cdp)
     recorder.record('controls', 'mobile-touch-joystick', !!stick && after.z - before.z < -0.2, { zDelta: after.z - before.z })
 
-    await teleport(cdp, 4, 10.5, 0)
+    await teleport(cdp, 4, startZ, 0)
     const beforeLook = await cdp.eval('window.__v6EnginePerf.state()')
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 300, y: 420, id: 2 }] })
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 350, y: 420, id: 2 }] })
@@ -659,7 +681,7 @@ async function testControls(cdp, mobile, recorder) {
   const afterKey = await position(cdp)
   recorder.record('controls', 'desktop-keyboard-w', afterKey.z - before.z < -0.35, { zDelta: afterKey.z - before.z })
 
-  await teleport(cdp, 4, 10.5, 0)
+  await teleport(cdp, 4, startZ, 0)
   const beforeQuick = await position(cdp)
   await key(cdp, 'keyDown', 'w')
   await key(cdp, 'keyUp', 'w')
@@ -667,15 +689,20 @@ async function testControls(cdp, mobile, recorder) {
   const afterQuick = await position(cdp)
   recorder.record('controls', 'desktop-quick-tap', afterQuick.z - beforeQuick.z < -0.05, { zDelta: afterQuick.z - beforeQuick.z })
 
-  await teleport(cdp, -4.6, -1.4, 0)
+  const originBoxes = chapterObstacles('origin').filter((obstacle) => obstacle.kind === 'box')
+  const originBox = originBoxes.sort((a, b) => b.hx * b.hz - a.hx * a.hz)[0]
+  if (!originBox) throw new Error('missing origin box obstacle for collision control test')
+  const boxWorldZ = origin.z + originBox.z
+  const boxFrontEdge = boxWorldZ + originBox.hz + PLAYER_RADIUS
+  await teleport(cdp, originBox.x, boxFrontEdge + 0.96, 0)
   await key(cdp, 'keyDown', 'w')
   await sleep(650)
   await key(cdp, 'keyUp', 'w')
   await sleep(130)
   const afterCollision = await position(cdp)
-  recorder.record('controls', 'collision-blocks-solid-prop', afterCollision.z > -2.75 && afterCollision.z < -2.0 && Math.abs(afterCollision.x + 4.6) < 0.05, { x: afterCollision.x, z: afterCollision.z })
+  recorder.record('controls', 'collision-blocks-solid-prop', Math.abs(afterCollision.z - boxFrontEdge) < 0.3 && Math.abs(afterCollision.x - originBox.x) < 0.08, { x: afterCollision.x, z: afterCollision.z, boxFrontEdge, obstacleX: originBox.x })
 
-  await teleport(cdp, 4, 10.5, 0)
+  await teleport(cdp, 4, startZ, 0)
   await clickSelector(cdp, '.v6-canvas canvas', false)
   await sleep(180)
   const beforeLook = await cdp.eval('window.__v6EnginePerf.state()')
@@ -685,7 +712,7 @@ async function testControls(cdp, mobile, recorder) {
   const afterLook = await cdp.eval('window.__v6EnginePerf.state()')
   recorder.record('controls', 'desktop-pointer-lock-mouse-look', !!afterLook.pointerLocked && Math.abs(afterLook.yaw - beforeLook.yaw) > 0.01, { yawDelta: afterLook.yaw - beforeLook.yaw, pointerLocked: !!afterLook.pointerLocked })
 
-  await teleport(cdp, 4, 10.5, 0)
+  await teleport(cdp, 4, startZ, 0)
   const ground = await position(cdp)
   await pressKey(cdp, 'space')
   let peakY = ground.y
@@ -698,55 +725,311 @@ async function testControls(cdp, mobile, recorder) {
   recorder.record('controls', 'desktop-jump-rise-land', peakY - ground.y > 0.25 && Math.abs(landed.y - 1.62) < 0.03, { rise: peakY - ground.y, endY: landed.y })
 }
 
+function weekendInteriorGeometry() {
+  const desk = requireObstacle('weekend', (obstacle) => obstacle.kind === 'box' && Math.abs(obstacle.x) < 0.1 && obstacle.z < -2.5 && obstacle.z > -4.5, 'weekend desk')
+  const sideWall = requireObstacle('weekend', (obstacle) => obstacle.kind === 'box' && obstacle.x > 3.5 && obstacle.hz > 2.5, 'weekend right side wall')
+  const rearWall = requireObstacle('weekend', (obstacle) => obstacle.kind === 'box' && obstacle.x > 1 && obstacle.z < -5 && obstacle.z > -7, 'weekend rear wall')
+  return { desk, sideWall, rearWall }
+}
+
 async function testInteriorCollision(cdp, recorder, chapters) {
   const weekend = chapters.find((chapter) => chapter.id === 'weekend')
   if (!weekend) return
+  const { desk, sideWall, rearWall } = weekendInteriorGeometry()
   const local = (x, z) => ({ x, z: weekend.z + z })
 
   // Desk negative: straight center movement must stop at the solid build desk.
-  let point = local(0, -2.0)
+  const deskFrontEdge = desk.z + desk.hz + PLAYER_RADIUS
+  let point = local(desk.x, deskFrontEdge + 0.98)
   await teleport(cdp, point.x, point.z, 0)
   await key(cdp, 'keyDown', 'w')
   await sleep(700)
   await key(cdp, 'keyUp', 'w')
   await sleep(130)
   let pos = await position(cdp)
-  recorder.record('collision:interior', 'weekend-desk-blocks-center', pos.z > weekend.z - 3.05 && pos.z < weekend.z - 2.2 && Math.abs(pos.x) < 0.08, { x: pos.x, z: pos.z })
+  const deskLocalZ = pos.z - weekend.z
+  recorder.record('collision:interior', 'weekend-desk-blocks-center', Math.abs(deskLocalZ - deskFrontEdge) < 0.28 && Math.abs(pos.x - desk.x) < 0.08, { x: pos.x, z: pos.z, deskFrontEdge })
 
   // Side-wall negative: strafing right inside the room must stop before the wall plane.
-  point = local(3.55, -2.3)
+  const sideInnerEdge = sideWall.x - sideWall.hx - PLAYER_RADIUS
+  point = local(sideInnerEdge - 0.44, sideWall.z)
   await teleport(cdp, point.x, point.z, 0)
   await key(cdp, 'keyDown', 'd')
   await sleep(620)
   await key(cdp, 'keyUp', 'd')
   await sleep(130)
   pos = await position(cdp)
-  recorder.record('collision:interior', 'weekend-side-wall-blocks-strafe', pos.x < 4.15 && pos.x > 3.55, { x: pos.x, z: pos.z })
+  recorder.record('collision:interior', 'weekend-side-wall-blocks-strafe', Math.abs(pos.x - sideInnerEdge) < 0.14 && pos.x > sideInnerEdge - 0.46, { x: pos.x, z: pos.z, sideInnerEdge })
 
   // Back-wall negative at a non-door x position, approached from outside the room.
   // Forward is +z here because yaw π reverses the default -z forward vector.
-  point = local(2.5, -6.75)
+  const rearOuterEdge = rearWall.z - rearWall.hz - PLAYER_RADIUS
+  const rearStartZ = rearOuterEdge - 0.29
+  point = local(rearWall.x - 0.5, rearStartZ)
   await teleport(cdp, point.x, point.z, Math.PI)
   await key(cdp, 'keyDown', 'w')
   await sleep(560)
   await key(cdp, 'keyUp', 'w')
   await sleep(130)
   pos = await position(cdp)
-  recorder.record('collision:interior', 'weekend-back-wall-blocks-non-door', pos.z < weekend.z - 6.2, { x: pos.x, z: pos.z })
+  const rearLocalZ = pos.z - weekend.z
+  recorder.record('collision:interior', 'weekend-back-wall-blocks-non-door', Math.abs(rearLocalZ - rearOuterEdge) < 0.14, { x: pos.x, z: pos.z, rearOuterEdge })
 
   // Center doorway positive: the same wall must open at the doorway gap. The desk then
   // legitimately stops deeper center movement, so passing the wall plane is the assertion.
-  point = local(0, -6.75)
+  point = local(0, rearStartZ)
   await teleport(cdp, point.x, point.z, Math.PI)
   await key(cdp, 'keyDown', 'w')
   await sleep(850)
   await key(cdp, 'keyUp', 'w')
   await sleep(130)
   pos = await position(cdp)
-  recorder.record('collision:interior', 'weekend-doorway-allows-center-passage', pos.z > weekend.z - 6.2 && Math.abs(pos.x) < 0.25, { x: pos.x, z: pos.z })
+  const doorLocalZ = pos.z - weekend.z
+  recorder.record('collision:interior', 'weekend-doorway-allows-center-passage', doorLocalZ > rearOuterEdge + 0.05 && Math.abs(pos.x) < 0.25, { x: pos.x, z: pos.z, rearOuterEdge })
 }
 
-async function saveContinueReset(cdp, mobile, recorder) {
+function workshopRoomGeometry() {
+  const sideWall = requireObstacle('workshop', (obstacle) => obstacle.kind === 'box' && obstacle.x > 3.5 && obstacle.hz > 2.5 && obstacle.z > -3, 'workshop right side wall')
+  const rearWall = requireObstacle('workshop', (obstacle) => obstacle.kind === 'box' && obstacle.x > 1 && obstacle.z < -4 && obstacle.z > -7, 'workshop rear wall')
+  return { sideWall, rearWall }
+}
+
+async function testWorkshopAisle(cdp, mobile, recorder, chapters) {
+  const workshop = chapters.find((chapter) => chapter.id === 'workshop')
+  if (!workshop) return
+  const { sideWall, rearWall } = workshopRoomGeometry()
+  const startLocalZ = sideWall.z + sideWall.hz + 0.15
+  const targetLocalZ = rearWall.z - rearWall.hz - PLAYER_RADIUS - 0.04
+  const startZ = workshop.z + startLocalZ
+  const targetZ = workshop.z + targetLocalZ
+  await teleport(cdp, 0, startZ, 0)
+  const traversal = await walkForwardUntil(cdp, targetZ, mobile ? 7000 : 5000, mobile)
+  recorder.record('collision:interior', 'workshop-center-aisle-front-to-rear', traversal.pass, { ...traversal, startZ, targetZ, startLocalZ, targetLocalZ })
+}
+
+function futureGateGeometry() {
+  const rightPost = requireObstacle('workshop', (obstacle) => obstacle.kind === 'box' && obstacle.x > 0.4 && obstacle.z < -8, 'FutureHorizon right gate post')
+  const leftPost = requireObstacle('workshop', (obstacle) => obstacle.kind === 'box' && obstacle.x < -0.4 && Math.abs(obstacle.z - rightPost.z) < 0.05, 'FutureHorizon left gate post')
+  const postX = Math.abs(rightPost.x)
+  const postZ = rightPost.z
+  const centerClearance = postX - rightPost.hx - PLAYER_RADIUS
+  return {
+    rightPost,
+    leftPost,
+    postZ,
+    passOffset: Math.max(0.2, centerClearance - 0.07),
+    blockOffset: postX - (rightPost.hx + PLAYER_RADIUS) / 2,
+    startLocalZ: postZ + rightPost.hz + PLAYER_RADIUS + 0.46,
+    passLocalZ: postZ - rightPost.hz - PLAYER_RADIUS - 0.2,
+    blockedFrontLocalZ: postZ + rightPost.hz + PLAYER_RADIUS,
+  }
+}
+
+async function testFutureGateOffsets(cdp, recorder, chapters) {
+  const workshop = chapters.find((chapter) => chapter.id === 'workshop')
+  if (!workshop) return
+  const gate = futureGateGeometry()
+  const local = (x, z) => ({ x, z: workshop.z + z })
+  const runCase = async (x, shouldPass) => {
+    const point = local(x, gate.startLocalZ)
+    await teleport(cdp, point.x, point.z, 0)
+    await key(cdp, 'keyDown', 'shift')
+    await key(cdp, 'keyDown', 'w')
+    await sleep(950)
+    await key(cdp, 'keyUp', 'w')
+    await key(cdp, 'keyUp', 'shift')
+    await sleep(120)
+    const pos = await position(cdp)
+    const localZ = pos.z - workshop.z
+    return { x, shouldPass, posX: pos.x, localZ, pass: shouldPass ? localZ < gate.passLocalZ : localZ > gate.blockedFrontLocalZ - 0.2 }
+  }
+  for (const [x, shouldPass] of [[0, true], [-gate.passOffset, true], [gate.passOffset, true], [-gate.blockOffset, false], [gate.blockOffset, false]]) {
+    const result = await runCase(x, shouldPass)
+    recorder.record('collision:interior', `future-gate-offset:${x.toFixed(2)}:${shouldPass ? 'passes' : 'blocked'}`, result.pass, { ...result, passOffset: gate.passOffset, blockOffset: gate.blockOffset, passLocalZ: gate.passLocalZ, blockedFrontLocalZ: gate.blockedFrontLocalZ })
+  }
+}
+
+async function driveToWaypoint(cdp, mobile, chapter, target) {
+  const start = await position(cdp)
+  const targetWorld = { x: target.x, z: chapter.z + target.z }
+  const dx = targetWorld.x - start.x
+  const dz = targetWorld.z - start.z
+  const distance = Math.hypot(dx, dz)
+  if (distance < 0.05) return { pass: true, skipped: true, distance }
+  const yaw = Math.atan2(-dx, -dz)
+  await teleport(cdp, start.x, start.z, yaw)
+  let stick = null
+  if (mobile) {
+    stick = await rectFor(cdp, '.v6-stick')
+    if (!stick) return { pass: false, reason: 'missing joystick', target: targetWorld }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: stick.x, y: stick.y, id: 11 }] })
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: stick.x, y: stick.y - stick.height * 0.34, id: 11 }] })
+  } else {
+    await key(cdp, 'keyDown', 'shift')
+    await key(cdp, 'keyDown', 'w')
+  }
+  const timeoutMs = 1200 + distance * (mobile ? 750 : 550)
+  const dirX = dx / distance
+  const dirZ = dz / distance
+  const t0 = Date.now()
+  let pos = await position(cdp)
+  let along = 0
+  let perpendicular = 0
+  let progressRemaining = distance
+  let remaining = distance
+  const updateProgress = () => {
+    const relX = pos.x - start.x
+    const relZ = pos.z - start.z
+    along = relX * dirX + relZ * dirZ
+    perpendicular = Math.abs(relX * dirZ - relZ * dirX)
+    progressRemaining = distance - along
+    remaining = Math.hypot(targetWorld.x - pos.x, targetWorld.z - pos.z)
+  }
+  updateProgress()
+  while ((progressRemaining > 0.12 || perpendicular > 0.48) && Date.now() - t0 < timeoutMs) {
+    await sleep(110)
+    pos = await position(cdp)
+    updateProgress()
+  }
+  if (mobile) await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [{ x: stick.x, y: stick.y - stick.height * 0.34, id: 11 }] })
+  else {
+    await key(cdp, 'keyUp', 'w')
+    await key(cdp, 'keyUp', 'shift')
+  }
+  await sleep(100)
+  return { pass: progressRemaining <= 0.12 && perpendicular <= 0.48, target: targetWorld, x: pos.x, z: pos.z, remaining, progressRemaining, perpendicular, distance, elapsedMs: Date.now() - t0 }
+}
+
+async function testChapterConnectivity(cdp, mobile, recorder, chapters, chapterId) {
+  const chapter = chapters.find((item) => item.id === chapterId)
+  if (!chapter) return
+  const plan = planChapterCenterRoute(chapter, worldGeometry, PLAYER_RADIUS + 0.08)
+  if (!plan.pass) {
+    recorder.record('collision:connectivity', `${chapterId}-center-route-connects`, false, { reason: plan.reason, directCenterClear: plan.directCenterClear })
+    return
+  }
+  const start = plan.waypoints[0]
+  await teleport(cdp, start.x, chapter.z + start.z, 0)
+  const segments = []
+  for (const target of plan.waypoints.slice(1)) {
+    const segment = await driveToWaypoint(cdp, mobile, chapter, target)
+    segments.push(segment)
+    if (!segment.pass) break
+  }
+  const pass = segments.every((segment) => segment.pass)
+  recorder.record('collision:connectivity', `${chapterId}-center-route-connects`, pass, {
+    directCenterClear: plan.directCenterClear,
+    waypointCount: plan.waypoints.length,
+    denseCells: plan.denseCells,
+    plannerRadius: PLAYER_RADIUS + 0.08,
+    start: plan.start,
+    end: plan.end,
+    segments,
+  })
+}
+
+async function testAliveFacadeCollision(cdp, mobile, recorder, chapters) {
+  const alive = chapters.find((chapter) => chapter.id === 'alive')
+  if (!alive) return
+  const facade = requireObstacle('alive', (obstacle) => obstacle.kind === 'box' && obstacle.x > 3 && Math.abs(obstacle.z) < 1, 'ALive right facade')
+  const innerEdge = facade.x - facade.hx - PLAYER_RADIUS
+  const startX = innerEdge - 0.45
+  const z = alive.z + facade.z
+  await teleport(cdp, startX, z, 0)
+  if (mobile) {
+    const stick = await rectFor(cdp, '.v6-stick')
+    if (!stick) {
+      recorder.record('collision:alive-focus', 'alive-facade-blocks-strafe', false, { reason: 'missing joystick' })
+      return
+    }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: stick.x, y: stick.y, id: 12 }] })
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: stick.x + stick.width * 0.34, y: stick.y, id: 12 }] })
+    await sleep(480)
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [{ x: stick.x + stick.width * 0.34, y: stick.y, id: 12 }] })
+  } else {
+    await key(cdp, 'keyDown', 'd')
+    await sleep(480)
+    await key(cdp, 'keyUp', 'd')
+  }
+  await sleep(120)
+  const pos = await position(cdp)
+  recorder.record('collision:alive-focus', 'alive-facade-blocks-strafe', Math.abs(pos.x - innerEdge) < 0.14 && pos.x > startX + 0.12, { x: pos.x, z: pos.z, startX, innerEdge })
+}
+
+async function validateAliveVisuals(cdp, mobile, recorder, chapter, scope) {
+  await teleportAliveView(cdp, chapter)
+  const before = await captureAliveVisual(cdp, `${mobile ? 'mobile' : 'desktop'}-before`)
+  let after = null
+  for (const target of chapter.interactions.filter((item) => item.id.startsWith('alive-sensor-'))) {
+    await interactAndClose(cdp, mobile, chapter, target, recorder, scope)
+    if (target.id === 'alive-sensor-2') {
+      await teleportAliveView(cdp, chapter)
+      after = await captureAliveVisual(cdp, `${mobile ? 'mobile' : 'desktop'}-after`)
+    }
+  }
+  if (!after) return
+  const routeDelta = after.route.blueScore - before.route.blueScore
+  const smogBrighten = after.smog.luminance - before.smog.luminance
+  const smogEdgeDrop = before.smog.edge - after.smog.edge
+  recorder.record(scope, 'visual:route-feedback-appears', routeDelta > 2, {
+    beforeBlue: before.route.blueScore,
+    afterBlue: after.route.blueScore,
+    routeDelta,
+    imageSize: `${after.width}x${after.height}`,
+  })
+  recorder.record(scope, 'visual:smog-feedback-thins', smogBrighten > 0 || smogEdgeDrop > 0, {
+    beforeLuminance: before.smog.luminance,
+    afterLuminance: after.smog.luminance,
+    smogBrighten,
+    beforeEdge: before.smog.edge,
+    afterEdge: after.smog.edge,
+    smogEdgeDrop,
+  })
+  const state = await gameState(cdp)
+  const sensorCount = ['alive-sensor-0', 'alive-sensor-1', 'alive-sensor-2'].filter((flag) => state.flags[flag]).length
+  recorder.record(scope, 'state:sensor-count-drives-smog-and-route', sensorCount === 3, { sensorCount })
+}
+
+async function testTouchUseRelease(cdp, recorder, chapters) {
+  const origin = chapters.find((chapter) => chapter.id === 'origin')
+  const notebook = origin?.interactions.find((item) => item.id === 'origin-notebook')
+  if (!origin || !notebook) return
+  await approachTarget(cdp, origin, notebook)
+  const use = await rectForText(cdp, 'Use')
+  if (!use) {
+    recorder.record('controls', 'mobile-touch-use-release-safe', false, { reason: 'missing Use button' })
+    return
+  }
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: use.x, y: use.y, id: 21 }] })
+  await sleep(35)
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [{ x: use.x, y: use.y, id: 21 }] })
+  const touchEndAt = Date.now()
+  let opened = null
+  let openedAtMs = null
+  for (;;) {
+    const state = await gameState(cdp)
+    if (state.dialogue?.speaker === notebook.title) {
+      opened = state
+      openedAtMs = Date.now() - touchEndAt
+      break
+    }
+    if (Date.now() - touchEndAt > 380) break
+    await sleep(35)
+  }
+  await sleep(190)
+  const late = await gameState(cdp)
+  const pass = !!opened && opened.dialogue?.index === 0 && late.dialogue?.speaker === notebook.title && late.dialogue.index === 0
+  recorder.record('controls', 'mobile-touch-use-release-safe', pass, {
+    openedAtMs,
+    earlySpeaker: opened?.dialogue?.speaker || null,
+    earlyIndex: opened?.dialogue?.index ?? null,
+    lateSpeaker: late.dialogue?.speaker || null,
+    lateIndex: late.dialogue?.index ?? null,
+  })
+  await closeDialogue(cdp, true)
+}
+
+async function saveContinueReset(cdp, mobile, recorder, expectedStartZ) {
   // Create real progress, move to a nontrivial position, wait for the real save interval, reload, continue.
   const chapters = await cdp.eval('window.__v6.chapters()')
   const origin = chapters[0]
@@ -788,19 +1071,23 @@ async function saveContinueReset(cdp, mobile, recorder) {
   state = await gameState(cdp)
   const posAfterReset = await position(cdp)
   recorder.record('system', 'reset-clears-progress', state.phase === 'playing' && Object.keys(state.flags).length === 0 && Object.keys(state.chapters).length === 0, { phase: state.phase, flags: Object.keys(state.flags).length, chapters: Object.keys(state.chapters).length })
-  recorder.record('system', 'reset-restores-start-position', Math.abs(posAfterReset.x) < 0.05 && Math.abs(posAfterReset.z - 10.5) < 0.05, { x: posAfterReset.x, z: posAfterReset.z })
-  await teleport(cdp, 0, 10.5, 0)
+  recorder.record('system', 'reset-restores-start-position', Math.abs(posAfterReset.x) < 0.05 && Math.abs(posAfterReset.z - expectedStartZ) < 0.05, { x: posAfterReset.x, z: posAfterReset.z, expectedStartZ })
+  await teleport(cdp, 0, expectedStartZ, 0)
 }
 
-async function measureComposed(cdp, mobile, recorder, chapters) {
+async function measureComposed(cdp, mobile, recorder, chapters, startLocalZ) {
   const finalChapter = chapters[chapters.length - 1]
-  await teleport(cdp, 0, finalChapter.z + 10.5, 0)
+  await teleport(cdp, 0, finalChapter.z + startLocalZ, 0)
   await cdp.send('HeapProfiler.collectGarbage').catch(() => {})
   const before = await position(cdp)
   let stick = null
   if (mobile) {
     stick = await rectFor(cdp, '.v6-stick')
-    if (!stick) throw new Error('mobile performance measurement could not find touch joystick')
+    if (!stick) {
+      const debugState = await gameState(cdp).catch(() => null)
+      const debugDom = await cdp.eval(`(() => ({ touch: !!document.querySelector('.v6-touch'), journal: !!document.querySelector('.v6-journal-wrap'), finale: !!document.querySelector('.v6-finale-wrap'), dialogue: !!document.querySelector('.v6-dialogue-wrap'), mechanic: !!document.querySelector('.v6-mechanic-wrap') }))()`).catch(() => null)
+      throw new Error(`mobile performance measurement could not find touch joystick: ${JSON.stringify({ debugState, debugDom })}`)
+    }
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: stick.x, y: stick.y, id: 9 }] })
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: stick.x, y: stick.y - stick.height * 0.42, id: 9 }] })
   } else {
@@ -843,16 +1130,70 @@ async function runViewport(name, width, height, mobile) {
     let state = await gameState(cdp)
     recorder.record('system', 'start-playing', state.phase === 'playing', { phase: state.phase })
 
-    await testControls(cdp, mobile, recorder)
+    const chapters = await cdp.eval('window.__v6.chapters()')
+    const initialPosition = await position(cdp)
+    const startLocalZ = initialPosition.z - chapters[0].z
+    if (connectivityOnly) {
+      for (const chapterId of ['origin', 'iit', 'alive']) await testChapterConnectivity(cdp, mobile, recorder, chapters, chapterId)
+      const exceptionEvents = cdp.events.filter((e) => e.method === 'Runtime.exceptionThrown')
+      const consoleErrors = cdp.events.filter((e) => e.method === 'Runtime.consoleAPICalled' && e.params?.type === 'error')
+      const logErrors = cdp.events.filter((e) => e.method === 'Log.entryAdded' && e.params?.entry?.level === 'error')
+      recorder.record('system', 'no-page-exceptions', exceptionEvents.length === 0, { count: exceptionEvents.length })
+      recorder.record('system', 'no-console-or-log-errors', consoleErrors.length === 0 && logErrors.length === 0, { consoleErrors: consoleErrors.length, logErrors: logErrors.length })
+      return {
+        viewport: name,
+        width,
+        height,
+        mobile,
+        pass: recorder.checks.every((check) => check.pass),
+        checks: recorder.checks,
+        chapters: recorder.chapters,
+        issues: recorder.issues,
+        perf: null,
+        exceptions: exceptionEvents.length,
+        consoleErrors: consoleErrors.length,
+        logErrors: logErrors.length,
+      }
+    }
+    if (aliveOnly) {
+      const scope = 'chapter:alive'
+      await testChapterConnectivity(cdp, mobile, recorder, chapters, 'alive')
+      await testAliveFacadeCollision(cdp, mobile, recorder, chapters)
+      const alive = chapters.find((chapter) => chapter.id === 'alive')
+      await validateAliveVisuals(cdp, mobile, recorder, alive, scope)
+      const exceptionEvents = cdp.events.filter((e) => e.method === 'Runtime.exceptionThrown')
+      const consoleErrors = cdp.events.filter((e) => e.method === 'Runtime.consoleAPICalled' && e.params?.type === 'error')
+      const logErrors = cdp.events.filter((e) => e.method === 'Log.entryAdded' && e.params?.entry?.level === 'error')
+      recorder.record('system', 'no-page-exceptions', exceptionEvents.length === 0, { count: exceptionEvents.length })
+      recorder.record('system', 'no-console-or-log-errors', consoleErrors.length === 0 && logErrors.length === 0, { consoleErrors: consoleErrors.length, logErrors: logErrors.length })
+      return {
+        viewport: name,
+        width,
+        height,
+        mobile,
+        pass: recorder.checks.every((check) => check.pass),
+        checks: recorder.checks,
+        chapters: recorder.chapters,
+        issues: recorder.issues,
+        perf: null,
+        exceptions: exceptionEvents.length,
+        consoleErrors: consoleErrors.length,
+        logErrors: logErrors.length,
+      }
+    }
+    await testControls(cdp, mobile, recorder, chapters, startLocalZ)
+    if (mobile) await testTouchUseRelease(cdp, recorder, chapters)
 
     // Locked first gate negative: the player can reach it, but must not cross the bridge before chapter completion.
-    await teleport(cdp, 0, -12.5, 0)
-    const locked = await walkForwardUntil(cdp, -17, 1800, mobile)
+    const firstGateZ = worldGeometry.gateZ(0)
+    const lockedStartZ = firstGateZ + 1.58
+    const lockedTargetZ = firstGateZ - 2.92
+    await teleport(cdp, 0, lockedStartZ, 0)
+    const locked = await walkForwardUntil(cdp, lockedTargetZ, 1800, mobile)
     state = await gameState(cdp)
     const lockedPos = await position(cdp)
-    recorder.record('chapter:origin', 'negative:locked-gate-blocks-bridge', lockedPos.z > -15.0 && !state.chapters.origin, { z: lockedPos.z, attemptedTarget: -17, complete: !!state.chapters.origin })
+    recorder.record('chapter:origin', 'negative:locked-gate-blocks-bridge', lockedPos.z > firstGateZ - 0.2 && lockedPos.z < lockedStartZ - 0.5 && !state.chapters.origin, { z: lockedPos.z, gateZ: firstGateZ, attemptedTarget: lockedTargetZ, complete: !!state.chapters.origin })
 
-    const chapters = await cdp.eval('window.__v6.chapters()')
     // Negative echo check before lamps: real dialogue opens but does not grant the completion flag.
     const origin = chapters[0]
     const echo = origin.characters.find((c) => c.id === 'younger-echo')
@@ -860,7 +1201,7 @@ async function runViewport(name, width, height, mobile) {
     state = await gameState(cdp)
     recorder.record('chapter:origin', 'negative:echo-before-lamps-no-complete-flag', !state.flags['origin-echo-heard'] && /Wake the three lamps|courtyard is still dim/i.test(negativeEcho.firstLine || ''), { firstLine: negativeEcho.firstLine, flag: !!state.flags['origin-echo-heard'] })
 
-    await saveContinueReset(cdp, mobile, recorder)
+    await saveContinueReset(cdp, mobile, recorder, chapters[0].z + startLocalZ)
 
     // Full sequential playthrough. Interaction order follows the chapter data, with mechanics last.
     for (const chapter of chapters) {
@@ -868,7 +1209,12 @@ async function runViewport(name, width, height, mobile) {
       const mechanicTargets = chapter.interactions.filter((item) => item.kind === 'mechanic')
       const normalTargets = chapter.interactions.filter((item) => item.kind !== 'mechanic')
       try {
+        if (chapter.id === 'origin' || chapter.id === 'iit' || chapter.id === 'alive') await testChapterConnectivity(cdp, mobile, recorder, chapters, chapter.id)
         if (chapter.id === 'weekend' && !mobile) await testInteriorCollision(cdp, recorder, chapters)
+        if (chapter.id === 'workshop') {
+          await testWorkshopAisle(cdp, mobile, recorder, chapters)
+          if (!mobile) await testFutureGateOffsets(cdp, recorder, chapters)
+        }
         let aliveBefore = null
         let aliveAfter = null
         if (chapter.id === 'alive') {
@@ -915,8 +1261,8 @@ async function runViewport(name, width, height, mobile) {
 
         if (chapter.index < chapters.length - 1) {
           const next = chapters[chapter.index + 1]
-          const gateZ = chapter.z - 16 * 0.88
-          await teleport(cdp, 0, gateZ + 1.2, 0)
+          const gatePlaneZ = worldGeometry.gateZ(chapter.index)
+          await teleport(cdp, 0, gatePlaneZ + 1.2, 0)
           const traversal = await walkForwardUntil(cdp, next.z + 8, 8500, mobile)
           state = await gameState(cdp)
           recorder.record(scope, `gate-open-bridge-to:${next.id}`, traversal.pass && state.currentChapter >= next.index, { ...traversal, currentChapter: state.currentChapter, nextIndex: next.index })
@@ -936,7 +1282,7 @@ async function runViewport(name, width, height, mobile) {
     if (finaleVisible) await clickText(cdp, 'Keep walking', mobile)
     await validateJournal(cdp, mobile, recorder, true)
 
-    const perf = await measureComposed(cdp, mobile, recorder, chapters)
+    const perf = await measureComposed(cdp, mobile, recorder, chapters, startLocalZ)
 
     const exceptionEvents = cdp.events.filter((e) => e.method === 'Runtime.exceptionThrown')
     const consoleErrors = cdp.events.filter((e) => e.method === 'Runtime.consoleAPICalled' && e.params?.type === 'error')

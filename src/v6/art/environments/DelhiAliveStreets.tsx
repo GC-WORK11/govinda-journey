@@ -20,7 +20,7 @@ for (let house = 0; house < 3; house++) {
 }
 
 /** Delhi air / ALive streets: a warm street miniature crossed by sensors, haze and a lower-smoke walking route. */
-export default function DelhiAliveStreets({ quality, densityScale = 1, reducedMotion = false, includeLights = true, includePlatform = true }: EnvironmentSceneProps) {
+export default function DelhiAliveStreets({ quality, densityScale = 1, reducedMotion = false, includeLights = true, includePlatform = true, includeRoute = true }: EnvironmentSceneProps) {
   const lod = lodFor(quality)
   const streetLength = includePlatform ? 5.25 : 17.8
   const motes = useMemo(() => {
@@ -63,7 +63,7 @@ export default function DelhiAliveStreets({ quality, densityScale = 1, reducedMo
             <SensorPost position={[x, 0.04, z]} height={0.95 + i * 0.08} />
           </AmbientMotion>
         )) : null}
-        <RouteRibbon points={[[-0.25, 0.14, 2.2], [-0.42, 0.16, 1.15], [0.3, 0.18, 0.2], [0.1, 0.16, -1.2], [0.42, 0.14, -2.2]]} color={V6C.aliveBlue} />
+        {includeRoute ? <RouteRibbon points={[[-0.25, 0.14, 2.2], [-0.42, 0.16, 1.15], [0.3, 0.18, 0.2], [0.1, 0.16, -1.2], [0.42, 0.14, -2.2]]} color={V6C.aliveBlue} /> : null}
         <ClayPlaque lines={['ALive']} small="street-level air" size={[0.82, 0.34]} position={[-1.35, 1.48, -2.35]} rotation={[0, 0.18, 0]} />
 
         {/* haze is translucent warm gray, layered rather than black/neon */}

@@ -560,7 +560,7 @@ export const CHAPTERS: ChapterDef[] = [
     ],
     characters: [
       {
-        id: 'workshop-student-a', name: 'Student A', role: 'workshop student archetype', position: [-3.25, 0, 1.05], color: '#435d78', accent: '#d9825b',
+        id: 'workshop-student-a', name: 'Student A', role: 'workshop student archetype', position: [-2.95, 0, -2.2], color: '#435d78', accent: '#d9825b',
         lines: [
           'When you say AI, do you mean a robot, or a tool I can use today?',
           'Tell me in words I can repeat at home.',
@@ -568,7 +568,7 @@ export const CHAPTERS: ChapterDef[] = [
         afterLines: ['That answer was plain enough to carry.'],
       },
       {
-        id: 'workshop-student-b', name: 'Student B', role: 'workshop student archetype', position: [3.25, 0, 1.05], color: '#604f42', accent: '#9fbf78',
+        id: 'workshop-student-b', name: 'Student B', role: 'workshop student archetype', position: [2.95, 0, -2.2], color: '#604f42', accent: '#9fbf78',
         lines: [
           'Can someone from a small city build this kind of thing too?',
           'Do not answer with a slogan. Show me the first step.',

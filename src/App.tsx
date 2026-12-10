@@ -23,6 +23,18 @@ const Sandbox = sandboxMods['./v5/player/Sandbox.tsx']
  * if WebGL genuinely can't initialise, the renderer throws during mount and
  * this boundary shows the same quiet fallback the probe used to.
  */
+
+function V6Boot() {
+  return (
+    <div style={{ position: 'fixed', inset: 0, display: 'grid', placeItems: 'center', background: '#eadcc4', color: '#2f2925', fontFamily: 'system-ui, sans-serif' }}>
+      <div style={{ textAlign: 'center' }}>
+        <div style={{ fontSize: 11, letterSpacing: '.16em', textTransform: 'uppercase', color: '#6b5f55' }}>The Journey of Govinda</div>
+        <div style={{ marginTop: 10, fontFamily: 'Georgia, serif', fontSize: 34 }}>shaping the clay world</div>
+      </div>
+    </div>
+  )
+}
+
 class WorldFallback extends Component<{ children: React.ReactNode }, { err: boolean }> {
   state = { err: false }
   static getDerivedStateFromError() { return { err: true } }
@@ -72,6 +84,6 @@ export default function App() {
   }
 
   return (
-    <WorldFallback><Suspense fallback={null}><V6App /></Suspense></WorldFallback>
+    <WorldFallback><Suspense fallback={<V6Boot />}><V6App /></Suspense></WorldFallback>
   )
 }

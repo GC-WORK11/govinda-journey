@@ -1,5 +1,7 @@
 # V6 integrated first-person engine audit
 
+> Post-interiors update: parent `v6-life-game` `a45a5e8` added the rich clay interiors and positional save/continue after the measurements in this document. Treat the performance table below as the earlier pre-interiors integration baseline. The current deep real-browser pass/fail matrix, interior collision evidence, ALive visual-feedback evidence, mobile UI defects, and post-interiors performance numbers are in `docs/v6/playthrough-qa.md`.
+
 Branch: `game-core-integration`, based on parent integration branch `v6-life-game` (`9c94601`). Scope was limited to `src/v6/engine/**`, `src/v6/perf/**`, `scripts/v6/perf/**`, and this document. Story data, world art, UI, app shell, package files, and lockfiles were not edited.
 
 ## What was wrong in the integrated runtime
