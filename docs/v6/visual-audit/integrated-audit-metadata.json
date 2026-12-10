@@ -1,0 +1,671 @@
+{
+  "baseline": "v6-life-game@76ea57d",
+  "capturedAt": "2026-12-10T20:36:35.746Z",
+  "shots": [
+    {
+      "name": "integrated-boot-early-1440",
+      "file": "screenshots/integrated-boot-early-1440.png",
+      "timingMs": 180
+    },
+    {
+      "name": "integrated-start-menu-1440",
+      "file": "screenshots/integrated-start-menu-1440.png",
+      "boot": true,
+      "position": {
+        "x": 0,
+        "z": 10.5,
+        "yaw": 0
+      },
+      "perf": null
+    },
+    {
+      "name": "integrated-origin-entrance-1440",
+      "file": "screenshots/integrated-origin-entrance-1440.png",
+      "chapter": "origin",
+      "zLocal": 9.2,
+      "perf": {
+        "fpsP50": 20.4,
+        "frameMsP95": 56.56,
+        "drawCallsP50": 163,
+        "trianglesP50": 112698
+      },
+      "position": {
+        "x": 0,
+        "z": 9.2,
+        "yaw": 0
+      }
+    },
+    {
+      "name": "integrated-origin-study-1440",
+      "file": "screenshots/integrated-origin-study-1440.png",
+      "chapter": "origin",
+      "zLocal": 1.35,
+      "position": {
+        "x": -5.4,
+        "z": 1.35,
+        "yaw": 0.672
+      },
+      "perf": null
+    },
+    {
+      "name": "integrated-iit-entrance-1440",
+      "file": "screenshots/integrated-iit-entrance-1440.png",
+      "chapter": "iit",
+      "zLocal": 9.2,
+      "perf": {
+        "fpsP50": 21.5,
+        "frameMsP95": 53.24,
+        "drawCallsP50": 165,
+        "trianglesP50": 118434
+      },
+      "position": {
+        "x": 0,
+        "z": -34.8,
+        "yaw": 0
+      }
+    },
+    {
+      "name": "integrated-iit-campus-gate-1440",
+      "file": "screenshots/integrated-iit-campus-gate-1440.png",
+      "chapter": "iit",
+      "zLocal": 8,
+      "position": {
+        "x": -4.7,
+        "z": -36,
+        "yaw": 0
+      },
+      "perf": null
+    },
+    {
+      "name": "integrated-weekend-threshold-1440",
+      "file": "screenshots/integrated-weekend-threshold-1440.png",
+      "chapter": "weekend",
+      "zLocal": 2.3,
+      "perf": {
+        "fpsP50": 15,
+        "frameMsP95": 73.75,
+        "drawCallsP50": 138,
+        "trianglesP50": 103946
+      },
+      "position": {
+        "x": 0,
+        "z": -85.7,
+        "yaw": 0
+      }
+    },
+    {
+      "name": "integrated-weekend-desk-composition-1440",
+      "file": "screenshots/integrated-weekend-desk-composition-1440.png",
+      "chapter": "weekend",
+      "zLocal": 0.25,
+      "position": {
+        "x": 1.7,
+        "z": -87.75,
+        "yaw": 0.397
+      },
+      "perf": null
+    },
+    {
+      "name": "integrated-alive-route-before-1440",
+      "file": "screenshots/integrated-alive-route-before-1440.png",
+      "chapter": "alive",
+      "zLocal": 7.8,
+      "perf": {
+        "fpsP50": 17.6,
+        "frameMsP95": 63.76,
+        "drawCallsP50": 144,
+        "trianglesP50": 96304
+      },
+      "position": {
+        "x": 0,
+        "z": -124.2,
+        "yaw": 0
+      }
+    },
+    {
+      "name": "integrated-alive-sensor-zero-before-1440",
+      "file": "screenshots/integrated-alive-sensor-zero-before-1440.png",
+      "chapter": "alive",
+      "zLocal": 5.2,
+      "position": {
+        "x": -5.2,
+        "z": -126.8,
+        "yaw": 0.695
+      },
+      "perf": null
+    },
+    {
+      "name": "integrated-alive-route-one-sensor-1440",
+      "file": "screenshots/integrated-alive-route-one-sensor-1440.png",
+      "chapter": "alive",
+      "zLocal": 7.8,
+      "routeState": "one-sensor",
+      "position": {
+        "x": 0,
+        "z": -124.2,
+        "yaw": 0
+      },
+      "perf": null
+    },
+    {
+      "name": "integrated-alive-sensor-zero-after-1440",
+      "file": "screenshots/integrated-alive-sensor-zero-after-1440.png",
+      "chapter": "alive",
+      "zLocal": 5.2,
+      "routeState": "one-sensor",
+      "position": {
+        "x": -5.2,
+        "z": -126.8,
+        "yaw": 0.695
+      },
+      "perf": null
+    },
+    {
+      "name": "integrated-alive-route-all-sensors-1440",
+      "file": "screenshots/integrated-alive-route-all-sensors-1440.png",
+      "chapter": "alive",
+      "zLocal": 7.8,
+      "routeState": "all-sensors",
+      "perf": {
+        "fpsP50": 18.1,
+        "frameMsP95": 72.28,
+        "drawCallsP50": 144,
+        "trianglesP50": 97008
+      },
+      "position": {
+        "x": 0,
+        "z": -124.2,
+        "yaw": 0
+      }
+    },
+    {
+      "name": "integrated-workshop-students-inside-1440",
+      "file": "screenshots/integrated-workshop-students-inside-1440.png",
+      "chapter": "workshop",
+      "zLocal": 3.2,
+      "perf": {
+        "fpsP50": 17,
+        "frameMsP95": 65.55,
+        "drawCallsP50": 100,
+        "trianglesP50": 105230
+      },
+      "position": {
+        "x": 0,
+        "z": -304.8,
+        "yaw": 0
+      }
+    },
+    {
+      "name": "integrated-workshop-center-aisle-1440",
+      "file": "screenshots/integrated-workshop-center-aisle-1440.png",
+      "chapter": "workshop",
+      "zLocal": 0.2,
+      "position": {
+        "x": 0,
+        "z": -307.8,
+        "yaw": 0
+      },
+      "perf": null
+    },
+    {
+      "name": "integrated-workshop-student-close-1440",
+      "file": "screenshots/integrated-workshop-student-close-1440.png",
+      "chapter": "workshop",
+      "zLocal": 0.15,
+      "position": {
+        "x": -0.8,
+        "z": -307.85,
+        "yaw": 0.741
+      },
+      "perf": null
+    },
+    {
+      "name": "integrated-workshop-rear-door-1440",
+      "file": "screenshots/integrated-workshop-rear-door-1440.png",
+      "chapter": "workshop",
+      "zLocal": -4.28,
+      "perf": {
+        "fpsP50": 21.9,
+        "frameMsP95": 51.9,
+        "drawCallsP50": 66,
+        "trianglesP50": 94940
+      },
+      "position": {
+        "x": 0,
+        "z": -312.28,
+        "yaw": 0
+      }
+    },
+    {
+      "name": "integrated-future-gate-approach-1440",
+      "file": "screenshots/integrated-future-gate-approach-1440.png",
+      "chapter": "workshop/future",
+      "zLocal": -10.35,
+      "perf": {
+        "fpsP50": 25.3,
+        "frameMsP95": 42.62,
+        "drawCallsP50": 42,
+        "trianglesP50": 68242
+      },
+      "position": {
+        "x": 0,
+        "z": -318.35,
+        "yaw": 0
+      }
+    },
+    {
+      "name": "integrated-future-gate-threshold-1440",
+      "file": "screenshots/integrated-future-gate-threshold-1440.png",
+      "chapter": "workshop/future",
+      "zLocal": -12,
+      "position": {
+        "x": 0,
+        "z": -320,
+        "yaw": 0
+      },
+      "perf": null
+    },
+    {
+      "name": "integrated-future-beyond-gate-1440",
+      "file": "screenshots/integrated-future-beyond-gate-1440.png",
+      "chapter": "workshop/future",
+      "zLocal": -13.4,
+      "position": {
+        "x": 0,
+        "z": -321.4,
+        "yaw": 0
+      },
+      "perf": null
+    },
+    {
+      "name": "integrated-mobile-start-menu-390",
+      "file": "screenshots/integrated-mobile-start-menu-390.png",
+      "mobile": true,
+      "boot": true,
+      "position": {
+        "x": 0,
+        "z": 10.5,
+        "yaw": 0
+      },
+      "perf": null
+    },
+    {
+      "name": "integrated-mobile-origin-hud-390",
+      "file": "screenshots/integrated-mobile-origin-hud-390.png",
+      "mobile": true,
+      "chapter": "origin",
+      "zLocal": 8.8,
+      "position": {
+        "x": 0,
+        "z": 8.8,
+        "yaw": 0
+      },
+      "perf": null
+    },
+    {
+      "name": "integrated-mobile-alive-hud-390",
+      "file": "screenshots/integrated-mobile-alive-hud-390.png",
+      "mobile": true,
+      "chapter": "alive",
+      "zLocal": 7.8,
+      "position": {
+        "x": 0,
+        "z": -124.2,
+        "yaw": 0
+      },
+      "perf": null
+    },
+    {
+      "name": "integrated-mobile-workshop-hud-390",
+      "file": "screenshots/integrated-mobile-workshop-hud-390.png",
+      "mobile": true,
+      "chapter": "workshop",
+      "zLocal": -4.28,
+      "position": {
+        "x": 0,
+        "z": -312.28,
+        "yaw": 0
+      },
+      "perf": null
+    }
+  ],
+  "dom": {
+    "desktopStart1440": {
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "coarse": false
+      },
+      "topLine": null,
+      "objective": null,
+      "prompt": null,
+      "stick": null,
+      "touchButtons": null,
+      "hudActions": null,
+      "start": {
+        "x": 395,
+        "y": 187.921875,
+        "width": 650,
+        "height": 524.140625,
+        "right": 1045,
+        "bottom": 712.0625,
+        "display": "block",
+        "visible": true
+      },
+      "chapterCard": null,
+      "dialogue": null,
+      "overlaps": {
+        "topObjective": 0,
+        "promptStick": 0,
+        "promptButtons": 0,
+        "objectiveChapterCard": 0,
+        "stickButtons": 0
+      }
+    },
+    "mobileStart390": {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "coarse": true
+      },
+      "topLine": null,
+      "objective": null,
+      "prompt": null,
+      "stick": null,
+      "touchButtons": null,
+      "hudActions": null,
+      "start": {
+        "x": 18,
+        "y": 169.140625,
+        "width": 366.59375,
+        "height": 505.71875,
+        "right": 384.59375,
+        "bottom": 674.859375,
+        "display": "block",
+        "visible": true
+      },
+      "chapterCard": null,
+      "dialogue": null,
+      "overlaps": {
+        "topObjective": 0,
+        "promptStick": 0,
+        "promptButtons": 0,
+        "objectiveChapterCard": 0,
+        "stickButtons": 0
+      }
+    },
+    "mobileOrigin390": {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "coarse": true
+      },
+      "topLine": {
+        "x": 14,
+        "y": 16,
+        "width": 362,
+        "height": 38,
+        "right": 376,
+        "bottom": 54,
+        "display": "grid",
+        "visible": true
+      },
+      "objective": {
+        "x": 23.40625,
+        "y": 62,
+        "width": 343.1875,
+        "height": 87.15625,
+        "right": 366.59375,
+        "bottom": 149.15625,
+        "display": "block",
+        "visible": true
+      },
+      "prompt": null,
+      "stick": {
+        "x": 24,
+        "y": 688,
+        "width": 112,
+        "height": 112,
+        "right": 136,
+        "bottom": 800,
+        "display": "grid",
+        "visible": true
+      },
+      "touchButtons": {
+        "x": 296,
+        "y": 682,
+        "width": 72,
+        "height": 114,
+        "right": 368,
+        "bottom": 796,
+        "display": "grid",
+        "visible": true
+      },
+      "hudActions": {
+        "x": 195.609375,
+        "y": 16,
+        "width": 180.390625,
+        "height": 32,
+        "right": 376,
+        "bottom": 48,
+        "display": "flex",
+        "visible": true
+      },
+      "start": null,
+      "chapterCard": null,
+      "dialogue": null,
+      "overlaps": {
+        "topObjective": 0,
+        "promptStick": 0,
+        "promptButtons": 0,
+        "objectiveChapterCard": 0,
+        "stickButtons": 0
+      }
+    },
+    "mobileAlive390": {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "coarse": true
+      },
+      "topLine": {
+        "x": 14,
+        "y": 16,
+        "width": 362,
+        "height": 38,
+        "right": 376,
+        "bottom": 54,
+        "display": "grid",
+        "visible": true
+      },
+      "objective": {
+        "x": 23.40625,
+        "y": 62,
+        "width": 343.1875,
+        "height": 102.671875,
+        "right": 366.59375,
+        "bottom": 164.671875,
+        "display": "block",
+        "visible": true
+      },
+      "prompt": null,
+      "stick": {
+        "x": 24,
+        "y": 688,
+        "width": 112,
+        "height": 112,
+        "right": 136,
+        "bottom": 800,
+        "display": "grid",
+        "visible": true
+      },
+      "touchButtons": {
+        "x": 296,
+        "y": 682,
+        "width": 72,
+        "height": 114,
+        "right": 368,
+        "bottom": 796,
+        "display": "grid",
+        "visible": true
+      },
+      "hudActions": {
+        "x": 195.609375,
+        "y": 16,
+        "width": 180.390625,
+        "height": 32,
+        "right": 376,
+        "bottom": 48,
+        "display": "flex",
+        "visible": true
+      },
+      "start": null,
+      "chapterCard": null,
+      "dialogue": null,
+      "overlaps": {
+        "topObjective": 0,
+        "promptStick": 0,
+        "promptButtons": 0,
+        "objectiveChapterCard": 0,
+        "stickButtons": 0
+      }
+    },
+    "mobileWorkshop390": {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "coarse": true
+      },
+      "topLine": {
+        "x": 14,
+        "y": 16,
+        "width": 362,
+        "height": 38,
+        "right": 376,
+        "bottom": 54,
+        "display": "grid",
+        "visible": true
+      },
+      "objective": {
+        "x": 23.40625,
+        "y": 62,
+        "width": 343.1875,
+        "height": 87.15625,
+        "right": 366.59375,
+        "bottom": 149.15625,
+        "display": "block",
+        "visible": true
+      },
+      "prompt": {
+        "x": 114,
+        "y": 627.859375,
+        "width": 162,
+        "height": 42.140625,
+        "right": 276,
+        "bottom": 670,
+        "display": "flex",
+        "visible": true
+      },
+      "stick": {
+        "x": 24,
+        "y": 688,
+        "width": 112,
+        "height": 112,
+        "right": 136,
+        "bottom": 800,
+        "display": "grid",
+        "visible": true
+      },
+      "touchButtons": {
+        "x": 296,
+        "y": 682,
+        "width": 72,
+        "height": 114,
+        "right": 368,
+        "bottom": 796,
+        "display": "grid",
+        "visible": true
+      },
+      "hudActions": {
+        "x": 195.609375,
+        "y": 16,
+        "width": 180.390625,
+        "height": 32,
+        "right": 376,
+        "bottom": 48,
+        "display": "flex",
+        "visible": true
+      },
+      "start": null,
+      "chapterCard": null,
+      "dialogue": null,
+      "overlaps": {
+        "topObjective": 0,
+        "promptStick": 0,
+        "promptButtons": 0,
+        "objectiveChapterCard": 0,
+        "stickButtons": 0
+      }
+    }
+  },
+  "perf": [
+    {
+      "shot": "integrated-origin-entrance-1440",
+      "fpsP50": 20.4,
+      "frameMsP95": 56.56,
+      "drawCallsP50": 163,
+      "trianglesP50": 112698
+    },
+    {
+      "shot": "integrated-iit-entrance-1440",
+      "fpsP50": 21.5,
+      "frameMsP95": 53.24,
+      "drawCallsP50": 165,
+      "trianglesP50": 118434
+    },
+    {
+      "shot": "integrated-weekend-threshold-1440",
+      "fpsP50": 15,
+      "frameMsP95": 73.75,
+      "drawCallsP50": 138,
+      "trianglesP50": 103946
+    },
+    {
+      "shot": "integrated-alive-route-before-1440",
+      "fpsP50": 17.6,
+      "frameMsP95": 63.76,
+      "drawCallsP50": 144,
+      "trianglesP50": 96304
+    },
+    {
+      "shot": "integrated-alive-route-all-sensors-1440",
+      "fpsP50": 18.1,
+      "frameMsP95": 72.28,
+      "drawCallsP50": 144,
+      "trianglesP50": 97008
+    },
+    {
+      "shot": "integrated-workshop-students-inside-1440",
+      "fpsP50": 17,
+      "frameMsP95": 65.55,
+      "drawCallsP50": 100,
+      "trianglesP50": 105230
+    },
+    {
+      "shot": "integrated-workshop-rear-door-1440",
+      "fpsP50": 21.9,
+      "frameMsP95": 51.9,
+      "drawCallsP50": 66,
+      "trianglesP50": 94940
+    },
+    {
+      "shot": "integrated-future-gate-approach-1440",
+      "fpsP50": 25.3,
+      "frameMsP95": 42.62,
+      "drawCallsP50": 42,
+      "trianglesP50": 68242
+    }
+  ],
+  "errors": [],
+  "checks": {}
+}

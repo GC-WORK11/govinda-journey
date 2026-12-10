@@ -49,7 +49,7 @@ export default function WeekendBuilderDesk({ quality, reducedMotion = false, inc
       {/* main desk cockpit */}
       <group position={[0, 0, -0.72]} rotation={[0, 0.02, 0]}>
         <Desk width={2.25} depth={0.9} height={0.72} />
-        <Chair position={[0, 0, 0.88]} rotation={[0, Math.PI, 0]} />
+        <Chair position={[0.68, 0, 0.9]} rotation={[0, Math.PI - 0.34, 0]} scale={0.9} />
         <Laptop position={[0.12, 0.78, -0.07]} scale={1.06} />
         <InstancedBoxes instances={keys} color={V6C.stoneLight} castShadow={false} />
         <BookStack count={quality === 'low' ? 3 : 5} position={[-0.82, 0.79, -0.04]} />
