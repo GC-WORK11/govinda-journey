@@ -1,0 +1,727 @@
+{
+  "baseline": "a5c860b+lane-validation",
+  "capturedAt": "2026-12-10T22:55:48.819Z",
+  "passes": [
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "shotCount": 8
+    },
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "shotCount": 7
+    }
+  ],
+  "shots": [
+    {
+      "name": "ux-start-menu",
+      "file": "screenshots/desktop-ux-start-menu.png",
+      "viewport": "desktop",
+      "category": "start-menu",
+      "chapter": null,
+      "cameraLocal": null,
+      "cameraGlobal": null,
+      "targetLocal": null,
+      "perf": null
+    },
+    {
+      "name": "ux-origin-entrance-labels",
+      "file": "screenshots/desktop-ux-origin-entrance-labels.png",
+      "viewport": "desktop",
+      "category": "chapter-entrance/label-collision",
+      "chapter": "origin",
+      "chapterIndex": 0,
+      "cameraLocal": {
+        "x": 0,
+        "z": 8.2
+      },
+      "cameraGlobal": {
+        "x": 0,
+        "z": 8.2,
+        "yaw": 0
+      },
+      "targetLocal": null,
+      "perf": {
+        "fps": 17.9,
+        "frameMs": 56,
+        "worstMs": 64.1,
+        "drawCalls": 174,
+        "triangles": 112642,
+        "geometries": 301,
+        "textures": 9,
+        "quality": "high"
+      }
+    },
+    {
+      "name": "ux-origin-younger-echo-framing",
+      "file": "screenshots/desktop-ux-origin-younger-echo-framing.png",
+      "viewport": "desktop",
+      "category": "character-framing",
+      "chapter": "origin",
+      "chapterIndex": 0,
+      "cameraLocal": {
+        "x": 0.2,
+        "z": 7.6
+      },
+      "cameraGlobal": {
+        "x": 0.2,
+        "z": 7.6,
+        "yaw": 0.785
+      },
+      "targetLocal": {
+        "x": -2.3,
+        "z": 5.1
+      },
+      "perf": {
+        "fps": 17.5,
+        "frameMs": 57.26,
+        "worstMs": 82.5,
+        "drawCalls": 142,
+        "triangles": 97068,
+        "geometries": 302,
+        "textures": 10,
+        "quality": "high"
+      }
+    },
+    {
+      "name": "ux-workshop-mechanic-closeup-students",
+      "file": "screenshots/desktop-ux-workshop-mechanic-closeup-students.png",
+      "viewport": "desktop",
+      "category": "mechanic-closeup/character-framing",
+      "chapter": "workshop",
+      "chapterIndex": 7,
+      "cameraLocal": {
+        "x": 0,
+        "z": 0.45
+      },
+      "cameraGlobal": {
+        "x": 0,
+        "z": -307.55,
+        "yaw": 0
+      },
+      "targetLocal": null,
+      "perf": {
+        "fps": 11,
+        "frameMs": 90.91,
+        "worstMs": 100.1,
+        "drawCalls": 101,
+        "triangles": 105230,
+        "geometries": 196,
+        "textures": 19,
+        "quality": "high"
+      }
+    },
+    {
+      "name": "ux-workshop-mechanic-closeup-students-open",
+      "file": "screenshots/desktop-ux-workshop-mechanic-closeup-students-open.png",
+      "viewport": "desktop",
+      "category": "mechanic-closeup/character-framing/mechanic-ui",
+      "chapter": "workshop",
+      "chapterIndex": 7,
+      "cameraLocal": {
+        "x": 0,
+        "z": 0.45
+      },
+      "cameraGlobal": {
+        "x": 0,
+        "z": -307.55,
+        "yaw": 0
+      },
+      "targetLocal": null,
+      "perf": {
+        "fps": 11,
+        "frameMs": 90.91,
+        "worstMs": 100.1,
+        "drawCalls": 101,
+        "triangles": 105230,
+        "geometries": 196,
+        "textures": 19,
+        "quality": "high"
+      }
+    },
+    {
+      "name": "ux-workshop-rear-door-continuity",
+      "file": "screenshots/desktop-ux-workshop-rear-door-continuity.png",
+      "viewport": "desktop",
+      "category": "rear-door-continuity",
+      "chapter": "workshop",
+      "chapterIndex": 7,
+      "cameraLocal": {
+        "x": 0,
+        "z": -2.65
+      },
+      "cameraGlobal": {
+        "x": 0,
+        "z": -310.65,
+        "yaw": 0
+      },
+      "targetLocal": null,
+      "perf": {
+        "fps": 10.8,
+        "frameMs": 92.92,
+        "worstMs": 107.6,
+        "drawCalls": 87,
+        "triangles": 101486,
+        "geometries": 196,
+        "textures": 19,
+        "quality": "high"
+      }
+    },
+    {
+      "name": "ux-final-horizon-future-echo",
+      "file": "screenshots/desktop-ux-final-horizon-future-echo.png",
+      "viewport": "desktop",
+      "category": "final-horizon/character-framing",
+      "chapter": "workshop",
+      "chapterIndex": 7,
+      "cameraLocal": {
+        "x": 0,
+        "z": -6.4
+      },
+      "cameraGlobal": {
+        "x": 0,
+        "z": -314.4,
+        "yaw": -0.885
+      },
+      "targetLocal": {
+        "x": 2.2,
+        "z": -8.2
+      },
+      "perf": {
+        "fps": 15.5,
+        "frameMs": 64.58,
+        "worstMs": 108.7,
+        "drawCalls": 51,
+        "triangles": 81080,
+        "geometries": 196,
+        "textures": 19,
+        "quality": "high"
+      }
+    },
+    {
+      "name": "ux-final-horizon-wide",
+      "file": "screenshots/desktop-ux-final-horizon-wide.png",
+      "viewport": "desktop",
+      "category": "final-horizon",
+      "chapter": "workshop",
+      "chapterIndex": 7,
+      "cameraLocal": {
+        "x": 0,
+        "z": -8.15
+      },
+      "cameraGlobal": {
+        "x": 0,
+        "z": -316.15,
+        "yaw": 0
+      },
+      "targetLocal": null,
+      "perf": {
+        "fps": 17.8,
+        "frameMs": 56.17,
+        "worstMs": 63.8,
+        "drawCalls": 44,
+        "triangles": 71974,
+        "geometries": 196,
+        "textures": 19,
+        "quality": "high"
+      }
+    },
+    {
+      "name": "ux-start-menu",
+      "file": "screenshots/mobile-ux-start-menu.png",
+      "viewport": "mobile",
+      "category": "start-menu",
+      "chapter": null,
+      "cameraLocal": null,
+      "cameraGlobal": null,
+      "targetLocal": null,
+      "perf": null
+    },
+    {
+      "name": "ux-mobile-origin-entrance-hud",
+      "file": "screenshots/mobile-ux-mobile-origin-entrance-hud.png",
+      "viewport": "mobile",
+      "category": "mobile-hud/chapter-entrance",
+      "chapter": "origin",
+      "chapterIndex": 0,
+      "cameraLocal": {
+        "x": 0,
+        "z": 8.2
+      },
+      "cameraGlobal": {
+        "x": 0,
+        "z": 8.2,
+        "yaw": 0
+      },
+      "targetLocal": null,
+      "perf": {
+        "fps": 46,
+        "frameMs": 21.72,
+        "worstMs": 27.9,
+        "drawCalls": 113,
+        "triangles": 79416,
+        "geometries": 240,
+        "textures": 4,
+        "quality": "high"
+      }
+    },
+    {
+      "name": "ux-mobile-origin-character-framing",
+      "file": "screenshots/mobile-ux-mobile-origin-character-framing.png",
+      "viewport": "mobile",
+      "category": "mobile-character-framing",
+      "chapter": "origin",
+      "chapterIndex": 0,
+      "cameraLocal": {
+        "x": 0.2,
+        "z": 7.6
+      },
+      "cameraGlobal": {
+        "x": 0.2,
+        "z": 7.6,
+        "yaw": 0.785
+      },
+      "targetLocal": {
+        "x": -2.3,
+        "z": 5.1
+      },
+      "perf": {
+        "fps": 44.8,
+        "frameMs": 22.34,
+        "worstMs": 54.9,
+        "drawCalls": 57,
+        "triangles": 50342,
+        "geometries": 250,
+        "textures": 9,
+        "quality": "high"
+      }
+    },
+    {
+      "name": "ux-mobile-workshop-students",
+      "file": "screenshots/mobile-ux-mobile-workshop-students.png",
+      "viewport": "mobile",
+      "category": "mobile-mechanic-closeup/character-framing",
+      "chapter": "workshop",
+      "chapterIndex": 7,
+      "cameraLocal": {
+        "x": 0,
+        "z": 0.45
+      },
+      "cameraGlobal": {
+        "x": 0,
+        "z": -307.55,
+        "yaw": 0
+      },
+      "targetLocal": null,
+      "perf": {
+        "fps": 25.8,
+        "frameMs": 38.73,
+        "worstMs": 45.4,
+        "drawCalls": 84,
+        "triangles": 103232,
+        "geometries": 185,
+        "textures": 13,
+        "quality": "high"
+      }
+    },
+    {
+      "name": "ux-mobile-workshop-students-open",
+      "file": "screenshots/mobile-ux-mobile-workshop-students-open.png",
+      "viewport": "mobile",
+      "category": "mobile-mechanic-closeup/character-framing/mechanic-ui",
+      "chapter": "workshop",
+      "chapterIndex": 7,
+      "cameraLocal": {
+        "x": 0,
+        "z": 0.45
+      },
+      "cameraGlobal": {
+        "x": 0,
+        "z": -307.55,
+        "yaw": 0
+      },
+      "targetLocal": null,
+      "perf": {
+        "fps": 25.8,
+        "frameMs": 38.73,
+        "worstMs": 45.4,
+        "drawCalls": 84,
+        "triangles": 103232,
+        "geometries": 185,
+        "textures": 13,
+        "quality": "high"
+      }
+    },
+    {
+      "name": "ux-mobile-final-horizon",
+      "file": "screenshots/mobile-ux-mobile-final-horizon.png",
+      "viewport": "mobile",
+      "category": "mobile-final-horizon/character-framing",
+      "chapter": "workshop",
+      "chapterIndex": 7,
+      "cameraLocal": {
+        "x": 0,
+        "z": -6.4
+      },
+      "cameraGlobal": {
+        "x": 0,
+        "z": -314.4,
+        "yaw": -0.885
+      },
+      "targetLocal": {
+        "x": 2.2,
+        "z": -8.2
+      },
+      "perf": {
+        "fps": 35.9,
+        "frameMs": 27.84,
+        "worstMs": 46.9,
+        "drawCalls": 32,
+        "triangles": 56504,
+        "geometries": 185,
+        "textures": 13,
+        "quality": "high"
+      }
+    },
+    {
+      "name": "ux-mobile-final-horizon-wide",
+      "file": "screenshots/mobile-ux-mobile-final-horizon-wide.png",
+      "viewport": "mobile",
+      "category": "mobile-final-horizon",
+      "chapter": "workshop",
+      "chapterIndex": 7,
+      "cameraLocal": {
+        "x": 0,
+        "z": -8.15
+      },
+      "cameraGlobal": {
+        "x": 0,
+        "z": -316.15,
+        "yaw": 0
+      },
+      "targetLocal": null,
+      "perf": {
+        "fps": 38.9,
+        "frameMs": 25.68,
+        "worstMs": 77.3,
+        "drawCalls": 33,
+        "triangles": 70572,
+        "geometries": 185,
+        "textures": 13,
+        "quality": "high"
+      }
+    }
+  ],
+  "hudMeasurements": [
+    {
+      "passViewport": "mobile",
+      "shotName": "ux-start-menu",
+      "rects": {
+        "topline": null,
+        "objective": null,
+        "prompt": null,
+        "stick": null,
+        "touchButtons": null,
+        "chapterCard": null
+      },
+      "overlaps": {
+        "objectiveTopline": null,
+        "promptStick": null,
+        "promptTouchButtons": null,
+        "objectiveChapterCard": null
+      },
+      "coarsePointer": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "passViewport": "mobile",
+      "shotName": "ux-mobile-origin-entrance-hud",
+      "rects": {
+        "topline": {
+          "x": 14,
+          "y": 16,
+          "width": 362,
+          "height": 38,
+          "right": 376,
+          "bottom": 54,
+          "visible": true
+        },
+        "objective": {
+          "x": 23.40625,
+          "y": 62,
+          "width": 343.1875,
+          "height": 87.15625,
+          "right": 366.59375,
+          "bottom": 149.15625,
+          "visible": true
+        },
+        "prompt": null,
+        "stick": {
+          "x": 24,
+          "y": 688,
+          "width": 112,
+          "height": 112,
+          "right": 136,
+          "bottom": 800,
+          "visible": true
+        },
+        "touchButtons": {
+          "x": 296,
+          "y": 682,
+          "width": 72,
+          "height": 114,
+          "right": 368,
+          "bottom": 796,
+          "visible": true
+        },
+        "chapterCard": null
+      },
+      "overlaps": {
+        "objectiveTopline": {
+          "x": 343.1875,
+          "y": 0,
+          "area": 0
+        },
+        "promptStick": null,
+        "promptTouchButtons": null,
+        "objectiveChapterCard": null
+      },
+      "coarsePointer": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "passViewport": "mobile",
+      "shotName": "ux-mobile-workshop-students",
+      "rects": {
+        "topline": {
+          "x": 14,
+          "y": 16,
+          "width": 362,
+          "height": 38,
+          "right": 376,
+          "bottom": 54,
+          "visible": true
+        },
+        "objective": {
+          "x": 23.40625,
+          "y": 62,
+          "width": 343.1875,
+          "height": 87.15625,
+          "right": 366.59375,
+          "bottom": 149.15625,
+          "visible": true
+        },
+        "prompt": null,
+        "stick": {
+          "x": 24,
+          "y": 688,
+          "width": 112,
+          "height": 112,
+          "right": 136,
+          "bottom": 800,
+          "visible": true
+        },
+        "touchButtons": {
+          "x": 296,
+          "y": 682,
+          "width": 72,
+          "height": 114,
+          "right": 368,
+          "bottom": 796,
+          "visible": true
+        },
+        "chapterCard": null
+      },
+      "overlaps": {
+        "objectiveTopline": {
+          "x": 343.1875,
+          "y": 0,
+          "area": 0
+        },
+        "promptStick": null,
+        "promptTouchButtons": null,
+        "objectiveChapterCard": null
+      },
+      "coarsePointer": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "passViewport": "mobile",
+      "shotName": "ux-mobile-workshop-students-open",
+      "rects": {
+        "topline": {
+          "x": 14,
+          "y": 16,
+          "width": 362,
+          "height": 38,
+          "right": 376,
+          "bottom": 54,
+          "visible": true
+        },
+        "objective": null,
+        "prompt": null,
+        "stick": null,
+        "touchButtons": null,
+        "chapterCard": null
+      },
+      "overlaps": {
+        "objectiveTopline": null,
+        "promptStick": null,
+        "promptTouchButtons": null,
+        "objectiveChapterCard": null
+      },
+      "coarsePointer": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "passViewport": "mobile",
+      "shotName": "ux-mobile-final-horizon",
+      "rects": {
+        "topline": {
+          "x": 14,
+          "y": 16,
+          "width": 362,
+          "height": 38,
+          "right": 376,
+          "bottom": 54,
+          "visible": true
+        },
+        "objective": {
+          "x": 23.40625,
+          "y": 62,
+          "width": 343.1875,
+          "height": 87.15625,
+          "right": 366.59375,
+          "bottom": 149.15625,
+          "visible": true
+        },
+        "prompt": {
+          "x": 97.5,
+          "y": 607.71875,
+          "width": 195,
+          "height": 62.28125,
+          "right": 292.5,
+          "bottom": 670,
+          "visible": true
+        },
+        "stick": {
+          "x": 24,
+          "y": 688,
+          "width": 112,
+          "height": 112,
+          "right": 136,
+          "bottom": 800,
+          "visible": true
+        },
+        "touchButtons": {
+          "x": 296,
+          "y": 682,
+          "width": 72,
+          "height": 114,
+          "right": 368,
+          "bottom": 796,
+          "visible": true
+        },
+        "chapterCard": null
+      },
+      "overlaps": {
+        "objectiveTopline": {
+          "x": 343.1875,
+          "y": 0,
+          "area": 0
+        },
+        "promptStick": {
+          "x": 38.5,
+          "y": 0,
+          "area": 0
+        },
+        "promptTouchButtons": {
+          "x": 0,
+          "y": 0,
+          "area": 0
+        },
+        "objectiveChapterCard": null
+      },
+      "coarsePointer": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "passViewport": "mobile",
+      "shotName": "ux-mobile-final-horizon-wide",
+      "rects": {
+        "topline": {
+          "x": 14,
+          "y": 16,
+          "width": 362,
+          "height": 38,
+          "right": 376,
+          "bottom": 54,
+          "visible": true
+        },
+        "objective": {
+          "x": 23.40625,
+          "y": 62,
+          "width": 343.1875,
+          "height": 87.15625,
+          "right": 366.59375,
+          "bottom": 149.15625,
+          "visible": true
+        },
+        "prompt": null,
+        "stick": {
+          "x": 24,
+          "y": 688,
+          "width": 112,
+          "height": 112,
+          "right": 136,
+          "bottom": 800,
+          "visible": true
+        },
+        "touchButtons": {
+          "x": 296,
+          "y": 682,
+          "width": 72,
+          "height": 114,
+          "right": 368,
+          "bottom": 796,
+          "visible": true
+        },
+        "chapterCard": null
+      },
+      "overlaps": {
+        "objectiveTopline": {
+          "x": 343.1875,
+          "y": 0,
+          "area": 0
+        },
+        "promptStick": null,
+        "promptTouchButtons": null,
+        "objectiveChapterCard": null
+      },
+      "coarsePointer": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    }
+  ],
+  "errors": []
+}

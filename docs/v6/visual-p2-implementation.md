@@ -68,7 +68,7 @@ Status: fixed by parent pending the next full real-input regression.
 
 - P0: none.
 - P1: none observed in this focused pass.
-- P2: none open after the parent workshop-student and mobile-origin-spawn fixes; both remain subject to the final full real-input regression.
+- P2: workshop rear exit is now visually readable but physically narrow after the scaled students move; see the `a5c860b` validation section below.
 - P3: Ent plaque is slightly close to the floating label on desktop, but no longer collides or blocks the portal.
 - P3: Co-Agent lamp still touches the desktop left edge, but now reads as intentional studio equipment.
 
@@ -106,3 +106,34 @@ Representative post-merge evidence:
 - `docs/v6/ux-sweep-focused-2066096/screenshots/mobile-ux-start-menu.png`
 
 Final parent commit `ec2fa5b` was also merged (`48fbd16`) and the same focused sweep was rerun locally: 27 shots, zero runtime errors, zero positive mobile HUD overlaps, and unchanged 32–174 draw calls / 35,906–138,096 triangles. That commit affects completion-state feedback rather than lane art composition, so the committed `2066096` evidence above remains representative.
+
+## Lane validation at `a5c860b`
+
+The lane dropped its temporary duplicated composition edits after parent implemented the mobile-origin and workshop-student fixes, then validated the merged parent head visually. No additional runtime/source/art change was needed.
+
+Focused output: `docs/v6/ux-sweep-focused-a5c860b/`.
+
+- 15 focused desktop/mobile sweep shots, zero runtime errors.
+- Positive mobile HUD overlap areas: 0.
+- Renderer workload: 32–174 draw calls and 50,342–112,642 triangles; FPS remains a software-rasterizer floor rather than a GPU measurement.
+- Natural spawn validation: desktop yaw `0` with `(pointer: fine)`; mobile yaw `0.16` with `(pointer: coarse)`.
+- Natural mobile spawn now reads the younger echo, facade, planter/tree, courtyard path, and gate in one frame while desktop remains unchanged.
+- Workshop students are visible in both desktop and mobile mechanic views at the parent positions `[-0.95,0,-4.15]` / `[0.95,0,-4.15]` with scale `0.78`.
+
+Key evidence:
+
+- `docs/v6/ux-sweep-focused-a5c860b/screenshots/mobile-origin-natural-spawn.png`
+- `docs/v6/ux-sweep-focused-a5c860b/screenshots/desktop-origin-natural-spawn.png`
+- `docs/v6/ux-sweep-focused-a5c860b/screenshots/mobile-ux-mobile-workshop-students.png`
+- `docs/v6/ux-sweep-focused-a5c860b/screenshots/desktop-ux-workshop-mechanic-closeup-students.png`
+
+Real-input workshop checks:
+
+- Rear crossing passes at x `0`, `0.12`, and `-0.12` (all reach approximately global z `-323.04`).
+- Rear crossing is blocked at x `±0.25` around global z `-311.72`.
+- Student prompts are reachable: `workshop-student-a` at `[-0.12,-4.35]` and `workshop-student-b` at `[0.12,-4.35]` local positions.
+- Mechanic prompt remains reachable at `[0,-1.2]` local position.
+
+Residual parent-owned P2: the students flank the rear opening closely enough that the center route is only about `0.24` units of straight-line lateral tolerance. This is especially tight on mobile because the characters are visually scaled to `0.78` while collision still uses the unscaled character radius `0.48`. Minimal parent-side fix: scale character collision radius by `character.scale ?? 1`, or otherwise widen the center gap slightly after repeating the mobile framing check.
+
+Superseded lane experiment: before parent landed its implementation, the lane had validated students at `[-1.25,0,-4.05]` / `[1.25,0,-4.05]` as visible with a wider center gap. That experiment was not kept because parent implemented the composition fix separately.
