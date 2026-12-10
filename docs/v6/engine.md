@@ -48,6 +48,7 @@ Useful helpers:
 
 - `raycast(ro,rd,maxDist,hit)` exact slab raycast against blocking AABBs; used for interaction occlusion and available for triggers/projectiles
 - `raycastDown(x,y,z,maxDist,hit)` for spawn/ground QA
+- `getBox(id)` stable registration lookup for raycast/ground ids; returns null after removal
 - `groundAt(x,y,z,radius)` for setup-time snapping (allocates a small result; do not use per frame)
 - `raySphereHit` for simple trigger/aim tests
 
@@ -106,7 +107,7 @@ const collision = new CollisionWorld()
 const interactions = new InteractionWorld()
 const controller = new FirstPersonController(collision, interactions)
 controller.input.attach(canvas)
-controller.spawn(0, 0, 8, Math.PI)
+controller.spawn(0, 0, 8, Math.PI, 0)
 
 function frame(dtSeconds) {
   controller.update(dtSeconds)
@@ -122,7 +123,7 @@ Useful reads:
 - `controller.focusedInteractionId`
 - `controller.interactionHit`
 
-`snapToGround(maxDist)` resolves safe spawn/restore grounding through the collision world. `syncProgress(progress)` writes player/simulation truth into save state. `restoreProgress(progress)` restores it. These functions mutate state but do not autosave; story code decides when saving is appropriate.
+`spawn(x,y,z,yaw,pitch)` resets velocity, grounding, coyote/jump timestamps, frozen state, and interpolation truth, so respawning cannot inherit stale jump/ground state. `snapToGround(maxDist)` resolves safe spawn/restore grounding through the collision world. `syncProgress(progress)` writes player/simulation truth into save state. `restoreProgress(progress)` restores it and resets the unserializable fixed-step accumulator/alpha. These functions mutate state but do not autosave; story code decides when saving is appropriate.
 
 ### `src/v6/engine/interaction.ts`
 
@@ -140,7 +141,7 @@ interactions.add({
 })
 ```
 
-`query(eye, forward, maxDist, reusedHit, now, collision)` picks the best forward-aligned target, with close-proximity fallback for mobile. When a collision world is supplied, exact raycasts reject targets occluded by blocking geometry. `use(hit)` respects `once`. `updateTrigger(volume, playerPos)` provides enter/exit story triggers without renderer coupling.
+`query(eye, forward, maxDist, reusedHit, now, collision)` picks the best forward-aligned target, with close-proximity fallback for mobile. When a collision world is supplied, exact raycasts reject targets occluded by blocking geometry. `use(hit)` respects `once`. `TriggerWorld` is the fixed-capacity story-volume registry; attach it with `controller.attachTriggers(triggerWorld)` so enter/exit callbacks run inside deterministic fixed steps rather than variable render frames. `updateTrigger(volume, playerPos)` remains available for isolated/custom trigger scheduling.
 
 ### `src/v6/engine/save.ts`
 

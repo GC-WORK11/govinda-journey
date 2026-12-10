@@ -130,3 +130,35 @@ export function updateTrigger(volume: TriggerVolume, point: Vec3) {
     volume.onExit?.(volume.id)
   }
 }
+
+/** Fixed-capacity trigger registry for story lanes. Update once per fixed step with the player foot position. */
+export class TriggerWorld {
+  readonly items: TriggerVolume[] = []
+  constructor(readonly capacity = 256) {}
+
+  add(volume: TriggerVolume) {
+    if (this.items.length >= this.capacity) throw new Error(`TriggerWorld capacity ${this.capacity} exhausted`)
+    this.items.push(volume)
+    return volume
+  }
+
+  remove(id: string) {
+    const i = this.items.findIndex((x) => x.id === id)
+    if (i >= 0) {
+      const last = this.items.pop()!
+      if (i < this.items.length) this.items[i] = last
+    }
+  }
+
+  setEnabled(id: string, enabled: boolean) {
+    const item = this.items.find((x) => x.id === id)
+    if (item) item.enabled = enabled
+  }
+
+  clear() { this.items.length = 0 }
+
+  /** No allocation; callback order follows registration order except after removals. */
+  update(point: Vec3) {
+    for (let i = 0; i < this.items.length; i++) updateTrigger(this.items[i], point)
+  }
+}

@@ -42,6 +42,7 @@ export class CollisionWorld {
   readonly boxes: StaticBox[] = []
   readonly capacity: number
   private nextId = 1
+  private readonly byId = new Map<number, StaticBox>()
   private readonly groundProbe = { y: 0, id: 0 }
   private readonly cellSize = 8
   private readonly cells = new Map<number, number[]>()
@@ -62,18 +63,20 @@ export class CollisionWorld {
     this.groundBuffer = new Int32Array(capacity)
   }
 
-  clear() { this.boxes.length = 0; this.nextId = 1; this.cells.clear(); this.broadphaseDirty = true }
+  clear() { this.boxes.length = 0; this.nextId = 1; this.cells.clear(); this.byId.clear(); this.broadphaseDirty = true }
 
   addBox(center: Vec3, size: Vec3, opts: Partial<Pick<StaticBox, 'walkable' | 'blocking' | 'friction' | 'userData'>> = {}): number {
     if (this.boxes.length >= this.capacity) throw new Error(`CollisionWorld capacity ${this.capacity} exhausted`)
     const id = this.nextId++
-    this.boxes.push({
+    const box: StaticBox = {
       id,
       minX: center.x - size.x / 2, minY: center.y - size.y / 2, minZ: center.z - size.z / 2,
       maxX: center.x + size.x / 2, maxY: center.y + size.y / 2, maxZ: center.z + size.z / 2,
       walkable: opts.walkable ?? true, blocking: opts.blocking ?? true, friction: opts.friction ?? 1,
       userData: opts.userData,
-    })
+    }
+    this.boxes.push(box)
+    this.byId.set(id, box)
     this.broadphaseDirty = true
     return id
   }
@@ -84,8 +87,12 @@ export class CollisionWorld {
       const last = this.boxes.pop()!
       if (i < this.boxes.length) this.boxes[i] = last
     }
+    this.byId.delete(id)
     this.broadphaseDirty = true
   }
+
+  /** Stable registration lookup for raycast/ground ids. Returns null after removal. */
+  getBox(id: number) { return this.byId.get(id) ?? null }
 
   /** Uniform X/Z broadphase for static worlds. Rebuilds only after structural registration changes. */
   private rebuildBroadphase() {

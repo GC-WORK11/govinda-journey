@@ -1,7 +1,7 @@
 import { advanceFixedInto, createStepClock, type StepClockState, DEFAULT_FIXED_DT, type StepResult } from '../engine/time'
 import { createPlayerState, simulatePlayer, interpolatedPosition, DEFAULT_SIM_CONFIG, type PlayerSimConfig, type PlayerSimState, type MoveInput } from '../engine/simulation'
 import { CollisionWorld, DEFAULT_BODY, type CapsuleBody, type MoveResult } from '../engine/collision'
-import { InteractionWorld, createInteractionHit, type InteractionHit } from '../engine/interaction'
+import { InteractionWorld, createInteractionHit, type InteractionHit, type TriggerWorld } from '../engine/interaction'
 import type { Vec3 } from '../engine/math'
 import { FirstPersonInput } from './input'
 import type { ProgressStore } from '../engine/save'
@@ -55,6 +55,7 @@ export class FirstPersonController {
   private lastInteractionId = ''
   private stepsThisFrame = 0
   private inputTape: InputTape | null = null
+  private triggers: TriggerWorld | null = null
   private readonly stepResult: StepResult = { steps: 0, alpha: 0, dropped: false }
   private readonly frameResult: ControllerFrame
   private readonly fixedStep = (dt: number, _step: number, simTime: number) => {
@@ -62,6 +63,7 @@ export class FirstPersonController {
     this.inputTape?.record(this.inputFrame)
     const move = simulatePlayer(this.state, this.inputFrame, this.collision, dt, simTime, this.options.sim, this.options.body, this.moveResult)
     copyMove(move, this.lastMove)
+    this.triggers?.update(this.state.pos)
     this.input.endStep()
     this.stepsThisFrame++
   }
@@ -79,15 +81,24 @@ export class FirstPersonController {
     this.frameResult = { steps: 0, alpha: 0, interaction: this.interactionHit, move: this.lastMove }
   }
 
-  spawn(x: number, y: number, z: number, yaw = 0) {
+  spawn(x: number, y: number, z: number, yaw = 0, pitch = 0) {
     this.state.pos.x = x; this.state.pos.y = y; this.state.pos.z = z
     this.state.prevPos.x = x; this.state.prevPos.y = y; this.state.prevPos.z = z
     this.state.vel.x = 0; this.state.vel.y = 0; this.state.vel.z = 0
-    this.state.yaw = yaw; this.state.pitch = 0
+    this.state.yaw = yaw; this.state.pitch = pitch
+    this.state.grounded = false
+    this.state.groundId = 0
+    this.state.lastGroundedAt = -100
+    this.state.jumpPressedAt = -100
+    this.state.jumpConsumedAt = -100
+    this.state.frozen = false
   }
 
   /** Optional deterministic QA tape. Pass null to stop recording without allocating a new controller. */
   attachInputTape(tape: InputTape | null) { this.inputTape = tape }
+
+  /** Optional fixed-step story triggers. Attach once during world setup; callbacks run inside simulation steps. */
+  attachTriggers(triggers: TriggerWorld | null) { this.triggers = triggers }
 
   /** Snap foot position to the nearest walkable surface below the spawn/current point. */
   snapToGround(maxDist = 5) {
@@ -152,10 +163,11 @@ export class FirstPersonController {
 
   restoreProgress(progress: ProgressStore) {
     const p = progress.state.player
-    this.spawn(p.x, p.y, p.z, p.yaw)
-    this.state.pitch = p.pitch
+    this.spawn(p.x, p.y, p.z, p.yaw, p.pitch)
     this.clock.step = progress.state.step
     this.clock.simTime = progress.state.simTime
+    this.clock.accumulator = 0
+    this.clock.alpha = 0
   }
 
   get focusedInteractionId() { return this.lastInteractionId }

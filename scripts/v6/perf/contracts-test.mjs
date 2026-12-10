@@ -94,6 +94,7 @@ for (let i = 0; i < 160; i++) {
   if ((got.id !== 0) !== (bruteY !== -Infinity) || (got.id !== 0 && Math.abs(got.y - bruteY) > 0.001)) broadphaseExact = false
 }
 check('broadphase ground lookup exact after removal', broadphaseExact)
+check('collision id lookup follows removal', bw.getBox(boxes[0].id)?.id === boxes[0].id && bw.getBox(boxes[3].id) === null, { kept: boxes[0].id, removed: boxes[3].id })
 
 // Input tape: fixed-step replay restores exact movement bits/flags without allocation.
 const tape = new E.InputTape(8, 100)
@@ -101,6 +102,15 @@ const tin = E.emptyInput(); tin.x = 0.25; tin.z = 1; tin.jump = true; tin.sprint
 tape.record(tin)
 const tout = E.emptyInput()
 check('input tape deterministic playback', tape.playback(100, tout) && Object.is(tout.x, tin.x) && Object.is(tout.lookX, tin.lookX) && tout.jump && tout.sprint && !tape.playback(101, tout), { count: tape.count })
+
+// Trigger world: fixed-step enter/exit edges and once behavior are deterministic.
+const trigWorld = new E.TriggerWorld(4)
+let enters = 0, exits = 0, onceEnters = 0
+trigWorld.add({ id: 'story', min: { x: -1, y: -1, z: -1 }, max: { x: 1, y: 2, z: 1 }, once: false, enabled: true, inside: false, onEnter: () => enters++, onExit: () => exits++ })
+trigWorld.add({ id: 'once', min: { x: -1, y: -1, z: -1 }, max: { x: 1, y: 2, z: 1 }, once: true, enabled: true, inside: false, onEnter: () => onceEnters++ })
+const pin = { x: 0, y: 0, z: 0 }, pout = { x: 4, y: 0, z: 0 }
+trigWorld.update(pin); trigWorld.update(pin); trigWorld.update(pout); trigWorld.update(pin)
+check('trigger world enter exit once', enters === 2 && exits === 1 && onceEnters === 1, { enters, exits, onceEnters })
 
 // Deterministic RNG: same seed produces same stream; reset replays it exactly.
 const r1 = E.createRng(42), r2 = E.createRng(42)
