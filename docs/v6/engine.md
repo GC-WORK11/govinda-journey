@@ -89,7 +89,7 @@ Desktop behavior:
 
 Touch behavior:
 
-- first touch switches `usingTouch` true
+- first touch switches `usingTouch` true and exits pointer lock so hybrid devices never trap touch input inside mouse capture
 - left half of canvas is a dynamic joystick
 - right half is camera drag
 - UI lanes can instead call `virtualMove(x,z)`, `virtualSprint(on)`, `pressJump()`, `holdJump(on)`, and `pressUse()` from their own buttons/joysticks
@@ -229,7 +229,7 @@ Environment: Linux x86_64, Node 24, headless Chrome 156, 1440×900 desktop viewp
 - TypeScript: `npx tsc -p . --noEmit` passes with zero errors.
 - Contracts: all 12 contract checks pass.
 - Physics: 12,000 fixed steps against 161 colliders completed in 9.673 ms; 0.806 µs/step; 1,240,610 fixed steps/s; repeated independent runs bit-identical; final state grounded. The speedup comes from the static broadphase; measured heap growth in a repeated hot loop was 93,120 bytes across 4,800 steps (about 19 bytes/step, dominated by VM noise rather than intentional API allocations).
-- Browser harness, unlocked frame rate, hardware-GPU mode requested: desktop average 2,018 fps, frame p50 0.30 ms, frame p95 0.70 ms, frame p99 3.36 ms, CPU/render p95 0.5 ms, median draw calls 11, draw-call p95 13, median triangles 11,628, heap 8.12 MB. Mobile viewport average 2,495 fps, frame p50 0.30 ms, frame p95 0.60 ms, frame p99 1.50 ms, CPU/render p95 0.3 ms, median draw calls 7, draw-call p95 7, median triangles 11,580, heap 12.26 MB. Zero console exceptions. Real CDP input validation passed: desktop keyboard W moved −1.929 m in 420 ms; mobile keyboard moved −2.103 m and touch joystick moved −2.146 m. Browser interaction validation also passed: both desktop and mobile focused `perf-node` while walking through the harness.
+- Browser harness, unlocked frame rate, hardware-GPU mode requested: desktop average 1,923 fps, frame p50 0.40 ms, frame p95 0.80 ms, frame p99 2.10 ms, CPU/render p95 0.6 ms, median draw calls 13, draw-call p95 13, median triangles 11,652, heap 9.09 MB. Mobile viewport average 2,072 fps, frame p50 0.40 ms, frame p95 0.80 ms, frame p99 1.51 ms, CPU p95 0.6 ms/render p95 0.5 ms, median draw calls 7, draw-call p95 7, median triangles 11,580, heap 12.77 MB. Zero console exceptions. Real CDP input validation passed: desktop keyboard W moved −2.189 m in 420 ms; pointer lock engaged and mouse movement changed yaw by −0.176 rad; mobile keyboard moved −2.233 m and touch joystick moved −2.189 m. Browser interaction validation also passed: both desktop and mobile focused `perf-node` while walking through the harness.
 - Because browser QA disables vsync, the fps numbers prove engine headroom in a simple harness, not final 120 fps product performance. Integrated-world lanes must rerun `browser-bench` or add equivalent scene budgets after real art/story content lands.
 
 ## Integration rules for other lanes

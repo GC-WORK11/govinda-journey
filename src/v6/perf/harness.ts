@@ -164,7 +164,7 @@ const hook = {
     pixelRatio: renderer.getPixelRatio(),
   }),
   state: () => ({
-    pos: { ...controller.state.pos }, grounded: controller.state.grounded, step: controller.clock.step,
+    pos: { ...controller.state.pos }, yaw: controller.state.yaw, pitch: controller.state.pitch, pointerLocked: controller.input.pointerLocked, grounded: controller.state.grounded, step: controller.clock.step,
     simTime: controller.clock.simTime, quality: quality.level.name, interaction: controller.focusedInteractionId, interactionSeen,
   }),
   input: (x: number, z: number, sprint = false) => { autopilot = false; controller.input.virtualMove(x, z); controller.input.virtualSprint(sprint) },

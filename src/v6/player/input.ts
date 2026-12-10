@@ -85,6 +85,7 @@ export class FirstPersonInput {
     const onPointerDown = (e: PointerEvent) => {
       if (!this.enabled || e.pointerType !== 'touch') return
       this.usingTouch = true
+      if (document.pointerLockElement === canvas) document.exitPointerLock?.()
       const rect = canvas.getBoundingClientRect()
       const x = e.clientX - rect.left
       const kind: TouchTrack['kind'] = x < rect.width * 0.48 ? 'move' : 'look'
