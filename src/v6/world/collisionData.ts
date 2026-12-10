@@ -70,6 +70,8 @@ export const OBSTACLES: Obstacle[] = [
   { chapter: 'workshop', kind: 'box', x: 4.23, z: -1.43, hx: 0.16, hz: 3.43 },
   { chapter: 'workshop', kind: 'box', x: -2.8, z: -4.76, hx: 1.54, hz: 0.16 },
   { chapter: 'workshop', kind: 'box', x: 2.8, z: -4.76, hx: 1.54, hz: 0.16 },
+  { chapter: 'workshop', kind: 'box', x: -0.62, z: -12.53, hx: 0.16, hz: 0.18 },
+  { chapter: 'workshop', kind: 'box', x: 0.62, z: -12.53, hx: 0.16, hz: 0.18 },
   { chapter: 'workshop', kind: 'circle', x: -6.8, z: 1.0, r: 0.7 },
   { chapter: 'workshop', kind: 'circle', x: 6.8, z: 0.7, r: 0.7 },
   { chapter: 'workshop', kind: 'circle', x: -9.8, z: 6.4, r: 0.7 },
