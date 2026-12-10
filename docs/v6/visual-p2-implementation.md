@@ -26,7 +26,7 @@ Evidence:
 - `docs/v6/ux-sweep/screenshots/lane-origin-mobile-composition-fix-mobile.png`
 - `docs/v6/ux-sweep-focused/screenshots/mobile-ux-mobile-origin-entrance-hud.png`
 
-Status: partial art-only mitigation. The remaining crop is parent-owned: mobile spawn yaw and the mounted home/echo positions in `ZoneEnvironment.tsx`/`chapters.ts`. The facade and younger echo are outside the narrow mobile horizontal field of view even with foreground occlusion reduced. Minimal parent-side fix: bias mobile spawn yaw a few degrees left or move the younger echo/home anchor inward after collision/interaction-probe validation. Do not solve this by shrinking the entire origin scene, because that would misalign existing lamps, notebook, collision proxies, and interaction positions.
+Status: partial art-only mitigation. The facade and study cluster now read in the mobile entrance, but the younger echo and leftmost home detail remain outside the narrow mobile horizontal field of view. That residual crop is parent-owned: mobile spawn yaw and the mounted home/echo positions in `ZoneEnvironment.tsx`/`chapters.ts`. Minimal parent-side fix: bias mobile spawn yaw a few degrees left or move the younger echo/home anchor inward after collision/interaction-probe validation. Do not solve this by shrinking the entire origin scene, because that would misalign existing lamps, notebook, collision proxies, and interaction positions.
 
 ### Co-Agent edge props — polished in `9147711`
 
@@ -58,7 +58,7 @@ Required parent-side fix: relocate the two student character definitions inward 
 - P0: none.
 - P1: none observed in this focused pass.
 - P2: workshop students remain edge-cropped/invisible on mobile; parent-owned as described above.
-- P2: mobile origin still crops much of the home cluster/younger echo despite the tree mitigation; parent-owned spawn/composition issue as described above.
+- P2: mobile origin still crops the younger echo and leftmost home detail despite the tree mitigation; parent-owned spawn/composition issue as described above.
 - P3: Ent plaque is slightly close to the floating label on desktop, but no longer collides or blocks the portal.
 - P3: Co-Agent lamp still touches the desktop left edge, but now reads as intentional studio equipment.
 
@@ -72,11 +72,11 @@ UX_FOCUS=origin,ent,coagent,workshop UX_OUT_DIR=docs/v6/ux-sweep-focused UX_BASE
 
 Measured focused workload range: 32–174 draw calls and 35,906–138,096 triangles. The high end remains the origin entrance, consistent with the earlier full sweep rather than a regression from these art edits.
 
-## Post-parent-merge validation at `4519a27`
+## Post-parent-merge validation at `2066096`
 
-Parent quality/mobile-control/shadow commits landed while this lane was in progress (`e3d69d3`, `e84f1b5`, `4519a27`). They were integrated into the public lane history as merge `a75d2c1`; rebasing the long-lived public branch would have required rewriting already-pushed audit history. The three lane art fixes survived the merge unchanged.
+Parent quality/mobile-control/shadow commits landed while this lane was in progress (`e3d69d3`, `e84f1b5`, `4519a27`, `2066096`). They were integrated into the public lane history as merges `a75d2c1` and `ed3b66d`; rebasing the long-lived public branch would have required rewriting already-pushed audit history. The three lane art fixes survived the merges unchanged.
 
-Focused sweep rerun: `docs/v6/ux-sweep-focused-4519a27/`.
+Focused sweep rerun: `docs/v6/ux-sweep-focused-2066096/`.
 
 - 27 shots: 16 desktop pass captures and 11 mobile pass captures.
 - Runtime errors: 0.
@@ -86,11 +86,13 @@ Focused sweep rerun: `docs/v6/ux-sweep-focused-4519a27/`.
 - Co-Agent edge-prop composition remains improved.
 - Mobile start copy is improved by parent and no longer reads as desktop keyboard-first instructions.
 - Workshop students remain invisible in the same mobile mechanic view; this is unchanged and still parent-owned.
-- Mobile origin still crops most of the home cluster/younger echo; the lane tree mitigation remains visible but partial.
+- Mobile origin still crops the younger echo and leftmost home detail; the lane tree mitigation keeps the facade/study cluster readable but remains partial.
 
 Representative post-merge evidence:
-- `docs/v6/ux-sweep-focused-4519a27/screenshots/desktop-ux-ent-mechanic-closeup.png`
-- `docs/v6/ux-sweep-focused-4519a27/screenshots/desktop-ux-coagent-mechanic-closeup.png`
-- `docs/v6/ux-sweep-focused-4519a27/screenshots/mobile-ux-mobile-origin-entrance-hud.png`
-- `docs/v6/ux-sweep-focused-4519a27/screenshots/mobile-ux-mobile-workshop-students.png`
-- `docs/v6/ux-sweep-focused-4519a27/screenshots/mobile-ux-start-menu.png`
+- `docs/v6/ux-sweep-focused-2066096/screenshots/desktop-ux-ent-mechanic-closeup.png`
+- `docs/v6/ux-sweep-focused-2066096/screenshots/desktop-ux-coagent-mechanic-closeup.png`
+- `docs/v6/ux-sweep-focused-2066096/screenshots/mobile-ux-mobile-origin-entrance-hud.png`
+- `docs/v6/ux-sweep-focused-2066096/screenshots/mobile-ux-mobile-workshop-students.png`
+- `docs/v6/ux-sweep-focused-2066096/screenshots/mobile-ux-start-menu.png`
+
+Final parent commit `ec2fa5b` was also merged (`48fbd16`) and the same focused sweep was rerun locally: 27 shots, zero runtime errors, zero positive mobile HUD overlaps, and unchanged 32–174 draw calls / 35,906–138,096 triangles. That commit affects completion-state feedback rather than lane art composition, so the committed `2066096` evidence above remains representative.
