@@ -22,7 +22,7 @@ for (let house = 0; house < 3; house++) {
 /** Delhi air / ALive streets: a warm street miniature crossed by sensors, haze and a lower-smoke walking route. */
 export default function DelhiAliveStreets({ quality, densityScale = 1, reducedMotion = false, includeLights = true, includePlatform = true }: EnvironmentSceneProps) {
   const lod = lodFor(quality)
-  const streetLength = includePlatform ? 5.25 : 13.8
+  const streetLength = includePlatform ? 5.25 : 17.8
   const motes = useMemo(() => {
     const count = Math.min(lod.maxScatterInstances, Math.round(42 * lod.density * densityScale))
     return Array.from({ length: count }, (_, i) => {
@@ -57,12 +57,12 @@ export default function DelhiAliveStreets({ quality, densityScale = 1, reducedMo
           </group>
         ))}
 
-        {/* ALive sensor layer */}
-        {[[-0.9, -1.45], [0.95, -0.25], [-0.95, 1.1]].map(([x, z], i) => (
+        {/* standalone sensor layer; embedded continuous mode uses the real interactive sensors instead */}
+        {includePlatform ? [[-0.9, -1.45], [0.95, -0.25], [-0.95, 1.1]].map(([x, z], i) => (
           <AmbientMotion key={i} spec={{ id: `alive-sensor-${i}`, type: 'pulse', targetHint: 'sensor head', amplitude: 0.018, speed: 1.35 + i * 0.2, phase: i * 0.8 }} reducedMotion={reducedMotion}>
             <SensorPost position={[x, 0.04, z]} height={0.95 + i * 0.08} />
           </AmbientMotion>
-        ))}
+        )) : null}
         <RouteRibbon points={[[-0.25, 0.14, 2.2], [-0.42, 0.16, 1.15], [0.3, 0.18, 0.2], [0.1, 0.16, -1.2], [0.42, 0.14, -2.2]]} color={V6C.aliveBlue} />
         <ClayPlaque lines={['ALive']} small="street-level air" size={[0.82, 0.34]} position={[-1.35, 1.48, -2.35]} rotation={[0, 0.18, 0]} />
 
@@ -73,9 +73,11 @@ export default function DelhiAliveStreets({ quality, densityScale = 1, reducedMo
             <HazeVeil width={5.6} height={1.1} opacity={0.1} position={[0, 0.82, 0.75]} rotation={[0, -0.12, 0]} />
           </group>
         ) : null}
-        <AmbientMotion spec={{ id: 'alive-air-motes', type: 'drift', targetHint: 'air particulate field', amplitude: 0.12, speed: 0.18 }} reducedMotion={reducedMotion}>
-          <InstancedSpheres instances={motes} color={V6C.airHaze} castShadow={false} receiveShadow={false} />
-        </AmbientMotion>
+        {includePlatform ? (
+          <AmbientMotion spec={{ id: 'alive-air-motes', type: 'drift', targetHint: 'air particulate field', amplitude: 0.12, speed: 0.18 }} reducedMotion={reducedMotion}>
+            <InstancedSpheres instances={motes} color={V6C.airHaze} castShadow={false} receiveShadow={false} />
+          </AmbientMotion>
+        ) : null}
 
         {/* small signs of street life kept archetypal */}
         <ClayTree position={[-1.55, 0.02, 2.05]} height={0.95} color={V6C.leafDark} />

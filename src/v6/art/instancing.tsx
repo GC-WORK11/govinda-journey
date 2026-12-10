@@ -90,6 +90,7 @@ export function useScatterInstances({
   band = [0.25, 0.9] as [number, number],
   y = 0,
   avoidCenter = 0,
+  avoid = [] as [number, number, number][],
 }: {
   count: number
   radius: number
@@ -98,6 +99,7 @@ export function useScatterInstances({
   band?: [number, number]
   y?: number | ((distance: number) => number)
   avoidCenter?: number
+  avoid?: [number, number, number][]
 }) {
   return useMemo(() => {
     const rnd = (n: number) => {
@@ -109,13 +111,16 @@ export function useScatterInstances({
       const a = rnd(tries * 2 + 1) * Math.PI * 2
       const d = (band[0] + rnd(tries * 2 + 2) * (band[1] - band[0])) * radius
       if (d < avoidCenter) continue
+      const x = Math.cos(a) * d
+      const z = Math.sin(a) * d
+      if (avoid.some(([ax, az, ar]) => (x - ax) ** 2 + (z - az) ** 2 < ar * ar)) continue
       const yy = typeof y === 'function' ? y(d) : y
       instances.push({
-        position: [Math.cos(a) * d, yy, Math.sin(a) * d],
+        position: [x, yy, z],
         rotation: [0, rnd(tries * 3) * Math.PI * 2, 0],
         scale,
       })
     }
     return instances
-  }, [count, radius, seed, JSON.stringify(scale), JSON.stringify(band), avoidCenter])
+  }, [count, radius, seed, JSON.stringify(scale), JSON.stringify(band), avoidCenter, JSON.stringify(avoid)])
 }

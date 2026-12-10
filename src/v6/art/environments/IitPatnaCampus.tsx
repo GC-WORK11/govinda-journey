@@ -19,7 +19,7 @@ export default function IitPatnaCampus({ quality, densityScale = 1, reducedMotio
     return out
   }, [])
   const tuftCount = Math.min(lod.maxScatterInstances, Math.round(64 * lod.density * densityScale))
-  const tufts = useScatterInstances({ count: tuftCount, radius: 5.1, seed: 21, scale: [0.035, 0.12, 0.035], band: [0.35, 0.9], y: 0.06 })
+  const tufts = useScatterInstances({ count: tuftCount, radius: 5.1, seed: 21, scale: [0.035, 0.12, 0.035], band: [0.35, 0.9], y: 0.06, avoid: [[0, -2.55, 2.35], [0, 0, 0.85], [0, 1.3, 0.85], [0, 2.6, 0.85], [-1.45, 0.2, 0.75], [1.5, 0.75, 0.75]] })
       const sceneContent = (
         <>
         <MergedGroundScatter radius={5.05} seed={21} density={lod.density * densityScale} ground={V6C.moss} avoid={[[0, 0, 1.5], [0, -2.1, 2.0]]} />
