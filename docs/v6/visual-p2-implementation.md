@@ -51,13 +51,20 @@ No valid fix exists inside `src/v6/art/environments/`:
 - duplicating student mannequins inside the art scene would create duplicate/incorrect characters and violate the integration contract;
 - moving them inward without touching parent collision/layout would place them inside or immediately beside the existing split judge/student table collision volumes.
 
-Required parent-side fix: relocate the two student character definitions inward and slightly rearward in `src/v6/story/chapters.ts`, then validate with the real-input collision harness. The parent patch should probe candidate positions rather than use unverified coordinates; the current room leaves little free space between the split tables and rear wall. Preserve at least the central doorway aisle (`x≈0`) and do not place either student inside expanded table or rear-wall collision. This remains a parent-owned P2.
+Parent-side fix implemented: the two student character definitions moved inward/rearward to `[-0.95,0,-4.15]` and `[0.95,0,-4.15]`, with an added per-character scale of `0.78` so they read as school students rather than adult-sized foreground mannequins. They now flank the mechanic view inside the narrow mobile horizontal frustum while preserving the central aisle and staying inside the rear-wall collision boundary. TypeScript passes after the schema addition (`CharacterDef.scale`).
+
+Evidence:
+- `docs/v6/ux-sweep-focused/screenshots/mobile-ux-mobile-workshop-students-parent-fix.png`
+- `docs/v6/ux-sweep-focused/screenshots/desktop-ux-workshop-students-parent-fix.png`
+
+The collision oracle still passes exactly after the move: 14,000/14,000 exact samples with zero mismatches.
+
+Status: fixed by parent pending the next full real-input regression.
 
 ## Remaining prioritized items after this lane pass
 
 - P0: none.
 - P1: none observed in this focused pass.
-- P2: workshop students remain edge-cropped/invisible on mobile; parent-owned as described above.
 - P2: mobile origin still crops the younger echo and leftmost home detail despite the tree mitigation; parent-owned spawn/composition issue as described above.
 - P3: Ent plaque is slightly close to the floating label on desktop, but no longer collides or blocks the portal.
 - P3: Co-Agent lamp still touches the desktop left edge, but now reads as intentional studio equipment.

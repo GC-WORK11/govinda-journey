@@ -435,7 +435,7 @@ export function ClayFigure({ color, accent, scale = 1 }: {
 export function CharacterNode({ chapter, character }: { chapter: ChapterDef; character: ChapterDef['characters'][number] }) {
   return (
     <group position={[character.position[0], 0, chapterZLocal(chapter, character.position[2])]}>
-      <ClayFigure color={character.color} accent={character.accent} role={character.role} />
+      <ClayFigure color={character.color} accent={character.accent} role={character.role} scale={character.scale} />
     </group>
   )
 }

@@ -138,12 +138,14 @@ export function FirstPersonPlayer() {
     const keydown = (event: KeyboardEvent) => {
       if (event.repeat) return
       const key = event.key.toLowerCase()
-      keyDownTimes.set(key, performance.now())
       input.usingTouch = false
-      input.keys.add(key)
       const state = useGame.getState()
       const overlayOpen = !!state.dialogue || !!state.mechanic
       const inputBlocked = overlayOpen || state.journalOpen || state.phase !== 'playing'
+      if (!inputBlocked) {
+        keyDownTimes.set(key, performance.now())
+        input.keys.add(key)
+      }
       if (!inputBlocked && key === 'e' && performance.now() >= input.suppressUntil) input.interactQueued = true
       if (key === ' ') {
         if (!inputBlocked) input.jumpQueued = true
