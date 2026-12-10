@@ -993,6 +993,7 @@ async function testWebGLAndPerf(cdp, recorder) {
     return { renderer: debug ? gl.getParameter(debug.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER), context: typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext ? 'webgl2' : 'webgl' }
   })()`)
   recorder.record('system', 'hardware-webgl-renderer', !!renderer && /nvidia/i.test(renderer.renderer) && /tesla|t4/i.test(renderer.renderer), renderer)
+  await waitEval(cdp, `!!window.__v6EnginePerf?.state`, 4000, 'engine performance probe').catch(() => false)
   const perf = await cdp.eval('window.__v6?.perf?.() || null').catch(() => null)
   const engine = await perfState(cdp)
   recorder.record('system', 'perf-read-api-available', !!engine && typeof engine.fixedDt === 'number', { perf, engine })
