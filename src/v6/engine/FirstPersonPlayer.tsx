@@ -91,7 +91,9 @@ export function FirstPersonPlayer() {
   const grounded = useRef(true)
   const bob = useRef(0)
   const lastStepPhase = useRef(0)
+  const jumpBuffer = useRef(0)
   const accumulator = useRef(0)
+  const fixedSteps = useRef(0)
   const lastTeleportVersion = useRef(playerRuntime.teleportVersion)
   const lastNearest = useRef(-1)
 
@@ -122,6 +124,8 @@ export function FirstPersonPlayer() {
         pointerLocked: document.pointerLockElement === gl.domElement,
         usingTouch: input.usingTouch,
         fixedDt: FIXED_DT,
+        fixedSteps: fixedSteps.current,
+        alpha: Math.min(1, accumulator.current / FIXED_DT),
         accumulator: accumulator.current,
       }),
     }
@@ -135,6 +139,7 @@ export function FirstPersonPlayer() {
       if (event.repeat) return
       const key = event.key.toLowerCase()
       keyDownTimes.set(key, performance.now())
+      input.usingTouch = false
       input.keys.add(key)
       if (key === 'e' && performance.now() >= input.suppressUntil) input.interactQueued = true
       if (key === ' ') {
@@ -171,6 +176,9 @@ export function FirstPersonPlayer() {
         dom.requestPointerLock?.()
       }
     }
+    const pointerdown = (event: PointerEvent) => {
+      if (event.pointerType === 'mouse') input.usingTouch = false
+    }
     const touchstart = () => {
       input.usingTouch = true
       if (document.pointerLockElement === dom) document.exitPointerLock?.()
@@ -186,6 +194,7 @@ export function FirstPersonPlayer() {
     window.addEventListener('blur', blur)
     window.addEventListener('touchstart', touchstart, { passive: true })
     document.addEventListener('mousemove', mousemove)
+    dom.addEventListener('pointerdown', pointerdown)
     dom.addEventListener('click', click)
     return () => {
       window.removeEventListener('keydown', keydown)
@@ -193,6 +202,7 @@ export function FirstPersonPlayer() {
       window.removeEventListener('blur', blur)
       window.removeEventListener('touchstart', touchstart)
       document.removeEventListener('mousemove', mousemove)
+      dom.removeEventListener('pointerdown', pointerdown)
       dom.removeEventListener('click', click)
     }
   }, [gl])
@@ -210,6 +220,7 @@ export function FirstPersonPlayer() {
     const frameDt = Math.min(rawDelta, MAX_FRAME_DT)
     const state = useGame.getState()
     const uiBlocking = state.phase !== 'playing' || !!state.dialogue || !!state.mechanic || state.journalOpen
+    if (uiBlocking && document.pointerLockElement === gl.domElement) document.exitPointerLock?.()
 
     consumeLookInto(lookScratch)
     if (!uiBlocking) {
@@ -221,6 +232,7 @@ export function FirstPersonPlayer() {
       lastTeleportVersion.current = playerRuntime.teleportVersion
       vel.current.set(0, 0, 0)
       vy.current = 0
+      jumpBuffer.current = 0
       grounded.current = true
       accumulator.current = 0
       prevPos.current.copy(pos.current)
@@ -230,8 +242,9 @@ export function FirstPersonPlayer() {
     let steps = 0
     while (accumulator.current >= FIXED_DT && steps < MAX_CATCHUP_STEPS) {
       prevPos.current.copy(pos.current)
-      stepPlayerFixed(FIXED_DT, state, uiBlocking, pos.current, prevPos.current, vel.current, vy, grounded, bob, lastStepPhase)
+      stepPlayerFixed(FIXED_DT, state, uiBlocking, pos.current, prevPos.current, vel.current, vy, grounded, bob, lastStepPhase, jumpBuffer)
       accumulator.current -= FIXED_DT
+      fixedSteps.current++
       steps++
     }
     if (steps === MAX_CATCHUP_STEPS && accumulator.current >= FIXED_DT) accumulator.current %= FIXED_DT
@@ -280,6 +293,7 @@ function stepPlayerFixed(
   grounded: MutableRef<boolean>,
   bob: MutableRef<number>,
   lastStepPhase: MutableRef<number>,
+  jumpBuffer: MutableRef<number>,
 ) {
   let moveX = 0
   let moveZ = 0
@@ -309,14 +323,25 @@ function stepPlayerFixed(
   const nx = pos.x + vel.x * dt
   const nz = pos.z + vel.z * dt
   resolveMoveInto(pos.x, pos.z, nx, nz, RADIUS, state.chapters, moveOut)
+  // Axis resolution clamps position when a wall/prop blocks movement. Clear the
+  // corresponding velocity too; otherwise the controller keeps accelerating into
+  // the blocker and feels springy/sticky when the player slides away.
+  if (moveOut.x !== nx) vel.x = 0
+  if (moveOut.z !== nz) vel.z = 0
   pos.x = moveOut.x
   pos.z = moveOut.z
 
-  if (!uiBlocking && input.jumpQueued && grounded.current) {
+  if (input.jumpQueued) {
+    if (!uiBlocking) jumpBuffer.current = 0.14
+    input.jumpQueued = false
+  } else {
+    jumpBuffer.current = Math.max(0, jumpBuffer.current - dt)
+  }
+  if (!uiBlocking && jumpBuffer.current > 0 && grounded.current) {
     vy.current = JUMP
     grounded.current = false
+    jumpBuffer.current = 0
   }
-  input.jumpQueued = false
 
   vy.current -= GRAVITY * dt
   pos.y += vy.current * dt

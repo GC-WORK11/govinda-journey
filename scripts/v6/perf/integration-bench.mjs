@@ -95,8 +95,8 @@ async function resetPlayer(cdp) {
   await sleep(170)
 }
 
-async function key(cdp, type) {
-  await cdp.send('Input.dispatchKeyEvent', { type, code: 'KeyW', key: 'w', windowsVirtualKeyCode: 87, nativeVirtualKeyCode: 87 })
+async function key(cdp, type, code = 'KeyW', keyName = 'w', vkey = 87) {
+  await cdp.send('Input.dispatchKeyEvent', { type, code, key: keyName, windowsVirtualKeyCode: vkey, nativeVirtualKeyCode: vkey })
 }
 
 async function controlEvidence(cdp, mobile) {
@@ -118,6 +118,46 @@ async function controlEvidence(cdp, mobile) {
   const afterQuick = await cdp.eval('window.__v6.position()')
   const quickTapZDelta = afterQuick.z - beforeQuick.z
   const quickTapPass = quickTapZDelta < -0.05
+
+  await cdp.eval('window.__v6.teleport(-8.3, -1.4, 0); true')
+  await sleep(180)
+  await key(cdp, 'keyDown')
+  await sleep(760)
+  await key(cdp, 'keyUp')
+  await sleep(100)
+  const blocked = await cdp.eval('window.__v6.position()')
+  await key(cdp, 'keyDown', 'KeyD', 'd', 68)
+  await sleep(420)
+  await key(cdp, 'keyUp', 'KeyD', 'd', 68)
+  await sleep(100)
+  const slid = await cdp.eval('window.__v6.position()')
+  const collisionZ = blocked.z
+  const collisionXDelta = slid.x - blocked.x
+  const collisionPass = collisionZ > -2.48 && collisionZ < -1.75 && collisionXDelta > 0.15
+
+  await cdp.eval('window.__v6.teleport(4, 8.5, 0); true')
+  await sleep(220)
+  const promptId = await cdp.eval('window.__v6.state().prompt?.id || null')
+  await key(cdp, 'keyDown', 'KeyE', 'e', 69)
+  await key(cdp, 'keyUp', 'KeyE', 'e', 69)
+  await sleep(180)
+  const dialogueOpened = await cdp.eval('!!window.__v6.state().dialogue')
+  const interactionFlag = await cdp.eval(`!!window.__v6.state().flags['origin-lamp-1']`)
+  await clickSelector(cdp, '.v6-dialogue', mobile)
+  await sleep(140)
+  const dialogueClosed = await cdp.eval('!window.__v6.state().dialogue')
+  const interactionPass = promptId === 'origin-lamp-1' && dialogueOpened && interactionFlag && dialogueClosed
+  const interactionDetails = { promptId, dialogueOpened, interactionFlag, dialogueClosed }
+
+  await resetPlayer(cdp)
+  await key(cdp, 'keyDown', 'Space', ' ', 32)
+  await key(cdp, 'keyUp', 'Space', ' ', 32)
+  await sleep(210)
+  const jumpMid = await cdp.eval('window.__v6EnginePerf.state()')
+  await sleep(650)
+  const jumpEnd = await cdp.eval('window.__v6EnginePerf.state()')
+  const jumpRise = jumpMid.y - 1.62
+  const jumpPass = jumpRise > 0.2 && jumpEnd.grounded && Math.abs(jumpEnd.y - 1.62) < 0.02
 
   let mouseYawDelta = null, pointerLocked = null, mouseLookPass = null
   if (!mobile) {
@@ -152,7 +192,7 @@ async function controlEvidence(cdp, mobile) {
     touchZDelta = afterTouch.z - beforeTouch.z
     touchPass = !!stick && touchZDelta < -0.2
   }
-  return { keyboardZDelta, keyboardPass, quickTapZDelta, quickTapPass, mouseYawDelta, pointerLocked, mouseLookPass, touchZDelta, touchPass }
+  return { keyboardZDelta, keyboardPass, quickTapZDelta, quickTapPass, collisionZ, collisionXDelta, collisionPass, promptId, interactionPass, interactionDetails, jumpRise, jumpPass, mouseYawDelta, pointerLocked, mouseLookPass, touchZDelta, touchPass }
 }
 
 async function measureViewport(cdp, name, width, height, mobile) {
@@ -173,13 +213,15 @@ async function measureViewport(cdp, name, width, height, mobile) {
   const controls = await controlEvidence(cdp, mobile)
 
   await resetPlayer(cdp)
+  await cdp.send('HeapProfiler.collectGarbage').catch(() => {})
   const beforeMeasure = await cdp.eval('window.__v6.position()')
   await key(cdp, 'keyDown')
   await sleep(80)
   await cdp.eval('window.__v6EnginePerf.reset(); true')
   await sleep(seconds * 1000)
   await key(cdp, 'keyUp')
-  await sleep(120)
+  await cdp.send('HeapProfiler.collectGarbage').catch(() => {})
+  await sleep(140)
   const afterMeasure = await cdp.eval('window.__v6.position()')
   const movementZDelta = afterMeasure.z - beforeMeasure.z
   const sample = await cdp.eval('({summary: window.__v6EnginePerf.summary(), renderer: window.__v6EnginePerf.renderer(), state: window.__v6EnginePerf.state(), game: { quality: window.__v6.state().quality, currentChapter: window.__v6.state().currentChapter }, nav: { dpr: devicePixelRatio, ua: navigator.userAgent }})')
@@ -216,8 +258,8 @@ try {
       desktop.summary.frameMsP95 < 8.33 && mobile.summary.frameMsP95 < 8.33 &&
       desktop.summary.drawCallsP50 > 0 && mobile.summary.drawCallsP50 > 0 &&
       desktop.movementZDelta < -0.5 && mobile.movementZDelta < -0.5 &&
-      desktop.controls.keyboardPass && desktop.controls.quickTapPass && desktop.controls.mouseLookPass &&
-      mobile.controls.keyboardPass && mobile.controls.quickTapPass && mobile.controls.touchPass,
+      desktop.controls.keyboardPass && desktop.controls.quickTapPass && desktop.controls.collisionPass && desktop.controls.interactionPass && desktop.controls.jumpPass && desktop.controls.mouseLookPass &&
+      mobile.controls.keyboardPass && mobile.controls.quickTapPass && mobile.controls.collisionPass && mobile.controls.interactionPass && mobile.controls.jumpPass && mobile.controls.touchPass,
   }
   mkdirSync(dirname(outPath), { recursive: true })
   writeFileSync(outPath, JSON.stringify(result, null, 2))
