@@ -14,6 +14,8 @@ import HackathonClassroomScene from '../art/environments/HackathonClassroom'
 import FutureHorizonScene from '../art/environments/FutureHorizon'
 import { BookStack, HazeVeil, NoticeBoard, PathStones } from '../art/props'
 import { AutoMerge } from '../../v5/world/AutoMerge'
+import { useReducedMotionPreference } from '../art/ambient'
+import type { QualityLevel } from './types'
 import { curveTube } from '../art/geometry'
 import {
   C, DustPoints, InstancedBoxes, InstancedCylinders, InteractionNode, CharacterNode, Label,
@@ -31,6 +33,10 @@ function insideInteriorFootprint(chapterIndex: number, x: number, z: number) {
 
 export function ZoneEnvironment({ chapter }: { chapter: ChapterDef }) {
   const currentChapter = useGame((state) => state.currentChapter)
+  const qualityMode = useGame((state) => state.quality)
+  const reducedMotion = useReducedMotionPreference()
+  const coarsePointer = useMemo(() => typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches, [])
+  const sceneQuality: QualityLevel = qualityMode === 'lite' ? 'low' : qualityMode === 'balanced' || (qualityMode === 'auto' && coarsePointer) ? 'medium' : 'high'
   const visible = Math.abs(chapter.index - currentChapter) <= 1
   const tufts = useMemo(() => {
     const urban = chapter.index >= 3
@@ -59,7 +65,7 @@ export function ZoneEnvironment({ chapter }: { chapter: ChapterDef }) {
       <AutoMerge>
         <ZoneGround chapter={chapter} />
         <InstancedBoxes items={scatterRing(22, chapter.index * 31 + 8)} size={[0.34, 0.11, 0.24]} color={C.stone} />
-        <ChapterDetails chapter={chapter} />
+        <ChapterDetails chapter={chapter} quality={sceneQuality} reducedMotion={reducedMotion || sceneQuality === 'low'} />
       </AutoMerge>
       <InstancedCylinders items={stones} radius={0.42} height={0.055} color={C.stoneLight} segments={12} />
       <InstancedCones items={tufts} radius={0.07} height={0.34} color={C.leaf} segments={5} />
@@ -71,20 +77,20 @@ export function ZoneEnvironment({ chapter }: { chapter: ChapterDef }) {
   )
 }
 
-function ChapterDetails({ chapter }: { chapter: ChapterDef }) {
+function ChapterDetails({ chapter, quality, reducedMotion }: { chapter: ChapterDef; quality: QualityLevel; reducedMotion: boolean }) {
   switch (chapter.id) {
-    case 'origin': return <OriginDetails />
-    case 'iit': return <IitDetails />
-    case 'weekend': return <WeekendDetails />
-    case 'alive': return <AliveDetails />
-    case 'signflow': return <SignFlowDetails />
-    case 'ent': return <EntDetails />
-    case 'coagent': return <CoAgentDetails />
-    case 'workshop': return <WorkshopDetails />
+    case 'origin': return <OriginDetails quality={quality} reducedMotion={reducedMotion} />
+    case 'iit': return <IitDetails quality={quality} reducedMotion={reducedMotion} />
+    case 'weekend': return <WeekendDetails quality={quality} reducedMotion={reducedMotion} />
+    case 'alive': return <AliveDetails quality={quality} reducedMotion={reducedMotion} />
+    case 'signflow': return <SignFlowDetails quality={quality} reducedMotion={reducedMotion} />
+    case 'ent': return <EntDetails quality={quality} reducedMotion={reducedMotion} />
+    case 'coagent': return <CoAgentDetails quality={quality} reducedMotion={reducedMotion} />
+    case 'workshop': return <WorkshopDetails quality={quality} reducedMotion={reducedMotion} />
   }
 }
 
-function OriginDetails() {
+function OriginDetails({ quality, reducedMotion }: { quality: QualityLevel; reducedMotion: boolean }) {
   const flags = useGame((state) => state.flags)
   const trees = useMemo(() => treePositions(8, 11), [])
   return (
@@ -92,7 +98,7 @@ function OriginDetails() {
       <Trees items={trees} leaf="#7da95e" />
       <group position={[-4.6, 0, 0.2]} scale={1.55}>
         <AutoMerge>
-          <HomeOriginScene quality="high" reducedMotion includeCharacters={false} includeLights={false} includePlatform={false} lampLit={[!!flags['origin-lamp-0'], !!flags['origin-lamp-1'], !!flags['origin-lamp-2']]} />
+          <HomeOriginScene quality={quality} reducedMotion={reducedMotion} includeCharacters={false} includeLights={false} includePlatform={false} lampLit={[!!flags['origin-lamp-0'], !!flags['origin-lamp-1'], !!flags['origin-lamp-2']]} />
         </AutoMerge>
       </group>
       <group position={[6.8, 0, -4.15]}>
@@ -115,7 +121,7 @@ function OriginDetails() {
   )
 }
 
-function IitDetails() {
+function IitDetails({ quality, reducedMotion }: { quality: QualityLevel; reducedMotion: boolean }) {
   const trees = useMemo(() => treePositions(7, 27), [])
   const columns = useMemo(() => [-8.9, -7.1, -5.3, -3.5, 3.8, 5.6, 7.4, 9.2].map((x) => ({
     position: [x, 1.1, -6.35] as [number, number, number], scale: 1,
@@ -125,7 +131,7 @@ function IitDetails() {
       <Trees items={trees} leaf="#6f9a55" />
       <group position={[-4.7, 0, 0.3]} scale={1.6}>
         <AutoMerge>
-          <IitPatnaCampusScene quality="high" reducedMotion includeCharacters={false} includeLights={false} includePlatform={false} />
+          <IitPatnaCampusScene quality={quality} reducedMotion={reducedMotion} includeCharacters={false} includeLights={false} includePlatform={false} />
         </AutoMerge>
       </group>
       <group position={[2.8, 0, -5.5]}>
@@ -181,7 +187,7 @@ function CompletionWisps({ chapterId, color, points, dotOpacity = 0.72 }: { chap
   )
 }
 
-function WeekendDetails() {
+function WeekendDetails({ quality, reducedMotion }: { quality: QualityLevel; reducedMotion: boolean }) {
   const completed = useGame((state) => !!state.chapters.weekend)
   const trees = useMemo(() => treePositions(5, 39), [])
   return (
@@ -189,7 +195,7 @@ function WeekendDetails() {
       <Trees items={trees} leaf="#8aa856" />
       <group position={[0, 0, -2.3]} scale={1.65}>
         <AutoMerge>
-          <WeekendBuilderDeskScene quality="high" reducedMotion includeCharacters={false} includeLights={false} />
+          <WeekendBuilderDeskScene quality={quality} reducedMotion={reducedMotion} includeCharacters={false} includeLights={false} />
         </AutoMerge>
       </group>
       <Label text="weekend desk" position={[-3.15, 2.42, -4.0]} width={1.75} />
@@ -216,7 +222,7 @@ function ScreenTotem({ position, title, color, active = false }: { position: [nu
   )
 }
 
-function AliveDetails() {
+function AliveDetails({ quality, reducedMotion }: { quality: QualityLevel; reducedMotion: boolean }) {
   const flags = useGame((state) => state.flags)
   const placed = ['alive-sensor-0', 'alive-sensor-1', 'alive-sensor-2'].filter((flag) => flags[flag]).length
   const smokeOpacity = Math.max(0.12, 0.52 - placed * 0.13)
@@ -226,7 +232,7 @@ function AliveDetails() {
     <group>
       <group scale={1.8}>
         <AutoMerge>
-          <DelhiAliveStreetsScene quality="high" reducedMotion includeLights={false} includePlatform={false} includeRoute={false} />
+          <DelhiAliveStreetsScene quality={quality} reducedMotion={reducedMotion} includeLights={false} includePlatform={false} includeRoute={false} />
         </AutoMerge>
         <mesh geometry={routeGeometry} renderOrder={2}>
           <meshBasicMaterial vertexColors transparent opacity={placed / 3 * 0.95} depthWrite={false} toneMapped={false} />
@@ -234,13 +240,13 @@ function AliveDetails() {
       </group>
       <HazeVeil width={10.5} height={1.9} opacity={0.24 * hazeScale} position={[0, 1.15, -8.2]} />
       <HazeVeil width={9.0} height={1.45} opacity={0.17 * hazeScale} position={[0, 1.05, 4.2]} />
-      <Label text="street by street" position={[0, 2.35, -5.3]} width={2.35} />
+      <Label text="street by street" position={[0, 3.15, -5.6]} width={2.35} />
       <DustPoints count={170} seed={24} color="#b8b2a0" opacity={smokeOpacity} smoke />
     </group>
   )
 }
 
-function SignFlowDetails() {
+function SignFlowDetails({ quality, reducedMotion }: { quality: QualityLevel; reducedMotion: boolean }) {
   const completed = useGame((state) => !!state.chapters.signflow)
   return (
     <group>
@@ -250,7 +256,7 @@ function SignFlowDetails() {
       </mesh>
       <group position={[0, 0, -2.3]} scale={1.65}>
         <AutoMerge>
-          <SignFlowLabScene quality="high" reducedMotion includeCharacters={false} includeLights={false} />
+          <SignFlowLabScene quality={quality} reducedMotion={reducedMotion} includeCharacters={false} includeLights={false} />
         </AutoMerge>
       </group>
       <ScreenTotem position={[-6.8, 0, 0.8]} title="camera" color="#e6eef0" active={completed} />
@@ -262,7 +268,7 @@ function SignFlowDetails() {
   )
 }
 
-function EntDetails() {
+function EntDetails({ quality, reducedMotion }: { quality: QualityLevel; reducedMotion: boolean }) {
   const completed = useGame((state) => !!state.chapters.ent)
   return (
     <group>
@@ -272,7 +278,7 @@ function EntDetails() {
       </mesh>
       <group position={[0, 0, -2.55]} scale={1.7}>
         <AutoMerge>
-          <EntComputeRoomScene quality="high" reducedMotion includeCharacters={false} includeLights={false} />
+          <EntComputeRoomScene quality={quality} reducedMotion={reducedMotion} includeCharacters={false} includeLights={false} />
         </AutoMerge>
       </group>
       <ScreenTotem position={[-7.1, 0, 0.2]} title="router" color="#e5e0ef" active={completed} />
@@ -284,7 +290,7 @@ function EntDetails() {
   )
 }
 
-function CoAgentDetails() {
+function CoAgentDetails({ quality, reducedMotion }: { quality: QualityLevel; reducedMotion: boolean }) {
   const completed = useGame((state) => !!state.chapters.coagent)
   return (
     <group>
@@ -294,7 +300,7 @@ function CoAgentDetails() {
       </mesh>
       <group position={[0, 0, -2.65]} scale={1.7}>
         <AutoMerge>
-          <CoAgentStudioScene quality="high" reducedMotion includeCharacters={false} includeLights={false} />
+          <CoAgentStudioScene quality={quality} reducedMotion={reducedMotion} includeCharacters={false} includeLights={false} />
         </AutoMerge>
       </group>
       <ScreenTotem position={[-6.7, 0, 0.6]} title="voice" color="#eee5d5" active={completed} />
@@ -306,7 +312,7 @@ function CoAgentDetails() {
   )
 }
 
-function WorkshopDetails() {
+function WorkshopDetails({ quality, reducedMotion }: { quality: QualityLevel; reducedMotion: boolean }) {
   return (
     <group>
       <mesh position={[0, 0.02, 0]} rotation={[-Math.PI / 2, 0, 0]}>
@@ -315,12 +321,12 @@ function WorkshopDetails() {
       </mesh>
       <group position={[0, 0, -1.43]} scale={1.4}>
         <AutoMerge>
-          <HackathonClassroomScene quality="high" reducedMotion includeCharacters={false} includeLights={false} />
+          <HackathonClassroomScene quality={quality} reducedMotion={reducedMotion} includeCharacters={false} includeLights={false} />
         </AutoMerge>
       </group>
       <group position={[0, 0, -10.5]} scale={0.9}>
         <AutoMerge>
-          <FutureHorizonScene quality="high" reducedMotion includeCharacters={false} includeLights={false} />
+          <FutureHorizonScene quality={quality} reducedMotion={reducedMotion} includeCharacters={false} includeLights={false} />
         </AutoMerge>
       </group>
       <CompletionWisps chapterId="workshop" color="#d9825b" points={[[-1.25, 1.45, -10.25], [0, 1.86, -10.75], [1.25, 1.45, -10.25]]} />

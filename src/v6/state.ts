@@ -118,7 +118,7 @@ export const useGame = create<GameState>((set, get) => ({
   mechanic: null,
   mechanicChapter: null,
   journalOpen: false,
-  finished: false,
+  finished: !!initialSave.chapters.workshop,
   hint: null,
   startedAt: Date.now(),
 

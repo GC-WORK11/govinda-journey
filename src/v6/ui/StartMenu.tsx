@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { hasSavedJourney, useGame } from '../state'
 import { initAudio } from '../engine/audio'
 
@@ -6,6 +6,7 @@ export function StartMenu() {
   const phase = useGame((state) => state.phase)
   const quality = useGame((state) => state.quality)
   const [ready, setReady] = useState(false)
+  const coarsePointer = useMemo(() => typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches, [])
 
   useEffect(() => {
     const timer = window.setTimeout(() => setReady(true), 240)
@@ -45,10 +46,19 @@ export function StartMenu() {
           ))}
         </div>
         <div className="v6-controls">
-          <span>WASD / arrows — move · Shift — sprint</span>
-          <span>Mouse — look · Space — jump</span>
-          <span>E — interact · J — journal</span>
-          <span>Touch controls appear on mobile</span>
+          {coarsePointer ? (
+            <>
+              <span>Left stick — move · push farther to run</span>
+              <span>Drag right side — look · Use — interact</span>
+              <span>Jump — hop · Journal — journey and places</span>
+            </>
+          ) : (
+            <>
+              <span>WASD / arrows — move · Shift — sprint</span>
+              <span>Mouse — look · Space — jump</span>
+              <span>E — interact · J — journal</span>
+            </>
+          )}
         </div>
         <small className="v6-truth-note">
           Symbolic characters are labelled as archetypes. Project claims are drawn from the public résumé and portfolio.

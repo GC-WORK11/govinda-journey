@@ -447,6 +447,7 @@ function chapterZLocal(_chapter: ChapterDef, z: number) {
 export function InteractionNode({ chapter, interaction }: { chapter: ChapterDef; interaction: ChapterDef['interactions'][number] }) {
   const flags = useGame((state) => state.flags)
   const active = !!flags[interaction.flag ?? `seen-${interaction.id}`]
+  const mechanicComplete = useGame((state) => !!state.chapters[chapter.id])
   const ref = useRef<THREE.Group>(null!)
   useFrame(({ clock }) => {
     if (interaction.kind === 'memory' || interaction.kind === 'mechanic') {
@@ -460,7 +461,7 @@ export function InteractionNode({ chapter, interaction }: { chapter: ChapterDef;
       {interaction.kind === 'sensor' && <SensorVisual active={active} accent={chapter.accent} />}
       {interaction.kind === 'artifact' && <ArtifactVisual active={active} accent={chapter.accent} />}
       {interaction.kind === 'memory' && <MemoryVisual accent={chapter.accent} />}
-      {interaction.kind === 'mechanic' && <MechanicVisual active={!!useGame.getState().chapters[chapter.id]} accent={chapter.accent} />}
+      {interaction.kind === 'mechanic' && <MechanicVisual active={mechanicComplete} accent={chapter.accent} />}
     </group>
   )
 }
@@ -555,6 +556,42 @@ function MechanicVisual({ active, accent }: { active: boolean; accent: string })
   )
 }
 
+
+function GateBars({ open }: { open: boolean }) {
+  const group = useRef<THREE.Group>(null!)
+  const openedAt = useRef<number | null>(null)
+  const seenClosed = useRef(!open)
+  const material = useMemo(() => new THREE.MeshStandardMaterial({ color: C.paper, roughness: 0.9, metalness: 0, transparent: true, opacity: 1 }), [])
+  useFrame(({ clock }) => {
+    const now = clock.elapsedTime
+    if (!open) {
+      openedAt.current = null
+      seenClosed.current = true
+    }
+    if (open && seenClosed.current && openedAt.current === null) openedAt.current = now
+    const start = openedAt.current ?? now
+    const t = open ? (seenClosed.current ? Math.min(1, (now - start) / 0.9) : 1) : 0
+    const ease = 1 - Math.pow(1 - t, 3)
+    group.current.position.y = ease * 2.15
+    group.current.scale.y = 1 - ease * 0.22
+    material.opacity = 1 - ease
+    group.current.visible = ease < 0.995
+  })
+  const mesh = useRef<THREE.InstancedMesh>(null!)
+  const items = useMemo(() => [-1.28, -0.43, 0.43, 1.28].map((x) => ({ position: [x, 1.12, 0] as [number, number, number] })), [])
+  useLayoutEffect(() => {
+    items.forEach((item, index) => applyInstance(mesh.current, index, item))
+    mesh.current.instanceMatrix.needsUpdate = true
+  }, [items])
+  return (
+    <group ref={group} userData={{ noMerge: true }}>
+      <instancedMesh ref={mesh} args={[undefined, undefined, items.length]} castShadow receiveShadow material={material}>
+        <boxGeometry args={[0.12, 1.9, 0.08, 2, 2, 2]} />
+      </instancedMesh>
+    </group>
+  )
+}
+
 export function Gate({ chapter, z }: { chapter: ChapterDef; z: number }) {
   const open = useGame((state) => !!state.chapters[chapter.id])
   return (
@@ -569,15 +606,7 @@ export function Gate({ chapter, z }: { chapter: ChapterDef; z: number }) {
         <boxGeometry args={[4.7, 0.28, 0.28]} />
         <V6Mat color={chapter.accent} roughness={0.88} />
       </mesh>
-      {!open && (
-        <group>
-          <InstancedBoxes
-            items={[-1.28, -0.43, 0.43, 1.28].map((x) => ({ position: [x, 1.12, 0] as [number, number, number] }))}
-            size={[0.12, 1.9, 0.08]}
-            color={C.paper}
-          />
-        </group>
-      )}
+      <GateBars open={open} />
       {open && (
         <mesh position={[0, 1.16, 0]} rotation={[Math.PI / 2, 0, 0]}>
           <torusGeometry args={[1.55, 0.018, 8, 56]} />
@@ -623,6 +652,27 @@ export function LifePulses({ seed, accent, count = 9, urban = false }: { seed: n
 }
 
 
+
+let softPointTexture: THREE.CanvasTexture | null = null
+
+function getSoftPointTexture() {
+  if (softPointTexture || typeof document === 'undefined') return softPointTexture
+  const canvas = document.createElement('canvas')
+  canvas.width = 64
+  canvas.height = 64
+  const ctx = canvas.getContext('2d')
+  if (!ctx) return null
+  const gradient = ctx.createRadialGradient(32, 32, 4, 32, 32, 30)
+  gradient.addColorStop(0, 'rgba(255,255,255,0.92)')
+  gradient.addColorStop(0.55, 'rgba(255,255,255,0.42)')
+  gradient.addColorStop(1, 'rgba(255,255,255,0)')
+  ctx.fillStyle = gradient
+  ctx.fillRect(0, 0, 64, 64)
+  softPointTexture = new THREE.CanvasTexture(canvas)
+  softPointTexture.needsUpdate = true
+  return softPointTexture
+}
+
 export function DustPoints({ count = 90, seed = 1, color = '#fbf6ee', opacity = 0.36, smoke = false }: {
   count?: number
   seed?: number
@@ -648,7 +698,7 @@ export function DustPoints({ count = 90, seed = 1, color = '#fbf6ee', opacity = 
   })
   return (
     <points ref={ref} geometry={geometry}>
-      <pointsMaterial color={color} size={smoke ? 0.18 : 0.055} transparent opacity={opacity} depthWrite={false} sizeAttenuation />
+      <pointsMaterial color={color} size={smoke ? 0.18 : 0.055} transparent opacity={opacity} depthWrite={false} sizeAttenuation map={getSoftPointTexture()} alphaTest={0.01} />
     </points>
   )
 }

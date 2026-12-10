@@ -320,7 +320,7 @@ export const CHAPTERS: ChapterDef[] = [
     ],
     characters: [
       {
-        id: 'commuter', name: 'Commuter', role: 'Delhi commuter archetype', position: [-4.0, 0, 3.8], color: '#4c5963', accent: '#8fc1c9',
+        id: 'commuter', name: 'Commuter', role: 'Delhi commuter archetype', position: [-3.35, 0, 3.0], color: '#4c5963', accent: '#8fc1c9',
         lines: [
           'The city average never tells me what this corner feels like.',
           'If the map can see my street, then the map is useful.',

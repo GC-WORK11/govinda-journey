@@ -21,7 +21,7 @@ export function World6() {
   return (
     <Canvas
       className="v6-canvas"
-      shadows={quality === 'high'}
+      shadows={quality === 'high' || quality === 'auto' ? 'soft' : false}
       dpr={initialDpr}
       camera={{ fov: 68, near: 0.08, far: 130, position: [0, 1.62, 10.5] }}
       gl={{ antialias: true, powerPreference: 'high-performance', alpha: false, stencil: false }}
@@ -184,22 +184,39 @@ function Atmosphere() {
 
 function Lights() {
   const quality = useGame((state) => state.quality)
+  const current = useGame((state) => state.currentChapter)
+  const light = useRef<THREE.DirectionalLight>(null)
+  const target = useRef<THREE.Group>(null)
+  const z = chapterZ(current)
+  const shadows = quality === 'high' || quality === 'auto'
+
+  useEffect(() => {
+    if (!light.current || !target.current) return
+    light.current.target = target.current
+    light.current.position.set(12, 18, z + 8)
+    target.current.position.set(0, 0, z - 3)
+    target.current.updateMatrixWorld()
+  }, [z])
+
   return (
     <group>
       <hemisphereLight args={[C.paper, '#8a6748', 1.9]} />
       <directionalLight
-        position={[12, 18, 8]}
+        ref={light}
+        position={[12, 18, z + 8]}
         intensity={quality === 'lite' ? 1.25 : 1.55}
-        castShadow={quality === 'high'}
-        shadow-mapSize-width={512}
-        shadow-mapSize-height={512}
+        castShadow={shadows}
+        shadow-mapSize-width={1024}
+        shadow-mapSize-height={1024}
         shadow-camera-near={2}
         shadow-camera-far={55}
         shadow-camera-left={-24}
         shadow-camera-right={24}
         shadow-camera-top={24}
         shadow-camera-bottom={-24}
+        shadow-normalBias={0.025}
       />
+      <group ref={target} position={[0, 0, z - 3]} />
       <ambientLight intensity={0.45} />
     </group>
   )

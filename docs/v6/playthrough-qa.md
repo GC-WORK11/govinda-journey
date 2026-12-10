@@ -266,3 +266,24 @@ A fresh full real-browser regression on that integration batch passed:
 | mobile 390×844 touch emulation | PASS 221/221 | 8/8 | 0/0 |
 
 Hardware renderer remained `ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)` from the live game canvas. Frame-time budget evidence remained far inside the unlocked-headless 120fps engineering budget: desktop p50/p95/p99 `1.10/1.80/2.20ms`; mobile `1.10/1.50/1.80ms`. Draw calls remained modest: desktop p50/p95 `86/111`; mobile `73/97`. These remain unlocked-headless upper bounds, not physical display-vsync proof.
+
+## Follow-up: quality, shadows, gates, and mobile controls
+
+This batch wired scene quality and `prefers-reduced-motion` through the embedded chapter environments, moved the directional shadow target with the current chapter, enabled soft shadows in `auto`/`high`, softened dust/smoke points, animated opening gate slats, made mechanic progress reactive, added journal return-to-place travel, added analog touch-stick speed, and switched mobile start instructions to touch-first copy.
+
+Focused real-browser checks:
+
+- origin completion opened the gate with the slats visibly lifting/fading instead of popping;
+- opening the journal and choosing `Return to this place` teleported from origin to IIT at `(0,-34)` and closed the journal;
+- journal return spawn points were collision-clear at `(0, chapterZ+10)` for all eight chapters;
+- TypeScript passed;
+- production build passed in `8.15s`.
+
+Fresh full real-browser regression on the batch:
+
+| viewport | full playthrough | chapters | console/page errors |
+|---|---:|---:|---:|
+| desktop 1440×900 | PASS 232/232 | 8/8 | 0/0 |
+| mobile 390×844 touch emulation | PASS 221/221 | 8/8 | 0/0 |
+
+Hardware renderer remained `ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)` from the live game canvas. Frame-time evidence remained inside the unlocked-headless 120fps engineering budget: desktop p50/p95/p99 `1.60/2.40/2.82ms`; mobile `1.50/2.50/4.09ms`. Draw calls remained modest: desktop p50/p95 `86/111`; mobile `68/95`. These remain unlocked-headless upper bounds, not physical display-vsync proof.

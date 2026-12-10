@@ -137,7 +137,7 @@
 .v6-journal-list p { margin-top: 10px; color: var(--ink2); font-size: 13px; line-height: 1.45; }
 .v6-journal-list ul { margin: 10px 0 0 18px; color: var(--ink2); font-size: 12.5px; line-height: 1.45; }
 .v6-journal-links { display: flex; gap: 8px 14px; flex-wrap: wrap; margin-top: 10px; }
-.v6-journal-links a { font-size: 12px; text-decoration: none; border-bottom: 1px solid rgba(47,41,37,.22); }
+.v6-journal-links a, .v6-journal-links button { font-size: 12px; text-decoration: none; border-bottom: 1px solid rgba(47,41,37,.22); padding: 0; color: inherit; font-family: inherit; background: none; text-align: left; cursor: pointer; }
 
 /* pause and finale */
 .v6-pause, .v6-finale { width: min(540px, 94vw); }
@@ -186,6 +186,8 @@
   font-size: 13px;
   font-style: normal;
 }
+.v6-hud:has(.v6-chapter-card) .v6-objective { opacity: 0.12; transition: opacity .28s ease; }
+
 @keyframes v6-chapter-in {
   0% { opacity: 0; transform: translateX(-50%) translateY(12px); filter: blur(6px); }
   15%, 74% { opacity: 1; transform: translateX(-50%) translateY(0); filter: blur(0); }

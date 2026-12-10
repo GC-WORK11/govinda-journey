@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { CHAPTERS, CHAPTER_ORDER } from '../story/chapters'
+import { CHAPTERS, CHAPTER_ORDER, chapterZ } from '../story/chapters'
 import { chapterProgress, isChapterUnlocked, useGame } from '../state'
 import { audioMuted, setAudioMuted } from '../engine/audio'
+import { playerRuntime } from '../engine/playerRuntime'
 
 export function HUD() {
   const phase = useGame((state) => state.phase)
@@ -142,6 +143,19 @@ function Journal() {
                     </ul>
                     <div className="v6-journal-links">
                       {chapter.links.map((link) => <a key={link.href} href={link.href} target="_blank" rel="noreferrer">{link.label}</a>)}
+                      <button
+                        type="button"
+                        className="v6-return-link"
+                        onClick={() => {
+                          const state = useGame.getState()
+                          state.closeDialogue()
+                          state.closeMechanic()
+                          toggle(false)
+                          playerRuntime.teleport(0, chapterZ(chapter.index) + 10, 0)
+                        }}
+                      >
+                        Return to this place
+                      </button>
                     </div>
                   </>
                 )}
