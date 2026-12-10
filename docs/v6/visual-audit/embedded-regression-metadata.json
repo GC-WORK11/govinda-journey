@@ -1,0 +1,624 @@
+{
+  "baseline": "v6-life-game@e5d0e35 + lane art fixes",
+  "capturedAt": "2026-12-10T20:08:42.877Z",
+  "shots": [
+    {
+      "name": "embedded-origin-wide-entrance",
+      "file": "screenshots/embedded-origin-wide-entrance.png",
+      "chapter": "origin",
+      "zLocal": 9.2,
+      "perf": {
+        "fpsP50": 17.9,
+        "frameMsP95": 64.83,
+        "drawCallsP50": 163,
+        "trianglesP50": 114106
+      },
+      "position": {
+        "x": 0,
+        "z": 9.2,
+        "yaw": 0
+      }
+    },
+    {
+      "name": "embedded-origin-lamps-align",
+      "file": "screenshots/embedded-origin-lamps-align.png",
+      "chapter": "origin",
+      "zLocal": 7,
+      "position": {
+        "x": -4.9,
+        "z": 7,
+        "yaw": 0.506
+      },
+      "perf": null
+    },
+    {
+      "name": "embedded-origin-study-notebook-align",
+      "file": "screenshots/embedded-origin-study-notebook-align.png",
+      "chapter": "origin",
+      "zLocal": 1.35,
+      "perf": {
+        "fpsP50": 16.3,
+        "frameMsP95": 66.82,
+        "drawCallsP50": 113,
+        "trianglesP50": 93886
+      },
+      "position": {
+        "x": -5.4,
+        "z": 1.35,
+        "yaw": 0.672
+      }
+    },
+    {
+      "name": "embedded-origin-center-path-handmade",
+      "file": "screenshots/embedded-origin-center-path-handmade.png",
+      "chapter": "origin",
+      "zLocal": 4.8,
+      "position": {
+        "x": 0,
+        "z": 4.8,
+        "yaw": 0
+      },
+      "perf": null
+    },
+    {
+      "name": "embedded-iit-wide-entrance",
+      "file": "screenshots/embedded-iit-wide-entrance.png",
+      "chapter": "iit",
+      "zLocal": 9.2,
+      "perf": {
+        "fpsP50": 19,
+        "frameMsP95": 58.86,
+        "drawCallsP50": 165,
+        "trianglesP50": 119842
+      },
+      "position": {
+        "x": 0,
+        "z": -34.8,
+        "yaw": 0
+      }
+    },
+    {
+      "name": "embedded-iit-campus-gate",
+      "file": "screenshots/embedded-iit-campus-gate.png",
+      "chapter": "iit",
+      "zLocal": 8,
+      "position": {
+        "x": -4.7,
+        "z": -36,
+        "yaw": 0
+      },
+      "perf": null
+    },
+    {
+      "name": "embedded-iit-facade-court",
+      "file": "screenshots/embedded-iit-facade-court.png",
+      "chapter": "iit",
+      "zLocal": 1.7,
+      "perf": {
+        "fpsP50": 17.6,
+        "frameMsP95": 64.79,
+        "drawCallsP50": 147,
+        "trianglesP50": 112990
+      },
+      "position": {
+        "x": -4.7,
+        "z": -42.3,
+        "yaw": 0
+      }
+    },
+    {
+      "name": "embedded-iit-terminal-align",
+      "file": "screenshots/embedded-iit-terminal-align.png",
+      "chapter": "iit",
+      "zLocal": -3.1,
+      "position": {
+        "x": 1.75,
+        "z": -47.1,
+        "yaw": 0.573
+      },
+      "perf": null
+    },
+    {
+      "name": "embedded-alive-road-entry",
+      "file": "screenshots/embedded-alive-road-entry.png",
+      "chapter": "alive",
+      "zLocal": 10,
+      "perf": {
+        "fpsP50": 19.3,
+        "frameMsP95": 59.68,
+        "drawCallsP50": 151,
+        "trianglesP50": 98090
+      },
+      "position": {
+        "x": 0,
+        "z": -122,
+        "yaw": 0
+      }
+    },
+    {
+      "name": "embedded-alive-facade-scale",
+      "file": "screenshots/embedded-alive-facade-scale.png",
+      "chapter": "alive",
+      "zLocal": 5.4,
+      "position": {
+        "x": 1.7,
+        "z": -126.6,
+        "yaw": -0.381
+      },
+      "perf": null
+    },
+    {
+      "name": "embedded-alive-road-mid",
+      "file": "screenshots/embedded-alive-road-mid.png",
+      "chapter": "alive",
+      "zLocal": 1.4,
+      "perf": {
+        "fpsP50": 19.1,
+        "frameMsP95": 54.34,
+        "drawCallsP50": 129,
+        "trianglesP50": 91920
+      },
+      "position": {
+        "x": 0,
+        "z": -130.6,
+        "yaw": 0
+      }
+    },
+    {
+      "name": "embedded-alive-sensor-zero-align",
+      "file": "screenshots/embedded-alive-sensor-zero-align.png",
+      "chapter": "alive",
+      "zLocal": 5.2,
+      "position": {
+        "x": -5.2,
+        "z": -126.8,
+        "yaw": 0.695
+      },
+      "perf": null
+    },
+    {
+      "name": "embedded-alive-sensor-one-align",
+      "file": "screenshots/embedded-alive-sensor-one-align.png",
+      "chapter": "alive",
+      "zLocal": -4.7,
+      "position": {
+        "x": 1.8,
+        "z": -136.7,
+        "yaw": 0.554
+      },
+      "perf": null
+    },
+    {
+      "name": "embedded-alive-road-exit",
+      "file": "screenshots/embedded-alive-road-exit.png",
+      "chapter": "alive",
+      "zLocal": -10.8,
+      "perf": {
+        "fpsP50": 26.9,
+        "frameMsP95": 44.22,
+        "drawCallsP50": 100,
+        "trianglesP50": 63704
+      },
+      "position": {
+        "x": 0,
+        "z": -142.8,
+        "yaw": 0
+      }
+    },
+    {
+      "name": "embedded-hand-bob-moving-origin",
+      "file": "screenshots/embedded-hand-bob-moving-origin.png",
+      "chapter": "origin",
+      "zLocal": 6.5,
+      "moving": true,
+      "position": {
+        "x": 0,
+        "z": 1.959,
+        "yaw": 0
+      }
+    },
+    {
+      "name": "embedded-hand-bob-moving-alive-road",
+      "file": "screenshots/embedded-hand-bob-moving-alive-road.png",
+      "chapter": "alive",
+      "zLocal": 3.8,
+      "moving": true,
+      "position": {
+        "x": 0,
+        "z": -132.399,
+        "yaw": 0
+      }
+    },
+    {
+      "name": "embedded-mobile-origin-390",
+      "file": "screenshots/embedded-mobile-origin-390.png",
+      "mobile": true,
+      "chapter": "origin",
+      "zLocal": 8.8,
+      "position": {
+        "x": 0,
+        "z": 8.8,
+        "yaw": 0
+      },
+      "perf": null
+    },
+    {
+      "name": "embedded-mobile-iit-390",
+      "file": "screenshots/embedded-mobile-iit-390.png",
+      "mobile": true,
+      "chapter": "iit",
+      "zLocal": 8.8,
+      "position": {
+        "x": 0,
+        "z": -35.2,
+        "yaw": 0
+      },
+      "perf": null
+    },
+    {
+      "name": "embedded-mobile-alive-road-390",
+      "file": "screenshots/embedded-mobile-alive-road-390.png",
+      "mobile": true,
+      "chapter": "alive",
+      "zLocal": 8.8,
+      "position": {
+        "x": 0,
+        "z": -123.2,
+        "yaw": 0
+      },
+      "perf": null
+    }
+  ],
+  "collision": [
+    {
+      "kind": "origin-central-path",
+      "x0": 0,
+      "z0": 9.5,
+      "before": {
+        "x": 0,
+        "z": 9.5
+      },
+      "after": {
+        "x": 0,
+        "z": -11.235
+      },
+      "crossed": true,
+      "shot": "screenshots/embedded-collision-origin-center.png"
+    },
+    {
+      "kind": "origin-central-path",
+      "x0": 0.5,
+      "z0": 9.5,
+      "before": {
+        "x": 0.5,
+        "z": 9.5
+      },
+      "after": {
+        "x": 0.5,
+        "z": -11.137
+      },
+      "crossed": true,
+      "shot": null
+    },
+    {
+      "kind": "origin-central-path",
+      "x0": -0.5,
+      "z0": 9.5,
+      "before": {
+        "x": -0.5,
+        "z": 9.5
+      },
+      "after": {
+        "x": -0.5,
+        "z": -11.038
+      },
+      "crossed": true,
+      "shot": null
+    },
+    {
+      "kind": "iit-central-path",
+      "x0": 0,
+      "z0": -34.5,
+      "before": {
+        "x": 0,
+        "z": -34.5
+      },
+      "after": {
+        "x": 0,
+        "z": -48.479
+      },
+      "crossed": false,
+      "shot": "screenshots/embedded-collision-iit-center.png"
+    },
+    {
+      "kind": "iit-central-path",
+      "x0": 0.5,
+      "z0": -34.5,
+      "before": {
+        "x": 0.5,
+        "z": -34.5
+      },
+      "after": {
+        "x": 0.5,
+        "z": -48.503
+      },
+      "crossed": false,
+      "shot": null
+    },
+    {
+      "kind": "iit-central-path",
+      "x0": -0.5,
+      "z0": -34.5,
+      "before": {
+        "x": -0.5,
+        "z": -34.5
+      },
+      "after": {
+        "x": -0.5,
+        "z": -48.729
+      },
+      "crossed": false,
+      "shot": null
+    },
+    {
+      "kind": "iit-campus-gate-opening",
+      "x0": -4.7,
+      "z0": -35.85,
+      "before": {
+        "x": -4.7,
+        "z": -35.85
+      },
+      "after": {
+        "x": -4.7,
+        "z": -41.392
+      },
+      "crossed": true,
+      "shot": "screenshots/embedded-collision-iit-campus-gate.png"
+    },
+    {
+      "kind": "iit-campus-gate-opening",
+      "x0": -5.1,
+      "z0": -35.85,
+      "before": {
+        "x": -5.1,
+        "z": -35.85
+      },
+      "after": {
+        "x": -5.1,
+        "z": -41.385
+      },
+      "crossed": true,
+      "shot": null
+    },
+    {
+      "kind": "iit-campus-gate-opening",
+      "x0": -4.3,
+      "z0": -35.85,
+      "before": {
+        "x": -4.3,
+        "z": -35.85
+      },
+      "after": {
+        "x": -4.3,
+        "z": -41.525
+      },
+      "crossed": true,
+      "shot": null
+    },
+    {
+      "kind": "alive-central-road",
+      "x0": 0,
+      "z0": -121.8,
+      "before": {
+        "x": 0,
+        "z": -121.8
+      },
+      "after": {
+        "x": 0,
+        "z": -138.185
+      },
+      "crossed": false,
+      "shot": "screenshots/embedded-collision-alive-road.png"
+    },
+    {
+      "kind": "alive-central-road",
+      "x0": 0.7,
+      "z0": -121.8,
+      "before": {
+        "x": 0.7,
+        "z": -121.8
+      },
+      "after": {
+        "x": 0.7,
+        "z": -138.036
+      },
+      "crossed": false,
+      "shot": null
+    },
+    {
+      "kind": "alive-central-road",
+      "x0": -0.7,
+      "z0": -121.8,
+      "before": {
+        "x": -0.7,
+        "z": -121.8
+      },
+      "after": {
+        "x": -0.7,
+        "z": -142.463
+      },
+      "crossed": true,
+      "shot": null
+    }
+  ],
+  "dom": {
+    "mobileOrigin390": {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "coarse": true
+      },
+      "topLine": {
+        "x": 14,
+        "y": 16,
+        "width": 362,
+        "height": 38,
+        "right": 376,
+        "bottom": 54,
+        "display": "grid",
+        "visible": true
+      },
+      "objective": {
+        "x": 23.40625,
+        "y": 62,
+        "width": 343.1875,
+        "height": 87.15625,
+        "right": 366.59375,
+        "bottom": 149.15625,
+        "display": "block",
+        "visible": true
+      },
+      "prompt": null,
+      "stick": {
+        "x": 24,
+        "y": 688,
+        "width": 112,
+        "height": 112,
+        "right": 136,
+        "bottom": 800,
+        "display": "grid",
+        "visible": true
+      },
+      "touchButtons": {
+        "x": 296,
+        "y": 682,
+        "width": 72,
+        "height": 114,
+        "right": 368,
+        "bottom": 796,
+        "display": "grid",
+        "visible": true
+      },
+      "hudActions": {
+        "x": 195.609375,
+        "y": 16,
+        "width": 180.390625,
+        "height": 32,
+        "right": 376,
+        "bottom": 48,
+        "display": "flex",
+        "visible": true
+      }
+    },
+    "mobileAlive390": {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "coarse": true
+      },
+      "topLine": {
+        "x": 14,
+        "y": 16,
+        "width": 362,
+        "height": 38,
+        "right": 376,
+        "bottom": 54,
+        "display": "grid",
+        "visible": true
+      },
+      "objective": {
+        "x": 23.40625,
+        "y": 62,
+        "width": 343.1875,
+        "height": 102.671875,
+        "right": 366.59375,
+        "bottom": 164.671875,
+        "display": "block",
+        "visible": true
+      },
+      "prompt": null,
+      "stick": {
+        "x": 24,
+        "y": 688,
+        "width": 112,
+        "height": 112,
+        "right": 136,
+        "bottom": 800,
+        "display": "grid",
+        "visible": true
+      },
+      "touchButtons": {
+        "x": 296,
+        "y": 682,
+        "width": 72,
+        "height": 114,
+        "right": 368,
+        "bottom": 796,
+        "display": "grid",
+        "visible": true
+      },
+      "hudActions": {
+        "x": 195.609375,
+        "y": 16,
+        "width": 180.390625,
+        "height": 32,
+        "right": 376,
+        "bottom": 48,
+        "display": "flex",
+        "visible": true
+      }
+    }
+  },
+  "perf": [
+    {
+      "shot": "embedded-origin-wide-entrance",
+      "fpsP50": 17.9,
+      "frameMsP95": 64.83,
+      "drawCallsP50": 163,
+      "trianglesP50": 114106
+    },
+    {
+      "shot": "embedded-origin-study-notebook-align",
+      "fpsP50": 16.3,
+      "frameMsP95": 66.82,
+      "drawCallsP50": 113,
+      "trianglesP50": 93886
+    },
+    {
+      "shot": "embedded-iit-wide-entrance",
+      "fpsP50": 19,
+      "frameMsP95": 58.86,
+      "drawCallsP50": 165,
+      "trianglesP50": 119842
+    },
+    {
+      "shot": "embedded-iit-facade-court",
+      "fpsP50": 17.6,
+      "frameMsP95": 64.79,
+      "drawCallsP50": 147,
+      "trianglesP50": 112990
+    },
+    {
+      "shot": "embedded-alive-road-entry",
+      "fpsP50": 19.3,
+      "frameMsP95": 59.68,
+      "drawCallsP50": 151,
+      "trianglesP50": 98090
+    },
+    {
+      "shot": "embedded-alive-road-mid",
+      "fpsP50": 19.1,
+      "frameMsP95": 54.34,
+      "drawCallsP50": 129,
+      "trianglesP50": 91920
+    },
+    {
+      "shot": "embedded-alive-road-exit",
+      "fpsP50": 26.9,
+      "frameMsP95": 44.22,
+      "drawCallsP50": 100,
+      "trianglesP50": 63704
+    }
+  ],
+  "errors": []
+}

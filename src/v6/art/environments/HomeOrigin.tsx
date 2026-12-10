@@ -14,11 +14,11 @@ import { lodFor, type EnvironmentSceneProps } from '../../world/types'
 export default function HomeOrigin({ quality, densityScale = 1, reducedMotion = false, includeCharacters = true, includeLights = true, includePlatform = true }: EnvironmentSceneProps) {
   const lod = lodFor(quality)
   const grassCount = Math.min(lod.maxScatterInstances, Math.round(72 * lod.density * densityScale))
-  const grass = useScatterInstances({ count: grassCount, radius: 5, seed: 11, scale: [0.035, 0.14, 0.035], band: [0.32, 0.9], y: (d) => 0.05 + Math.max(0, 1 - d / 5) * 0.04 })
+  const grass = useScatterInstances({ count: grassCount, radius: 5, seed: 11, scale: [0.035, 0.14, 0.035], band: [0.32, 0.9], y: (d) => 0.05 + Math.max(0, 1 - d / 5) * 0.04, avoid: [[0, -1.9, 1.3], [-1.7, -0.7, 0.95], [1.85, 0.95, 0.6]] })
   const laneLights = useMemo(() => [0, 1, 2].map((i) => [-1.2 + i * 1.2, 0, 2.6 - i * 1.15] as [number, number, number]), [])
       const sceneContent = (
         <>
-        <MergedGroundScatter radius={5} seed={11} density={lod.density * densityScale} ground={V6C.leaf} avoid={[[0, 1.1, 1.2], [0, -1.8, 1.1]]} />
+        <MergedGroundScatter radius={5} seed={11} density={lod.density * densityScale} ground={V6C.leaf} avoid={[[0, 1.1, 1.2], [0, -1.8, 1.1], [-1.7, -0.7, 0.95], [1.85, 0.95, 0.6]]} />
         <InstancedCones instances={grass} color={V6C.leafDark} castShadow={false} />
 
         {/* the threshold: home as a public architectural memory, not private biography */}

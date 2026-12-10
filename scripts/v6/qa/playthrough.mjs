@@ -1122,8 +1122,28 @@ async function runViewport(name, width, height, mobile) {
     cdp = await connectPage()
     await cdp.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: mobile ? 2 : 1, mobile })
     await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: mobile, maxTouchPoints: 2 })
+    await cdp.send('Network.enable').catch(() => {})
+    await cdp.send('Page.addScriptToEvaluateOnNewDocument', {
+      source: `window.__v6BootEvents=[];
+        const scanBoot=()=>{
+          const text=document.body?.innerText||'';
+          if(text.includes('shaping the clay world')&&!window.__v6BootEvents.length) window.__v6BootEvents.push({at:performance.now(),text:text.slice(0,160)});
+        };
+        new MutationObserver(scanBoot).observe(document,{subtree:true,childList:true,characterData:true});
+        scanBoot();`,
+    })
+    await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 50, downloadThroughput: 180 * 1024, uploadThroughput: 90 * 1024 }).catch(() => {})
     await cdp.send('Page.navigate', { url: `http://127.0.0.1:${vitePort}/` })
+    const bootWaitStart = Date.now()
+    for (;;) {
+      const events = await cdp.eval('window.__v6BootEvents || []').catch(() => [])
+      if (events.length || Date.now() - bootWaitStart > 5000) break
+      await sleep(75)
+    }
+    await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 }).catch(() => {})
     await waitEval(cdp, '!!(window.__v6 && window.__v6EnginePerf)', 20000, 'app hooks')
+    const bootEvents = await cdp.eval('window.__v6BootEvents || []').catch(() => [])
+    recorder.record('system', 'boot-loader-visible-before-world', bootEvents.length > 0, { events: bootEvents.slice(0, 1), waitedMs: Date.now() - bootWaitStart })
     await sleep(500)
     await clickSelector(cdp, '.v6-start .v6-primary', mobile)
     await sleep(700)
@@ -1249,8 +1269,8 @@ async function runViewport(name, width, height, mobile) {
           const aliveState = await gameState(cdp)
           const sensorCount = ['alive-sensor-0', 'alive-sensor-1', 'alive-sensor-2'].filter((flag) => aliveState.flags[flag]).length
           const expectedSmokeOpacity = Math.max(0.12, 0.52 - sensorCount * 0.13)
-          const expectedRouteOpacity = sensorCount / 3 * 0.48
-          recorder.record(scope, 'state:sensor-count-drives-smog-and-route', sensorCount === 3 && Math.abs(expectedSmokeOpacity - 0.13) < 0.001 && Math.abs(expectedRouteOpacity - 0.48) < 0.001, { sensorCount, expectedSmokeOpacity, expectedRouteOpacity })
+          const expectedRouteOpacity = sensorCount / 3 * 0.95
+          recorder.record(scope, 'state:sensor-count-drives-smog-and-route', sensorCount === 3 && Math.abs(expectedSmokeOpacity - 0.13) < 0.001 && Math.abs(expectedRouteOpacity - 0.95) < 0.001, { sensorCount, expectedSmokeOpacity, expectedRouteOpacity })
         }
         for (const character of chapter.characters) await talkAndClose(cdp, mobile, chapter, character, recorder, scope)
         for (const target of mechanicTargets) await runMechanic(cdp, mobile, chapter, target, recorder, scope)
