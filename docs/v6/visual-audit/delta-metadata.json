@@ -1,0 +1,246 @@
+{
+  "baseline": "v6-life-game@6133db3",
+  "capturedAt": "2026-12-10T19:03:27.292Z",
+  "shots": [
+    {
+      "name": "latest-workshop-front-threshold",
+      "file": "screenshots/latest-workshop-front-threshold.png",
+      "x": 0,
+      "zLocal": 2.48,
+      "yaw": 0,
+      "position": {
+        "x": 0,
+        "z": -305.52,
+        "yaw": 0
+      },
+      "perf": {
+        "fpsAvg": 13.4,
+        "fpsP50": 14.9,
+        "frameMsP95": 130.58,
+        "drawCallsP50": 84,
+        "trianglesP50": 92208
+      }
+    },
+    {
+      "name": "latest-workshop-mechanic-close",
+      "file": "screenshots/latest-workshop-mechanic-close.png",
+      "x": 0.35,
+      "zLocal": -1.45,
+      "yaw": 0.16137511042069141,
+      "position": {
+        "x": 0.35,
+        "z": -309.45,
+        "yaw": 0.161
+      },
+      "perf": null
+    },
+    {
+      "name": "latest-workshop-rear-door-approach",
+      "file": "screenshots/latest-workshop-rear-door-approach.png",
+      "x": 0,
+      "zLocal": -4.28,
+      "yaw": 0,
+      "position": {
+        "x": 0,
+        "z": -312.28,
+        "yaw": 0
+      },
+      "perf": {
+        "fpsAvg": 21.2,
+        "fpsP50": 21.1,
+        "frameMsP95": 50.5,
+        "drawCallsP50": 67,
+        "trianglesP50": 89014
+      }
+    },
+    {
+      "name": "latest-workshop-through-door",
+      "file": "screenshots/latest-workshop-through-door.png",
+      "x": 0,
+      "zLocal": -5.2,
+      "yaw": 0,
+      "position": {
+        "x": 0,
+        "z": -313.2,
+        "yaw": 0
+      },
+      "perf": {
+        "fpsAvg": 21.2,
+        "fpsP50": 21.6,
+        "frameMsP95": 54.06,
+        "drawCallsP50": 62,
+        "trianglesP50": 86718
+      }
+    },
+    {
+      "name": "latest-workshop-door-lookback",
+      "file": "screenshots/latest-workshop-door-lookback.png",
+      "x": 0,
+      "zLocal": -5.5,
+      "yaw": 3.141592653589793,
+      "position": {
+        "x": 0,
+        "z": -313.5,
+        "yaw": 3.142
+      },
+      "perf": null
+    },
+    {
+      "name": "latest-future-echo-close",
+      "file": "screenshots/latest-future-echo-close.png",
+      "x": 1.15,
+      "zLocal": -6.3,
+      "yaw": -0.5048613716591266,
+      "position": {
+        "x": 1.15,
+        "z": -314.3,
+        "yaw": -0.505
+      },
+      "perf": null
+    },
+    {
+      "name": "latest-future-open-field",
+      "file": "screenshots/latest-future-open-field.png",
+      "x": 0,
+      "zLocal": -8.2,
+      "yaw": 0,
+      "position": {
+        "x": 0,
+        "z": -316.2,
+        "yaw": 0
+      },
+      "perf": {
+        "fpsAvg": 23.6,
+        "fpsP50": 23.6,
+        "frameMsP95": 44.74,
+        "drawCallsP50": 42,
+        "trianglesP50": 64882
+      }
+    },
+    {
+      "name": "latest-future-gate-approach",
+      "file": "screenshots/latest-future-gate-approach.png",
+      "x": 0,
+      "zLocal": -10.35,
+      "yaw": 0,
+      "position": {
+        "x": 0,
+        "z": -318.35,
+        "yaw": 0
+      },
+      "perf": {
+        "fpsAvg": 24.9,
+        "fpsP50": 25.1,
+        "frameMsP95": 44.2,
+        "drawCallsP50": 39,
+        "trianglesP50": 60286
+      }
+    },
+    {
+      "name": "latest-future-gate-threshold",
+      "file": "screenshots/latest-future-gate-threshold.png",
+      "x": 0,
+      "zLocal": -12,
+      "yaw": 0,
+      "position": {
+        "x": 0,
+        "z": -320,
+        "yaw": 0
+      },
+      "perf": null
+    },
+    {
+      "name": "latest-future-beyond-gate",
+      "file": "screenshots/latest-future-beyond-gate.png",
+      "x": 0,
+      "zLocal": -13.4,
+      "yaw": 0,
+      "position": {
+        "x": 0,
+        "z": -321.4,
+        "yaw": 0
+      },
+      "perf": {
+        "fpsAvg": 58,
+        "fpsP50": 59.9,
+        "frameMsP95": 21.03,
+        "drawCallsP50": 27,
+        "trianglesP50": 51486
+      }
+    },
+    {
+      "name": "latest-future-bridge-lookback",
+      "file": "screenshots/latest-future-bridge-lookback.png",
+      "x": 0,
+      "zLocal": -15.9,
+      "yaw": 3.141592653589793,
+      "position": {
+        "x": 0,
+        "z": -323.9,
+        "yaw": 3.142
+      },
+      "perf": null
+    },
+    {
+      "name": "latest-mobile-workshop-door-390",
+      "file": "screenshots/latest-mobile-workshop-door-390.png",
+      "x": 0,
+      "zLocal": -4.28,
+      "yaw": 0
+    }
+  ],
+  "perf": [
+    {
+      "shot": "latest-workshop-front-threshold",
+      "fpsAvg": 13.4,
+      "fpsP50": 14.9,
+      "frameMsP95": 130.58,
+      "drawCallsP50": 84,
+      "trianglesP50": 92208
+    },
+    {
+      "shot": "latest-workshop-rear-door-approach",
+      "fpsAvg": 21.2,
+      "fpsP50": 21.1,
+      "frameMsP95": 50.5,
+      "drawCallsP50": 67,
+      "trianglesP50": 89014
+    },
+    {
+      "shot": "latest-workshop-through-door",
+      "fpsAvg": 21.2,
+      "fpsP50": 21.6,
+      "frameMsP95": 54.06,
+      "drawCallsP50": 62,
+      "trianglesP50": 86718
+    },
+    {
+      "shot": "latest-future-open-field",
+      "fpsAvg": 23.6,
+      "fpsP50": 23.6,
+      "frameMsP95": 44.74,
+      "drawCallsP50": 42,
+      "trianglesP50": 64882
+    },
+    {
+      "shot": "latest-future-gate-approach",
+      "fpsAvg": 24.9,
+      "fpsP50": 25.1,
+      "frameMsP95": 44.2,
+      "drawCallsP50": 39,
+      "trianglesP50": 60286
+    },
+    {
+      "shot": "latest-future-beyond-gate",
+      "fpsAvg": 58,
+      "fpsP50": 59.9,
+      "frameMsP95": 21.03,
+      "drawCallsP50": 27,
+      "trianglesP50": 51486
+    }
+  ],
+  "renderer": {
+    "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (Microsoft)"
+  }
+}
