@@ -1051,6 +1051,11 @@ async function runViewport(viewport, debugPortOffset = 0) {
     const networkFacts = bootNetworkFacts(cdp.networkRequests)
     recorder.record('boot', 'no-student-glb-request-on-default-v6-load', networkFacts.studentGlbCount === 0, networkFacts)
     recorder.record('boot', 'v6-three-requests-start-in-parallel', !!networkFacts.v6Request && !!networkFacts.threeRequest && networkFacts.startDeltaMs <= 100, networkFacts)
+    const ogUrl = new URL('/og.jpg', url).href
+    const ogResponse = await fetch(ogUrl, { cache: 'no-store' }).catch((error) => ({ error: String(error?.message || error) }))
+    const ogBytes = ogResponse?.arrayBuffer ? Buffer.from(await ogResponse.arrayBuffer()) : null
+    const ogContentType = ogResponse?.headers?.get?.('content-type') || null
+    recorder.record('boot', 'og-image-static-asset', !!ogBytes && ogResponse.status === 200 && /image\/jpe?g/i.test(ogContentType || '') && ogBytes.byteLength > 10000, { url: ogUrl, status: ogResponse?.status || null, contentType: ogContentType, bytes: ogBytes?.byteLength || 0, error: ogResponse?.error || null })
     await testWebGLAndPerf(cdp, recorder)
     await testInitialMenuAndControls(cdp, mobile, recorder)
     await testSavePauseResetMute(cdp, mobile, recorder)
