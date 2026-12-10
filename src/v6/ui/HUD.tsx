@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { CHAPTERS, CHAPTER_ORDER, chapterZ } from '../story/chapters'
 import { chapterProgress, isChapterUnlocked, useGame } from '../state'
 import { audioMuted, setAudioMuted } from '../engine/audio'
-import { playerRuntime } from '../engine/playerRuntime'
+import { playerRuntime, spawnYaw } from '../engine/playerRuntime'
 
 export function HUD() {
   const phase = useGame((state) => state.phase)
@@ -152,7 +152,7 @@ function Journal() {
                           state.closeDialogue()
                           state.closeMechanic()
                           toggle(false)
-                          playerRuntime.teleport(0, chapterZ(chapter.index) + 10, 0)
+                          playerRuntime.teleport(0, chapterZ(chapter.index) + 10, chapter.index === 0 ? spawnYaw() : 0)
                         }}
                       >
                         Return to this place
@@ -193,7 +193,7 @@ function PauseMenu() {
           <button onClick={() => useGame.getState().toggleJournal(true)}>Open journal</button>
           <button className="danger" onClick={() => { if (window.confirm('Reset the saved journey?')) useGame.getState().reset() }}>Reset journey</button>
         </div>
-        <p className="v6-controls-note">{coarsePointer ? 'Left stick moves · push farther to run · drag the right side to look · Use interacts · Jump hops' : 'WASD or arrows move · Shift sprints · Mouse looks · E interacts · Space jumps · J opens journal'}</p>
+        <p className="v6-controls-note">{coarsePointer ? 'Left stick moves · push farther to run · drag the right side to look · Use interacts · Jump hops' : 'WASD or arrows move · Shift sprints · Mouse looks · E interacts · Space jumps · J opens journal · P pauses'}</p>
       </div>
     </div>
   )

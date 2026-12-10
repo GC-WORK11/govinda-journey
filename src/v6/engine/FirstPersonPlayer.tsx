@@ -153,6 +153,10 @@ export function FirstPersonPlayer() {
       }
       if (!inputBlocked && key === 'shift') input.sprint = true
       if (!overlayOpen && state.phase === 'playing' && key === 'j') state.toggleJournal()
+      if (!overlayOpen && key === 'p') {
+        if (state.phase === 'playing') state.pause()
+        else if (state.phase === 'paused') state.resume()
+      }
       if (key === 'escape') {
         if (state.dialogue) state.closeDialogue()
         else if (state.mechanic) state.closeMechanic()
@@ -308,6 +312,7 @@ function stepPlayerFixed(
   lastStepPhase: MutableRef<number>,
   jumpBuffer: MutableRef<number>,
 ) {
+  if (state.phase !== 'playing') return
   let moveX = 0
   let moveZ = 0
   if (!uiBlocking) {

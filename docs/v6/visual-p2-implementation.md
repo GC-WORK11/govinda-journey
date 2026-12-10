@@ -26,7 +26,10 @@ Evidence:
 - `docs/v6/ux-sweep/screenshots/lane-origin-mobile-composition-fix-mobile.png`
 - `docs/v6/ux-sweep-focused/screenshots/mobile-ux-mobile-origin-entrance-hud.png`
 
-Status: partial art-only mitigation. The facade and study cluster now read in the mobile entrance, but the younger echo and leftmost home detail remain outside the narrow mobile horizontal field of view. That residual crop is parent-owned: mobile spawn yaw and the mounted home/echo positions in `ZoneEnvironment.tsx`/`chapters.ts`. Minimal parent-side fix: bias mobile spawn yaw a few degrees left or move the younger echo/home anchor inward after collision/interaction-probe validation. Do not solve this by shrinking the entire origin scene, because that would misalign existing lamps, notebook, collision proxies, and interaction positions.
+Status: fixed by parent after the lane's art-only mitigation. Mobile spawn yaw is now biased left by `0.16` radians only on coarse-pointer devices, with reset and journal-return preserving the same origin entrance framing. Desktop yaw remains `0`. A real mobile emulation check confirmed the player spawns at `(0,10.5)` with yaw `0.16`; the younger echo, home face, courtyard tree, and forward path all read in one composition without moving lamps, collision proxies, or interaction positions.
+
+Evidence:
+- `docs/v6/ux-sweep-focused/screenshots/mobile-ux-mobile-origin-spawn-yaw-parent-fix.png`
 
 ### Co-Agent edge props — polished in `9147711`
 
@@ -65,7 +68,7 @@ Status: fixed by parent pending the next full real-input regression.
 
 - P0: none.
 - P1: none observed in this focused pass.
-- P2: mobile origin still crops the younger echo and leftmost home detail despite the tree mitigation; parent-owned spawn/composition issue as described above.
+- P2: none open after the parent workshop-student and mobile-origin-spawn fixes; both remain subject to the final full real-input regression.
 - P3: Ent plaque is slightly close to the floating label on desktop, but no longer collides or blocks the portal.
 - P3: Co-Agent lamp still touches the desktop left edge, but now reads as intentional studio equipment.
 
