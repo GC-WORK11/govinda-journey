@@ -178,10 +178,6 @@ function AliveDetails() {
   const smokeOpacity = Math.max(0.12, 0.52 - placed * 0.13)
   return (
     <group>
-      <mesh position={[0, 0.018, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-        <planeGeometry args={[2.65, 25]} />
-        <V6Mat color="#8f8578" roughness={0.95} />
-      </mesh>
       <group scale={1.8}>
         <AutoMerge>
           <DelhiAliveStreetsScene quality="high" reducedMotion includeLights={false} includePlatform={false} />

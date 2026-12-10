@@ -22,6 +22,7 @@ for (let house = 0; house < 3; house++) {
 /** Delhi air / ALive streets: a warm street miniature crossed by sensors, haze and a lower-smoke walking route. */
 export default function DelhiAliveStreets({ quality, densityScale = 1, reducedMotion = false, includeLights = true, includePlatform = true }: EnvironmentSceneProps) {
   const lod = lodFor(quality)
+  const streetLength = includePlatform ? 5.25 : 13.8
   const motes = useMemo(() => {
     const count = Math.min(lod.maxScatterInstances, Math.round(42 * lod.density * densityScale))
     return Array.from({ length: count }, (_, i) => {
@@ -39,8 +40,8 @@ export default function DelhiAliveStreets({ quality, densityScale = 1, reducedMo
         <MergedGroundScatter radius={5.1} seed={41} density={0.45 * lod.density} ground={V6C.stone} avoid={[[0, 0, 1.3]]} />
 
         {/* street bed: warm stone, not a traffic simulation */}
-        <ClayBox size={[1.35, 0.035, 5.25]} color={V6C.stoneDark} radius={0.08} position={[0, 0.045, 0]} />
-        {[-0.42, 0.42].map((x) => <ClayBox key={x} size={[0.055, 0.045, 5.0]} color={V6C.stoneLight} radius={0.02} position={[x, 0.07, 0]} />)}
+        <ClayBox size={[1.35, 0.035, streetLength]} color={V6C.stoneDark} radius={0.08} position={[0, 0.045, 0]} />
+        {[-0.42, 0.42].map((x) => <ClayBox key={x} size={[0.055, 0.045, streetLength - 0.25]} color={V6C.stoneLight} radius={0.02} position={[x, 0.07, 0]} />)}
 
         {/* dense small Delhi facades on both sides, built from repeated clay pieces */}
         {[-1, 1].map((side) => (
