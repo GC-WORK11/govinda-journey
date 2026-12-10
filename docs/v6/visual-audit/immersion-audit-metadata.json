@@ -1,6 +1,6 @@
 {
-  "baseline": "v6-life-game@c8c28be",
-  "capturedAt": "2026-12-10T21:15:21.304Z",
+  "baseline": "v6-life-game@66bae62+lane-tree-fix",
+  "capturedAt": "2026-12-10T21:42:39.432Z",
   "shots": [
     {
       "name": "immersion-origin-lamps-unlit",
@@ -13,13 +13,13 @@
         "yaw": 1.068
       },
       "perf": {
-        "fps": 20.1,
-        "frameMs": 49.82,
-        "worstMs": 64.4,
-        "drawCalls": 65,
-        "triangles": 52800,
-        "geometries": 301,
-        "textures": 8,
+        "fps": 22.8,
+        "frameMs": 43.89,
+        "worstMs": 50.8,
+        "drawCalls": 66,
+        "triangles": 53520,
+        "geometries": 309,
+        "textures": 9,
         "quality": "high"
       }
     },
@@ -34,13 +34,13 @@
         "yaw": 1.068
       },
       "perf": {
-        "fps": 20.1,
-        "frameMs": 49.82,
-        "worstMs": 64.4,
-        "drawCalls": 65,
-        "triangles": 52800,
-        "geometries": 301,
-        "textures": 8,
+        "fps": 20.7,
+        "frameMs": 48.23,
+        "worstMs": 158.8,
+        "drawCalls": 66,
+        "triangles": 53520,
+        "geometries": 309,
+        "textures": 9,
         "quality": "high"
       }
     },
@@ -56,13 +56,13 @@
         "yaw": 1.179
       },
       "perf": {
-        "fps": 17.2,
-        "frameMs": 58.27,
-        "worstMs": 170.4,
-        "drawCalls": 65,
-        "triangles": 52800,
-        "geometries": 301,
-        "textures": 8,
+        "fps": 21,
+        "frameMs": 47.53,
+        "worstMs": 56.1,
+        "drawCalls": 51,
+        "triangles": 45494,
+        "geometries": 309,
+        "textures": 9,
         "quality": "high"
       }
     },
@@ -77,13 +77,13 @@
         "yaw": 1.068
       },
       "perf": {
-        "fps": 16.3,
-        "frameMs": 61.28,
-        "worstMs": 179.8,
-        "drawCalls": 65,
-        "triangles": 52800,
-        "geometries": 301,
-        "textures": 8,
+        "fps": 17.7,
+        "frameMs": 56.63,
+        "worstMs": 163.9,
+        "drawCalls": 66,
+        "triangles": 53520,
+        "geometries": 309,
+        "textures": 9,
         "quality": "high"
       }
     },
@@ -98,13 +98,13 @@
         "yaw": 0
       },
       "perf": {
-        "fps": 14.7,
-        "frameMs": 67.96,
-        "worstMs": 95.7,
-        "drawCalls": 162,
-        "triangles": 108932,
-        "geometries": 189,
-        "textures": 19,
+        "fps": 16.9,
+        "frameMs": 59.3,
+        "worstMs": 69.5,
+        "drawCalls": 172,
+        "triangles": 109732,
+        "geometries": 322,
+        "textures": 20,
         "quality": "high"
       }
     },
@@ -119,13 +119,13 @@
         "yaw": -0.525
       },
       "perf": {
-        "fps": 17.2,
-        "frameMs": 58.13,
-        "worstMs": 84,
-        "drawCalls": 124,
-        "triangles": 96058,
-        "geometries": 189,
-        "textures": 19,
+        "fps": 16.6,
+        "frameMs": 60.19,
+        "worstMs": 73.4,
+        "drawCalls": 172,
+        "triangles": 109732,
+        "geometries": 322,
+        "textures": 20,
         "quality": "high"
       }
     },
@@ -140,13 +140,13 @@
         "yaw": 0
       },
       "perf": {
-        "fps": 14.9,
-        "frameMs": 67.1,
-        "worstMs": 83.8,
-        "drawCalls": 162,
-        "triangles": 108932,
-        "geometries": 189,
-        "textures": 19,
+        "fps": 20.6,
+        "frameMs": 48.63,
+        "worstMs": 73,
+        "drawCalls": 172,
+        "triangles": 109732,
+        "geometries": 322,
+        "textures": 20,
         "quality": "high"
       }
     },
@@ -161,13 +161,13 @@
         "yaw": 0
       },
       "perf": {
-        "fps": 15.3,
-        "frameMs": 65.3,
-        "worstMs": 79.4,
-        "drawCalls": 162,
-        "triangles": 109636,
-        "geometries": 189,
-        "textures": 19,
+        "fps": 17.5,
+        "frameMs": 57.27,
+        "worstMs": 67.4,
+        "drawCalls": 172,
+        "triangles": 110436,
+        "geometries": 322,
+        "textures": 20,
         "quality": "high"
       }
     },
@@ -182,13 +182,13 @@
         "yaw": -0.525
       },
       "perf": {
-        "fps": 15.3,
-        "frameMs": 65.3,
-        "worstMs": 79.4,
-        "drawCalls": 162,
-        "triangles": 109636,
-        "geometries": 189,
-        "textures": 19,
+        "fps": 19.6,
+        "frameMs": 51.07,
+        "worstMs": 65.7,
+        "drawCalls": 127,
+        "triangles": 97002,
+        "geometries": 322,
+        "textures": 20,
         "quality": "high"
       }
     },
@@ -203,13 +203,13 @@
         "yaw": 0
       },
       "perf": {
-        "fps": 15.7,
-        "frameMs": 63.61,
-        "worstMs": 82.4,
+        "fps": 17.5,
+        "frameMs": 57.11,
+        "worstMs": 62.3,
         "drawCalls": 115,
         "triangles": 85118,
-        "geometries": 296,
-        "textures": 25,
+        "geometries": 352,
+        "textures": 26,
         "quality": "high"
       }
     },
@@ -224,13 +224,13 @@
         "yaw": 0
       },
       "perf": {
-        "fps": 9.7,
-        "frameMs": 103.13,
-        "worstMs": 110.8,
-        "drawCalls": 155,
-        "triangles": 118282,
-        "geometries": 290,
-        "textures": 37,
+        "fps": 10.1,
+        "frameMs": 99.42,
+        "worstMs": 113.3,
+        "drawCalls": 164,
+        "triangles": 119002,
+        "geometries": 310,
+        "textures": 38,
         "quality": "high"
       }
     },
@@ -245,13 +245,13 @@
         "yaw": 0
       },
       "perf": {
-        "fps": 9,
-        "frameMs": 111.04,
-        "worstMs": 131.2,
+        "fps": 9.4,
+        "frameMs": 106.03,
+        "worstMs": 118.6,
         "drawCalls": 138,
         "triangles": 105526,
-        "geometries": 417,
-        "textures": 41,
+        "geometries": 437,
+        "textures": 42,
         "quality": "high"
       }
     },
@@ -266,13 +266,13 @@
         "yaw": 0
       },
       "perf": {
-        "fps": 6.3,
-        "frameMs": 158.37,
-        "worstMs": 172.4,
+        "fps": 6.4,
+        "frameMs": 157.09,
+        "worstMs": 171.3,
         "drawCalls": 135,
         "triangles": 96544,
-        "geometries": 413,
-        "textures": 44,
+        "geometries": 424,
+        "textures": 45,
         "quality": "high"
       }
     },
@@ -287,12 +287,12 @@
         "yaw": 0
       },
       "perf": {
-        "fps": 8.2,
-        "frameMs": 122.25,
-        "worstMs": 138.2,
+        "fps": 8.3,
+        "frameMs": 119.98,
+        "worstMs": 128.1,
         "drawCalls": 152,
         "triangles": 138692,
-        "geometries": 509,
+        "geometries": 520,
         "textures": 53,
         "quality": "high"
       }
@@ -308,12 +308,12 @@
         "yaw": 0
       },
       "perf": {
-        "fps": 6.1,
-        "frameMs": 164.8,
-        "worstMs": 292.7,
+        "fps": 6.8,
+        "frameMs": 148.13,
+        "worstMs": 288.8,
         "drawCalls": 158,
         "triangles": 139148,
-        "geometries": 515,
+        "geometries": 526,
         "textures": 53,
         "quality": "high"
       }
@@ -329,12 +329,12 @@
         "yaw": 0
       },
       "perf": {
-        "fps": 16.3,
-        "frameMs": 61.43,
-        "worstMs": 69.1,
+        "fps": 16.9,
+        "frameMs": 59.25,
+        "worstMs": 68.7,
         "drawCalls": 50,
         "triangles": 72430,
-        "geometries": 365,
+        "geometries": 376,
         "textures": 53,
         "quality": "high"
       }
