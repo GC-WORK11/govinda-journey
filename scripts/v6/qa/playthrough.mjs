@@ -7,7 +7,7 @@ import { dirname, resolve } from 'node:path'
 import { inflateSync } from 'node:zlib'
 import { fileURLToPath } from 'node:url'
 import { loadWorldGeometry } from './worldGeometry.mjs'
-import { planChapterCenterRoute } from './pathing.mjs'
+import { makeChapterClearance, planChapterCenterRoute } from './pathing.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const root = resolve(here, '../../..')
@@ -982,6 +982,43 @@ async function testAliveFacadeCollision(cdp, mobile, recorder, chapters) {
   recorder.record('collision:alive-focus', 'alive-facade-blocks-strafe', Math.abs(pos.x - innerEdge) < 0.14 && pos.x > startX + 0.12, { x: pos.x, z: pos.z, startX, innerEdge })
 }
 
+async function testAliveSensorDensity(cdp, recorder, chapter, scope) {
+  const clear = makeChapterClearance(chapter, worldGeometry, PLAYER_RADIUS + 0.02)
+  const results = []
+  let pass = true
+  for (const target of chapter.interactions.filter((item) => item.id.startsWith('alive-sensor-'))) {
+    const sx = target.position[0]
+    const sz = target.position[2]
+    const candidates = [
+      { side: 'north-close', dx: 0, dz: 0.84, yaw: 0 },
+      { side: 'south-close', dx: 0, dz: -0.84, yaw: Math.PI },
+      { side: 'east-close', dx: 0.84, dz: 0, yaw: Math.PI / 2 },
+      { side: 'west-close', dx: -0.84, dz: 0, yaw: -Math.PI / 2 },
+    ]
+    const tested = []
+    for (const candidate of candidates) {
+      const localX = sx + candidate.dx
+      const localZ = sz + candidate.dz
+      if (!clear(localX, localZ)) {
+        tested.push({ side: candidate.side, x: localX, z: localZ, collisionClear: false, prompt: null })
+        continue
+      }
+      await teleport(cdp, localX, chapter.z + localZ, candidate.yaw)
+      const state = await gameState(cdp)
+      tested.push({ side: candidate.side, x: localX, z: localZ, yaw: candidate.yaw, collisionClear: true, prompt: state.prompt?.id || null })
+    }
+    const clearCandidates = tested.filter((candidate) => candidate.collisionClear)
+    const targetWins = clearCandidates.filter((candidate) => candidate.prompt === target.id).length
+    const sensorPass = targetWins > 0
+    pass = pass && sensorPass
+    results.push({ id: target.id, pass: sensorPass, targetWins, clearCandidates: clearCandidates.length, tested })
+  }
+  recorder.record(scope, 'interaction-density-close-sensor-prompt-wins', pass, {
+    classification: pass ? 'prioritization-only-not-a-ux-blocker' : 'close-range-sensor-prompt-blocked',
+    results,
+  })
+}
+
 async function validateAliveVisuals(cdp, mobile, recorder, chapter, scope) {
   await teleportAliveView(cdp, chapter)
   const before = await captureAliveVisual(cdp, `${mobile ? 'mobile' : 'desktop'}-before`)
@@ -1213,6 +1250,7 @@ async function runViewport(name, width, height, mobile) {
       await testChapterConnectivity(cdp, mobile, recorder, chapters, 'alive')
       await testAliveFacadeCollision(cdp, mobile, recorder, chapters)
       const alive = chapters.find((chapter) => chapter.id === 'alive')
+      await testAliveSensorDensity(cdp, recorder, alive, scope)
       await validateAliveVisuals(cdp, mobile, recorder, alive, scope)
       const exceptionEvents = cdp.events.filter((e) => e.method === 'Runtime.exceptionThrown')
       const consoleErrors = cdp.events.filter((e) => e.method === 'Runtime.consoleAPICalled' && e.params?.type === 'error')
@@ -1272,6 +1310,7 @@ async function runViewport(name, width, height, mobile) {
         let aliveBefore = null
         let aliveAfter = null
         if (chapter.id === 'alive') {
+          await testAliveSensorDensity(cdp, recorder, chapter, scope)
           await teleportAliveView(cdp, chapter)
           aliveBefore = await captureAliveVisual(cdp, `${mobile ? 'mobile' : 'desktop'}-before`)
         }
