@@ -1415,6 +1415,7 @@ async function runViewport(name, width, height, mobile) {
     await validateJournal(cdp, mobile, recorder, true)
 
     const perf = await measureComposed(cdp, mobile, recorder, chapters, startLocalZ)
+    perf.webglRenderer = webglRenderer
 
     const exceptionEvents = cdp.events.filter((e) => e.method === 'Runtime.exceptionThrown')
     const consoleErrors = cdp.events.filter((e) => e.method === 'Runtime.consoleAPICalled' && e.params?.type === 'error')
