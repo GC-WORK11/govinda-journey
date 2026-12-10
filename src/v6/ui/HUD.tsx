@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { CHAPTERS, CHAPTER_ORDER, chapterZ } from '../story/chapters'
 import { chapterProgress, isChapterUnlocked, useGame } from '../state'
 import { audioMuted, setAudioMuted } from '../engine/audio'
@@ -14,6 +14,7 @@ export function HUD() {
   const journalOpen = useGame((state) => state.journalOpen)
   const finished = useGame((state) => state.finished)
   const [soundOn, setSoundOn] = useState(!audioMuted())
+  const coarsePointer = useMemo(() => typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches, [])
   const chapter = CHAPTERS[current]
   if (phase === 'menu') return null
 
@@ -46,7 +47,7 @@ export function HUD() {
       {prompt && !dialogueOpen && !mechanicOpen && !journalOpen && (
         <div className="v6-prompt">
           <kbd>E</kbd>
-          <span>{prompt.label}</span>
+          <span>{coarsePointer ? `Tap Use — ${prompt.label}` : prompt.label}</span>
         </div>
       )}
       {hint && <div className="v6-hint">{hint}</div>}
@@ -171,6 +172,7 @@ function Journal() {
 function PauseMenu() {
   const phase = useGame((state) => state.phase)
   const quality = useGame((state) => state.quality)
+  const coarsePointer = useMemo(() => typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches, [])
   if (phase !== 'paused') return null
   return (
     <div className="v6-pause-wrap" role="dialog" aria-modal="true" aria-label="Paused">
@@ -191,7 +193,7 @@ function PauseMenu() {
           <button onClick={() => useGame.getState().toggleJournal(true)}>Open journal</button>
           <button className="danger" onClick={() => { if (window.confirm('Reset the saved journey?')) useGame.getState().reset() }}>Reset journey</button>
         </div>
-        <p className="v6-controls-note">WASD or arrows move · Shift sprints · Mouse looks · E interacts · Space jumps · J opens journal</p>
+        <p className="v6-controls-note">{coarsePointer ? 'Left stick moves · push farther to run · drag the right side to look · Use interacts · Jump hops' : 'WASD or arrows move · Shift sprints · Mouse looks · E interacts · Space jumps · J opens journal'}</p>
       </div>
     </div>
   )

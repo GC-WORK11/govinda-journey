@@ -263,6 +263,14 @@ export function FirstPersonPlayer() {
     camera.position.set(renderPos.current.x, renderPos.current.y + bobY, renderPos.current.z)
     camera.rotation.set(pitch.pitch, yaw.yaw, 0)
 
+    const perspective = camera as THREE.PerspectiveCamera
+    const runBlend = THREE.MathUtils.clamp((horizontalSpeed - WALK) / (RUN - WALK), 0, 1)
+    const targetFov = 68 + runBlend * 4.5
+    if (Math.abs(perspective.fov - targetFov) > 0.01) {
+      perspective.fov += (targetFov - perspective.fov) * Math.min(1, frameDt * 5.5)
+      perspective.updateProjectionMatrix()
+    }
+
     const chapterIndex = nearestChapterIndex(pos.current.z)
     if (chapterIndex !== lastNearest.current) {
       lastNearest.current = chapterIndex
