@@ -17,6 +17,7 @@ let measureSeconds = 3
 let cliViewport = ''
 let connectivityOnly = false
 let aliveOnly = false
+let originOnly = false
 const positional = []
 for (const arg of cliArgs) {
   if (arg.startsWith('--out=')) outPath = arg.slice('--out='.length)
@@ -24,6 +25,7 @@ for (const arg of cliArgs) {
   else if (arg.startsWith('--seconds=')) measureSeconds = Number(arg.slice('--seconds='.length))
   else if (arg === '--connectivity-only') connectivityOnly = true
   else if (arg === '--alive-only') aliveOnly = true
+  else if (arg === '--origin-only') originOnly = true
   else positional.push(arg)
 }
 if (positional[0] && !cliArgs.some((arg) => arg.startsWith('--out='))) outPath = positional[0]
@@ -1224,6 +1226,40 @@ async function runViewport(name, width, height, mobile) {
     const startLocalZ = initialPosition.z - chapters[0].z
     if (connectivityOnly) {
       for (const chapterId of ['origin', 'iit', 'alive']) await testChapterConnectivity(cdp, mobile, recorder, chapters, chapterId)
+      const exceptionEvents = cdp.events.filter((e) => e.method === 'Runtime.exceptionThrown')
+      const consoleErrors = cdp.events.filter((e) => e.method === 'Runtime.consoleAPICalled' && e.params?.type === 'error')
+      const logErrors = cdp.events.filter((e) => e.method === 'Log.entryAdded' && e.params?.entry?.level === 'error')
+      recorder.record('system', 'no-page-exceptions', exceptionEvents.length === 0, { count: exceptionEvents.length })
+      recorder.record('system', 'no-console-or-log-errors', consoleErrors.length === 0 && logErrors.length === 0, { consoleErrors: consoleErrors.length, logErrors: logErrors.length })
+      return {
+        viewport: name,
+        width,
+        height,
+        mobile,
+        pass: recorder.checks.every((check) => check.pass),
+        checks: recorder.checks,
+        chapters: recorder.chapters,
+        issues: recorder.issues,
+        perf: null,
+        webglRenderer,
+        exceptions: exceptionEvents.length,
+        consoleErrors: consoleErrors.length,
+        logErrors: logErrors.length,
+      }
+    }
+    if (originOnly) {
+      const scope = 'chapter:origin'
+      await testChapterConnectivity(cdp, mobile, recorder, chapters, 'origin')
+      const origin = chapters.find((chapter) => chapter.id === 'origin')
+      const originTargets = ['origin-lamp-0', 'origin-lamp-1', 'origin-lamp-2', 'origin-notebook']
+        .map((id) => origin.interactions.find((item) => item.id === id))
+      for (const target of originTargets) await interactAndClose(cdp, mobile, origin, target, recorder, scope)
+      const originState = await gameState(cdp)
+      const flagsPass = ['origin-lamp-0', 'origin-lamp-1', 'origin-lamp-2', 'seen-origin-notebook'].every((flag) => originState.flags[flag])
+      recorder.record(scope, 'origin-lamps-and-notebook-interactable', flagsPass, {
+        flags: Object.fromEntries(['origin-lamp-0', 'origin-lamp-1', 'origin-lamp-2', 'seen-origin-notebook'].map((flag) => [flag, !!originState.flags[flag]])),
+        targetPositions: Object.fromEntries(originTargets.map((target) => [target.id, target.position])),
+      })
       const exceptionEvents = cdp.events.filter((e) => e.method === 'Runtime.exceptionThrown')
       const consoleErrors = cdp.events.filter((e) => e.method === 'Runtime.consoleAPICalled' && e.params?.type === 'error')
       const logErrors = cdp.events.filter((e) => e.method === 'Log.entryAdded' && e.params?.entry?.level === 'error')
