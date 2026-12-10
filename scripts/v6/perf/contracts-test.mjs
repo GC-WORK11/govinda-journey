@@ -56,6 +56,19 @@ let maxY = 0, stepped = false
 for (let i = 0; i < 240; i++) { const r = E.simulatePlayer(stepState, moveIn, sw, 1 / 120, i / 120); maxY = Math.max(maxY, stepState.pos.y); stepped ||= r.stepped }
 check('collision step-up traversal', stepped && maxY >= 0.29 && stepState.pos.z < -1, { maxY, z: stepState.pos.z })
 
+// Ray/occlusion: exact wall hit and interactions hidden behind blockers.
+const rw = new E.CollisionWorld(16)
+rw.addBox({ x: 0, y: -0.25, z: 0 }, { x: 30, y: 0.5, z: 30 }, { walkable: true, blocking: true })
+rw.addBox({ x: 0, y: 1, z: 2 }, { x: 4, y: 2, z: 0.3 }, { walkable: false, blocking: true })
+const rayHit = { dist: 0, id: 0, nx: 0, ny: 0, nz: 0 }
+const rayHitWall = rw.raycast({ x: 0, y: 1, z: 5 }, { x: 0, y: 0, z: -1 }, 10, rayHit)
+const ow = new E.InteractionWorld(8)
+ow.add({ id: 'behind-wall', pos: { x: 0, y: 1, z: 1 }, radius: 0.5, promptRadius: 4, enabled: true, once: false, onUse: () => {} })
+ow.add({ id: 'near-side', pos: { x: 0, y: 1, z: 3 }, radius: 0.5, promptRadius: 2, enabled: true, once: false, onUse: () => {} })
+const occludedHit = E.createInteractionHit()
+ow.query({ x: 0, y: 1, z: 5 }, { x: 0, y: 0, z: -1 }, 5, occludedHit, 0, rw)
+check('raycast and interaction occlusion', rayHitWall && Math.abs(rayHit.dist - 2.85) < 0.02 && occludedHit.id === 'near-side', { rayDist: rayHit.dist, interaction: occludedHit.id })
+
 // Broadphase exactness: sampled ground lookups must match brute-force scanning, including after removal/rebuild.
 const bw = new E.CollisionWorld(128)
 bw.addBox({ x: 0, y: -0.25, z: 0 }, { x: 80, y: 0.5, z: 80 }, { walkable: true, blocking: true })
@@ -81,6 +94,13 @@ for (let i = 0; i < 160; i++) {
   if ((got.id !== 0) !== (bruteY !== -Infinity) || (got.id !== 0 && Math.abs(got.y - bruteY) > 0.001)) broadphaseExact = false
 }
 check('broadphase ground lookup exact after removal', broadphaseExact)
+
+// Input tape: fixed-step replay restores exact movement bits/flags without allocation.
+const tape = new E.InputTape(8, 100)
+const tin = E.emptyInput(); tin.x = 0.25; tin.z = 1; tin.jump = true; tin.sprint = true; tin.lookX = 0.01
+tape.record(tin)
+const tout = E.emptyInput()
+check('input tape deterministic playback', tape.playback(100, tout) && Object.is(tout.x, tin.x) && Object.is(tout.lookX, tin.lookX) && tout.jump && tout.sprint && !tape.playback(101, tout), { count: tape.count })
 
 // Deterministic RNG: same seed produces same stream; reset replays it exactly.
 const r1 = E.createRng(42), r2 = E.createRng(42)

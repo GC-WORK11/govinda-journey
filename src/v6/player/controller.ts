@@ -5,6 +5,7 @@ import { InteractionWorld, createInteractionHit, type InteractionHit } from '../
 import type { Vec3 } from '../engine/math'
 import { FirstPersonInput } from './input'
 import type { ProgressStore } from '../engine/save'
+import type { InputTape } from '../engine/replay'
 
 export type CameraTarget = {
   position: { x: number; y: number; z: number }
@@ -53,10 +54,12 @@ export class FirstPersonController {
   private readonly moveResult: MoveResult = { grounded: false, groundId: 0, hitX: false, hitY: false, hitZ: false, stepped: false }
   private lastInteractionId = ''
   private stepsThisFrame = 0
+  private inputTape: InputTape | null = null
   private readonly stepResult: StepResult = { steps: 0, alpha: 0, dropped: false }
   private readonly frameResult: ControllerFrame
   private readonly fixedStep = (dt: number, _step: number, simTime: number) => {
     this.input.sample(this.inputFrame)
+    this.inputTape?.record(this.inputFrame)
     const move = simulatePlayer(this.state, this.inputFrame, this.collision, dt, simTime, this.options.sim, this.options.body, this.moveResult)
     copyMove(move, this.lastMove)
     this.input.endStep()
@@ -82,6 +85,9 @@ export class FirstPersonController {
     this.state.vel.x = 0; this.state.vel.y = 0; this.state.vel.z = 0
     this.state.yaw = yaw; this.state.pitch = 0
   }
+
+  /** Optional deterministic QA tape. Pass null to stop recording without allocating a new controller. */
+  attachInputTape(tape: InputTape | null) { this.inputTape = tape }
 
   /** Snap foot position to the nearest walkable surface below the spawn/current point. */
   snapToGround(maxDist = 5) {
@@ -115,7 +121,7 @@ export class FirstPersonController {
     this.forward.x = -sy * cp
     this.forward.y = sp
     this.forward.z = -cy * cp
-    this.interactions.query(this.eye, this.forward, this.options.interactionDistance, this.interactionHit)
+    this.interactions.query(this.eye, this.forward, this.options.interactionDistance, this.interactionHit, 0, this.collision)
     this.lastInteractionId = this.interactionHit.id
   }
 

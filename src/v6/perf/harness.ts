@@ -115,6 +115,7 @@ const counts = { calls: 0, triangles: 0 }
 let running = true
 let last = performance.now()
 let autopilot = true
+let interactionSeen = ''
 
 function resize() {
   camera.aspect = innerWidth / Math.max(1, innerHeight)
@@ -137,6 +138,7 @@ function frame(now: number) {
   controller.update(dt)
   controller.applyCamera(camera)
   controller.useFocused()
+  if (controller.focusedInteractionId) interactionSeen = controller.focusedInteractionId
   nodeMesh.rotation.y += dt * 0.7
 
   const renderStart = performance.now()
@@ -163,7 +165,7 @@ const hook = {
   }),
   state: () => ({
     pos: { ...controller.state.pos }, grounded: controller.state.grounded, step: controller.clock.step,
-    simTime: controller.clock.simTime, quality: quality.level.name, interaction: controller.focusedInteractionId,
+    simTime: controller.clock.simTime, quality: quality.level.name, interaction: controller.focusedInteractionId, interactionSeen,
   }),
   input: (x: number, z: number, sprint = false) => { autopilot = false; controller.input.virtualMove(x, z); controller.input.virtualSprint(sprint) },
   autopilot: (on: boolean) => { autopilot = on; if (!on) controller.input.virtualMove(0, 0) },

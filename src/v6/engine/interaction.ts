@@ -1,4 +1,8 @@
 import type { Vec3 } from './math'
+import type { CollisionWorld, RayHit } from './collision'
+
+const occlusionRay: Vec3 = { x: 0, y: 0, z: 0 }
+const occlusionHit: RayHit = { dist: 0, id: 0, nx: 0, ny: 0, nz: 0 }
 
 export type InteractionHandler = (id: string, userData?: unknown) => void
 
@@ -58,7 +62,7 @@ export class InteractionWorld {
    * Choose the best usable target. Forward ray-alignment wins inside prompt radius;
    * close proximity still works for mobile/users who cannot precisely aim.
    */
-  query(eye: Vec3, forward: Vec3, maxDist: number, hit: InteractionHit, now = 0): InteractionHit {
+  query(eye: Vec3, forward: Vec3, maxDist: number, hit: InteractionHit, now = 0, collision?: CollisionWorld): InteractionHit {
     this.clearFrame(hit)
     for (let i = 0; i < this.items.length; i++) {
       const it = this.items[i]
@@ -72,6 +76,11 @@ export class InteractionWorld {
       const inRay = align > 0.86 && dist <= maxDist + it.radius
       const inProximity = dist <= it.promptRadius
       if (!inRay && !inProximity) continue
+      if (collision && dist > 0.001) {
+        const inv = 1 / dist
+        occlusionRay.x = dx * inv; occlusionRay.y = dy * inv; occlusionRay.z = dz * inv
+        if (collision.raycast(eye, occlusionRay, dist, occlusionHit) && occlusionHit.dist < dist - Math.min(0.25, it.radius * 0.5)) continue
+      }
       const score = align * 2 - dist / Math.max(1, maxDist)
       if (score > hit.score) {
         hit.id = it.id; hit.dist = dist; hit.score = score; hit.userData = it.userData; hit.interactable = it

@@ -46,6 +46,7 @@ Important contract: colliders are world-space static boxes. Dynamic/moving colli
 
 Useful helpers:
 
+- `raycast(ro,rd,maxDist,hit)` exact slab raycast against blocking AABBs; used for interaction occlusion and available for triggers/projectiles
 - `raycastDown(x,y,z,maxDist,hit)` for spawn/ground QA
 - `groundAt(x,y,z,radius)` for setup-time snapping (allocates a small result; do not use per frame)
 - `raySphereHit` for simple trigger/aim tests
@@ -139,7 +140,7 @@ interactions.add({
 })
 ```
 
-`query(eye, forward, maxDist, reusedHit)` picks the best forward-aligned target, with close-proximity fallback for mobile. `use(hit)` respects `once`. `updateTrigger(volume, playerPos)` provides enter/exit story triggers without renderer coupling.
+`query(eye, forward, maxDist, reusedHit, now, collision)` picks the best forward-aligned target, with close-proximity fallback for mobile. When a collision world is supplied, exact raycasts reject targets occluded by blocking geometry. `use(hit)` respects `once`. `updateTrigger(volume, playerPos)` provides enter/exit story triggers without renderer coupling.
 
 ### `src/v6/engine/save.ts`
 
@@ -156,6 +157,10 @@ progress.save()
 ```
 
 `encodeSave/decodeSave` reject checksum-tampered/corrupt payloads. `MemorySaveStore` is used by tests; `LocalStorageSaveStore` is safe in private browsing because failures are non-fatal. Future migrations should be passed to `decodeSave(text, migrate)`.
+
+### `src/v6/engine/replay.ts`
+
+`InputTape` is a typed-array fixed-capacity input recorder for deterministic QA replay. `controller.attachInputTape(tape)` records every sampled fixed-step input without per-step allocation; `tape.playback(step, reusedInput)` reconstructs flags/analog values. Use `quantizeInput` before recording if exact cross-run analog equality matters more than tiny input differences.
 
 ### `src/v6/engine/random.ts`
 
@@ -222,9 +227,9 @@ Environment knobs for browser QA:
 Environment: Linux x86_64, Node 24, headless Chrome 156, 1440×900 desktop viewport and 390×844 mobile viewport. Results are harness-only evidence; they are not a claim about the finished integrated story world.
 
 - TypeScript: `npx tsc -p . --noEmit` passes with zero errors.
-- Contracts: all 5 contract groups pass.
+- Contracts: all 12 contract checks pass.
 - Physics: 12,000 fixed steps against 161 colliders completed in 9.673 ms; 0.806 µs/step; 1,240,610 fixed steps/s; repeated independent runs bit-identical; final state grounded. The speedup comes from the static broadphase; measured heap growth in a repeated hot loop was 93,120 bytes across 4,800 steps (about 19 bytes/step, dominated by VM noise rather than intentional API allocations).
-- Browser harness, unlocked frame rate, hardware-GPU mode requested: desktop average 1,929 fps, frame p50 0.30 ms, frame p95 0.80 ms, frame p99 6.70 ms, CPU/render p95 0.4 ms, median draw calls 11, draw-call p95 13, median triangles 11,628, heap 8.74 MB. Mobile viewport average 2,304 fps, frame p50 0.40 ms, frame p95 0.60 ms, frame p99 1.50 ms, CPU/render p95 0.5 ms, median draw calls 7, draw-call p95 7, median triangles 11,580, heap 11.81 MB. Zero console exceptions. Real CDP input validation passed: desktop keyboard W moved −2.016 m in 420 ms; mobile keyboard moved −2.059 m and touch joystick moved −2.189 m.
+- Browser harness, unlocked frame rate, hardware-GPU mode requested: desktop average 2,018 fps, frame p50 0.30 ms, frame p95 0.70 ms, frame p99 3.36 ms, CPU/render p95 0.5 ms, median draw calls 11, draw-call p95 13, median triangles 11,628, heap 8.12 MB. Mobile viewport average 2,495 fps, frame p50 0.30 ms, frame p95 0.60 ms, frame p99 1.50 ms, CPU/render p95 0.3 ms, median draw calls 7, draw-call p95 7, median triangles 11,580, heap 12.26 MB. Zero console exceptions. Real CDP input validation passed: desktop keyboard W moved −1.929 m in 420 ms; mobile keyboard moved −2.103 m and touch joystick moved −2.146 m. Browser interaction validation also passed: both desktop and mobile focused `perf-node` while walking through the harness.
 - Because browser QA disables vsync, the fps numbers prove engine headroom in a simple harness, not final 120 fps product performance. Integrated-world lanes must rerun `browser-bench` or add equivalent scene budgets after real art/story content lands.
 
 ## Integration rules for other lanes

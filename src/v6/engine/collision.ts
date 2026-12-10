@@ -27,6 +27,14 @@ export type MoveResult = {
   stepped: boolean
 }
 
+export type RayHit = {
+  dist: number
+  id: number
+  nx: number
+  ny: number
+  nz: number
+}
+
 const EPS = 1e-5
 
 /** Fixed-capacity collision world. Registration is setup-time; queries allocate nothing. */
@@ -250,6 +258,65 @@ export class CollisionWorld {
       }
     }
     return out
+  }
+
+  /**
+   * Exact raycast against blocking AABBs using slab intersection. `rd` must be normalized. Result is caller-owned.
+   * Broadphase uses the ray's X/Z bounds only as a conservative candidate filter; exactness is unchanged.
+   */
+  raycast(ro: Vec3, rd: Vec3, maxDist: number, hit: RayHit): boolean {
+    const endX = ro.x + rd.x * maxDist, endZ = ro.z + rd.z * maxDist
+    const count = this.queryXZ(Math.min(ro.x, endX) - 0.05, Math.min(ro.z, endZ) - 0.05, Math.max(ro.x, endX) + 0.05, Math.max(ro.z, endZ) + 0.05)
+    let best = maxDist, bestId = 0, nx = 0, ny = 0, nz = 0
+    for (let q = 0; q < count; q++) {
+      const b = this.boxes[this.queryBuffer[q]]
+      if (!b.blocking) continue
+      let t0 = 0, t1 = best
+      let axisX = 0, axisY = 0, axisZ = 0
+
+      if (Math.abs(rd.x) < EPS) {
+        if (ro.x < b.minX || ro.x > b.maxX) continue
+      } else {
+        const inv = 1 / rd.x
+        let ta = (b.minX - ro.x) * inv, tb = (b.maxX - ro.x) * inv
+        let sign = -1
+        if (ta > tb) { const tmp = ta; ta = tb; tb = tmp; sign = 1 }
+        if (ta > t0) { t0 = ta; axisX = sign; axisY = 0; axisZ = 0 }
+        t1 = Math.min(t1, tb)
+        if (t0 > t1) continue
+      }
+
+      if (Math.abs(rd.y) < EPS) {
+        if (ro.y < b.minY || ro.y > b.maxY) continue
+      } else {
+        const inv = 1 / rd.y
+        let ta = (b.minY - ro.y) * inv, tb = (b.maxY - ro.y) * inv
+        let sign = -1
+        if (ta > tb) { const tmp = ta; ta = tb; tb = tmp; sign = 1 }
+        if (ta > t0) { t0 = ta; axisX = 0; axisY = sign; axisZ = 0 }
+        t1 = Math.min(t1, tb)
+        if (t0 > t1) continue
+      }
+
+      if (Math.abs(rd.z) < EPS) {
+        if (ro.z < b.minZ || ro.z > b.maxZ) continue
+      } else {
+        const inv = 1 / rd.z
+        let ta = (b.minZ - ro.z) * inv, tb = (b.maxZ - ro.z) * inv
+        let sign = -1
+        if (ta > tb) { const tmp = ta; ta = tb; tb = tmp; sign = 1 }
+        if (ta > t0) { t0 = ta; axisX = 0; axisY = 0; axisZ = sign }
+        t1 = Math.min(t1, tb)
+        if (t0 > t1) continue
+      }
+
+      if (t0 >= 0 && t0 < best) {
+        best = t0; bestId = b.id; nx = axisX; ny = axisY; nz = axisZ
+      }
+    }
+    if (!bestId) return false
+    hit.dist = best; hit.id = bestId; hit.nx = nx; hit.ny = ny; hit.nz = nz
+    return true
   }
 
   /** Raycast downward for camera IK, spawn checks, and QA. Returns false when no walkable surface is hit. */

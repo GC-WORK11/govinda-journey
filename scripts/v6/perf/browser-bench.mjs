@@ -144,7 +144,7 @@ try {
   const consoleErrors = cdp.events.filter((e) => e.method === 'Runtime.exceptionThrown').length
   const result = {
     at: new Date().toISOString(), gpuMode, seconds, desktop, mobile, consoleErrors,
-    pass: !consoleErrors && desktop.summary.frameMsP95 < 8.33 && desktop.summary.drawCallsP50 > 0 && desktop.state.step > 0 && desktop.controls.keyboardPass && mobile.controls.keyboardPass && mobile.controls.touchPass,
+    pass: !consoleErrors && desktop.summary.frameMsP95 < 8.33 && desktop.summary.drawCallsP50 > 0 && desktop.state.step > 0 && desktop.controls.keyboardPass && mobile.controls.keyboardPass && mobile.controls.touchPass && desktop.state.interactionSeen === 'perf-node' && mobile.state.interactionSeen === 'perf-node',
   }
   mkdirSync(dirname(outPath), { recursive: true })
   writeFileSync(outPath, JSON.stringify(result, null, 2))
