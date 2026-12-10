@@ -116,7 +116,7 @@ export const CHAPTERS: ChapterDef[] = [
         body: [
           'The pages are empty except for one line: build something another person can open.',
           'That line is not a claim about childhood. It is the rule the rest of the journey tests.',
-        ], position: [-7.15, 0.72, -0.85],
+        ], position: [-7.15, 0.98, -0.85],
       },
       {
         id: 'origin-screen', kind: 'memory', title: 'The first screen', prompt: 'Touch the screen',
@@ -177,7 +177,7 @@ export const CHAPTERS: ChapterDef[] = [
       },
       {
         id: 'iit-artifact-1', kind: 'artifact', title: 'A small terminal', prompt: 'Run the terminal', flag: 'iit-artifact-1',
-        body: ['The terminal prints no score. It prints a path: build, measure, simplify, ship.'], position: [0.2, 0.9, -5.5],
+        body: ['The terminal prints no score. It prints a path: build, measure, simplify, ship.'], position: [2.8, 0.9, -5.5],
       },
       {
         id: 'iit-artifact-2', kind: 'artifact', title: 'The lecture bench', prompt: 'Sit for a moment', flag: 'iit-artifact-2',
@@ -303,15 +303,15 @@ export const CHAPTERS: ChapterDef[] = [
     interactions: [
       {
         id: 'alive-sensor-0', kind: 'sensor', title: 'Sensor one: the crossing', prompt: 'Place the sensor', flag: 'alive-sensor-0',
-        body: ['The first sensor wakes. A crossing is no longer just a crossing. It has a measurable breath.'], position: [-7.2, 0.85, 2.8],
+        body: ['The first sensor wakes. A crossing is no longer just a crossing. It has a measurable breath.'], position: [-3.0, 0.85, 2.8],
       },
       {
         id: 'alive-sensor-1', kind: 'sensor', title: 'Sensor two: the market edge', prompt: 'Place the sensor', flag: 'alive-sensor-1',
-        body: ['The second sensor joins. The street begins to separate itself from the city average.'], position: [0.5, 0.85, -6.8],
+        body: ['The second sensor joins. The street begins to separate itself from the city average.'], position: [2.0, 0.85, -6.8],
       },
       {
         id: 'alive-sensor-2', kind: 'sensor', title: 'Sensor three: the school lane', prompt: 'Place the sensor', flag: 'alive-sensor-2',
-        body: ['The third sensor joins. A cleaner route appears, faint but real.'], position: [7.5, 0.85, 3.4],
+        body: ['The third sensor joins. A cleaner route appears, faint but real.'], position: [3.0, 0.85, 3.4],
       },
       {
         id: 'alive-map', kind: 'memory', title: 'Street air map', prompt: 'Read the map',

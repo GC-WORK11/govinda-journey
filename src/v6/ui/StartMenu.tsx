@@ -8,7 +8,7 @@ export function StartMenu() {
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setReady(true), 550)
+    const timer = window.setTimeout(() => setReady(true), 240)
     return () => window.clearTimeout(timer)
   }, [])
 

@@ -126,8 +126,10 @@ function IitDetails() {
           <IitPatnaCampusScene quality="high" reducedMotion includeCharacters={false} includeLights={false} includePlatform={false} />
         </AutoMerge>
       </group>
-      <group position={[0.2, 0, -5.5]}>
+      <group position={[2.8, 0, -5.5]}>
         <mesh position={[0, 0.55, 0]} castShadow><boxGeometry args={[1.6, 0.16, 0.8]} /><V6Mat color={C.woodLight} roughness={0.88} /></mesh>
+        <mesh position={[0, 0.27, 0]} castShadow><boxGeometry args={[1.22, 0.5, 0.56]} /><V6Mat color={C.wood} roughness={0.9} /></mesh>
+        {[-0.68, 0.68].map((x) => [-0.31, 0.31].map((z) => <mesh key={`${x}:${z}`} position={[x, 0.24, z]} castShadow><boxGeometry args={[0.1, 0.48, 0.1]} /><V6Mat color={C.wood} roughness={0.9} /></mesh>))}
         <mesh position={[0, 0.92, -0.1]} rotation={[-0.08, 0, 0]} castShadow><boxGeometry args={[1.05, 0.56, 0.07]} /><V6Mat color="#263238" emissive="#9cc7c9" emissiveIntensity={0.22} roughness={0.78} /></mesh>
       </group>
       <group position={[7.3, 0, 3.8]}>
@@ -138,7 +140,7 @@ function IitDetails() {
         {[0, 0.72].map((x) => <mesh key={x} position={[x, 0, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.28, 0.025, 8, 20]} /><V6Mat color={C.ink} roughness={0.82} /></mesh>)}
         <mesh position={[0.36, 0.05, 0]} rotation={[0, 0, -0.2]}><boxGeometry args={[0.7, 0.05, 0.05]} /><V6Mat color="#64736f" roughness={0.82} /></mesh>
       </group>
-      <BookStack count={4} position={[0.42, 0.67, -5.58]} rotation={[0, 0.28, 0]} />
+      <BookStack count={4} position={[3.02, 0.67, -5.58]} rotation={[0, 0.28, 0]} />
       <PathStones count={12} length={6.4} seed={28} position={[0.2, 0.02, 4.8]} rotation={[0, 0.08, 0]} />
       <DustPoints count={70} seed={8} color="#eff7df" opacity={0.28} />
     </group>
