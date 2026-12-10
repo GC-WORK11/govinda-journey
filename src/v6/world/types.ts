@@ -96,6 +96,8 @@ export interface EnvironmentSceneProps {
   includeCharacters?: boolean
   /** Parent integrations can disable local light rigs when the continuous world supplies lighting. */
   includeLights?: boolean
+  /** Standalone art audits render the circular island base; the continuous world can omit it. */
+  includePlatform?: boolean
 }
 
 export interface EnvironmentDefinition {

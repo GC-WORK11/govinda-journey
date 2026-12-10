@@ -2,6 +2,9 @@ import { useMemo } from 'react'
 import * as THREE from 'three'
 import { ChapterDef, ZONE_RX, ZONE_RZ } from '../story/chapters'
 import { useGame } from '../state'
+import HomeOriginScene from '../art/environments/HomeOrigin'
+import IitPatnaCampusScene from '../art/environments/IitPatnaCampus'
+import DelhiAliveStreetsScene from '../art/environments/DelhiAliveStreets'
 import WeekendBuilderDeskScene from '../art/environments/WeekendBuilderDesk'
 import SignFlowLabScene from '../art/environments/SignFlowLab'
 import EntComputeRoomScene from '../art/environments/EntComputeRoom'
@@ -84,25 +87,10 @@ function OriginDetails() {
   return (
     <group>
       <Trees items={trees} leaf="#7da95e" />
-      <group position={[-8.3, 0, -5.0]}>
-        <mesh position={[0, 1.0, 0]} castShadow receiveShadow>
-          <boxGeometry args={[5.4, 2.0, 3.7]} />
-          <V6Mat color="#dfc7a5" roughness={0.9} />
-        </mesh>
-        <mesh position={[0, 2.45, 0]} rotation={[0, Math.PI / 4, 0]} castShadow>
-          <coneGeometry args={[3.8, 1.8, 4]} />
-          <V6Mat color={C.brick} roughness={0.9} />
-        </mesh>
-        <mesh position={[0, 0.82, 1.88]} castShadow>
-          <boxGeometry args={[1.0, 1.55, 0.08]} />
-          <V6Mat color={C.wood} roughness={0.88} />
-        </mesh>
-        {[-1.55, 1.55].map((x) => (
-          <mesh key={x} position={[x, 1.25, 1.9]}>
-            <boxGeometry args={[0.82, 0.72, 0.06]} />
-            <V6Mat color="#f7e7bd" emissive="#f1c879" emissiveIntensity={0.12} roughness={0.8} />
-          </mesh>
-        ))}
+      <group position={[-4.6, 0, 0.2]} scale={1.55}>
+        <AutoMerge>
+          <HomeOriginScene quality="high" reducedMotion includeCharacters={false} includeLights={false} includePlatform={false} />
+        </AutoMerge>
       </group>
       <group position={[6.8, 0, -4.15]}>
         <mesh position={[0, 0.55, 0]} castShadow>
@@ -132,25 +120,11 @@ function IitDetails() {
   return (
     <group>
       <Trees items={trees} leaf="#6f9a55" />
-      {[-6.5, 6.5].map((x, i) => (
-        <group key={x} position={[x, 0, -8.2]}>
-          <mesh position={[0, 1.2, 0]} castShadow receiveShadow>
-            <boxGeometry args={[i ? 7.4 : 8.2, 2.4, 2.7]} />
-            <V6Mat color={i ? '#d9c3a3' : '#e5d1b5'} roughness={0.91} />
-          </mesh>
-          <mesh position={[0, 2.55, 0.15]} castShadow>
-            <boxGeometry args={[i ? 7.8 : 8.6, 0.34, 3.0]} />
-            <V6Mat color={C.brick} roughness={0.9} />
-          </mesh>
-          {[-2.4, 0, 2.4].map((wx) => (
-            <mesh key={wx} position={[wx, 1.35, 1.39]}>
-              <boxGeometry args={[0.9, 0.74, 0.06]} />
-              <V6Mat color="#d9e5e7" emissive="#bcd4da" emissiveIntensity={0.08} roughness={0.82} />
-            </mesh>
-          ))}
-        </group>
-      ))}
-      <InstancedCylinders items={columns} radius={0.13} height={2.2} color={C.stoneLight} segments={10} />
+      <group position={[-4.7, 0, 0.3]} scale={1.6}>
+        <AutoMerge>
+          <IitPatnaCampusScene quality="high" reducedMotion includeCharacters={false} includeLights={false} includePlatform={false} />
+        </AutoMerge>
+      </group>
       <group position={[0.2, 0, -5.5]}>
         <mesh position={[0, 0.55, 0]} castShadow><boxGeometry args={[1.6, 0.16, 0.8]} /><V6Mat color={C.woodLight} roughness={0.88} /></mesh>
         <mesh position={[0, 0.92, -0.1]} rotation={[-0.08, 0, 0]} castShadow><boxGeometry args={[1.05, 0.56, 0.07]} /><V6Mat color="#263238" emissive="#9cc7c9" emissiveIntensity={0.22} roughness={0.78} /></mesh>
@@ -164,9 +138,7 @@ function IitDetails() {
         <mesh position={[0.36, 0.05, 0]} rotation={[0, 0, -0.2]}><boxGeometry args={[0.7, 0.05, 0.05]} /><V6Mat color="#64736f" roughness={0.82} /></mesh>
       </group>
       <BookStack count={4} position={[0.42, 0.67, -5.58]} rotation={[0, 0.28, 0]} />
-      <NoticeBoard title="campus notes" notes={['classes', 'builds', 'people']} position={[-6.5, 1.35, -6.8]} />
       <PathStones count={12} length={6.4} seed={28} position={[0.2, 0.02, 4.8]} rotation={[0, 0.08, 0]} />
-      <Label text="IIT Patna" position={[0, 2.65, -5.7]} width={2.55} />
       <DustPoints count={70} seed={8} color="#eff7df" opacity={0.28} />
     </group>
   )
@@ -206,27 +178,15 @@ function AliveDetails() {
   const smokeOpacity = Math.max(0.12, 0.52 - placed * 0.13)
   return (
     <group>
-      <mesh position={[0, 0.022, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-        <planeGeometry args={[4.6, 25]} />
-        <V6Mat color="#b7aa91" roughness={0.94} />
+      <mesh position={[0, 0.018, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <planeGeometry args={[2.65, 25]} />
+        <V6Mat color="#8f8578" roughness={0.95} />
       </mesh>
-      {[-8.7, 8.7].map((x, side) => (
-        <group key={x} position={[x, 0, -5.1]}>
-          {[0, 1, 2].map((i) => (
-            <mesh key={i} position={[side ? -0.2 * i : 0.2 * i, 0.75 + i * 0.45, i * 1.05]} castShadow receiveShadow>
-              <boxGeometry args={[4.6 - i * 0.45, 1.5, 1.8]} />
-              <V6Mat color={i % 2 ? '#c9b294' : '#d7c3a6'} roughness={0.92} />
-            </mesh>
-          ))}
-        </group>
-      ))}
-      {[-4.4, 4.4].map((x) => (
-        <group key={x} position={[x, 0, 0.8]}>
-          <mesh position={[0, 0.9, 0]} castShadow><cylinderGeometry args={[0.08, 0.1, 1.8, 8]} /><V6Mat color={C.ink} roughness={0.82} /></mesh>
-          <mesh position={[0, 1.82, 0]}><sphereGeometry args={[0.18, 12, 8]} /><V6Mat color="#f4d79b" emissive="#f4c86c" emissiveIntensity={0.5} roughness={0.8} /></mesh>
-          <pointLight position={[0, 1.8, 0]} color="#f4c86c" intensity={0.45} distance={5} />
-        </group>
-      ))}
+      <group scale={1.8}>
+        <AutoMerge>
+          <DelhiAliveStreetsScene quality="high" reducedMotion includeLights={false} includePlatform={false} />
+        </AutoMerge>
+      </group>
       <HazeVeil width={10.5} height={1.9} opacity={0.16} position={[0, 1.15, -8.2]} />
       <HazeVeil width={9.0} height={1.45} opacity={0.11} position={[0, 1.05, 4.2]} />
       <mesh position={[0, 0.035, 8.8]} rotation={[-Math.PI / 2, 0, 0]}>

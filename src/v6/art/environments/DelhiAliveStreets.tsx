@@ -20,7 +20,7 @@ for (let house = 0; house < 3; house++) {
 }
 
 /** Delhi air / ALive streets: a warm street miniature crossed by sensors, haze and a lower-smoke walking route. */
-export default function DelhiAliveStreets({ quality, densityScale = 1, reducedMotion = false, includeLights = true }: EnvironmentSceneProps) {
+export default function DelhiAliveStreets({ quality, densityScale = 1, reducedMotion = false, includeLights = true, includePlatform = true }: EnvironmentSceneProps) {
   const lod = lodFor(quality)
   const motes = useMemo(() => {
     const count = Math.min(lod.maxScatterInstances, Math.round(42 * lod.density * densityScale))
@@ -34,10 +34,8 @@ export default function DelhiAliveStreets({ quality, densityScale = 1, reducedMo
       }
     })
   }, [lod.maxScatterInstances, lod.density, densityScale])
-  return (
-    <group>
-      {includeLights ? <ClayLightRig intensity={0.86} /> : null}
-      <ClayPlatform radius={5.35} color={V6C.stone} seed={41}>
+      const sceneContent = (
+        <>
         <MergedGroundScatter radius={5.1} seed={41} density={0.45 * lod.density} ground={V6C.stone} avoid={[[0, 0, 1.3]]} />
 
         {/* street bed: warm stone, not a traffic simulation */}
@@ -65,7 +63,7 @@ export default function DelhiAliveStreets({ quality, densityScale = 1, reducedMo
           </AmbientMotion>
         ))}
         <RouteRibbon points={[[-0.25, 0.14, 2.2], [-0.42, 0.16, 1.15], [0.3, 0.18, 0.2], [0.1, 0.16, -1.2], [0.42, 0.14, -2.2]]} color={V6C.aliveBlue} />
-        <ClayPlaque lines={['ALive']} small="street-level air" size={[1.0, 0.4]} position={[0, 1.56, -2.35]} />
+        <ClayPlaque lines={['ALive']} small="street-level air" size={[0.82, 0.34]} position={[-1.35, 1.48, -2.35]} rotation={[0, 0.18, 0]} />
 
         {/* haze is translucent warm gray, layered rather than black/neon */}
         {quality !== 'low' ? (
@@ -82,7 +80,18 @@ export default function DelhiAliveStreets({ quality, densityScale = 1, reducedMo
         <ClayTree position={[-1.55, 0.02, 2.05]} height={0.95} color={V6C.leafDark} />
         <ClayTree position={[1.55, 0.02, 1.25]} height={0.82} color={V6C.moss} />
         <StreetLamp position={[1.2, 0.03, -1.6]} height={1.45} lit={quality !== 'low'} />
-      </ClayPlatform>
+        </>
+      )
+
+  return (
+    <group>
+      {includeLights ? <ClayLightRig intensity={0.86} /> : null}
+      {includePlatform ? (
+        <ClayPlatform radius={5.35} color={V6C.stone} seed={41}>
+          {sceneContent}
+        </ClayPlatform>
+      ) : sceneContent}
+
     </group>
   )
 }
