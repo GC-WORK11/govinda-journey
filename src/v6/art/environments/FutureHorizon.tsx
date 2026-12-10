@@ -52,7 +52,7 @@ export default function FutureHorizon({ quality, densityScale = 1, reducedMotion
 
         {/* path to the edge of what is known */}
         <PathStones count={quality === 'low' ? 9 : 15} length={6.0} position={[0, 0.02, 1.45]} rotation={[0, 0.04, 0]} />
-        <ClayPlaque lines={['what next?']} small="the path stays open" size={[0.92, 0.34]} position={[-1.45, 0.9, -0.65]} rotation={[0, 0.48, 0]} />
+        <ClayPlaque lines={['what next?']} small="the path stays open" size={[0.92, 0.34]} position={[-0.75, 0.9, -1.8]} rotation={[0, 0.48, 0]} />
 
         {/* open clay gate, not a finish line */}
         <group position={[0, 0.02, -2.25]}>
