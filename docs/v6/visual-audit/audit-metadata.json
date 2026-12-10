@@ -1,0 +1,2421 @@
+{
+  "baseline": "v6-life-game@546a573",
+  "capturedAt": "2026-12-10T18:57:54.242Z",
+  "viewportDesktop": {
+    "width": 1440,
+    "height": 900
+  },
+  "viewportMobile": {
+    "width": 390,
+    "height": 844
+  },
+  "shots": [
+    {
+      "name": "start-menu-desktop-1440",
+      "file": "screenshots/start-menu-desktop-1440.png",
+      "chapter": null,
+      "local": null,
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": 10.5,
+          "yaw": 0
+        },
+        "prompt": null,
+        "phase": "menu",
+        "currentChapter": 0,
+        "errors": []
+      },
+      "perf": null
+    },
+    {
+      "name": "start-menu-mobile-390",
+      "file": "screenshots/start-menu-mobile-390.png",
+      "chapter": null,
+      "local": null,
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": 10.5,
+          "yaw": 0
+        },
+        "prompt": null,
+        "phase": "menu",
+        "currentChapter": 0,
+        "errors": []
+      },
+      "perf": null
+    },
+    {
+      "name": "origin-start-after-menu",
+      "file": "screenshots/origin-start-after-menu.png",
+      "chapter": null,
+      "local": null,
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": 10.5,
+          "yaw": 0
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 0,
+        "errors": []
+      },
+      "perf": {
+        "fpsAvg": 21.6,
+        "fpsP50": 22.1,
+        "frameMsP95": 52.5,
+        "drawCallsP50": 147,
+        "drawCallsP95": 147,
+        "trianglesP50": 57302,
+        "heapMB": 67
+      }
+    },
+    {
+      "name": "mobile-origin-hud-touch-390",
+      "file": "screenshots/mobile-origin-hud-touch-390.png",
+      "chapter": null,
+      "local": null,
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": 5.8,
+          "yaw": 0
+        },
+        "prompt": {
+          "id": "younger-echo",
+          "label": "Talk to Younger echo",
+          "chapter": "origin",
+          "kind": "character"
+        },
+        "phase": "playing",
+        "currentChapter": 0,
+        "errors": []
+      },
+      "perf": null
+    },
+    {
+      "name": "origin-entrance",
+      "file": "screenshots/origin-entrance.png",
+      "chapter": "origin",
+      "local": {
+        "x": 0,
+        "z": 9.2,
+        "yaw": 0
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": 9.2,
+          "yaw": 0
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 0,
+        "errors": []
+      },
+      "perf": {
+        "fpsAvg": 21.8,
+        "fpsP50": 21.7,
+        "frameMsP95": 52.36,
+        "drawCallsP50": 145,
+        "drawCallsP95": 145,
+        "trianglesP50": 57018,
+        "heapMB": 68.8
+      }
+    },
+    {
+      "name": "origin-courtyard",
+      "file": "screenshots/origin-courtyard.png",
+      "chapter": "origin",
+      "local": {
+        "x": 0,
+        "z": 4.1,
+        "yaw": 0
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": 4.1,
+          "yaw": 0
+        },
+        "prompt": {
+          "id": "origin-notebook",
+          "label": "Read the notebook",
+          "chapter": "origin",
+          "kind": "interaction"
+        },
+        "phase": "playing",
+        "currentChapter": 0,
+        "errors": []
+      },
+      "perf": {
+        "fpsAvg": 20.5,
+        "fpsP50": 20.5,
+        "frameMsP95": 55.79,
+        "drawCallsP50": 130,
+        "drawCallsP95": 130,
+        "trianglesP50": 52762,
+        "heapMB": 74.2
+      }
+    },
+    {
+      "name": "origin-notebook-close",
+      "file": "screenshots/origin-notebook-close.png",
+      "chapter": "origin",
+      "local": {
+        "x": -1.5,
+        "z": 5.5,
+        "yaw": 0.14189705460416394
+      },
+      "state": {
+        "position": {
+          "x": -1.5,
+          "y": 1.62,
+          "z": 5.5,
+          "yaw": 0.14189705460416394
+        },
+        "prompt": {
+          "id": "younger-echo",
+          "label": "Talk to Younger echo",
+          "chapter": "origin",
+          "kind": "character"
+        },
+        "phase": "playing",
+        "currentChapter": 0,
+        "errors": []
+      },
+      "perf": null
+    },
+    {
+      "name": "origin-screen-close",
+      "file": "screenshots/origin-screen-close.png",
+      "chapter": "origin",
+      "local": {
+        "x": 5.5,
+        "z": -2.3,
+        "yaw": -0.6350267353903138
+      },
+      "state": {
+        "position": {
+          "x": 5.5,
+          "y": 1.62,
+          "z": -2.3,
+          "yaw": -0.6350267353903138
+        },
+        "prompt": {
+          "id": "origin-lamp-2",
+          "label": "Wake the lamp",
+          "chapter": "origin",
+          "kind": "interaction"
+        },
+        "phase": "playing",
+        "currentChapter": 0,
+        "errors": []
+      },
+      "perf": null
+    },
+    {
+      "name": "origin-bridge-forward",
+      "file": "screenshots/origin-bridge-forward.png",
+      "chapter": "origin",
+      "local": {
+        "x": 0,
+        "z": -13.1,
+        "yaw": 0
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -13.1,
+          "yaw": 0
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 0,
+        "errors": []
+      },
+      "perf": {
+        "fpsAvg": 23.8,
+        "fpsP50": 23.6,
+        "frameMsP95": 48.1,
+        "drawCallsP50": 101,
+        "drawCallsP95": 101,
+        "trianglesP50": 40894,
+        "heapMB": 58.8
+      }
+    },
+    {
+      "name": "iit-entrance",
+      "file": "screenshots/iit-entrance.png",
+      "chapter": "iit",
+      "local": {
+        "x": 0,
+        "z": 10.2,
+        "yaw": 0
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -33.8,
+          "yaw": 0
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 1,
+        "errors": []
+      },
+      "perf": {
+        "fpsAvg": 18.5,
+        "fpsP50": 21.5,
+        "frameMsP95": 84,
+        "drawCallsP50": 168,
+        "drawCallsP95": 168,
+        "trianglesP50": 97170,
+        "heapMB": 66.3
+      }
+    },
+    {
+      "name": "iit-campus-center",
+      "file": "screenshots/iit-campus-center.png",
+      "chapter": "iit",
+      "local": {
+        "x": 0,
+        "z": 2.2,
+        "yaw": 0
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -41.8,
+          "yaw": 0
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 1,
+        "errors": []
+      },
+      "perf": {
+        "fpsAvg": 21.3,
+        "fpsP50": 21.8,
+        "frameMsP95": 53.36,
+        "drawCallsP50": 142,
+        "drawCallsP95": 142,
+        "trianglesP50": 89602,
+        "heapMB": 74.1
+      }
+    },
+    {
+      "name": "iit-terminal-close",
+      "file": "screenshots/iit-terminal-close.png",
+      "chapter": "iit",
+      "local": {
+        "x": 0.1,
+        "z": -3.4,
+        "yaw": -0.04758310327698337
+      },
+      "state": {
+        "position": {
+          "x": 0.1,
+          "y": 1.62,
+          "z": -47.4,
+          "yaw": -0.04758310327698337
+        },
+        "prompt": {
+          "id": "iit-artifact-1",
+          "label": "Run the terminal",
+          "chapter": "iit",
+          "kind": "interaction"
+        },
+        "phase": "playing",
+        "currentChapter": 1,
+        "errors": []
+      },
+      "perf": null
+    },
+    {
+      "name": "iit-building-rear",
+      "file": "screenshots/iit-building-rear.png",
+      "chapter": "iit",
+      "local": {
+        "x": 0,
+        "z": -5.4,
+        "yaw": 0
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -49.4,
+          "yaw": 0
+        },
+        "prompt": {
+          "id": "iit-artifact-1",
+          "label": "Run the terminal",
+          "chapter": "iit",
+          "kind": "interaction"
+        },
+        "phase": "playing",
+        "currentChapter": 1,
+        "errors": []
+      },
+      "perf": null
+    },
+    {
+      "name": "iit-bridge-forward",
+      "file": "screenshots/iit-bridge-forward.png",
+      "chapter": "iit",
+      "local": {
+        "x": 0,
+        "z": -13.2,
+        "yaw": 0
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -57.2,
+          "yaw": 0
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 1,
+        "errors": []
+      },
+      "perf": {
+        "fpsAvg": 25.1,
+        "fpsP50": 25.6,
+        "frameMsP95": 46.39,
+        "drawCallsP50": 120,
+        "drawCallsP95": 120,
+        "trianglesP50": 80422,
+        "heapMB": 62.4
+      }
+    },
+    {
+      "name": "alive-entrance",
+      "file": "screenshots/alive-entrance.png",
+      "chapter": "alive",
+      "local": {
+        "x": 0,
+        "z": 10.1,
+        "yaw": 0
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -121.9,
+          "yaw": 0
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 3,
+        "errors": []
+      },
+      "perf": {
+        "fpsAvg": 8.7,
+        "fpsP50": 15.7,
+        "frameMsP95": 130.92,
+        "drawCallsP50": 147,
+        "drawCallsP95": 154,
+        "trianglesP50": 74606,
+        "heapMB": 72
+      }
+    },
+    {
+      "name": "alive-street-mid",
+      "file": "screenshots/alive-street-mid.png",
+      "chapter": "alive",
+      "local": {
+        "x": 0,
+        "z": 2,
+        "yaw": 0
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -130,
+          "yaw": 0
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 3,
+        "errors": []
+      },
+      "perf": {
+        "fpsAvg": 17.1,
+        "fpsP50": 17,
+        "frameMsP95": 64.56,
+        "drawCallsP50": 130,
+        "drawCallsP95": 130,
+        "trianglesP50": 70248,
+        "heapMB": 76.5
+      }
+    },
+    {
+      "name": "alive-sensor-close",
+      "file": "screenshots/alive-sensor-close.png",
+      "chapter": "alive",
+      "local": {
+        "x": -5.4,
+        "z": 3.4,
+        "yaw": 1.2490457723982573
+      },
+      "state": {
+        "position": {
+          "x": -5.4,
+          "y": 1.62,
+          "z": -128.6,
+          "yaw": 1.2490457723982573
+        },
+        "prompt": {
+          "id": "alive-sensor-0",
+          "label": "Place the sensor",
+          "chapter": "alive",
+          "kind": "interaction"
+        },
+        "phase": "playing",
+        "currentChapter": 3,
+        "errors": []
+      },
+      "perf": null
+    },
+    {
+      "name": "alive-smog-rear",
+      "file": "screenshots/alive-smog-rear.png",
+      "chapter": "alive",
+      "local": {
+        "x": 0,
+        "z": -4.8,
+        "yaw": 0
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -136.8,
+          "yaw": 0
+        },
+        "prompt": {
+          "id": "alive-sensor-1",
+          "label": "Place the sensor",
+          "chapter": "alive",
+          "kind": "interaction"
+        },
+        "phase": "playing",
+        "currentChapter": 3,
+        "errors": []
+      },
+      "perf": null
+    },
+    {
+      "name": "alive-bridge-forward",
+      "file": "screenshots/alive-bridge-forward.png",
+      "chapter": "alive",
+      "local": {
+        "x": 0,
+        "z": -13.2,
+        "yaw": 0
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -145.2,
+          "yaw": 0
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 3,
+        "errors": []
+      },
+      "perf": {
+        "fpsAvg": 20.8,
+        "fpsP50": 21.6,
+        "frameMsP95": 56.58,
+        "drawCallsP50": 104,
+        "drawCallsP95": 104,
+        "trianglesP50": 59762,
+        "heapMB": 82.2
+      }
+    },
+    {
+      "name": "weekend-entrance-exterior",
+      "file": "screenshots/weekend-entrance-exterior.png",
+      "chapter": "weekend",
+      "local": {
+        "x": 0,
+        "z": 5.2,
+        "yaw": 0
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -82.8,
+          "yaw": 0
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 2,
+        "errors": []
+      },
+      "perf": {
+        "fpsAvg": 13.9,
+        "fpsP50": 14.2,
+        "frameMsP95": 84.9,
+        "drawCallsP50": 141,
+        "drawCallsP95": 141,
+        "trianglesP50": 83436,
+        "heapMB": 69.4
+      }
+    },
+    {
+      "name": "weekend-front-threshold",
+      "file": "screenshots/weekend-front-threshold.png",
+      "chapter": "weekend",
+      "local": {
+        "x": 0,
+        "z": 1.98,
+        "yaw": 0
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -86.02,
+          "yaw": 0
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 2,
+        "errors": []
+      },
+      "perf": null
+    },
+    {
+      "name": "weekend-around-table-left",
+      "file": "screenshots/weekend-around-table-left.png",
+      "chapter": "weekend",
+      "local": {
+        "x": -2.55,
+        "z": -2.05,
+        "yaw": -1.0537643743033551
+      },
+      "state": {
+        "position": {
+          "x": -2.55,
+          "y": 1.62,
+          "z": -90.05,
+          "yaw": -1.0537643743033551
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 2,
+        "errors": []
+      },
+      "perf": {
+        "fpsAvg": 10.3,
+        "fpsP50": 10.6,
+        "frameMsP95": 107.82,
+        "drawCallsP50": 85,
+        "drawCallsP95": 85,
+        "trianglesP50": 72540,
+        "heapMB": 56.6
+      }
+    },
+    {
+      "name": "weekend-mechanic-close",
+      "file": "screenshots/weekend-mechanic-close.png",
+      "chapter": "weekend",
+      "local": {
+        "x": 0.35,
+        "z": -1.65,
+        "yaw": 0.16137511042069144
+      },
+      "state": {
+        "position": {
+          "x": 0.35,
+          "y": 1.62,
+          "z": -89.65,
+          "yaw": 0.16137511042069144
+        },
+        "prompt": {
+          "id": "weekend-mechanic",
+          "label": "Ship the build",
+          "chapter": "weekend",
+          "kind": "interaction"
+        },
+        "phase": "playing",
+        "currentChapter": 2,
+        "errors": []
+      },
+      "perf": null
+    },
+    {
+      "name": "weekend-rear-door-approach",
+      "file": "screenshots/weekend-rear-door-approach.png",
+      "chapter": "weekend",
+      "local": {
+        "x": 0,
+        "z": -5.24,
+        "yaw": 0
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -93.24,
+          "yaw": 0
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 2,
+        "errors": []
+      },
+      "perf": {
+        "fpsAvg": 22.3,
+        "fpsP50": 22.8,
+        "frameMsP95": 50.84,
+        "drawCallsP50": 105,
+        "drawCallsP95": 105,
+        "trianglesP50": 65122,
+        "heapMB": 58.5
+      }
+    },
+    {
+      "name": "weekend-rear-door-lookback",
+      "file": "screenshots/weekend-rear-door-lookback.png",
+      "chapter": "weekend",
+      "local": {
+        "x": 0,
+        "z": -7.21,
+        "yaw": 3.141592653589793
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -95.21,
+          "yaw": 3.141592653589793
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 2,
+        "errors": []
+      },
+      "perf": null
+    },
+    {
+      "name": "weekend-bridge-forward",
+      "file": "screenshots/weekend-bridge-forward.png",
+      "chapter": "weekend",
+      "local": {
+        "x": 0,
+        "z": -12.9,
+        "yaw": 0
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -100.9,
+          "yaw": 0
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 2,
+        "errors": []
+      },
+      "perf": {
+        "fpsAvg": 21.1,
+        "fpsP50": 21.4,
+        "frameMsP95": 56.33,
+        "drawCallsP50": 89,
+        "drawCallsP95": 89,
+        "trianglesP50": 32830,
+        "heapMB": 58.2
+      }
+    },
+    {
+      "name": "weekend-bridge-lookback",
+      "file": "screenshots/weekend-bridge-lookback.png",
+      "chapter": "weekend",
+      "local": {
+        "x": 0,
+        "z": -16.8,
+        "yaw": 3.141592653589793
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -104.8,
+          "yaw": 3.141592653589793
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 2,
+        "errors": []
+      },
+      "perf": null
+    },
+    {
+      "name": "signflow-entrance-exterior",
+      "file": "screenshots/signflow-entrance-exterior.png",
+      "chapter": "signflow",
+      "local": {
+        "x": 0,
+        "z": 5.2,
+        "yaw": 0
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -170.8,
+          "yaw": 0
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 4,
+        "errors": []
+      },
+      "perf": {
+        "fpsAvg": 12.5,
+        "fpsP50": 13.3,
+        "frameMsP95": 117.77,
+        "drawCallsP50": 130,
+        "drawCallsP95": 130,
+        "trianglesP50": 104714,
+        "heapMB": 88.6
+      }
+    },
+    {
+      "name": "signflow-front-threshold",
+      "file": "screenshots/signflow-front-threshold.png",
+      "chapter": "signflow",
+      "local": {
+        "x": 0,
+        "z": 1.89,
+        "yaw": 0
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -174.11,
+          "yaw": 0
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 4,
+        "errors": []
+      },
+      "perf": null
+    },
+    {
+      "name": "signflow-around-table-left",
+      "file": "screenshots/signflow-around-table-left.png",
+      "chapter": "signflow",
+      "local": {
+        "x": -2.55,
+        "z": -2.0999999999999996,
+        "yaw": -1.0537643743033551
+      },
+      "state": {
+        "position": {
+          "x": -2.55,
+          "y": 1.62,
+          "z": -178.1,
+          "yaw": -1.0537643743033551
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 4,
+        "errors": []
+      },
+      "perf": {
+        "fpsAvg": 12.1,
+        "fpsP50": 12.2,
+        "frameMsP95": 89.92,
+        "drawCallsP50": 75,
+        "drawCallsP95": 75,
+        "trianglesP50": 52196,
+        "heapMB": 75.1
+      }
+    },
+    {
+      "name": "signflow-mechanic-close",
+      "file": "screenshots/signflow-mechanic-close.png",
+      "chapter": "signflow",
+      "local": {
+        "x": 0.55,
+        "z": -1.25,
+        "yaw": 0.16137511042069147
+      },
+      "state": {
+        "position": {
+          "x": 0.55,
+          "y": 1.62,
+          "z": -177.25,
+          "yaw": 0.16137511042069147
+        },
+        "prompt": {
+          "id": "signflow-mechanic",
+          "label": "Match the signs",
+          "chapter": "signflow",
+          "kind": "interaction"
+        },
+        "phase": "playing",
+        "currentChapter": 4,
+        "errors": []
+      },
+      "perf": null
+    },
+    {
+      "name": "signflow-rear-door-approach",
+      "file": "screenshots/signflow-rear-door-approach.png",
+      "chapter": "signflow",
+      "local": {
+        "x": 0,
+        "z": -5.180000000000001,
+        "yaw": 0
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -181.18,
+          "yaw": 0
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 4,
+        "errors": []
+      },
+      "perf": {
+        "fpsAvg": 17.6,
+        "fpsP50": 17.6,
+        "frameMsP95": 64.33,
+        "drawCallsP50": 113,
+        "drawCallsP95": 113,
+        "trianglesP50": 87824,
+        "heapMB": 79.4
+      }
+    },
+    {
+      "name": "signflow-rear-door-lookback",
+      "file": "screenshots/signflow-rear-door-lookback.png",
+      "chapter": "signflow",
+      "local": {
+        "x": 0,
+        "z": -7.15,
+        "yaw": 3.141592653589793
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -183.15,
+          "yaw": 3.141592653589793
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 4,
+        "errors": []
+      },
+      "perf": null
+    },
+    {
+      "name": "signflow-bridge-forward",
+      "file": "screenshots/signflow-bridge-forward.png",
+      "chapter": "signflow",
+      "local": {
+        "x": 0,
+        "z": -12.9,
+        "yaw": 0
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -188.9,
+          "yaw": 0
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 4,
+        "errors": []
+      },
+      "perf": {
+        "fpsAvg": 20.9,
+        "fpsP50": 21.1,
+        "frameMsP95": 52.2,
+        "drawCallsP50": 99,
+        "drawCallsP95": 99,
+        "trianglesP50": 68376,
+        "heapMB": 76.6
+      }
+    },
+    {
+      "name": "signflow-bridge-lookback",
+      "file": "screenshots/signflow-bridge-lookback.png",
+      "chapter": "signflow",
+      "local": {
+        "x": 0,
+        "z": -16.8,
+        "yaw": 3.141592653589793
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -192.8,
+          "yaw": 3.141592653589793
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 4,
+        "errors": []
+      },
+      "perf": null
+    },
+    {
+      "name": "ent-entrance-exterior",
+      "file": "screenshots/ent-entrance-exterior.png",
+      "chapter": "ent",
+      "local": {
+        "x": 0,
+        "z": 5.2,
+        "yaw": 0
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -214.8,
+          "yaw": 0
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 5,
+        "errors": []
+      },
+      "perf": {
+        "fpsAvg": 16,
+        "fpsP50": 16.4,
+        "frameMsP95": 69.95,
+        "drawCallsP50": 128,
+        "drawCallsP95": 128,
+        "trianglesP50": 97884,
+        "heapMB": 70.8
+      }
+    },
+    {
+      "name": "ent-front-threshold",
+      "file": "screenshots/ent-front-threshold.png",
+      "chapter": "ent",
+      "local": {
+        "x": 0,
+        "z": 1.93,
+        "yaw": 0
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -218.07,
+          "yaw": 0
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 5,
+        "errors": []
+      },
+      "perf": null
+    },
+    {
+      "name": "ent-around-table-left",
+      "file": "screenshots/ent-around-table-left.png",
+      "chapter": "ent",
+      "local": {
+        "x": -2.55,
+        "z": -2.05,
+        "yaw": -1.0537643743033551
+      },
+      "state": {
+        "position": {
+          "x": -2.55,
+          "y": 1.62,
+          "z": -222.05,
+          "yaw": -1.0537643743033551
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 5,
+        "errors": []
+      },
+      "perf": {
+        "fpsAvg": 13.6,
+        "fpsP50": 13.8,
+        "frameMsP95": 85.38,
+        "drawCallsP50": 71,
+        "drawCallsP95": 71,
+        "trianglesP50": 59946,
+        "heapMB": 65.6
+      }
+    },
+    {
+      "name": "ent-mechanic-close",
+      "file": "screenshots/ent-mechanic-close.png",
+      "chapter": "ent",
+      "local": {
+        "x": 0.44999999999999996,
+        "z": -1.35,
+        "yaw": 0.16137511042069144
+      },
+      "state": {
+        "position": {
+          "x": 0.44999999999999996,
+          "y": 1.62,
+          "z": -221.35,
+          "yaw": 0.16137511042069144
+        },
+        "prompt": {
+          "id": "ent-mechanic",
+          "label": "Balance the model",
+          "chapter": "ent",
+          "kind": "interaction"
+        },
+        "phase": "playing",
+        "currentChapter": 5,
+        "errors": []
+      },
+      "perf": null
+    },
+    {
+      "name": "ent-rear-door-approach",
+      "file": "screenshots/ent-rear-door-approach.png",
+      "chapter": "ent",
+      "local": {
+        "x": 0,
+        "z": -5.71,
+        "yaw": 0
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -225.71,
+          "yaw": 0
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 5,
+        "errors": []
+      },
+      "perf": {
+        "fpsAvg": 27.3,
+        "fpsP50": 27.7,
+        "frameMsP95": 41.07,
+        "drawCallsP50": 114,
+        "drawCallsP95": 114,
+        "trianglesP50": 77046,
+        "heapMB": 67.5
+      }
+    },
+    {
+      "name": "ent-rear-door-lookback",
+      "file": "screenshots/ent-rear-door-lookback.png",
+      "chapter": "ent",
+      "local": {
+        "x": 0,
+        "z": -7.68,
+        "yaw": 3.141592653589793
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -227.68,
+          "yaw": 3.141592653589793
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 5,
+        "errors": []
+      },
+      "perf": null
+    },
+    {
+      "name": "ent-bridge-forward",
+      "file": "screenshots/ent-bridge-forward.png",
+      "chapter": "ent",
+      "local": {
+        "x": 0,
+        "z": -12.9,
+        "yaw": 0
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -232.9,
+          "yaw": 0
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 5,
+        "errors": []
+      },
+      "perf": {
+        "fpsAvg": 27.8,
+        "fpsP50": 28.1,
+        "frameMsP95": 41.73,
+        "drawCallsP50": 100,
+        "drawCallsP95": 100,
+        "trianglesP50": 53924,
+        "heapMB": 66.5
+      }
+    },
+    {
+      "name": "ent-bridge-lookback",
+      "file": "screenshots/ent-bridge-lookback.png",
+      "chapter": "ent",
+      "local": {
+        "x": 0,
+        "z": -16.8,
+        "yaw": 3.141592653589793
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -236.8,
+          "yaw": 3.141592653589793
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 5,
+        "errors": []
+      },
+      "perf": null
+    },
+    {
+      "name": "coagent-entrance-exterior",
+      "file": "screenshots/coagent-entrance-exterior.png",
+      "chapter": "coagent",
+      "local": {
+        "x": 0,
+        "z": 5.2,
+        "yaw": 0
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -258.8,
+          "yaw": 0
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 6,
+        "errors": []
+      },
+      "perf": {
+        "fpsAvg": 16.8,
+        "fpsP50": 16.8,
+        "frameMsP95": 66.36,
+        "drawCallsP50": 131,
+        "drawCallsP95": 131,
+        "trianglesP50": 82266,
+        "heapMB": 74.1
+      }
+    },
+    {
+      "name": "coagent-front-threshold",
+      "file": "screenshots/coagent-front-threshold.png",
+      "chapter": "coagent",
+      "local": {
+        "x": 0,
+        "z": 1.91,
+        "yaw": 0
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -262.09,
+          "yaw": 0
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 6,
+        "errors": []
+      },
+      "perf": null
+    },
+    {
+      "name": "coagent-around-table-left",
+      "file": "screenshots/coagent-around-table-left.png",
+      "chapter": "coagent",
+      "local": {
+        "x": -2.55,
+        "z": -2.1500000000000004,
+        "yaw": -1.0537643743033551
+      },
+      "state": {
+        "position": {
+          "x": -2.55,
+          "y": 1.62,
+          "z": -266.15,
+          "yaw": -1.0537643743033551
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 6,
+        "errors": []
+      },
+      "perf": {
+        "fpsAvg": 14.6,
+        "fpsP50": 14.7,
+        "frameMsP95": 72.3,
+        "drawCallsP50": 68,
+        "drawCallsP95": 68,
+        "trianglesP50": 44672,
+        "heapMB": 77.1
+      }
+    },
+    {
+      "name": "coagent-mechanic-close",
+      "file": "screenshots/coagent-mechanic-close.png",
+      "chapter": "coagent",
+      "local": {
+        "x": 0.44999999999999996,
+        "z": -1.4500000000000002,
+        "yaw": 0.16137511042069144
+      },
+      "state": {
+        "position": {
+          "x": 0.44999999999999996,
+          "y": 1.62,
+          "z": -265.45,
+          "yaw": 0.16137511042069144
+        },
+        "prompt": {
+          "id": "coagent-mechanic",
+          "label": "Draft the post",
+          "chapter": "coagent",
+          "kind": "interaction"
+        },
+        "phase": "playing",
+        "currentChapter": 6,
+        "errors": []
+      },
+      "perf": null
+    },
+    {
+      "name": "coagent-rear-door-approach",
+      "file": "screenshots/coagent-rear-door-approach.png",
+      "chapter": "coagent",
+      "local": {
+        "x": 0,
+        "z": -5.87,
+        "yaw": 0
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -269.87,
+          "yaw": 0
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 6,
+        "errors": []
+      },
+      "perf": {
+        "fpsAvg": 26.8,
+        "fpsP50": 26.5,
+        "frameMsP95": 40.6,
+        "drawCallsP50": 119,
+        "drawCallsP95": 119,
+        "trianglesP50": 74954,
+        "heapMB": 65.5
+      }
+    },
+    {
+      "name": "coagent-rear-door-lookback",
+      "file": "screenshots/coagent-rear-door-lookback.png",
+      "chapter": "coagent",
+      "local": {
+        "x": 0,
+        "z": -7.84,
+        "yaw": 3.141592653589793
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -271.84,
+          "yaw": 3.141592653589793
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 6,
+        "errors": []
+      },
+      "perf": null
+    },
+    {
+      "name": "coagent-bridge-forward",
+      "file": "screenshots/coagent-bridge-forward.png",
+      "chapter": "coagent",
+      "local": {
+        "x": 0,
+        "z": -12.9,
+        "yaw": 0
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -276.9,
+          "yaw": 0
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 6,
+        "errors": []
+      },
+      "perf": {
+        "fpsAvg": 28.8,
+        "fpsP50": 29.5,
+        "frameMsP95": 40.35,
+        "drawCallsP50": 100,
+        "drawCallsP95": 100,
+        "trianglesP50": 52526,
+        "heapMB": 64.5
+      }
+    },
+    {
+      "name": "coagent-bridge-lookback",
+      "file": "screenshots/coagent-bridge-lookback.png",
+      "chapter": "coagent",
+      "local": {
+        "x": 0,
+        "z": -16.8,
+        "yaw": 3.141592653589793
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -280.8,
+          "yaw": 3.141592653589793
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 6,
+        "errors": []
+      },
+      "perf": null
+    },
+    {
+      "name": "workshop-entrance-exterior",
+      "file": "screenshots/workshop-entrance-exterior.png",
+      "chapter": "workshop",
+      "local": {
+        "x": 0,
+        "z": 5.2,
+        "yaw": 0
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -302.8,
+          "yaw": 0
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 7,
+        "errors": []
+      },
+      "perf": {
+        "fpsAvg": 18.6,
+        "fpsP50": 19,
+        "frameMsP95": 60.32,
+        "drawCallsP50": 64,
+        "drawCallsP95": 64,
+        "trianglesP50": 41246,
+        "heapMB": 64.5
+      }
+    },
+    {
+      "name": "workshop-front-threshold",
+      "file": "screenshots/workshop-front-threshold.png",
+      "chapter": "workshop",
+      "local": {
+        "x": 0,
+        "z": 2.48,
+        "yaw": 0
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -305.52,
+          "yaw": 0
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 7,
+        "errors": []
+      },
+      "perf": null
+    },
+    {
+      "name": "workshop-around-table-left",
+      "file": "screenshots/workshop-around-table-left.png",
+      "chapter": "workshop",
+      "local": {
+        "x": -2.55,
+        "z": -2.1500000000000004,
+        "yaw": -1.0537643743033551
+      },
+      "state": {
+        "position": {
+          "x": -2.55,
+          "y": 1.62,
+          "z": -310.15,
+          "yaw": -1.0537643743033551
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 7,
+        "errors": []
+      },
+      "perf": {
+        "fpsAvg": 15.6,
+        "fpsP50": 15.5,
+        "frameMsP95": 69.74,
+        "drawCallsP50": 61,
+        "drawCallsP95": 61,
+        "trianglesP50": 41760,
+        "heapMB": 65
+      }
+    },
+    {
+      "name": "workshop-mechanic-close",
+      "file": "screenshots/workshop-mechanic-close.png",
+      "chapter": "workshop",
+      "local": {
+        "x": 0.35,
+        "z": -1.4500000000000002,
+        "yaw": 0.16137511042069144
+      },
+      "state": {
+        "position": {
+          "x": 0.35,
+          "y": 1.62,
+          "z": -309.45,
+          "yaw": 0.16137511042069144
+        },
+        "prompt": {
+          "id": "workshop-mechanic",
+          "label": "Answer the students",
+          "chapter": "workshop",
+          "kind": "interaction"
+        },
+        "phase": "playing",
+        "currentChapter": 7,
+        "errors": []
+      },
+      "perf": null
+    },
+    {
+      "name": "workshop-rear-door-approach",
+      "file": "screenshots/workshop-rear-door-approach.png",
+      "chapter": "workshop",
+      "local": {
+        "x": 0,
+        "z": -4.04,
+        "yaw": 0
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -312.04,
+          "yaw": 0
+        },
+        "prompt": {
+          "id": "workshop-mechanic",
+          "label": "Answer the students",
+          "chapter": "workshop",
+          "kind": "interaction"
+        },
+        "phase": "playing",
+        "currentChapter": 7,
+        "errors": []
+      },
+      "perf": {
+        "fpsAvg": 27.6,
+        "fpsP50": 27.9,
+        "frameMsP95": 42.37,
+        "drawCallsP50": 49,
+        "drawCallsP95": 49,
+        "trianglesP50": 38310,
+        "heapMB": 64.6
+      }
+    },
+    {
+      "name": "workshop-rear-door-lookback",
+      "file": "screenshots/workshop-rear-door-lookback.png",
+      "chapter": "workshop",
+      "local": {
+        "x": 0,
+        "z": -6.01,
+        "yaw": 3.141592653589793
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -314.01,
+          "yaw": 3.141592653589793
+        },
+        "prompt": {
+          "id": "future-echo",
+          "label": "Talk to Future echo",
+          "chapter": "workshop",
+          "kind": "character"
+        },
+        "phase": "playing",
+        "currentChapter": 7,
+        "errors": []
+      },
+      "perf": null
+    },
+    {
+      "name": "workshop-bridge-forward",
+      "file": "screenshots/workshop-bridge-forward.png",
+      "chapter": "workshop",
+      "local": {
+        "x": 0,
+        "z": -12.9,
+        "yaw": 0
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -320.9,
+          "yaw": 0
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 7,
+        "errors": []
+      },
+      "perf": {
+        "fpsAvg": 56.7,
+        "fpsP50": 58.3,
+        "frameMsP95": 21.24,
+        "drawCallsP50": 19,
+        "drawCallsP95": 19,
+        "trianglesP50": 11602,
+        "heapMB": 64.8
+      }
+    },
+    {
+      "name": "workshop-bridge-lookback",
+      "file": "screenshots/workshop-bridge-lookback.png",
+      "chapter": "workshop",
+      "local": {
+        "x": 0,
+        "z": -16.8,
+        "yaw": 3.141592653589793
+      },
+      "state": {
+        "position": {
+          "x": 0,
+          "y": 1.62,
+          "z": -324.8,
+          "yaw": 3.141592653589793
+        },
+        "prompt": null,
+        "phase": "playing",
+        "currentChapter": 7,
+        "errors": []
+      },
+      "perf": null
+    }
+  ],
+  "dom": {
+    "mobile390": {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "coarse": true
+      },
+      "topLine": {
+        "x": 14,
+        "y": 16,
+        "width": 362,
+        "height": 88.796875,
+        "right": 376,
+        "bottom": 104.796875,
+        "display": "grid",
+        "visible": true
+      },
+      "objective": {
+        "x": 23.40625,
+        "y": 62,
+        "width": 343.1875,
+        "height": 87.15625,
+        "right": 366.59375,
+        "bottom": 149.15625,
+        "display": "block",
+        "visible": true
+      },
+      "prompt": {
+        "x": 97.5,
+        "y": 645.71875,
+        "width": 195,
+        "height": 62.28125,
+        "right": 292.5,
+        "bottom": 708,
+        "display": "flex",
+        "visible": true
+      },
+      "touch": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "right": 390,
+        "bottom": 844,
+        "display": "block",
+        "visible": true
+      },
+      "stick": {
+        "x": 24,
+        "y": 688,
+        "width": 112,
+        "height": 112,
+        "right": 136,
+        "bottom": 800,
+        "display": "grid",
+        "visible": true
+      },
+      "touchButtons": {
+        "x": 296,
+        "y": 682,
+        "width": 72,
+        "height": 114,
+        "right": 368,
+        "bottom": 796,
+        "display": "grid",
+        "visible": true
+      },
+      "hudActions": {
+        "x": 195.609375,
+        "y": 16,
+        "width": 180.390625,
+        "height": 32,
+        "right": 376,
+        "bottom": 48,
+        "display": "flex",
+        "visible": true
+      },
+      "crosshair": {
+        "x": 191.5,
+        "y": 418.5,
+        "width": 7,
+        "height": 7,
+        "right": 198.5,
+        "bottom": 425.5,
+        "display": "block",
+        "visible": true
+      }
+    },
+    "desktop1440": {
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "coarse": false
+      },
+      "topLine": {
+        "x": 22,
+        "y": 16,
+        "width": 1396,
+        "height": 37.265625,
+        "right": 1418,
+        "bottom": 53.265625,
+        "display": "grid",
+        "visible": true
+      },
+      "objective": {
+        "x": 505,
+        "y": 68,
+        "width": 430,
+        "height": 94.515625,
+        "right": 935,
+        "bottom": 162.515625,
+        "display": "block",
+        "visible": true
+      },
+      "prompt": null,
+      "touch": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "right": 0,
+        "bottom": 0,
+        "display": "none",
+        "visible": false
+      },
+      "stick": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "right": 0,
+        "bottom": 0,
+        "display": "grid",
+        "visible": false
+      },
+      "touchButtons": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "right": 0,
+        "bottom": 0,
+        "display": "grid",
+        "visible": false
+      },
+      "hudActions": {
+        "x": 1210.140625,
+        "y": 16,
+        "width": 207.859375,
+        "height": 32,
+        "right": 1418,
+        "bottom": 48,
+        "display": "flex",
+        "visible": true
+      },
+      "crosshair": {
+        "x": 716.5,
+        "y": 446.5,
+        "width": 7,
+        "height": 7,
+        "right": 723.5,
+        "bottom": 453.5,
+        "display": "block",
+        "visible": true
+      }
+    }
+  },
+  "collisionProbes": [
+    {
+      "kind": "rear-door-real-input",
+      "chapter": "weekend",
+      "before": {
+        "x": 0,
+        "y": 1.62,
+        "z": -93.28,
+        "yaw": 0
+      },
+      "after": {
+        "x": 0,
+        "y": 1.62,
+        "z": -97.053,
+        "yaw": 0
+      },
+      "beforeShot": "screenshots/weekend-collision-door-before.png",
+      "afterShot": "screenshots/weekend-collision-door-after.png",
+      "deltaZ": -3.773,
+      "crossed": true
+    },
+    {
+      "kind": "right-side-wall-real-input",
+      "chapter": "weekend",
+      "before": {
+        "x": 3.44,
+        "y": 1.62,
+        "z": -90.3,
+        "yaw": 0
+      },
+      "after": {
+        "x": 3.987,
+        "y": 1.62,
+        "z": -90.3,
+        "yaw": 0
+      },
+      "deltaX": 0.547,
+      "expectedMaxX": 3.99,
+      "penetratedVisualWall": false
+    },
+    {
+      "kind": "rear-door-real-input",
+      "chapter": "signflow",
+      "before": {
+        "x": 0,
+        "y": 1.62,
+        "z": -181.22,
+        "yaw": 0
+      },
+      "after": {
+        "x": 0,
+        "y": 1.62,
+        "z": -184.962,
+        "yaw": 0
+      },
+      "beforeShot": "screenshots/signflow-collision-door-before.png",
+      "afterShot": "screenshots/signflow-collision-door-after.png",
+      "deltaZ": -3.742,
+      "crossed": true
+    },
+    {
+      "kind": "right-side-wall-real-input",
+      "chapter": "signflow",
+      "before": {
+        "x": 3.54,
+        "y": 1.62,
+        "z": -178.3,
+        "yaw": 0
+      },
+      "after": {
+        "x": 4.087,
+        "y": 1.62,
+        "z": -178.3,
+        "yaw": 0
+      },
+      "deltaX": 0.547,
+      "expectedMaxX": 4.09,
+      "penetratedVisualWall": false
+    },
+    {
+      "kind": "rear-door-real-input",
+      "chapter": "ent",
+      "before": {
+        "x": 0,
+        "y": 1.62,
+        "z": -225.75,
+        "yaw": 0
+      },
+      "after": {
+        "x": 0,
+        "y": 1.62,
+        "z": -229.52,
+        "yaw": 0
+      },
+      "beforeShot": "screenshots/ent-collision-door-before.png",
+      "afterShot": "screenshots/ent-collision-door-after.png",
+      "deltaZ": -3.77,
+      "crossed": true
+    },
+    {
+      "kind": "right-side-wall-real-input",
+      "chapter": "ent",
+      "before": {
+        "x": 3.74,
+        "y": 1.62,
+        "z": -222.55,
+        "yaw": 0
+      },
+      "after": {
+        "x": 4.287,
+        "y": 1.62,
+        "z": -222.55,
+        "yaw": 0
+      },
+      "deltaX": 0.547,
+      "expectedMaxX": 4.29,
+      "penetratedVisualWall": false
+    },
+    {
+      "kind": "rear-door-real-input",
+      "chapter": "coagent",
+      "before": {
+        "x": 0,
+        "y": 1.62,
+        "z": -269.91,
+        "yaw": 0
+      },
+      "after": {
+        "x": 0,
+        "y": 1.62,
+        "z": -273.714,
+        "yaw": 0
+      },
+      "beforeShot": "screenshots/coagent-collision-door-before.png",
+      "afterShot": "screenshots/coagent-collision-door-after.png",
+      "deltaZ": -3.804,
+      "crossed": true
+    },
+    {
+      "kind": "right-side-wall-real-input",
+      "chapter": "coagent",
+      "before": {
+        "x": 3.91,
+        "y": 1.62,
+        "z": -266.65,
+        "yaw": 0
+      },
+      "after": {
+        "x": 4.457,
+        "y": 1.62,
+        "z": -266.65,
+        "yaw": 0
+      },
+      "deltaX": 0.547,
+      "expectedMaxX": 4.46,
+      "penetratedVisualWall": false
+    },
+    {
+      "kind": "rear-door-real-input",
+      "chapter": "workshop",
+      "before": {
+        "x": 0,
+        "y": 1.62,
+        "z": -312.08,
+        "yaw": 0
+      },
+      "after": {
+        "x": 0,
+        "y": 1.62,
+        "z": -312.08,
+        "yaw": 0
+      },
+      "beforeShot": "screenshots/workshop-collision-door-before.png",
+      "afterShot": "screenshots/workshop-collision-door-after.png",
+      "deltaZ": 0,
+      "crossed": false
+    },
+    {
+      "kind": "right-side-wall-real-input",
+      "chapter": "workshop",
+      "before": {
+        "x": 3.18,
+        "y": 1.62,
+        "z": -309.43,
+        "yaw": 0
+      },
+      "after": {
+        "x": 3.727,
+        "y": 1.62,
+        "z": -309.43,
+        "yaw": 0
+      },
+      "deltaX": 0.547,
+      "expectedMaxX": 3.73,
+      "penetratedVisualWall": false
+    },
+    {
+      "kind": "bridge-seam-real-input",
+      "chapterIndex": 0,
+      "before": {
+        "x": 0,
+        "y": 1.62,
+        "z": -13.75,
+        "yaw": 0
+      },
+      "after": {
+        "x": 0,
+        "y": 1.62,
+        "z": -18.871,
+        "yaw": 0
+      },
+      "deltaZ": -5.121,
+      "crossedOntoBridge": true
+    },
+    {
+      "kind": "bridge-seam-real-input",
+      "chapterIndex": 2,
+      "before": {
+        "x": 0,
+        "y": 1.62,
+        "z": -101.75,
+        "yaw": 0
+      },
+      "after": {
+        "x": 0,
+        "y": 1.62,
+        "z": -107.22,
+        "yaw": 0
+      },
+      "deltaZ": -5.47,
+      "crossedOntoBridge": true
+    },
+    {
+      "kind": "bridge-seam-real-input",
+      "chapterIndex": 4,
+      "before": {
+        "x": 0,
+        "y": 1.62,
+        "z": -189.75,
+        "yaw": 0
+      },
+      "after": {
+        "x": 0,
+        "y": 1.62,
+        "z": -195.158,
+        "yaw": 0
+      },
+      "deltaZ": -5.408,
+      "crossedOntoBridge": true
+    }
+  ],
+  "perf": [
+    {
+      "shot": "origin-start-after-menu",
+      "chapter": null,
+      "fpsAvg": 21.6,
+      "fpsP50": 22.1,
+      "frameMsP95": 52.5,
+      "drawCallsP50": 147,
+      "drawCallsP95": 147,
+      "trianglesP50": 57302,
+      "heapMB": 67
+    },
+    {
+      "shot": "origin-entrance",
+      "chapter": "origin",
+      "fpsAvg": 21.8,
+      "fpsP50": 21.7,
+      "frameMsP95": 52.36,
+      "drawCallsP50": 145,
+      "drawCallsP95": 145,
+      "trianglesP50": 57018,
+      "heapMB": 68.8
+    },
+    {
+      "shot": "origin-courtyard",
+      "chapter": "origin",
+      "fpsAvg": 20.5,
+      "fpsP50": 20.5,
+      "frameMsP95": 55.79,
+      "drawCallsP50": 130,
+      "drawCallsP95": 130,
+      "trianglesP50": 52762,
+      "heapMB": 74.2
+    },
+    {
+      "shot": "origin-bridge-forward",
+      "chapter": "origin",
+      "fpsAvg": 23.8,
+      "fpsP50": 23.6,
+      "frameMsP95": 48.1,
+      "drawCallsP50": 101,
+      "drawCallsP95": 101,
+      "trianglesP50": 40894,
+      "heapMB": 58.8
+    },
+    {
+      "shot": "iit-entrance",
+      "chapter": "iit",
+      "fpsAvg": 18.5,
+      "fpsP50": 21.5,
+      "frameMsP95": 84,
+      "drawCallsP50": 168,
+      "drawCallsP95": 168,
+      "trianglesP50": 97170,
+      "heapMB": 66.3
+    },
+    {
+      "shot": "iit-campus-center",
+      "chapter": "iit",
+      "fpsAvg": 21.3,
+      "fpsP50": 21.8,
+      "frameMsP95": 53.36,
+      "drawCallsP50": 142,
+      "drawCallsP95": 142,
+      "trianglesP50": 89602,
+      "heapMB": 74.1
+    },
+    {
+      "shot": "iit-bridge-forward",
+      "chapter": "iit",
+      "fpsAvg": 25.1,
+      "fpsP50": 25.6,
+      "frameMsP95": 46.39,
+      "drawCallsP50": 120,
+      "drawCallsP95": 120,
+      "trianglesP50": 80422,
+      "heapMB": 62.4
+    },
+    {
+      "shot": "alive-entrance",
+      "chapter": "alive",
+      "fpsAvg": 8.7,
+      "fpsP50": 15.7,
+      "frameMsP95": 130.92,
+      "drawCallsP50": 147,
+      "drawCallsP95": 154,
+      "trianglesP50": 74606,
+      "heapMB": 72
+    },
+    {
+      "shot": "alive-street-mid",
+      "chapter": "alive",
+      "fpsAvg": 17.1,
+      "fpsP50": 17,
+      "frameMsP95": 64.56,
+      "drawCallsP50": 130,
+      "drawCallsP95": 130,
+      "trianglesP50": 70248,
+      "heapMB": 76.5
+    },
+    {
+      "shot": "alive-bridge-forward",
+      "chapter": "alive",
+      "fpsAvg": 20.8,
+      "fpsP50": 21.6,
+      "frameMsP95": 56.58,
+      "drawCallsP50": 104,
+      "drawCallsP95": 104,
+      "trianglesP50": 59762,
+      "heapMB": 82.2
+    },
+    {
+      "shot": "weekend-entrance-exterior",
+      "chapter": "weekend",
+      "fpsAvg": 13.9,
+      "fpsP50": 14.2,
+      "frameMsP95": 84.9,
+      "drawCallsP50": 141,
+      "drawCallsP95": 141,
+      "trianglesP50": 83436,
+      "heapMB": 69.4
+    },
+    {
+      "shot": "weekend-around-table-left",
+      "chapter": "weekend",
+      "fpsAvg": 10.3,
+      "fpsP50": 10.6,
+      "frameMsP95": 107.82,
+      "drawCallsP50": 85,
+      "drawCallsP95": 85,
+      "trianglesP50": 72540,
+      "heapMB": 56.6
+    },
+    {
+      "shot": "weekend-rear-door-approach",
+      "chapter": "weekend",
+      "fpsAvg": 22.3,
+      "fpsP50": 22.8,
+      "frameMsP95": 50.84,
+      "drawCallsP50": 105,
+      "drawCallsP95": 105,
+      "trianglesP50": 65122,
+      "heapMB": 58.5
+    },
+    {
+      "shot": "weekend-bridge-forward",
+      "chapter": "weekend",
+      "fpsAvg": 21.1,
+      "fpsP50": 21.4,
+      "frameMsP95": 56.33,
+      "drawCallsP50": 89,
+      "drawCallsP95": 89,
+      "trianglesP50": 32830,
+      "heapMB": 58.2
+    },
+    {
+      "shot": "signflow-entrance-exterior",
+      "chapter": "signflow",
+      "fpsAvg": 12.5,
+      "fpsP50": 13.3,
+      "frameMsP95": 117.77,
+      "drawCallsP50": 130,
+      "drawCallsP95": 130,
+      "trianglesP50": 104714,
+      "heapMB": 88.6
+    },
+    {
+      "shot": "signflow-around-table-left",
+      "chapter": "signflow",
+      "fpsAvg": 12.1,
+      "fpsP50": 12.2,
+      "frameMsP95": 89.92,
+      "drawCallsP50": 75,
+      "drawCallsP95": 75,
+      "trianglesP50": 52196,
+      "heapMB": 75.1
+    },
+    {
+      "shot": "signflow-rear-door-approach",
+      "chapter": "signflow",
+      "fpsAvg": 17.6,
+      "fpsP50": 17.6,
+      "frameMsP95": 64.33,
+      "drawCallsP50": 113,
+      "drawCallsP95": 113,
+      "trianglesP50": 87824,
+      "heapMB": 79.4
+    },
+    {
+      "shot": "signflow-bridge-forward",
+      "chapter": "signflow",
+      "fpsAvg": 20.9,
+      "fpsP50": 21.1,
+      "frameMsP95": 52.2,
+      "drawCallsP50": 99,
+      "drawCallsP95": 99,
+      "trianglesP50": 68376,
+      "heapMB": 76.6
+    },
+    {
+      "shot": "ent-entrance-exterior",
+      "chapter": "ent",
+      "fpsAvg": 16,
+      "fpsP50": 16.4,
+      "frameMsP95": 69.95,
+      "drawCallsP50": 128,
+      "drawCallsP95": 128,
+      "trianglesP50": 97884,
+      "heapMB": 70.8
+    },
+    {
+      "shot": "ent-around-table-left",
+      "chapter": "ent",
+      "fpsAvg": 13.6,
+      "fpsP50": 13.8,
+      "frameMsP95": 85.38,
+      "drawCallsP50": 71,
+      "drawCallsP95": 71,
+      "trianglesP50": 59946,
+      "heapMB": 65.6
+    },
+    {
+      "shot": "ent-rear-door-approach",
+      "chapter": "ent",
+      "fpsAvg": 27.3,
+      "fpsP50": 27.7,
+      "frameMsP95": 41.07,
+      "drawCallsP50": 114,
+      "drawCallsP95": 114,
+      "trianglesP50": 77046,
+      "heapMB": 67.5
+    },
+    {
+      "shot": "ent-bridge-forward",
+      "chapter": "ent",
+      "fpsAvg": 27.8,
+      "fpsP50": 28.1,
+      "frameMsP95": 41.73,
+      "drawCallsP50": 100,
+      "drawCallsP95": 100,
+      "trianglesP50": 53924,
+      "heapMB": 66.5
+    },
+    {
+      "shot": "coagent-entrance-exterior",
+      "chapter": "coagent",
+      "fpsAvg": 16.8,
+      "fpsP50": 16.8,
+      "frameMsP95": 66.36,
+      "drawCallsP50": 131,
+      "drawCallsP95": 131,
+      "trianglesP50": 82266,
+      "heapMB": 74.1
+    },
+    {
+      "shot": "coagent-around-table-left",
+      "chapter": "coagent",
+      "fpsAvg": 14.6,
+      "fpsP50": 14.7,
+      "frameMsP95": 72.3,
+      "drawCallsP50": 68,
+      "drawCallsP95": 68,
+      "trianglesP50": 44672,
+      "heapMB": 77.1
+    },
+    {
+      "shot": "coagent-rear-door-approach",
+      "chapter": "coagent",
+      "fpsAvg": 26.8,
+      "fpsP50": 26.5,
+      "frameMsP95": 40.6,
+      "drawCallsP50": 119,
+      "drawCallsP95": 119,
+      "trianglesP50": 74954,
+      "heapMB": 65.5
+    },
+    {
+      "shot": "coagent-bridge-forward",
+      "chapter": "coagent",
+      "fpsAvg": 28.8,
+      "fpsP50": 29.5,
+      "frameMsP95": 40.35,
+      "drawCallsP50": 100,
+      "drawCallsP95": 100,
+      "trianglesP50": 52526,
+      "heapMB": 64.5
+    },
+    {
+      "shot": "workshop-entrance-exterior",
+      "chapter": "workshop",
+      "fpsAvg": 18.6,
+      "fpsP50": 19,
+      "frameMsP95": 60.32,
+      "drawCallsP50": 64,
+      "drawCallsP95": 64,
+      "trianglesP50": 41246,
+      "heapMB": 64.5
+    },
+    {
+      "shot": "workshop-around-table-left",
+      "chapter": "workshop",
+      "fpsAvg": 15.6,
+      "fpsP50": 15.5,
+      "frameMsP95": 69.74,
+      "drawCallsP50": 61,
+      "drawCallsP95": 61,
+      "trianglesP50": 41760,
+      "heapMB": 65
+    },
+    {
+      "shot": "workshop-rear-door-approach",
+      "chapter": "workshop",
+      "fpsAvg": 27.6,
+      "fpsP50": 27.9,
+      "frameMsP95": 42.37,
+      "drawCallsP50": 49,
+      "drawCallsP95": 49,
+      "trianglesP50": 38310,
+      "heapMB": 64.6
+    },
+    {
+      "shot": "workshop-bridge-forward",
+      "chapter": "workshop",
+      "fpsAvg": 56.7,
+      "fpsP50": 58.3,
+      "frameMsP95": 21.24,
+      "drawCallsP50": 19,
+      "drawCallsP95": 19,
+      "trianglesP50": 11602,
+      "heapMB": 64.8
+    }
+  ],
+  "errors": []
+}
