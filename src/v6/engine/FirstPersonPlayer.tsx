@@ -2,10 +2,11 @@ import { useEffect, useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { CHAPTERS, ChapterId, InteractionDef, CharacterDef, chapterZ } from '../story/chapters'
-import { input, consumeLook } from './input'
-import { nearestChapterIndex, resolveMove, gatePosition } from './collision'
-import { useGame } from '../state'
+import { input, consumeLookInto } from './input'
+import { nearestChapterIndex, resolveMoveInto, gateZ } from './collision'
+import { useGame, type Prompt } from '../state'
 import { playerRuntime } from './playerRuntime'
+import { recordIntegratedFrame, resetIntegratedPerf, summarizeIntegratedPerf } from '../perf/integrated'
 
 const EYE = 1.62
 const RADIUS = 0.34
@@ -16,27 +17,79 @@ const GRAVITY = 18
 const JUMP = 5.2
 const LOOK_SPEED = 0.00225
 const PITCH_LIMIT = 1.22
+const FIXED_DT = 1 / 120
+const MAX_FRAME_DT = 0.1
+const MAX_CATCHUP_STEPS = 12
+const MIN_KEY_HOLD_MS = 160
 
 const forwardVec = new THREE.Vector3()
 const targetVec = new THREE.Vector3()
 const candidateVec = new THREE.Vector3()
 const lookVec = new THREE.Vector3()
+const moveOut = { x: 0, z: 0 }
+const lookScratch = { dx: 0, dy: 0 }
+const keyDownTimes = new Map<string, number>()
+const keyLatches = new Map<string, number>()
+
+function keyHeld(key: string) {
+  return input.keys.has(key) || (keyLatches.get(key) ?? 0) > performance.now()
+}
 const scanEuler = new THREE.Euler(0, 0, 0, 'YXZ')
 
-type Candidate =
-  | { type: 'interaction'; chapter: (typeof CHAPTERS)[number]; interaction: InteractionDef; distance: number }
-  | { type: 'character'; chapter: (typeof CHAPTERS)[number]; character: CharacterDef; distance: number }
-  | { type: 'gate'; chapter: (typeof CHAPTERS)[number]; distance: number }
+type ChapterDef = (typeof CHAPTERS)[number]
+type ScanCandidate = {
+  type: 'none' | 'interaction' | 'character' | 'gate'
+  chapter: ChapterDef
+  interaction: InteractionDef | null
+  character: CharacterDef | null
+  distance: number
+}
+
+const scanCandidate: ScanCandidate = { type: 'none', chapter: CHAPTERS[0], interaction: null, character: null, distance: Infinity }
+const interactionPromptCache = new WeakMap<InteractionDef, Prompt>()
+const characterPromptCache = new WeakMap<CharacterDef, Prompt>()
+const gatePromptCache = new Map<ChapterDef['id'], Prompt>()
+
+function promptForInteraction(interaction: InteractionDef, chapter: ChapterDef) {
+  let prompt = interactionPromptCache.get(interaction)
+  if (!prompt) {
+    prompt = { id: interaction.id, label: interaction.prompt, chapter: chapter.id, kind: 'interaction' }
+    interactionPromptCache.set(interaction, prompt)
+  }
+  return prompt
+}
+
+function promptForCharacter(character: CharacterDef, chapter: ChapterDef) {
+  let prompt = characterPromptCache.get(character)
+  if (!prompt) {
+    prompt = { id: character.id, label: `Talk to ${character.name}`, chapter: chapter.id, kind: 'character' }
+    characterPromptCache.set(character, prompt)
+  }
+  return prompt
+}
+
+function promptForGate(chapter: ChapterDef) {
+  let prompt = gatePromptCache.get(chapter.id)
+  if (!prompt) {
+    prompt = { id: `gate-${chapter.id}`, label: 'The path is not open yet', chapter: chapter.id, kind: 'gate' }
+    gatePromptCache.set(chapter.id, prompt)
+  }
+  return prompt
+}
 
 export function FirstPersonPlayer() {
   const { camera, gl } = useThree()
   const pos = useRef(playerRuntime.position)
+  const prevPos = useRef(new THREE.Vector3().copy(playerRuntime.position))
+  const renderPos = useRef(new THREE.Vector3().copy(playerRuntime.position))
   const vel = useRef(new THREE.Vector3())
   const yaw = playerRuntime
   const pitch = playerRuntime
   const vy = useRef(0)
   const grounded = useRef(true)
   const bob = useRef(0)
+  const accumulator = useRef(0)
+  const lastTeleportVersion = useRef(playerRuntime.teleportVersion)
   const lastNearest = useRef(-1)
 
   useEffect(() => {
@@ -46,10 +99,36 @@ export function FirstPersonPlayer() {
   }, [camera])
 
   useEffect(() => {
+    const api = {
+      summary: summarizeIntegratedPerf,
+      reset: resetIntegratedPerf,
+      renderer: () => ({
+        calls: gl.info.render.calls,
+        triangles: gl.info.render.triangles,
+        geometries: gl.info.memory.geometries,
+        textures: gl.info.memory.textures,
+        pixelRatio: gl.getPixelRatio(),
+      }),
+      state: () => ({
+        x: pos.current.x,
+        y: pos.current.y,
+        z: pos.current.z,
+        yaw: playerRuntime.yaw,
+        pitch: playerRuntime.pitch,
+        grounded: grounded.current,
+        fixedDt: FIXED_DT,
+        accumulator: accumulator.current,
+      }),
+    }
+    ;(window as unknown as { __v6EnginePerf?: typeof api }).__v6EnginePerf = api
+  }, [gl, camera])
+
+  useEffect(() => {
     const dom = gl.domElement
     const keydown = (event: KeyboardEvent) => {
       if (event.repeat) return
       const key = event.key.toLowerCase()
+      keyDownTimes.set(key, performance.now())
       input.keys.add(key)
       if (key === 'e') input.interactQueued = true
       if (key === ' ') {
@@ -68,6 +147,12 @@ export function FirstPersonPlayer() {
     const keyup = (event: KeyboardEvent) => {
       const key = event.key.toLowerCase()
       input.keys.delete(key)
+      const downAt = keyDownTimes.get(key)
+      const now = performance.now()
+      // A real quick tap can otherwise be missed when keydown+keyup land inside one
+      // low-FPS rAF gap. Extend only short taps; normal releases stay immediate.
+      if (downAt !== undefined && now - downAt < MIN_KEY_HOLD_MS) keyLatches.set(key, downAt + MIN_KEY_HOLD_MS)
+      keyDownTimes.delete(key)
       if (key === 'shift') input.sprint = false
     }
     const mousemove = (event: MouseEvent) => {
@@ -80,19 +165,27 @@ export function FirstPersonPlayer() {
         dom.requestPointerLock?.()
       }
     }
+    const touchstart = () => {
+      input.usingTouch = true
+      if (document.pointerLockElement === dom) document.exitPointerLock?.()
+    }
     const blur = () => {
       input.keys.clear()
+      keyLatches.clear()
+      keyDownTimes.clear()
       input.sprint = false
     }
     window.addEventListener('keydown', keydown)
     window.addEventListener('keyup', keyup)
     window.addEventListener('blur', blur)
+    window.addEventListener('touchstart', touchstart, { passive: true })
     document.addEventListener('mousemove', mousemove)
     dom.addEventListener('click', click)
     return () => {
       window.removeEventListener('keydown', keydown)
       window.removeEventListener('keyup', keyup)
       window.removeEventListener('blur', blur)
+      window.removeEventListener('touchstart', touchstart)
       document.removeEventListener('mousemove', mousemove)
       dom.removeEventListener('click', click)
     }
@@ -107,68 +200,48 @@ export function FirstPersonPlayer() {
   }, [])
 
   useFrame((_, rawDelta) => {
-    const dt = Math.min(rawDelta, 0.05)
+    const frameStart = performance.now()
+    const frameDt = Math.min(rawDelta, MAX_FRAME_DT)
     const state = useGame.getState()
     const uiBlocking = state.phase !== 'playing' || !!state.dialogue || !!state.mechanic || state.journalOpen
 
-    const look = consumeLook()
+    consumeLookInto(lookScratch)
     if (!uiBlocking) {
-      yaw.yaw -= look.dx * LOOK_SPEED
-      pitch.pitch = THREE.MathUtils.clamp(pitch.pitch - look.dy * LOOK_SPEED, -PITCH_LIMIT, PITCH_LIMIT)
+      yaw.yaw -= lookScratch.dx * LOOK_SPEED
+      pitch.pitch = THREE.MathUtils.clamp(pitch.pitch - lookScratch.dy * LOOK_SPEED, -PITCH_LIMIT, PITCH_LIMIT)
     }
 
-    let moveX = 0
-    let moveZ = 0
-    if (!uiBlocking) {
-      if (input.keys.has('w') || input.keys.has('arrowup')) moveZ += 1
-      if (input.keys.has('s') || input.keys.has('arrowdown')) moveZ -= 1
-      if (input.keys.has('a') || input.keys.has('arrowleft')) moveX -= 1
-      if (input.keys.has('d') || input.keys.has('arrowright')) moveX += 1
-      moveX += input.joyX
-      moveZ += input.joyY
-    }
-    const len = Math.hypot(moveX, moveZ)
-    if (len > 1) {
-      moveX /= len
-      moveZ /= len
-    }
-
-    const speed = input.sprint ? RUN : WALK
-    const sin = Math.sin(yaw.yaw)
-    const cos = Math.cos(yaw.yaw)
-    const desiredX = (cos * moveX - sin * moveZ) * speed
-    const desiredZ = (-sin * moveX - cos * moveZ) * speed
-    const blend = 1 - Math.exp(-ACCEL * dt)
-    vel.current.x += (desiredX - vel.current.x) * blend
-    vel.current.z += (desiredZ - vel.current.z) * blend
-
-    const nx = pos.current.x + vel.current.x * dt
-    const nz = pos.current.z + vel.current.z * dt
-    const [rx, rz] = resolveMove(pos.current.x, pos.current.z, nx, nz, RADIUS, state.chapters)
-    pos.current.x = rx
-    pos.current.z = rz
-
-    if (!uiBlocking && input.jumpQueued && grounded.current) {
-      vy.current = JUMP
-      grounded.current = false
-    }
-    input.jumpQueued = false
-
-    vy.current -= GRAVITY * dt
-    pos.current.y += vy.current * dt
-    if (pos.current.y <= EYE) {
-      pos.current.y = EYE
+    if (lastTeleportVersion.current !== playerRuntime.teleportVersion) {
+      lastTeleportVersion.current = playerRuntime.teleportVersion
+      vel.current.set(0, 0, 0)
       vy.current = 0
       grounded.current = true
+      accumulator.current = 0
+      prevPos.current.copy(pos.current)
     }
 
+    accumulator.current += frameDt
+    let steps = 0
+    while (accumulator.current >= FIXED_DT && steps < MAX_CATCHUP_STEPS) {
+      prevPos.current.copy(pos.current)
+      stepPlayerFixed(FIXED_DT, state, uiBlocking, pos.current, prevPos.current, vel.current, vy, grounded, bob)
+      accumulator.current -= FIXED_DT
+      steps++
+    }
+    if (steps === MAX_CATCHUP_STEPS && accumulator.current >= FIXED_DT) accumulator.current %= FIXED_DT
+    const alpha = Math.min(1, accumulator.current / FIXED_DT)
+
     const horizontalSpeed = Math.hypot(vel.current.x, vel.current.z)
-    if (horizontalSpeed > 0.35 && grounded.current) bob.current += dt * horizontalSpeed * 2.4
     const bobY = Math.sin(bob.current) * Math.min(0.035, horizontalSpeed * 0.006)
+    renderPos.current.set(
+      prevPos.current.x + (pos.current.x - prevPos.current.x) * alpha,
+      prevPos.current.y + (pos.current.y - prevPos.current.y) * alpha,
+      prevPos.current.z + (pos.current.z - prevPos.current.z) * alpha,
+    )
 
     playerRuntime.pitch = pitch.pitch
     playerRuntime.yaw = yaw.yaw
-    camera.position.set(pos.current.x, pos.current.y + bobY, pos.current.z)
+    camera.position.set(renderPos.current.x, renderPos.current.y + bobY, renderPos.current.z)
     camera.rotation.set(pitch.pitch, yaw.yaw, 0)
 
     const chapterIndex = nearestChapterIndex(pos.current.z)
@@ -182,9 +255,72 @@ export function FirstPersonPlayer() {
       input.interactQueued = false
       if (!uiBlocking) triggerPrompt(state)
     }
+    recordIntegratedFrame(rawDelta * 1000, performance.now() - frameStart, gl)
   })
 
   return null
+}
+
+type MutableRef<T> = { current: T }
+
+function stepPlayerFixed(
+  dt: number,
+  state: ReturnType<typeof useGame.getState>,
+  uiBlocking: boolean,
+  pos: THREE.Vector3,
+  _prevPos: THREE.Vector3,
+  vel: THREE.Vector3,
+  vy: MutableRef<number>,
+  grounded: MutableRef<boolean>,
+  bob: MutableRef<number>,
+) {
+  let moveX = 0
+  let moveZ = 0
+  if (!uiBlocking) {
+    if (keyHeld('w') || keyHeld('arrowup')) moveZ += 1
+    if (keyHeld('s') || keyHeld('arrowdown')) moveZ -= 1
+    if (keyHeld('a') || keyHeld('arrowleft')) moveX -= 1
+    if (keyHeld('d') || keyHeld('arrowright')) moveX += 1
+    moveX += input.joyX
+    moveZ += input.joyY
+  }
+  const len = Math.hypot(moveX, moveZ)
+  if (len > 1) {
+    moveX /= len
+    moveZ /= len
+  }
+
+  const speed = input.sprint ? RUN : WALK
+  const sin = Math.sin(playerRuntime.yaw)
+  const cos = Math.cos(playerRuntime.yaw)
+  const desiredX = (cos * moveX - sin * moveZ) * speed
+  const desiredZ = (-sin * moveX - cos * moveZ) * speed
+  const blend = 1 - Math.exp(-ACCEL * dt)
+  vel.x += (desiredX - vel.x) * blend
+  vel.z += (desiredZ - vel.z) * blend
+
+  const nx = pos.x + vel.x * dt
+  const nz = pos.z + vel.z * dt
+  resolveMoveInto(pos.x, pos.z, nx, nz, RADIUS, state.chapters, moveOut)
+  pos.x = moveOut.x
+  pos.z = moveOut.z
+
+  if (!uiBlocking && input.jumpQueued && grounded.current) {
+    vy.current = JUMP
+    grounded.current = false
+  }
+  input.jumpQueued = false
+
+  vy.current -= GRAVITY * dt
+  pos.y += vy.current * dt
+  if (pos.y <= EYE) {
+    pos.y = EYE
+    vy.current = 0
+    grounded.current = true
+  }
+
+  const horizontalSpeed = Math.hypot(vel.x, vel.z)
+  if (horizontalSpeed > 0.35 && grounded.current) bob.current += dt * horizontalSpeed * 2.4
 }
 
 function scanInteractions(
@@ -196,11 +332,15 @@ function scanInteractions(
 ) {
   if (state.phase !== 'playing' || state.dialogue || state.mechanic || state.journalOpen) {
     state.setPrompt(null)
+    scanCandidate.type = 'none'
     return
   }
   scanEuler.set(pitch, yaw, 0)
   forwardVec.set(0, 0, -1).applyEuler(scanEuler)
-  let best: Candidate | null = null
+  scanCandidate.type = 'none'
+  scanCandidate.interaction = null
+  scanCandidate.character = null
+  scanCandidate.distance = Infinity
 
   for (const { chapter } of interactionIndex) {
     const cz = chapterZ(chapter.index)
@@ -213,7 +353,13 @@ function scanInteractions(
       if (distance > radius) continue
       targetVec.copy(candidateVec).sub(pos).normalize()
       if (targetVec.dot(forwardVec) < 0.18 && distance > 1.05) continue
-      if (!best || distance < best.distance) best = { type: 'interaction', chapter, interaction, distance }
+      if (distance < scanCandidate.distance) {
+        scanCandidate.type = 'interaction'
+        scanCandidate.chapter = chapter
+        scanCandidate.interaction = interaction
+        scanCandidate.character = null
+        scanCandidate.distance = distance
+      }
     }
 
     for (const character of chapter.characters) {
@@ -223,39 +369,48 @@ function scanInteractions(
       if (distance > radius) continue
       targetVec.copy(candidateVec).sub(pos).normalize()
       if (targetVec.dot(forwardVec) < 0.08 && distance > 1.15) continue
-      if (!best || distance < best.distance) best = { type: 'character', chapter, character, distance }
+      if (distance < scanCandidate.distance) {
+        scanCandidate.type = 'character'
+        scanCandidate.chapter = chapter
+        scanCandidate.interaction = null
+        scanCandidate.character = character
+        scanCandidate.distance = distance
+      }
     }
   }
 
-  if (!best) {
+  if (scanCandidate.type === 'none') {
     const current = state.currentChapter
     if (current < CHAPTERS.length - 1 && !state.chapters[CHAPTERS[current].id]) {
-      const gate = gatePosition(current)
-      candidateVec.set(gate[0], 1.2, gate[2])
+      candidateVec.set(0, 1.2, gateZ(current))
       const distance = candidateVec.distanceTo(pos)
-      if (distance < 3.2) best = { type: 'gate', chapter: CHAPTERS[current], distance }
+      if (distance < 3.2) {
+        scanCandidate.type = 'gate'
+        scanCandidate.chapter = CHAPTERS[current]
+        scanCandidate.interaction = null
+        scanCandidate.character = null
+        scanCandidate.distance = distance
+      }
     }
   }
 
-  if (!best) {
+  if (scanCandidate.type === 'none') {
     state.setPrompt(null)
-    ;(scanInteractions as unknown as { candidate?: Candidate }).candidate = undefined
     return
   }
 
-  ;(scanInteractions as unknown as { candidate?: Candidate }).candidate = best
-  if (best.type === 'interaction') {
-    state.setPrompt({ id: best.interaction.id, label: best.interaction.prompt, chapter: best.chapter.id, kind: 'interaction' })
-  } else if (best.type === 'character') {
-    state.setPrompt({ id: best.character.id, label: `Talk to ${best.character.name}`, chapter: best.chapter.id, kind: 'character' })
-  } else {
-    state.setPrompt({ id: `gate-${best.chapter.id}`, label: 'The path is not open yet', chapter: best.chapter.id, kind: 'gate' })
+  if (scanCandidate.type === 'interaction' && scanCandidate.interaction) {
+    state.setPrompt(promptForInteraction(scanCandidate.interaction, scanCandidate.chapter))
+  } else if (scanCandidate.type === 'character' && scanCandidate.character) {
+    state.setPrompt(promptForCharacter(scanCandidate.character, scanCandidate.chapter))
+  } else if (scanCandidate.type === 'gate') {
+    state.setPrompt(promptForGate(scanCandidate.chapter))
   }
 }
 
 function triggerPrompt(state: ReturnType<typeof useGame.getState>) {
-  const candidate = (scanInteractions as unknown as { candidate?: Candidate }).candidate
-  if (!candidate) return
+  const candidate = scanCandidate
+  if (candidate.type === 'none') return
 
   if (candidate.type === 'gate') {
     state.setHint(candidate.chapter.objective)
@@ -265,6 +420,7 @@ function triggerPrompt(state: ReturnType<typeof useGame.getState>) {
 
   if (candidate.type === 'character') {
     const { character, chapter } = candidate
+    if (!character) return
     const complete = !!state.chapters[chapter.id]
     let lines = complete ? character.afterLines : character.lines
     let afterFlag: string | undefined
@@ -280,6 +436,7 @@ function triggerPrompt(state: ReturnType<typeof useGame.getState>) {
   }
 
   const { interaction, chapter } = candidate
+  if (!interaction) return
   if (interaction.kind === 'mechanic' && interaction.mechanic) {
     state.openMechanic(interaction.mechanic, chapter.id)
     return
