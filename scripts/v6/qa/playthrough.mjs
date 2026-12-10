@@ -321,18 +321,21 @@ async function waitState(cdp, predicateSource, timeoutMs = 5000, label = 'state'
 
 async function detectWebGLRenderer(cdp) {
   return cdp.eval(`(() => {
-    const canvas = document.createElement('canvas')
+    const existingCanvas = [...document.querySelectorAll('canvas')].sort((a, b) => b.width * b.height - a.width * a.height)[0] || null
+    const canvas = existingCanvas || document.createElement('canvas')
     const gl = canvas.getContext('webgl2') || canvas.getContext('webgl')
-    if (!gl) return { available: false, context: null, renderer: null, vendor: null, unmaskedRenderer: null, unmaskedVendor: null }
+    if (!gl) return { available: false, context: null, renderer: null, vendor: null, unmaskedRenderer: null, unmaskedVendor: null, canvasSource: existingCanvas ? 'game-canvas' : 'probe-canvas' }
     const debug = gl.getExtension('WEBGL_debug_renderer_info')
     const renderer = gl.getParameter(gl.RENDERER)
     const vendor = gl.getParameter(gl.VENDOR)
     const unmaskedRenderer = debug ? gl.getParameter(debug.UNMASKED_RENDERER_WEBGL) : renderer
     const unmaskedVendor = debug ? gl.getParameter(debug.UNMASKED_VENDOR_WEBGL) : vendor
     const context = typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext ? 'webgl2' : 'webgl'
-    gl.getExtension('WEBGL_lose_context')?.loseContext()
-    canvas.remove()
-    return { available: true, context, renderer, vendor, unmaskedRenderer, unmaskedVendor }
+    if (!existingCanvas) {
+      gl.getExtension('WEBGL_lose_context')?.loseContext()
+      canvas.remove()
+    }
+    return { available: true, context, renderer, vendor, unmaskedRenderer, unmaskedVendor, canvasSource: existingCanvas ? 'game-canvas' : 'probe-canvas' }
   })()`)
 }
 
