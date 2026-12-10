@@ -5,7 +5,7 @@ Tested deployment: <https://govinda-journey-lugkscbyg-govindasince2004-6895s-pro
 Promoted production URL checked afterward: <https://govinda-journey.vercel.app> serves the same entry asset
 Observed entry asset: `assets/index-BZMSOKAQ.js`
 Runtime upstream: `c140da8` (`Stabilize production perf probe`)
-QA branch baseline: `d3eb26d` (`Match QA pathing to scaled characters`; harness-only)
+QA branch baseline after final rebase: `9d102fc` (`Shorten cold start asset waterfall`); `d3eb26d` was harness-only, and `9d102fc` landed upstream after the tested `c140da8` deployment
 Harness: `scripts/v6/qa/production.mjs`
 Evidence JSON: `docs/v6/qa-evidence/production-c140da8-desktop.json`, `docs/v6/qa-evidence/production-c140da8-mobile.json`, `docs/v6/qa-evidence/production-c140da8-desktop-play-again.json`, `docs/v6/qa-evidence/production-c140da8-mobile-play-again.json`
 Focused workshop evidence: `docs/v6/qa-evidence/workshop-focused-desktop.json`, `docs/v6/qa-evidence/workshop-focused-mobile.json`
@@ -113,8 +113,8 @@ None. No blocker, major, or minor production defect remains open in `index-BZMSO
 - `node --check scripts/v6/qa/playthrough.mjs`: PASS
 - `node --check scripts/v6/qa/production.mjs`: PASS
 - `npx tsc -p . --noEmit`: PASS
-- `npm run build`: PASS in 6.50s
-- `node scripts/v6/perf/collision-contracts.mjs`: PASS — 14,000/14,000 exact samples, zero mismatches, 3,934,279 resolutions/s, 0.254µs/resolution
+- `npm run build`: PASS in 6.30s after the final `9d102fc` rebase
+- `node scripts/v6/perf/collision-contracts.mjs`: PASS — 14,000/14,000 exact samples, zero mismatches, 3,974,239 resolutions/s, 0.252µs/resolution
 
 ## Diagnostic note
 
