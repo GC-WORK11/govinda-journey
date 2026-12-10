@@ -3,7 +3,8 @@ import { Component, lazy, Suspense, useEffect } from 'react'
 
 const World = lazy(() => import('./world/World'))
 const World5 = lazy(() => import('./v5/World5'))
-// V4-only chrome — keep it (and registry/store) off the V5 cold path.
+const V6App = lazy(() => import('./v6/V6App'))
+// V4-only chrome — keep it (and registry/store) off the V5/V6 cold path.
 const Overlay = lazy(() => import('./ui/Overlay'))
 
 try { performance.mark('fj:app') } catch { /* marking must never break the app */ }
@@ -62,9 +63,15 @@ export default function App() {
     )
   }
 
+  if (q.has('v5')) {
+    return (
+      <div className="app">
+        <WorldFallback><Suspense fallback={null}><World5 /></Suspense></WorldFallback>
+      </div>
+    )
+  }
+
   return (
-    <div className="app">
-      <WorldFallback><Suspense fallback={null}><World5 /></Suspense></WorldFallback>
-    </div>
+    <WorldFallback><Suspense fallback={null}><V6App /></Suspense></WorldFallback>
   )
 }

@@ -1,0 +1,545 @@
+import { useLayoutEffect, useMemo, useRef } from 'react'
+import { useFrame, useThree } from '@react-three/fiber'
+import * as THREE from 'three'
+import { ChapterDef, ZONE_RX, ZONE_RZ } from '../story/chapters'
+import { useGame } from '../state'
+
+export const C = {
+  cream: '#f3e9da', paper: '#fbf6ee', sand: '#e8d6b8', terracotta: '#d9825b', brick: '#b5654a',
+  leaf: '#8fb36b', leafDark: '#6f9a55', moss: '#a7bd80', earth: '#b48a63', earthDark: '#8a6748',
+  stone: '#c9bfb0', stoneLight: '#ddd5c6', wood: '#a87a52', woodLight: '#c99c6e', water: '#8fc1c9', ink: '#3b3330',
+}
+
+const matCache = new Map<string, THREE.MeshStandardMaterial>()
+export function clay(color: string, emissive = 0) {
+  const key = `${color}:${emissive}`
+  let material = matCache.get(key)
+  if (!material) {
+    material = new THREE.MeshStandardMaterial({
+      color,
+      roughness: 0.9,
+      metalness: 0,
+      emissive: emissive ? color : '#000000',
+      emissiveIntensity: emissive,
+    })
+    matCache.set(key, material)
+  }
+  return material
+}
+
+export type Transform = {
+  position: [number, number, number]
+  rotation?: [number, number, number]
+  scale?: number | [number, number, number]
+  color?: string
+}
+
+function applyInstance(mesh: THREE.InstancedMesh, index: number, item: Transform) {
+  const object = new THREE.Object3D()
+  object.position.set(...item.position)
+  if (item.rotation) object.rotation.set(...item.rotation)
+  if (Array.isArray(item.scale)) object.scale.set(...item.scale)
+  else object.scale.setScalar(item.scale ?? 1)
+  object.updateMatrix()
+  mesh.setMatrixAt(index, object.matrix)
+  if (item.color) mesh.setColorAt(index, new THREE.Color(item.color))
+}
+
+export function InstancedBoxes({ items, size = [1, 1, 1], color = C.stone, radius = 0.04 }: {
+  items: Transform[]
+  size?: [number, number, number]
+  color?: string
+  radius?: number
+}) {
+  const ref = useRef<THREE.InstancedMesh>(null!)
+  useLayoutEffect(() => {
+    items.forEach((item, index) => applyInstance(ref.current, index, item))
+    ref.current.instanceMatrix.needsUpdate = true
+    if (ref.current.instanceColor) ref.current.instanceColor.needsUpdate = true
+  }, [items])
+  return (
+    <instancedMesh ref={ref} args={[undefined, undefined, items.length]} castShadow receiveShadow>
+      <boxGeometry args={[size[0], size[1], size[2], 2, 2, 2]} />
+      <meshStandardMaterial color={color} roughness={0.9} metalness={0} />
+    </instancedMesh>
+  )
+}
+
+export function InstancedCylinders({ items, radius = 0.5, height = 1, color = C.stone, segments = 10 }: {
+  items: Transform[]
+  radius?: number
+  height?: number
+  color?: string
+  segments?: number
+}) {
+  const ref = useRef<THREE.InstancedMesh>(null!)
+  useLayoutEffect(() => {
+    items.forEach((item, index) => applyInstance(ref.current, index, item))
+    ref.current.instanceMatrix.needsUpdate = true
+    if (ref.current.instanceColor) ref.current.instanceColor.needsUpdate = true
+  }, [items])
+  return (
+    <instancedMesh ref={ref} args={[undefined, undefined, items.length]} castShadow receiveShadow>
+      <cylinderGeometry args={[radius, radius * 0.9, height, segments]} />
+      <meshStandardMaterial color={color} roughness={0.9} metalness={0} />
+    </instancedMesh>
+  )
+}
+
+export function InstancedSpheres({ items, radius = 0.5, color = C.paper, segments = 12 }: {
+  items: Transform[]
+  radius?: number
+  color?: string
+  segments?: number
+}) {
+  const ref = useRef<THREE.InstancedMesh>(null!)
+  useLayoutEffect(() => {
+    items.forEach((item, index) => applyInstance(ref.current, index, item))
+    ref.current.instanceMatrix.needsUpdate = true
+    if (ref.current.instanceColor) ref.current.instanceColor.needsUpdate = true
+  }, [items])
+  return (
+    <instancedMesh ref={ref} args={[undefined, undefined, items.length]} castShadow receiveShadow>
+      <sphereGeometry args={[radius, segments, Math.max(8, Math.floor(segments * 0.66))]} />
+      <meshStandardMaterial color={color} roughness={0.92} metalness={0} />
+    </instancedMesh>
+  )
+}
+
+export function InstancedCones({ items, radius = 0.5, height = 1, color = C.leafDark, segments = 8 }: {
+  items: Transform[]
+  radius?: number
+  height?: number
+  color?: string
+  segments?: number
+}) {
+  const ref = useRef<THREE.InstancedMesh>(null!)
+  useLayoutEffect(() => {
+    items.forEach((item, index) => applyInstance(ref.current, index, item))
+    ref.current.instanceMatrix.needsUpdate = true
+    if (ref.current.instanceColor) ref.current.instanceColor.needsUpdate = true
+  }, [items])
+  return (
+    <instancedMesh ref={ref} args={[undefined, undefined, items.length]} castShadow receiveShadow>
+      <coneGeometry args={[radius, height, segments]} />
+      <meshStandardMaterial color={color} roughness={0.92} metalness={0} />
+    </instancedMesh>
+  )
+}
+
+function seeded(seed: number) {
+  let t = seed + 0x6d2b79f5
+  return () => {
+    t += 0x6d2b79f5
+    let r = Math.imul(t ^ (t >>> 15), 1 | t)
+    r ^= r + Math.imul(r ^ (r >>> 7), 61 | r)
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+export function scatterRing(count: number, seed: number, radiusX = ZONE_RX * 0.86, radiusZ = ZONE_RZ * 0.86): Transform[] {
+  const rnd = seeded(seed)
+  const items: Transform[] = []
+  for (let i = 0; i < count; i++) {
+    const a = (i / count) * Math.PI * 2 + rnd() * 0.2
+    const r = 0.88 + rnd() * 0.08
+    items.push({
+      position: [Math.cos(a) * radiusX * r, 0.04, Math.sin(a) * radiusZ * r],
+      rotation: [0, rnd() * Math.PI * 2, 0],
+      scale: 0.7 + rnd() * 0.65,
+      color: rnd() > 0.45 ? C.stone : '#d8c9ae',
+    })
+  }
+  return items
+}
+
+export function treePositions(count: number, seed: number, avoidCenter = 7): Transform[] {
+  const rnd = seeded(seed)
+  const items: Transform[] = []
+  for (let i = 0; i < count * 3 && items.length < count; i++) {
+    const x = (rnd() * 2 - 1) * ZONE_RX * 0.78
+    const z = (rnd() * 2 - 1) * ZONE_RZ * 0.78
+    if (Math.hypot(x, z) < avoidCenter || Math.abs(x) < 3.2) continue
+    items.push({ position: [x, 0, z], rotation: [0, rnd() * Math.PI * 2, 0], scale: 0.85 + rnd() * 0.5 })
+  }
+  return items
+}
+
+export function Trees({ items, leaf = C.leafDark }: { items: Transform[]; leaf?: string }) {
+  return (
+    <group>
+      <InstancedCylinders items={items.map((item) => ({ ...item, position: [item.position[0], 0.65 * (Array.isArray(item.scale) ? item.scale[1] : item.scale ?? 1), item.position[2]], scale: item.scale }))} radius={0.13} height={1.3} color={C.wood} segments={7} />
+      <InstancedCones items={items.map((item) => ({ ...item, position: [item.position[0], 1.55 * (Array.isArray(item.scale) ? item.scale[1] : item.scale ?? 1), item.position[2]], scale: item.scale }))} radius={0.9} height={1.65} color={leaf} segments={9} />
+    </group>
+  )
+}
+
+export function ZoneGround({ chapter }: { chapter: ChapterDef }) {
+  return (
+    <group>
+      <mesh position={[0, -0.22, 0]} scale={[ZONE_RX, 0.42, ZONE_RZ]} receiveShadow castShadow>
+        <cylinderGeometry args={[1, 0.92, 1, 56]} />
+        <meshStandardMaterial color={chapter.ground} roughness={0.94} metalness={0} />
+      </mesh>
+      <mesh position={[0, -0.5, 0]} scale={[ZONE_RX * 0.88, 0.34, ZONE_RZ * 0.88]} receiveShadow>
+        <cylinderGeometry args={[1, 0.78, 1, 48]} />
+        <meshStandardMaterial color={C.earth} roughness={0.95} metalness={0} />
+      </mesh>
+      <mesh position={[0, 0.015, 0]} scale={[ZONE_RX * 0.55, 1, ZONE_RZ * 0.66]} rotation={[-Math.PI / 2, 0, 0]}>
+        <circleGeometry args={[1, 48]} />
+        <meshStandardMaterial color="#d8c9ae" roughness={0.95} metalness={0} transparent opacity={0.26} />
+      </mesh>
+    </group>
+  )
+}
+
+export function Bridge({ z, accent }: { z: number; accent: string }) {
+  const planks = useMemo(() => {
+    const items: Transform[] = []
+    for (let i = 0; i < 13; i++) {
+      items.push({ position: [0, -0.02, -5.4 + i * 0.9], scale: [1, 1, 1], color: i % 2 ? '#b99067' : '#c99c6e' })
+    }
+    return items
+  }, [])
+  return (
+    <group position={[0, 0, z]}>
+      <mesh position={[0, -0.12, 0]} receiveShadow>
+        <boxGeometry args={[4.7, 0.22, 11.6]} />
+        <meshStandardMaterial color={C.earthDark} roughness={0.92} />
+      </mesh>
+      <InstancedBoxes items={planks} size={[4.35, 0.13, 0.72]} color={C.woodLight} />
+      {[-2.25, 2.25].map((x) => (
+        <mesh key={x} position={[x, 0.48, 0]} castShadow>
+          <boxGeometry args={[0.12, 0.12, 11.2]} />
+          <meshStandardMaterial color={accent} roughness={0.85} />
+        </mesh>
+      ))}
+    </group>
+  )
+}
+
+export function Label({ text, position, rotation = [0, 0, 0], width = 2.4, color = C.paper, ink = C.ink }: {
+  text: string
+  position: [number, number, number]
+  rotation?: [number, number, number]
+  width?: number
+  color?: string
+  ink?: string
+}) {
+  const texture = useMemo(() => {
+    const canvas = document.createElement('canvas')
+    canvas.width = 512
+    canvas.height = 160
+    const ctx = canvas.getContext('2d')!
+    ctx.clearRect(0, 0, canvas.width, canvas.height)
+    ctx.fillStyle = color
+    roundRect(ctx, 18, 18, canvas.width - 36, canvas.height - 36, 28)
+    ctx.fill()
+    ctx.strokeStyle = 'rgba(59,51,48,0.18)'
+    ctx.lineWidth = 4
+    ctx.stroke()
+    ctx.fillStyle = ink
+    ctx.font = '500 42px Inter, system-ui, sans-serif'
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'middle'
+    ctx.fillText(text, canvas.width / 2, canvas.height / 2 + 2, canvas.width - 72)
+    const tex = new THREE.CanvasTexture(canvas)
+    tex.colorSpace = THREE.SRGBColorSpace
+    tex.anisotropy = 4
+    return tex
+  }, [text, color, ink])
+  const height = width * 0.3125
+  return (
+    <mesh position={position} rotation={rotation}>
+      <planeGeometry args={[width, height]} />
+      <meshBasicMaterial map={texture} transparent toneMapped={false} side={THREE.DoubleSide} />
+    </mesh>
+  )
+}
+
+function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+  ctx.beginPath()
+  ctx.moveTo(x + r, y)
+  ctx.arcTo(x + w, y, x + w, y + h, r)
+  ctx.arcTo(x + w, y + h, x, y + h, r)
+  ctx.arcTo(x, y + h, x, y, r)
+  ctx.arcTo(x, y, x + w, y, r)
+  ctx.closePath()
+}
+
+const characterWorldPos = new THREE.Vector3()
+
+export function ClayFigure({ color, accent, scale = 1 }: {
+  color: string
+  accent: string
+  scale?: number
+  role?: string
+}) {
+  const group = useRef<THREE.Group>(null!)
+  const { camera } = useThree()
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime
+    group.current.position.y = Math.sin(t * 1.7 + color.length) * 0.018
+    group.current.getWorldPosition(characterWorldPos)
+    const dx = camera.position.x - characterWorldPos.x
+    const dz = camera.position.z - characterWorldPos.z
+    group.current.rotation.y = Math.atan2(dx, dz) + Math.PI
+  })
+  const skin = '#c99468'
+  const pants = '#344048'
+  return (
+    <group ref={group} scale={scale}>
+      {[-0.11, 0.11].map((x) => (
+        <mesh key={`leg-${x}`} position={[x, 0.31, 0]} castShadow>
+          <capsuleGeometry args={[0.075, 0.42, 4, 8]} />
+          <meshStandardMaterial color={pants} roughness={0.9} />
+        </mesh>
+      ))}
+      {[-0.13, 0.13].map((x) => (
+        <mesh key={`foot-${x}`} position={[x, 0.065, -0.055]} castShadow>
+          <boxGeometry args={[0.17, 0.09, 0.28]} />
+          <meshStandardMaterial color={C.ink} roughness={0.88} />
+        </mesh>
+      ))}
+      <mesh position={[0, 0.83, 0]} castShadow>
+        <capsuleGeometry args={[0.24, 0.47, 6, 14]} />
+        <meshStandardMaterial color={accent} roughness={0.9} />
+      </mesh>
+      <mesh position={[0, 1.02, -0.18]} castShadow>
+        <boxGeometry args={[0.22, 0.18, 0.06]} />
+        <meshStandardMaterial color={color} roughness={0.88} />
+      </mesh>
+      {[-0.3, 0.3].map((x) => (
+        <group key={`arm-${x}`} position={[x, 0.86, 0]} rotation={[0.08, 0, x > 0 ? -0.16 : 0.16]}>
+          <mesh position={[0, -0.02, 0]} castShadow>
+            <capsuleGeometry args={[0.066, 0.22, 4, 8]} />
+            <meshStandardMaterial color={accent} roughness={0.9} />
+          </mesh>
+          <mesh position={[0, -0.28, 0]} castShadow>
+            <capsuleGeometry args={[0.055, 0.22, 4, 8]} />
+            <meshStandardMaterial color={skin} roughness={0.86} />
+          </mesh>
+        </group>
+      ))}
+      <mesh position={[0, 1.24, 0]} castShadow>
+        <cylinderGeometry args={[0.075, 0.09, 0.14, 10]} />
+        <meshStandardMaterial color={skin} roughness={0.86} />
+      </mesh>
+      <mesh position={[0, 1.46, 0]} castShadow>
+        <sphereGeometry args={[0.255, 20, 14]} />
+        <meshStandardMaterial color={skin} roughness={0.86} />
+      </mesh>
+      <mesh position={[0, 1.59, 0.02]} scale={[1.02, 0.53, 0.98]} castShadow>
+        <sphereGeometry args={[0.26, 18, 10]} />
+        <meshStandardMaterial color={color} roughness={0.88} />
+      </mesh>
+      <mesh position={[0, 1.53, -0.205]} scale={[0.82, 0.22, 0.32]} castShadow>
+        <sphereGeometry args={[0.18, 14, 8]} />
+        <meshStandardMaterial color={color} roughness={0.88} />
+      </mesh>
+      {[-0.088, 0.088].map((x) => (
+        <mesh key={`eye-${x}`} position={[x, 1.47, -0.232]}>
+          <sphereGeometry args={[0.023, 8, 6]} />
+          <meshBasicMaterial color={C.ink} />
+        </mesh>
+      ))}
+      <mesh position={[0, 1.42, -0.25]} castShadow>
+        <sphereGeometry args={[0.028, 8, 6]} />
+        <meshStandardMaterial color="#b87e55" roughness={0.86} />
+      </mesh>
+      <mesh position={[0, 1.35, -0.238]}>
+        <boxGeometry args={[0.09, 0.012, 0.012]} />
+        <meshBasicMaterial color="#6f4638" />
+      </mesh>
+    </group>
+  )
+}
+
+export function CharacterNode({ chapter, character }: { chapter: ChapterDef; character: ChapterDef['characters'][number] }) {
+  return (
+    <group position={[character.position[0], 0, chapterZLocal(chapter, character.position[2])]}>
+      <ClayFigure color={character.color} accent={character.accent} role={character.role} />
+      <mesh position={[0, 0.018, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <circleGeometry args={[0.48, 24]} />
+        <meshBasicMaterial color="#3b3330" transparent opacity={0.12} />
+      </mesh>
+    </group>
+  )
+}
+
+function chapterZLocal(_chapter: ChapterDef, z: number) {
+  return z
+}
+
+export function InteractionNode({ chapter, interaction }: { chapter: ChapterDef; interaction: ChapterDef['interactions'][number] }) {
+  const flags = useGame((state) => state.flags)
+  const active = interaction.flag ? !!flags[interaction.flag] : false
+  const ref = useRef<THREE.Group>(null!)
+  useFrame(({ clock }) => {
+    if (interaction.kind === 'memory' || interaction.kind === 'mechanic') {
+      ref.current.rotation.y = Math.sin(clock.elapsedTime * 0.75 + interaction.position[0]) * 0.08
+      ref.current.position.y = interaction.position[1] + Math.sin(clock.elapsedTime * 1.35 + interaction.position[2]) * 0.035
+    }
+  })
+  return (
+    <group ref={ref} position={interaction.position}>
+      {interaction.kind === 'lamp' && <LampVisual active={active} accent={chapter.accent} />}
+      {interaction.kind === 'sensor' && <SensorVisual active={active} accent={chapter.accent} />}
+      {interaction.kind === 'artifact' && <ArtifactVisual active={active} accent={chapter.accent} />}
+      {interaction.kind === 'memory' && <MemoryVisual accent={chapter.accent} />}
+      {interaction.kind === 'mechanic' && <MechanicVisual active={!!useGame.getState().chapters[chapter.id]} accent={chapter.accent} />}
+    </group>
+  )
+}
+
+function LampVisual({ active, accent }: { active: boolean; accent: string }) {
+  return (
+    <group>
+      <mesh position={[0, -0.34, 0]} castShadow>
+        <cylinderGeometry args={[0.045, 0.06, 0.72, 8]} />
+        <meshStandardMaterial color={C.wood} roughness={0.88} />
+      </mesh>
+      <mesh castShadow>
+        <sphereGeometry args={[0.17, 14, 10]} />
+        <meshStandardMaterial color={active ? accent : C.stoneLight} emissive={active ? accent : '#000000'} emissiveIntensity={active ? 0.75 : 0} roughness={0.75} />
+      </mesh>
+      {active && <pointLight color={accent} intensity={0.65} distance={4.2} />}
+    </group>
+  )
+}
+
+function SensorVisual({ active, accent }: { active: boolean; accent: string }) {
+  return (
+    <group>
+      <mesh position={[0, -0.3, 0]} castShadow>
+        <cylinderGeometry args={[0.035, 0.045, 0.64, 8]} />
+        <meshStandardMaterial color={C.ink} roughness={0.8} />
+      </mesh>
+      <mesh castShadow>
+        <boxGeometry args={[0.26, 0.18, 0.18]} />
+        <meshStandardMaterial color={active ? accent : C.stone} emissive={active ? accent : '#000000'} emissiveIntensity={active ? 0.5 : 0} roughness={0.82} />
+      </mesh>
+      <mesh position={[0.17, 0.03, 0]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.018, 0.018, 0.22, 8]} />
+        <meshStandardMaterial color={active ? accent : C.stoneLight} roughness={0.82} />
+      </mesh>
+    </group>
+  )
+}
+
+function ArtifactVisual({ active, accent }: { active: boolean; accent: string }) {
+  return (
+    <group>
+      <mesh rotation={[-0.18, 0.35, 0]} castShadow>
+        <boxGeometry args={[0.46, 0.1, 0.34]} />
+        <meshStandardMaterial color={active ? accent : C.paper} roughness={0.86} />
+      </mesh>
+      <mesh position={[0, 0.065, 0]} rotation={[-0.18, 0.35, 0]}>
+        <boxGeometry args={[0.34, 0.012, 0.2]} />
+        <meshStandardMaterial color={active ? C.paper : accent} roughness={0.86} />
+      </mesh>
+    </group>
+  )
+}
+
+function MemoryVisual({ accent }: { accent: string }) {
+  return (
+    <group>
+      <mesh rotation={[-0.35, 0.2, 0.08]} castShadow>
+        <boxGeometry args={[0.42, 0.025, 0.3]} />
+        <meshStandardMaterial color={C.paper} roughness={0.88} />
+      </mesh>
+      <mesh position={[0, -0.02, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[0.31, 0.012, 8, 32]} />
+        <meshBasicMaterial color={accent} transparent opacity={0.32} />
+      </mesh>
+    </group>
+  )
+}
+
+function MechanicVisual({ active, accent }: { active: boolean; accent: string }) {
+  return (
+    <group>
+      <mesh position={[0, -0.25, 0]} castShadow>
+        <cylinderGeometry args={[0.42, 0.5, 0.18, 20]} />
+        <meshStandardMaterial color={active ? accent : C.woodLight} roughness={0.86} />
+      </mesh>
+      <mesh position={[0, 0.02, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[0.34, 0.022, 8, 36]} />
+        <meshStandardMaterial color={active ? accent : C.paper} emissive={active ? accent : '#000000'} emissiveIntensity={active ? 0.5 : 0} roughness={0.82} />
+      </mesh>
+      <mesh position={[0, 0.16, 0]} castShadow>
+        <icosahedronGeometry args={[0.13, 0]} />
+        <meshStandardMaterial color={active ? accent : C.paper} emissive={active ? accent : '#000000'} emissiveIntensity={active ? 0.65 : 0.08} roughness={0.8} />
+      </mesh>
+    </group>
+  )
+}
+
+export function Gate({ chapter, z }: { chapter: ChapterDef; z: number }) {
+  const open = useGame((state) => !!state.chapters[chapter.id])
+  return (
+    <group position={[0, 0, z]}>
+      {[-2.15, 2.15].map((x) => (
+        <mesh key={x} position={[x, 1.18, 0]} castShadow>
+          <cylinderGeometry args={[0.16, 0.2, 2.35, 10]} />
+          <meshStandardMaterial color={chapter.accent} roughness={0.88} />
+        </mesh>
+      ))}
+      <mesh position={[0, 2.35, 0]} castShadow>
+        <boxGeometry args={[4.7, 0.28, 0.28]} />
+        <meshStandardMaterial color={chapter.accent} roughness={0.88} />
+      </mesh>
+      {!open && (
+        <group>
+          {[-1.28, -0.43, 0.43, 1.28].map((x) => (
+            <mesh key={x} position={[x, 1.12, 0]} castShadow>
+              <boxGeometry args={[0.12, 1.9, 0.08]} />
+              <meshStandardMaterial color={C.paper} transparent opacity={0.66} roughness={0.86} />
+            </mesh>
+          ))}
+          <mesh position={[0, 1.55, 0.02]}>
+            <boxGeometry args={[3.65, 0.08, 0.06]} />
+            <meshBasicMaterial color={chapter.accent} transparent opacity={0.7} />
+          </mesh>
+        </group>
+      )}
+      {open && (
+        <mesh position={[0, 1.16, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[1.55, 0.018, 8, 56]} />
+          <meshBasicMaterial color={chapter.accent} transparent opacity={0.28} />
+        </mesh>
+      )}
+    </group>
+  )
+}
+
+export function DustPoints({ count = 90, seed = 1, color = '#fbf6ee', opacity = 0.36, smoke = false }: {
+  count?: number
+  seed?: number
+  color?: string
+  opacity?: number
+  smoke?: boolean
+}) {
+  const geometry = useMemo(() => {
+    const rnd = seeded(seed)
+    const positions = new Float32Array(count * 3)
+    for (let i = 0; i < count; i++) {
+      positions[i * 3] = (rnd() * 2 - 1) * ZONE_RX * 0.86
+      positions[i * 3 + 1] = smoke ? 0.3 + rnd() * 3.8 : 0.35 + rnd() * 2.8
+      positions[i * 3 + 2] = (rnd() * 2 - 1) * ZONE_RZ * 0.86
+    }
+    const geo = new THREE.BufferGeometry()
+    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3))
+    return geo
+  }, [count, seed, smoke])
+  const ref = useRef<THREE.Points>(null!)
+  useFrame(({ clock }) => {
+    ref.current.rotation.y = Math.sin(clock.elapsedTime * (smoke ? 0.025 : 0.05) + seed) * (smoke ? 0.025 : 0.06)
+  })
+  return (
+    <points ref={ref} geometry={geometry}>
+      <pointsMaterial color={color} size={smoke ? 0.18 : 0.055} transparent opacity={opacity} depthWrite={false} sizeAttenuation />
+    </points>
+  )
+}

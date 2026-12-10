@@ -1,0 +1,35 @@
+import { useEffect } from 'react'
+import { useGame } from '../state'
+
+export function DialogueBox() {
+  const dialogue = useGame((state) => state.dialogue)
+  const advance = useGame((state) => state.advanceDialogue)
+
+  useEffect(() => {
+    if (!dialogue) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'e' || event.key === 'E' || event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault()
+        advance()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [dialogue, advance])
+
+  if (!dialogue) return null
+  const last = dialogue.index === dialogue.lines.length - 1
+
+  return (
+    <div className="v6-dialogue-wrap" role="dialog" aria-live="polite" aria-label={`${dialogue.speaker} dialogue`}>
+      <button className="v6-dialogue" onClick={advance}>
+        <span className="v6-dialogue-speaker">
+          {dialogue.speaker}
+          {dialogue.role && <small>{dialogue.role}</small>}
+        </span>
+        <span className="v6-dialogue-line">{dialogue.lines[dialogue.index]}</span>
+        <span className="v6-dialogue-next">{last ? 'Close' : 'Continue'} <kbd>E</kbd></span>
+      </button>
+    </div>
+  )
+}
