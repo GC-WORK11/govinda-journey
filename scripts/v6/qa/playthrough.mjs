@@ -7,7 +7,7 @@ import { dirname, resolve } from 'node:path'
 import { inflateSync } from 'node:zlib'
 import { fileURLToPath } from 'node:url'
 import { loadWorldGeometry } from './worldGeometry.mjs'
-import { planChapterCenterRoute } from './pathing.mjs'
+import { makeChapterClearance, planChapterCenterRoute } from './pathing.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const root = resolve(here, '../../..')
@@ -17,6 +17,7 @@ let measureSeconds = 3
 let cliViewport = ''
 let connectivityOnly = false
 let aliveOnly = false
+let originOnly = false
 const positional = []
 for (const arg of cliArgs) {
   if (arg.startsWith('--out=')) outPath = arg.slice('--out='.length)
@@ -24,6 +25,7 @@ for (const arg of cliArgs) {
   else if (arg.startsWith('--seconds=')) measureSeconds = Number(arg.slice('--seconds='.length))
   else if (arg === '--connectivity-only') connectivityOnly = true
   else if (arg === '--alive-only') aliveOnly = true
+  else if (arg === '--origin-only') originOnly = true
   else positional.push(arg)
 }
 if (positional[0] && !cliArgs.some((arg) => arg.startsWith('--out='))) outPath = positional[0]
@@ -317,6 +319,26 @@ async function waitState(cdp, predicateSource, timeoutMs = 5000, label = 'state'
   return waitEval(cdp, `(() => { const s = window.__v6?.state?.(); return !!s && (${predicateSource}); })()`, timeoutMs, label)
 }
 
+async function detectWebGLRenderer(cdp) {
+  return cdp.eval(`(() => {
+    const existingCanvas = [...document.querySelectorAll('canvas')].sort((a, b) => b.width * b.height - a.width * a.height)[0] || null
+    const canvas = existingCanvas || document.createElement('canvas')
+    const gl = canvas.getContext('webgl2') || canvas.getContext('webgl')
+    if (!gl) return { available: false, context: null, renderer: null, vendor: null, unmaskedRenderer: null, unmaskedVendor: null, canvasSource: existingCanvas ? 'game-canvas' : 'probe-canvas' }
+    const debug = gl.getExtension('WEBGL_debug_renderer_info')
+    const renderer = gl.getParameter(gl.RENDERER)
+    const vendor = gl.getParameter(gl.VENDOR)
+    const unmaskedRenderer = debug ? gl.getParameter(debug.UNMASKED_RENDERER_WEBGL) : renderer
+    const unmaskedVendor = debug ? gl.getParameter(debug.UNMASKED_VENDOR_WEBGL) : vendor
+    const context = typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext ? 'webgl2' : 'webgl'
+    if (!existingCanvas) {
+      gl.getExtension('WEBGL_lose_context')?.loseContext()
+      canvas.remove()
+    }
+    return { available: true, context, renderer, vendor, unmaskedRenderer, unmaskedVendor, canvasSource: existingCanvas ? 'game-canvas' : 'probe-canvas' }
+  })()`)
+}
+
 async function launchChrome(profileName, width, height) {
   const profile = `/tmp/${profileName}`
   rmSync(profile, { recursive: true, force: true })
@@ -432,7 +454,7 @@ async function interactAndClose(cdp, mobile, chapter, target, recorder, scope) {
   const approached = await approachTarget(cdp, chapter, target)
   const before = approached.state
   const promptPass = before.prompt?.id === target.id
-  recorder.record(scope, `prompt:${target.id}`, promptPass, { prompt: before.prompt?.id || null, attempts: approached.attempts })
+  recorder.record(scope, `prompt:${target.id}`, promptPass, { prompt: before.prompt?.id || null, targetPosition: target.position, attempts: approached.attempts })
   await useCurrentTarget(cdp, mobile)
   await sleep(220)
   const opened = await gameState(cdp)
@@ -965,6 +987,43 @@ async function testAliveFacadeCollision(cdp, mobile, recorder, chapters) {
   recorder.record('collision:alive-focus', 'alive-facade-blocks-strafe', Math.abs(pos.x - innerEdge) < 0.14 && pos.x > startX + 0.12, { x: pos.x, z: pos.z, startX, innerEdge })
 }
 
+async function testAliveSensorDensity(cdp, recorder, chapter, scope) {
+  const clear = makeChapterClearance(chapter, worldGeometry, PLAYER_RADIUS + 0.02)
+  const results = []
+  let pass = true
+  for (const target of chapter.interactions.filter((item) => item.id.startsWith('alive-sensor-'))) {
+    const sx = target.position[0]
+    const sz = target.position[2]
+    const candidates = [
+      { side: 'north-close', dx: 0, dz: 0.84, yaw: 0 },
+      { side: 'south-close', dx: 0, dz: -0.84, yaw: Math.PI },
+      { side: 'east-close', dx: 0.84, dz: 0, yaw: Math.PI / 2 },
+      { side: 'west-close', dx: -0.84, dz: 0, yaw: -Math.PI / 2 },
+    ]
+    const tested = []
+    for (const candidate of candidates) {
+      const localX = sx + candidate.dx
+      const localZ = sz + candidate.dz
+      if (!clear(localX, localZ)) {
+        tested.push({ side: candidate.side, x: localX, z: localZ, collisionClear: false, prompt: null })
+        continue
+      }
+      await teleport(cdp, localX, chapter.z + localZ, candidate.yaw)
+      const state = await gameState(cdp)
+      tested.push({ side: candidate.side, x: localX, z: localZ, yaw: candidate.yaw, collisionClear: true, prompt: state.prompt?.id || null })
+    }
+    const clearCandidates = tested.filter((candidate) => candidate.collisionClear)
+    const targetWins = clearCandidates.filter((candidate) => candidate.prompt === target.id).length
+    const sensorPass = targetWins > 0
+    pass = pass && sensorPass
+    results.push({ id: target.id, pass: sensorPass, targetWins, clearCandidates: clearCandidates.length, tested })
+  }
+  recorder.record(scope, 'interaction-density-close-sensor-prompt-wins', pass, {
+    classification: pass ? 'prioritization-only-not-a-ux-blocker' : 'close-range-sensor-prompt-blocked',
+    results,
+  })
+}
+
 async function validateAliveVisuals(cdp, mobile, recorder, chapter, scope) {
   await teleportAliveView(cdp, chapter)
   const before = await captureAliveVisual(cdp, `${mobile ? 'mobile' : 'desktop'}-before`)
@@ -1151,6 +1210,12 @@ async function runViewport(name, width, height, mobile) {
     }
     await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 }).catch(() => {})
     await waitEval(cdp, '!!(window.__v6 && window.__v6EnginePerf)', 20000, 'app hooks')
+    const webglRenderer = await detectWebGLRenderer(cdp).catch((error) => ({ available: false, context: null, renderer: null, vendor: null, unmaskedRenderer: null, unmaskedVendor: null, error: String(error?.message || error).slice(0, 200) }))
+    const webglRendererText = String(webglRenderer.unmaskedRenderer || webglRenderer.renderer || '')
+    const softwareRenderer = /swiftshader|llvmpipe|softpipe|software/i.test(webglRendererText)
+    const hardwareAccelerated = !!webglRenderer.available && !softwareRenderer
+    const nvidiaTesla = /nvidia/i.test(webglRendererText) && /tesla|t4/i.test(webglRendererText)
+    recorder.record('system', 'webgl-hardware-renderer', hardwareAccelerated, { ...webglRenderer, hardwareAccelerated, softwareRenderer, nvidiaTesla })
     const bootEvents = await cdp.eval('window.__v6BootEvents || []').catch(() => [])
     recorder.record('system', 'boot-loader-visible-before-world', bootEvents.length > 0, { events: bootEvents.slice(0, 1), waitedMs: Date.now() - bootWaitStart })
     await sleep(500)
@@ -1179,6 +1244,41 @@ async function runViewport(name, width, height, mobile) {
         chapters: recorder.chapters,
         issues: recorder.issues,
         perf: null,
+        webglRenderer,
+        exceptions: exceptionEvents.length,
+        consoleErrors: consoleErrors.length,
+        logErrors: logErrors.length,
+      }
+    }
+    if (originOnly) {
+      const scope = 'chapter:origin'
+      await testChapterConnectivity(cdp, mobile, recorder, chapters, 'origin')
+      const origin = chapters.find((chapter) => chapter.id === 'origin')
+      const originTargets = ['origin-lamp-0', 'origin-lamp-1', 'origin-lamp-2', 'origin-notebook']
+        .map((id) => origin.interactions.find((item) => item.id === id))
+      for (const target of originTargets) await interactAndClose(cdp, mobile, origin, target, recorder, scope)
+      const originState = await gameState(cdp)
+      const flagsPass = ['origin-lamp-0', 'origin-lamp-1', 'origin-lamp-2', 'seen-origin-notebook'].every((flag) => originState.flags[flag])
+      recorder.record(scope, 'origin-lamps-and-notebook-interactable', flagsPass, {
+        flags: Object.fromEntries(['origin-lamp-0', 'origin-lamp-1', 'origin-lamp-2', 'seen-origin-notebook'].map((flag) => [flag, !!originState.flags[flag]])),
+        targetPositions: Object.fromEntries(originTargets.map((target) => [target.id, target.position])),
+      })
+      const exceptionEvents = cdp.events.filter((e) => e.method === 'Runtime.exceptionThrown')
+      const consoleErrors = cdp.events.filter((e) => e.method === 'Runtime.consoleAPICalled' && e.params?.type === 'error')
+      const logErrors = cdp.events.filter((e) => e.method === 'Log.entryAdded' && e.params?.entry?.level === 'error')
+      recorder.record('system', 'no-page-exceptions', exceptionEvents.length === 0, { count: exceptionEvents.length })
+      recorder.record('system', 'no-console-or-log-errors', consoleErrors.length === 0 && logErrors.length === 0, { consoleErrors: consoleErrors.length, logErrors: logErrors.length })
+      return {
+        viewport: name,
+        width,
+        height,
+        mobile,
+        pass: recorder.checks.every((check) => check.pass),
+        checks: recorder.checks,
+        chapters: recorder.chapters,
+        issues: recorder.issues,
+        perf: null,
+        webglRenderer,
         exceptions: exceptionEvents.length,
         consoleErrors: consoleErrors.length,
         logErrors: logErrors.length,
@@ -1189,6 +1289,7 @@ async function runViewport(name, width, height, mobile) {
       await testChapterConnectivity(cdp, mobile, recorder, chapters, 'alive')
       await testAliveFacadeCollision(cdp, mobile, recorder, chapters)
       const alive = chapters.find((chapter) => chapter.id === 'alive')
+      await testAliveSensorDensity(cdp, recorder, alive, scope)
       await validateAliveVisuals(cdp, mobile, recorder, alive, scope)
       const exceptionEvents = cdp.events.filter((e) => e.method === 'Runtime.exceptionThrown')
       const consoleErrors = cdp.events.filter((e) => e.method === 'Runtime.consoleAPICalled' && e.params?.type === 'error')
@@ -1205,6 +1306,7 @@ async function runViewport(name, width, height, mobile) {
         chapters: recorder.chapters,
         issues: recorder.issues,
         perf: null,
+        webglRenderer,
         exceptions: exceptionEvents.length,
         consoleErrors: consoleErrors.length,
         logErrors: logErrors.length,
@@ -1247,6 +1349,7 @@ async function runViewport(name, width, height, mobile) {
         let aliveBefore = null
         let aliveAfter = null
         if (chapter.id === 'alive') {
+          await testAliveSensorDensity(cdp, recorder, chapter, scope)
           await teleportAliveView(cdp, chapter)
           aliveBefore = await captureAliveVisual(cdp, `${mobile ? 'mobile' : 'desktop'}-before`)
         }
@@ -1312,6 +1415,7 @@ async function runViewport(name, width, height, mobile) {
     await validateJournal(cdp, mobile, recorder, true)
 
     const perf = await measureComposed(cdp, mobile, recorder, chapters, startLocalZ)
+    perf.webglRenderer = webglRenderer
 
     const exceptionEvents = cdp.events.filter((e) => e.method === 'Runtime.exceptionThrown')
     const consoleErrors = cdp.events.filter((e) => e.method === 'Runtime.consoleAPICalled' && e.params?.type === 'error')
@@ -1329,6 +1433,7 @@ async function runViewport(name, width, height, mobile) {
       chapters: recorder.chapters,
       issues: recorder.issues,
       perf,
+      webglRenderer,
       exceptions: exceptionEvents.length,
       consoleErrors: consoleErrors.length,
       logErrors: logErrors.length,
@@ -1361,6 +1466,7 @@ try {
       failed: v.issues.length,
       issueNames: v.issues.map((issue) => `${issue.scope}:${issue.name}`),
       chapters: Object.fromEntries(Object.entries(v.chapters).map(([id, chapter]) => [id, chapter.pass])),
+      webglRenderer: v.webglRenderer,
       perf: v.perf && {
         frameMsP50: v.perf.summary.frameMsP50,
         frameMsP95: v.perf.summary.frameMsP95,
