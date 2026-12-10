@@ -1,0 +1,73 @@
+# Visual P2 implementation follow-up
+
+Baseline: `v6-life-game@66bae62` on `game-world-visual-audit`.
+Focused validation output: `docs/v6/ux-sweep-focused/` — 27 shots across 1440×900 desktop and 390×844 mobile, zero runtime errors, zero positive mobile HUD overlaps.
+
+## Implemented lane-owned fixes
+
+### Ent plaque/label collision — fixed in `5822a5a`
+
+The physical Ent plaque is non-colliding presentation art, so it was safely moved within `src/v6/art/environments/EntComputeRoom.tsx` from local `[0.25,1.65,0.08]` at size `[1.25,0.44]` to `[0.95,1.72,0.08]` at size `[1.05,0.4]`. In the mounted continuous scene this separates it from the parent-owned floating `shared across machines` label without changing the doorway, collision, route, or chapter composition.
+
+Evidence:
+- `docs/v6/ux-sweep/screenshots/lane-ent-plaque-fix-desktop.png`
+- `docs/v6/ux-sweep/screenshots/lane-ent-plaque-fix-mobile.png`
+- `docs/v6/ux-sweep-focused/screenshots/desktop-ux-ent-mechanic-closeup.png`
+- `docs/v6/ux-sweep-focused/screenshots/mobile-ux-mobile-ent-mechanic.png`
+
+Status: fixed. No remaining overlap in either viewport.
+
+### Mobile origin composition — partially improved in `e99976a`
+
+The central courtyard tree in `src/v6/art/environments/HomeOrigin.tsx` was reduced from height `1.35` to `0.95` while preserving its x/z position and therefore its existing collision relationship. This opens more of the left home/planter/lamp cluster on mobile and keeps the desktop composition acceptable.
+
+Evidence:
+- `docs/v6/ux-sweep/screenshots/lane-origin-mobile-composition-fix-desktop.png`
+- `docs/v6/ux-sweep/screenshots/lane-origin-mobile-composition-fix-mobile.png`
+- `docs/v6/ux-sweep-focused/screenshots/mobile-ux-mobile-origin-entrance-hud.png`
+
+Status: partial art-only mitigation. The remaining crop is parent-owned: mobile spawn yaw and the mounted home/echo positions in `ZoneEnvironment.tsx`/`chapters.ts`. The facade and younger echo are outside the narrow mobile horizontal field of view even with foreground occlusion reduced. Minimal parent-side fix: bias mobile spawn yaw a few degrees left or move the younger echo/home anchor inward after collision/interaction-probe validation. Do not solve this by shrinking the entire origin scene, because that would misalign existing lamps, notebook, collision proxies, and interaction positions.
+
+### Co-Agent edge props — polished in `9147711`
+
+The right automation monitor and left studio lamp in `src/v6/art/environments/CoAgentStudio.tsx` were scaled to `0.86` and shifted deeper/outward. They remain intentionally visible as studio equipment but no longer read as large accidental cropped intrusions. These props are decorative and non-colliding.
+
+Evidence:
+- `docs/v6/ux-sweep/screenshots/lane-coagent-edge-props-fix-desktop.png`
+- `docs/v6/ux-sweep/screenshots/lane-coagent-edge-props-fix-mobile.png`
+- `docs/v6/ux-sweep-focused/screenshots/desktop-ux-coagent-mechanic-closeup.png`
+- `docs/v6/ux-sweep-focused/screenshots/mobile-ux-mobile-coagent-mechanic.png`
+
+Status: fixed within art scope. A small amount of left-edge lamp visibility remains intentional studio framing.
+
+## Not lane-fixable: workshop student visibility
+
+The workshop students are parent story characters rendered by `CharacterNode` at fixed positions `[-2.95,0,-2.2]` and `[2.95,0,-2.2]`; they are not part of `HackathonClassroom` because parent passes `includeCharacters={false}`. Their mobile invisibility is a camera-frustum/composition issue: from the mechanic entrance camera near `[0,0.45]`, those positions sit at large lateral angles outside the narrow mobile horizontal field of view.
+
+No valid fix exists inside `src/v6/art/environments/`:
+
+- moving classroom art cannot move the parent-rendered students;
+- scaling or rearranging the room does not change their camera-relative screen positions;
+- duplicating student mannequins inside the art scene would create duplicate/incorrect characters and violate the integration contract;
+- moving them inward without touching parent collision/layout would place them inside or immediately beside the existing split judge/student table collision volumes.
+
+Required parent-side fix: relocate the two student character definitions inward and slightly rearward in `src/v6/story/chapters.ts`, then validate with the real-input collision harness. The parent patch should probe candidate positions rather than use unverified coordinates; the current room leaves little free space between the split tables and rear wall. Preserve at least the central doorway aisle (`x≈0`) and do not place either student inside expanded table or rear-wall collision. This remains a parent-owned P2.
+
+## Remaining prioritized items after this lane pass
+
+- P0: none.
+- P1: none observed in this focused pass.
+- P2: workshop students remain edge-cropped/invisible on mobile; parent-owned as described above.
+- P2: mobile origin still crops much of the home cluster/younger echo despite the tree mitigation; parent-owned spawn/composition issue as described above.
+- P3: Ent plaque is slightly close to the floating label on desktop, but no longer collides or blocks the portal.
+- P3: Co-Agent lamp still touches the desktop left edge, but now reads as intentional studio equipment.
+
+## Focused sweep notes
+
+The sweep harness now supports `UX_FOCUS` and `UX_OUT_DIR` for targeted regression runs. This pass used:
+
+```bash
+UX_FOCUS=origin,ent,coagent,workshop UX_OUT_DIR=docs/v6/ux-sweep-focused UX_BASELINE=v6-life-game@66bae62+lane-p2-fixes node scripts/v6/art/visual-ux-sweep.mjs
+```
+
+Measured focused workload range: 32–174 draw calls and 35,906–138,096 triangles. The high end remains the origin entrance, consistent with the earlier full sweep rather than a regression from these art edits.
