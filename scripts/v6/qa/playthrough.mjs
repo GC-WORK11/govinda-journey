@@ -45,6 +45,14 @@ function requireObstacle(chapterId, predicate, label) {
   return obstacle
 }
 
+function centerSpineBlockers(chapterId, radius) {
+  return chapterObstacles(chapterId).filter((obstacle) => {
+    if (obstacle.kind === 'box') return Math.abs(obstacle.x) < obstacle.hx + radius
+    if (obstacle.kind === 'circle') return Math.abs(obstacle.x) < obstacle.r + radius
+    return false
+  }).map((obstacle) => ({ kind: obstacle.kind, x: obstacle.x, z: obstacle.z, hx: obstacle.hx, hz: obstacle.hz, r: obstacle.r }))
+}
+
 async function waitHttp(url, timeoutMs = 20000) {
   const t0 = Date.now()
   for (;;) {
@@ -919,6 +927,7 @@ async function testChapterConnectivity(cdp, mobile, recorder, chapters, chapterI
   const pass = segments.every((segment) => segment.pass)
   recorder.record('collision:connectivity', `${chapterId}-center-route-connects`, pass, {
     directCenterClear: plan.directCenterClear,
+    centerSpineBlockers: centerSpineBlockers(chapterId, PLAYER_RADIUS + 0.08),
     waypointCount: plan.waypoints.length,
     denseCells: plan.denseCells,
     plannerRadius: PLAYER_RADIUS + 0.08,
