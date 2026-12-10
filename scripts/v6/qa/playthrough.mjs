@@ -18,6 +18,7 @@ let cliViewport = ''
 let connectivityOnly = false
 let aliveOnly = false
 let originOnly = false
+let workshopOnly = false
 const positional = []
 for (const arg of cliArgs) {
   if (arg.startsWith('--out=')) outPath = arg.slice('--out='.length)
@@ -26,6 +27,7 @@ for (const arg of cliArgs) {
   else if (arg === '--connectivity-only') connectivityOnly = true
   else if (arg === '--alive-only') aliveOnly = true
   else if (arg === '--origin-only') originOnly = true
+  else if (arg === '--workshop-only') workshopOnly = true
   else positional.push(arg)
 }
 if (positional[0] && !cliArgs.some((arg) => arg.startsWith('--out='))) outPath = positional[0]
@@ -837,6 +839,36 @@ async function testWorkshopAisle(cdp, mobile, recorder, chapters) {
   recorder.record('collision:interior', 'workshop-center-aisle-front-to-rear', traversal.pass, { ...traversal, startZ, targetZ, startLocalZ, targetLocalZ })
 }
 
+async function testWorkshopRearPassageOffsets(cdp, mobile, recorder, chapters) {
+  const workshop = chapters.find((chapter) => chapter.id === 'workshop')
+  if (!workshop) return
+  const { sideWall } = workshopRoomGeometry()
+  const students = workshop.characters.filter((character) => character.id.startsWith('workshop-student-'))
+  const startLocalZ = sideWall.z + sideWall.hz + 0.15
+  const targetLocalZ = -5.5
+  const startZ = workshop.z + startLocalZ
+  const targetZ = workshop.z + targetLocalZ
+  const scale = students[0]?.scale ?? 1
+  const characterCollisionRadius = 0.48 * scale + PLAYER_RADIUS
+  for (const [x, shouldPass] of [[0, true], [-0.12, true], [0.12, true], [-0.2, true], [0.2, true], [-0.25, true], [0.25, true], [-0.3, true], [0.3, true], [-0.4, false], [0.4, false]]) {
+    await teleport(cdp, x, startZ, 0)
+    const traversal = await walkForwardUntil(cdp, targetZ, mobile ? 5600 : 3600, mobile)
+    const pos = await position(cdp)
+    const localZ = pos.z - workshop.z
+    const pass = shouldPass ? traversal.pass : !traversal.pass && localZ > targetLocalZ + 0.2
+    recorder.record('collision:interior', `workshop-rear-passage-x:${x.toFixed(2)}:${shouldPass ? 'passes' : 'blocked-by-scaled-students'}`, pass, {
+      x,
+      shouldPass,
+      localZ,
+      targetLocalZ,
+      traversal,
+      studentPositions: students.map((student) => student.position),
+      studentScale: scale,
+      characterCollisionRadius,
+    })
+  }
+}
+
 function futureGateGeometry() {
   const rightPost = requireObstacle('workshop', (obstacle) => obstacle.kind === 'box' && obstacle.x > 0.4 && obstacle.z < -8, 'FutureHorizon right gate post')
   const leftPost = requireObstacle('workshop', (obstacle) => obstacle.kind === 'box' && obstacle.x < -0.4 && Math.abs(obstacle.z - rightPost.z) < 0.05, 'FutureHorizon left gate post')
@@ -1291,6 +1323,35 @@ async function runViewport(name, width, height, mobile) {
       const alive = chapters.find((chapter) => chapter.id === 'alive')
       await testAliveSensorDensity(cdp, recorder, alive, scope)
       await validateAliveVisuals(cdp, mobile, recorder, alive, scope)
+      const exceptionEvents = cdp.events.filter((e) => e.method === 'Runtime.exceptionThrown')
+      const consoleErrors = cdp.events.filter((e) => e.method === 'Runtime.consoleAPICalled' && e.params?.type === 'error')
+      const logErrors = cdp.events.filter((e) => e.method === 'Log.entryAdded' && e.params?.entry?.level === 'error')
+      recorder.record('system', 'no-page-exceptions', exceptionEvents.length === 0, { count: exceptionEvents.length })
+      recorder.record('system', 'no-console-or-log-errors', consoleErrors.length === 0 && logErrors.length === 0, { consoleErrors: consoleErrors.length, logErrors: logErrors.length })
+      return {
+        viewport: name,
+        width,
+        height,
+        mobile,
+        pass: recorder.checks.every((check) => check.pass),
+        checks: recorder.checks,
+        chapters: recorder.chapters,
+        issues: recorder.issues,
+        perf: null,
+        webglRenderer,
+        exceptions: exceptionEvents.length,
+        consoleErrors: consoleErrors.length,
+        logErrors: logErrors.length,
+      }
+    }
+    if (workshopOnly) {
+      const scope = 'chapter:workshop'
+      const workshop = chapters.find((chapter) => chapter.id === 'workshop')
+      await testWorkshopAisle(cdp, mobile, recorder, chapters)
+      await testWorkshopRearPassageOffsets(cdp, mobile, recorder, chapters)
+      for (const character of workshop.characters.filter((item) => item.id.startsWith('workshop-student-'))) {
+        await talkAndClose(cdp, mobile, workshop, character, recorder, scope)
+      }
       const exceptionEvents = cdp.events.filter((e) => e.method === 'Runtime.exceptionThrown')
       const consoleErrors = cdp.events.filter((e) => e.method === 'Runtime.consoleAPICalled' && e.params?.type === 'error')
       const logErrors = cdp.events.filter((e) => e.method === 'Log.entryAdded' && e.params?.entry?.level === 'error')
