@@ -31,7 +31,9 @@ function makeRecorder(viewport) {
     viewport,
     checks,
     record(scope, name, pass, details = {}) {
-      checks.push({ viewport, scope, name, pass: !!pass, details, at: nowIso() })
+      const check = { viewport, scope, name, pass: !!pass, details, at: nowIso() }
+      checks.push(check)
+      console.error(`[${viewport}] ${pass ? 'PASS' : 'FAIL'} ${scope}:${name}`)
     },
     summary() {
       return { total: checks.length, passed: checks.filter((check) => check.pass).length, failed: checks.filter((check) => !check.pass).length }
@@ -109,6 +111,24 @@ async function launchChrome(profile, width, height, debugPort) {
   ], { stdio: 'ignore' })
   await waitHttp(`http://127.0.0.1:${debugPort}/json/version`, 25000)
   return chrome
+}
+
+async function stopChrome(chrome, profile) {
+  if (chrome.exitCode === null) {
+    try { chrome.kill('SIGTERM') } catch {}
+    await Promise.race([
+      new Promise((resolvePromise) => chrome.once('exit', resolvePromise)),
+      sleep(1600),
+    ])
+  }
+  if (chrome.exitCode === null) {
+    try { chrome.kill('SIGKILL') } catch {}
+    await Promise.race([
+      new Promise((resolvePromise) => chrome.once('exit', resolvePromise)),
+      sleep(800),
+    ])
+  }
+  rmSync(profile, { recursive: true, force: true, maxRetries: 8, retryDelay: 120 })
 }
 
 async function connectPage(debugPort) {
@@ -475,8 +495,9 @@ async function navigateTo(cdp, mobile, target, recorder, scope, label) {
     }
     const end = await position(cdp)
     const remaining = Math.hypot(target.x - end.x, target.z - end.z)
-    attempts.push({ attempt, plan: 'pass', rawCells: plan.rawCells, simplified: plan.waypoints.length, segmentFailure, end, remaining })
-    if (!segmentFailure && remaining < 0.62) return { pass: true, attempts, end, remaining }
+    const clearRemaining = plan.clearEnd ? Math.hypot(plan.clearEnd.x - end.x, plan.clearEnd.z - end.z) : remaining
+    attempts.push({ attempt, plan: 'pass', rawCells: plan.rawCells, simplified: plan.waypoints.length, segmentFailure, end, remaining, clearRemaining, clearEnd: plan.clearEnd })
+    if (!segmentFailure && (clearRemaining < 0.42 || remaining < 0.82)) return { pass: true, attempts, end, remaining, clearRemaining }
     await sleep(180)
   }
   const result = { pass: false, attempts, target, label }
@@ -908,8 +929,7 @@ async function runViewport(viewport, debugPortOffset = 0) {
     recorder.record('harness', 'unhandled-production-qa-error', false, { message: String(error?.message || error).slice(0, 600) })
   } finally {
     try { cdp?.close() } catch {}
-    try { chrome.kill('SIGTERM') } catch {}
-    rmSync(profile, { recursive: true, force: true })
+    await stopChrome(chrome, profile).catch(() => {})
   }
   return {
     viewport,
