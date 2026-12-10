@@ -26,37 +26,39 @@ const desktopShots = [
   { name: 'ux-origin-younger-echo-framing', chapter: 'origin', category: 'character-framing', camera: [0.2, 7.6], target: [-2.3, 5.1], settle: 1200 },
   { name: 'ux-iit-entrance-labels', chapter: 'iit', category: 'chapter-entrance/label-collision', camera: [0, 8.2], settle: 3300 },
   { name: 'ux-iit-student-framing', chapter: 'iit', category: 'character-framing', camera: [1.5, 7.1], target: [4.7, 4.7], settle: 1200 },
-  { name: 'ux-weekend-mechanic-closeup', chapter: 'weekend', category: 'mechanic-closeup/label-collision', camera: [0, 0.35], settle: 3300 },
+  { name: 'ux-weekend-mechanic-closeup', chapter: 'weekend', category: 'mechanic-closeup/label-collision', mechanic: 'build-order', camera: [0, 0.35], settle: 3300 },
   { name: 'ux-weekend-rear-door-continuity', chapter: 'weekend', category: 'rear-door-continuity', camera: [0, -4.25], settle: 1600 },
   { name: 'ux-weekend-teammate-framing', chapter: 'weekend', category: 'character-framing', camera: [2.3, 6.8], target: [5.8, 4.4], settle: 1200 },
   { name: 'ux-alive-entrance-hud-labels', chapter: 'alive', category: 'chapter-entrance/label-collision', camera: [0, 7.8], settle: 3300 },
   { name: 'ux-alive-commuter-framing', chapter: 'alive', category: 'character-framing', camera: [0, 7.8], target: [-4.0, 3.8], settle: 1200 },
   { name: 'ux-alive-sensor-context', chapter: 'alive', category: 'interaction-context', camera: [0, 5.2], target: [-3.0, 2.8], settle: 1200 },
-  { name: 'ux-signflow-mechanic-closeup', chapter: 'signflow', category: 'mechanic-closeup/label-collision', camera: [0, 0.35], settle: 3300 },
+  { name: 'ux-signflow-mechanic-closeup', chapter: 'signflow', category: 'mechanic-closeup/label-collision', mechanic: 'sign-match', camera: [0, 0.35], settle: 3300 },
   { name: 'ux-signflow-rear-door-continuity', chapter: 'signflow', category: 'rear-door-continuity', camera: [0, -4.25], settle: 1600 },
   { name: 'ux-signflow-signer-framing', chapter: 'signflow', category: 'character-framing', camera: [1.5, 6.7], target: [4.2, 4.1], settle: 1200 },
-  { name: 'ux-ent-mechanic-closeup', chapter: 'ent', category: 'mechanic-closeup/label-collision', camera: [0, 0.45], settle: 3300 },
+  { name: 'ux-ent-mechanic-closeup', chapter: 'ent', category: 'mechanic-closeup/label-collision', mechanic: 'shard-balance', camera: [0, 0.45], settle: 3300 },
   { name: 'ux-ent-rear-door-continuity', chapter: 'ent', category: 'rear-door-continuity', camera: [0, -4.25], settle: 1600 },
   { name: 'ux-ent-researcher-framing', chapter: 'ent', category: 'character-framing', camera: [1.6, 7.0], target: [4.5, 4.9], settle: 1200 },
-  { name: 'ux-coagent-mechanic-closeup', chapter: 'coagent', category: 'mechanic-closeup/label-collision', camera: [0, 0.45], settle: 3300 },
+  { name: 'ux-coagent-mechanic-closeup', chapter: 'coagent', category: 'mechanic-closeup/label-collision', mechanic: 'evidence-post', camera: [0, 0.45], settle: 3300 },
   { name: 'ux-coagent-rear-door-continuity', chapter: 'coagent', category: 'rear-door-continuity', camera: [0, -4.25], settle: 1600 },
   { name: 'ux-coagent-client-framing', chapter: 'coagent', category: 'character-framing', camera: [1.8, 7.0], target: [4.9, 4.7], settle: 1200 },
-  { name: 'ux-workshop-mechanic-closeup-students', chapter: 'workshop', category: 'mechanic-closeup/character-framing', camera: [0, 0.45], settle: 3300 },
+  { name: 'ux-workshop-mechanic-closeup-students', chapter: 'workshop', category: 'mechanic-closeup/character-framing', mechanic: 'workshop-questions', camera: [0, 0.45], settle: 3300 },
   { name: 'ux-workshop-rear-door-continuity', chapter: 'workshop', category: 'rear-door-continuity', camera: [0, -2.65], settle: 1600 },
   { name: 'ux-final-horizon-future-echo', chapter: 'workshop', category: 'final-horizon/character-framing', camera: [0, -6.4], target: [2.2, -8.2], settle: 1800 },
+  { name: 'ux-final-horizon-wide', chapter: 'workshop', category: 'final-horizon', camera: [0, -8.15], settle: 1600 },
 ]
 
 const mobileShots = [
   { name: 'ux-mobile-origin-entrance-hud', chapter: 'origin', category: 'mobile-hud/chapter-entrance', camera: [0, 8.2], settle: 4200, hud: true },
   { name: 'ux-mobile-origin-character-framing', chapter: 'origin', category: 'mobile-character-framing', camera: [0.2, 7.6], target: [-2.3, 5.1], settle: 1200 },
-  { name: 'ux-mobile-weekend-mechanic', chapter: 'weekend', category: 'mobile-mechanic-closeup/hud', camera: [0, 0.35], settle: 3300, hud: true },
+  { name: 'ux-mobile-weekend-mechanic', chapter: 'weekend', category: 'mobile-mechanic-closeup/hud', mechanic: 'build-order', camera: [0, 0.35], settle: 3300, hud: true },
   { name: 'ux-mobile-weekend-rear-door', chapter: 'weekend', category: 'mobile-rear-door-continuity', camera: [0, -4.25], settle: 1600 },
   { name: 'ux-mobile-alive-entrance-commuter', chapter: 'alive', category: 'mobile-hud/character-framing', camera: [0, 7.8], target: [-4.0, 3.8], settle: 3300, hud: true },
-  { name: 'ux-mobile-signflow-mechanic', chapter: 'signflow', category: 'mobile-mechanic-closeup', camera: [0, 0.35], settle: 3300, hud: true },
-  { name: 'ux-mobile-ent-mechanic', chapter: 'ent', category: 'mobile-mechanic-closeup', camera: [0, 0.45], settle: 3300, hud: true },
-  { name: 'ux-mobile-coagent-mechanic', chapter: 'coagent', category: 'mobile-mechanic-closeup', camera: [0, 0.45], settle: 3300, hud: true },
-  { name: 'ux-mobile-workshop-students', chapter: 'workshop', category: 'mobile-mechanic-closeup/character-framing', camera: [0, 0.45], settle: 3300, hud: true },
-  { name: 'ux-mobile-final-horizon', chapter: 'workshop', category: 'mobile-final-horizon', camera: [0, -6.4], target: [2.2, -8.2], settle: 1800, hud: true },
+  { name: 'ux-mobile-signflow-mechanic', chapter: 'signflow', category: 'mobile-mechanic-closeup', mechanic: 'sign-match', camera: [0, 0.35], settle: 3300, hud: true },
+  { name: 'ux-mobile-ent-mechanic', chapter: 'ent', category: 'mobile-mechanic-closeup', mechanic: 'shard-balance', camera: [0, 0.45], settle: 3300, hud: true },
+  { name: 'ux-mobile-coagent-mechanic', chapter: 'coagent', category: 'mobile-mechanic-closeup', mechanic: 'evidence-post', camera: [0, 0.45], settle: 3300, hud: true },
+  { name: 'ux-mobile-workshop-students', chapter: 'workshop', category: 'mobile-mechanic-closeup/character-framing', mechanic: 'workshop-questions', camera: [0, 0.45], settle: 3300, hud: true },
+  { name: 'ux-mobile-final-horizon', chapter: 'workshop', category: 'mobile-final-horizon/character-framing', camera: [0, -6.4], target: [2.2, -8.2], settle: 1800, hud: true },
+  { name: 'ux-mobile-final-horizon-wide', chapter: 'workshop', category: 'mobile-final-horizon', camera: [0, -8.15], settle: 1600, hud: true },
 ]
 
 const page = await connectPage()
@@ -131,7 +133,7 @@ async function measureHud(viewport, shotName) {
       viewport: { width: innerWidth, height: innerHeight },
     }
   })()`).catch((error) => ({ error: String(error) }))
-  metadata.hudMeasurements.push({ viewport, shot: shotName, ...measurement })
+  metadata.hudMeasurements.push({ passViewport: viewport, shotName, ...measurement })
 }
 
 async function capture(spec, viewport) {
@@ -158,6 +160,17 @@ async function capture(spec, viewport) {
   }
   metadata.shots.push(record)
   if (spec.hud) await measureHud(viewport.name, spec.name)
+
+  if (spec.mechanic) {
+    await page.evaluate(`window.__v6.state().openMechanic('${spec.mechanic}', '${spec.chapter}'); true`)
+    await sleep(850)
+    const openFilename = `${viewport.name}-${spec.name}-open.png`
+    await page.screenshot(join(shotDir, openFilename))
+    metadata.shots.push({ ...record, name: `${spec.name}-open`, file: `screenshots/${openFilename}`, category: `${spec.category}/mechanic-ui` })
+    if (spec.hud) await measureHud(viewport.name, `${spec.name}-open`)
+    await page.evaluate(`window.__v6.state().closeMechanic(); true`)
+    await sleep(280)
+  }
 }
 
 async function runPass(viewport, shots) {
@@ -174,7 +187,7 @@ async function runPass(viewport, shots) {
   if (viewport.name === 'mobile') await measureHud(viewport.name, 'ux-start-menu')
   await startPlaying()
   for (const spec of shots) await capture(spec, viewport)
-  metadata.passes.push({ viewport: viewport.name, width: viewport.metrics.width, height: viewport.metrics.height, shotCount: shots.length + 1 })
+  metadata.passes.push({ viewport: viewport.name, width: viewport.metrics.width, height: viewport.metrics.height, shotCount: shots.length + 1 + shots.filter((spec) => spec.mechanic).length })
 }
 
 await runPass({ name: 'desktop', coarse: false, metrics: { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false, touch: false } }, desktopShots)

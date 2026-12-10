@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** Reactive-world visual audit for v6-life-game@c8c28be. */
+/** Reactive-world visual audit for the integrated v6 life game. */
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -18,7 +18,7 @@ await page.init()
 await page.send('Page.addScriptToEvaluateOnNewDocument', {
   source: `window.__v6ImmersionErrors=[];window.addEventListener('error',e=>window.__v6ImmersionErrors.push(String(e.message||e.error||'error')));window.addEventListener('unhandledrejection',e=>window.__v6ImmersionErrors.push('unhandledrejection: '+String(e.reason)));`,
 })
-const metadata = { baseline: 'v6-life-game@c8c28be', capturedAt: new Date().toISOString(), shots: [], errors: [], checks: {} }
+const metadata = { baseline: process.env.IMMERSION_BASELINE || 'v6-life-game@66bae62+lane-tree-fix', capturedAt: new Date().toISOString(), shots: [], errors: [], checks: {} }
 
 async function waitForV6() {
   for (let i = 0; i < 80; i++) {
