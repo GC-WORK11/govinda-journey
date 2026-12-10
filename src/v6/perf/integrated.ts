@@ -15,6 +15,9 @@ export type IntegratedPerfSummary = {
   trianglesP50: number
   trianglesP95: number
   heapMB: number | null
+  heapMBStart: number | null
+  heapMBEnd: number | null
+  heapMBDelta: number | null
 }
 
 const CAPACITY = 4096
@@ -77,6 +80,7 @@ export function summarizeIntegratedPerf(): IntegratedPerfSummary {
   const avgDt = dts.reduce((a, x) => a + x, 0) / Math.max(1, dts.length)
   const fps = dts.map((x) => 1000 / Math.max(0.001, x)).sort((a, b) => a - b)
   const latestHeap = count ? heap[(head - 1 + CAPACITY) % CAPACITY] : 0
+  const oldestHeap = count ? heap[(head - count + CAPACITY) % CAPACITY] : 0
   return {
     frames: count,
     fpsAvg: avgDt ? 1000 / avgDt : 0,
@@ -92,6 +96,9 @@ export function summarizeIntegratedPerf(): IntegratedPerfSummary {
     trianglesP50: percentile(tris, 0.5),
     trianglesP95: percentile(tris, 0.95),
     heapMB: latestHeap ? latestHeap / 1048576 : null,
+    heapMBStart: oldestHeap ? oldestHeap / 1048576 : null,
+    heapMBEnd: latestHeap ? latestHeap / 1048576 : null,
+    heapMBDelta: oldestHeap && latestHeap ? (latestHeap - oldestHeap) / 1048576 : null,
   }
 }
 
