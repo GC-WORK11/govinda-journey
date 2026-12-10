@@ -36,7 +36,7 @@ export default function HackathonClassroom({ quality, reducedMotion = false, inc
     const laptopScreens: InstanceTransform[] = []
     const trackpads: InstanceTransform[] = []
     for (const z of [-0.55, 0.65]) {
-      for (const x of [-1.35, 0, 1.35]) {
+      for (const x of [-1.35, 1.35]) {
         deskTops.push({ position: [x, 0.68, z], scale: [1.05, 0.09, 0.62], color: V6C.woodLight })
         for (const lx of [-1, 1]) for (const lz of [-1, 1]) {
           legs.push({ position: [x + lx * 0.425, 0.34, z + lz * 0.21], scale: [0.045, 0.68, 0.045], color: V6C.wood })
@@ -83,12 +83,14 @@ export default function HackathonClassroom({ quality, reducedMotion = false, inc
       <InstancedBoxes instances={workstations.trackpads} color={V6C.stoneDark} castShadow={false} />
       <InstancedCylinders instances={cups} color={V6C.paper} castShadow />
 
-      {/* front judge/client table */}
-      <group position={[0, 0, -1.55]}>
-        <Desk width={1.8} depth={0.58} height={0.68} />
-        <PaperSheet lines={['demo notes']} position={[0.4, 0.725, 0.02]} />
-        <ClaySphere radius={0.09} color={V6C.marigold} position={[-0.55, 0.75, 0]} scale={[1, 0.75, 1]} />
-      </group>
+      {/* front judge/client tables with a real center aisle through the room */}
+      {[-1, 1].map((side) => (
+        <group key={side} position={[side * 1.0, 0, -1.18]}>
+          <Desk width={0.78} depth={0.58} height={0.68} />
+          {side === 1 ? <PaperSheet lines={['demo notes']} position={[0.08, 0.725, 0.02]} /> : null}
+          {side === -1 ? <ClaySphere radius={0.09} color={V6C.marigold} position={[-0.18, 0.75, 0]} scale={[1, 0.75, 1]} /> : null}
+        </group>
+      ))}
 
       {/* archetype figures only */}
       {includeCharacters ? <ClayCharacter archetype="teacher" pose="presenting" position={[-0.55, 0.02, -1.82]} rotation={[0, 0.28, 0]} scale={0.82} skin={CHARACTER_SKINS[0]} reducedMotion={reducedMotion} /> : null}

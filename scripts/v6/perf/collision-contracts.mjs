@@ -4,17 +4,21 @@ import { writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { pathToFileURL } from 'node:url'
-import { build } from 'esbuild'
+import { createRequire } from 'node:module'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const root = resolve(here, '../../..')
 const outPath = process.argv[2] || '/tmp/v6-collision-contracts.json'
 const outfile = '/tmp/govinda-journey-v6-integration-collision.mjs'
+const require = createRequire(import.meta.url)
+const vitePackage = require.resolve('vite/package.json')
+const esbuildEntry = require.resolve('esbuild', { paths: [dirname(vitePackage)] })
+const { build } = await import(pathToFileURL(esbuildEntry).href)
 
 await build({
   stdin: {
     contents: `
-      export { isWalkable, resolveMoveInto, nearestChapterIndex } from './src/v6/engine/collision.ts'
+      export { isWalkable, resolveMoveInto, nearestChapterIndex, gateZ } from './src/v6/engine/collision.ts'
       export { CHAPTERS, CHAPTER_SPACING, ZONE_RX, ZONE_RZ, BRIDGE_HALF_WIDTH, chapterZ } from './src/v6/story/chapters.ts'
       export { OBSTACLES } from './src/v6/world/collisionData.ts'
     `,
@@ -45,7 +49,11 @@ function refInsideBridge(x, z, index) {
   return Math.abs(x) <= E.BRIDGE_HALF_WIDTH && z >= lo && z <= hi
 }
 function refIsWalkable(x, z, chapters) {
-  for (let i = 0; i < E.CHAPTERS.length; i++) if (refInsideZone(x, z, i)) return true
+  for (let i = 0; i < E.CHAPTERS.length; i++) {
+    if (!refInsideZone(x, z, i)) continue
+    if (i < E.CHAPTERS.length - 1 && z < E.gateZ(i) && !chapters[E.CHAPTERS[i].id]) return false
+    return true
+  }
   for (let i = 0; i < E.CHAPTERS.length - 1; i++) if (refInsideBridge(x, z, i)) return !!chapters[E.CHAPTERS[i].id]
   return false
 }

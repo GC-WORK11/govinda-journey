@@ -1,0 +1,56 @@
+{
+  "baseline": "v6-life-game@6133db3",
+  "capturedAt": "2026-12-11T00:55:00+05:30",
+  "inputMethod": "CDP key events against localhost:5190, all chapters unlocked, sprint held for workshop sweeps",
+  "workshopRearDoorSweep": {
+    "chapter": "workshop",
+    "chapterIndex": 7,
+    "chapterCenterZ": -308,
+    "startZLocal": -2.3,
+    "durationMs": 1050,
+    "result": "0/24 fixed-yaw sprint sweeps crossed the rear doorway; endpoints clustered on the expanded table front plane zLocal=-2.81 or table/rear-wall corner xLocal=±1.79,zLocal=-4.26",
+    "rows": [
+      { "side": 1, "x0": 1.9, "yaw": 0.35, "endX": 0.37, "endZLocal": -2.81, "crossed": false },
+      { "side": 1, "x0": 1.9, "yaw": 0.45, "endX": 0.02, "endZLocal": -2.81, "crossed": false },
+      { "side": 1, "x0": 1.9, "yaw": 0.55, "endX": -0.34, "endZLocal": -2.81, "crossed": false },
+      { "side": 1, "x0": 1.9, "yaw": 0.7, "endX": -0.95, "endZLocal": -2.81, "crossed": false },
+      { "side": 1, "x0": 2.2, "yaw": 0.35, "endX": 1.79, "endZLocal": -4.26, "crossed": false },
+      { "side": 1, "x0": 2.2, "yaw": 0.45, "endX": 1.79, "endZLocal": -4.26, "crossed": false },
+      { "side": 1, "x0": 2.2, "yaw": 0.55, "endX": 1.79, "endZLocal": -4.26, "crossed": false },
+      { "side": 1, "x0": 2.2, "yaw": 0.7, "endX": -0.76, "endZLocal": -2.81, "crossed": false },
+      { "side": 1, "x0": 2.5, "yaw": 0.35, "endX": 1.79, "endZLocal": -4.26, "crossed": false },
+      { "side": 1, "x0": 2.5, "yaw": 0.45, "endX": 1.79, "endZLocal": -4.26, "crossed": false },
+      { "side": 1, "x0": 2.5, "yaw": 0.55, "endX": 1.79, "endZLocal": -4.26, "crossed": false },
+      { "side": 1, "x0": 2.5, "yaw": 0.7, "endX": 1.79, "endZLocal": -4.26, "crossed": false },
+      { "side": -1, "x0": -1.9, "yaw": -0.35, "endX": -0.34, "endZLocal": -2.81, "crossed": false },
+      { "side": -1, "x0": -1.9, "yaw": -0.45, "endX": 0.07, "endZLocal": -2.81, "crossed": false },
+      { "side": -1, "x0": -1.9, "yaw": -0.55, "endX": 0.41, "endZLocal": -2.81, "crossed": false },
+      { "side": -1, "x0": -1.9, "yaw": -0.7, "endX": 0.92, "endZLocal": -2.81, "crossed": false },
+      { "side": -1, "x0": -2.2, "yaw": -0.35, "endX": -1.79, "endZLocal": -4.26, "crossed": false },
+      { "side": -1, "x0": -2.2, "yaw": -0.45, "endX": -1.79, "endZLocal": -4.26, "crossed": false },
+      { "side": -1, "x0": -2.2, "yaw": -0.55, "endX": -1.79, "endZLocal": -4.26, "crossed": false },
+      { "side": -1, "x0": -2.2, "yaw": -0.7, "endX": 0.67, "endZLocal": -2.81, "crossed": false },
+      { "side": -1, "x0": -2.5, "yaw": -0.35, "endX": -1.79, "endZLocal": -4.26, "crossed": false },
+      { "side": -1, "x0": -2.5, "yaw": -0.45, "endX": -1.79, "endZLocal": -4.26, "crossed": false },
+      { "side": -1, "x0": -2.5, "yaw": -0.55, "endX": -1.79, "endZLocal": -4.26, "crossed": false },
+      { "side": -1, "x0": -2.5, "yaw": -0.7, "endX": -1.79, "endZLocal": -4.26, "crossed": false }
+    ],
+    "geometryExplanation": "Player-expanded central table occupies xLocal±1.79 and zLocal[-4.39,-2.81]. Player-expanded rear wall segments occupy |xLocal|>0.92 and zLocal[-5.26,-4.26]. These volumes overlap, leaving no connected centerline route around the table into the central doorway."
+  },
+  "futureHorizonGateProbe": {
+    "chapter": "workshop",
+    "startZLocal": -11.55,
+    "durationMs": 1100,
+    "result": "only exact x=0 crossed; x=±0.15 and wider stopped at zLocal=-12.01 before the gate posts at zLocal=-12.53",
+    "rows": [
+      { "x0": 0, "endX": 0, "endZLocal": -15.04, "crossed": true },
+      { "x0": 0.15, "endX": 0.15, "endZLocal": -12.01, "crossed": false },
+      { "x0": 0.3, "endX": 0.3, "endZLocal": -12.01, "crossed": false },
+      { "x0": 0.45, "endX": 0.45, "endZLocal": -12.01, "crossed": false },
+      { "x0": -0.15, "endX": -0.15, "endZLocal": -12.01, "crossed": false },
+      { "x0": -0.3, "endX": -0.3, "endZLocal": -12.01, "crossed": false },
+      { "x0": -0.45, "endX": -0.45, "endZLocal": -12.01, "crossed": false }
+    ],
+    "geometryExplanation": "Post proxies at x=±0.62 with hx=0.16 expand by player radius 0.34, leaving only about 0.24 world units of safe centerline width."
+  }
+}
