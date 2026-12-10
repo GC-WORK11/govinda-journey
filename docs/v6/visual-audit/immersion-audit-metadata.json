@@ -1,0 +1,354 @@
+{
+  "baseline": "v6-life-game@c8c28be",
+  "capturedAt": "2026-12-10T21:15:21.304Z",
+  "shots": [
+    {
+      "name": "immersion-origin-lamps-unlit",
+      "file": "screenshots/immersion-origin-lamps-unlit.png",
+      "area": "origin",
+      "state": "unlit",
+      "position": {
+        "x": -2.9,
+        "z": 6.15,
+        "yaw": 1.068
+      },
+      "perf": {
+        "fps": 20.1,
+        "frameMs": 49.82,
+        "worstMs": 64.4,
+        "drawCalls": 65,
+        "triangles": 52800,
+        "geometries": 301,
+        "textures": 8,
+        "quality": "high"
+      }
+    },
+    {
+      "name": "immersion-origin-lamp-zero-lit",
+      "file": "screenshots/immersion-origin-lamp-zero-lit.png",
+      "area": "origin",
+      "state": "one-lit",
+      "position": {
+        "x": -2.9,
+        "z": 6.15,
+        "yaw": 1.068
+      },
+      "perf": {
+        "fps": 20.1,
+        "frameMs": 49.82,
+        "worstMs": 64.4,
+        "drawCalls": 65,
+        "triangles": 52800,
+        "geometries": 301,
+        "textures": 8,
+        "quality": "high"
+      }
+    },
+    {
+      "name": "immersion-origin-lamp-base-marker-lit",
+      "file": "screenshots/immersion-origin-lamp-base-marker-lit.png",
+      "area": "origin",
+      "state": "one-lit",
+      "detail": "base-ring",
+      "position": {
+        "x": -4.15,
+        "z": 5.15,
+        "yaw": 1.179
+      },
+      "perf": {
+        "fps": 17.2,
+        "frameMs": 58.27,
+        "worstMs": 170.4,
+        "drawCalls": 65,
+        "triangles": 52800,
+        "geometries": 301,
+        "textures": 8,
+        "quality": "high"
+      }
+    },
+    {
+      "name": "immersion-origin-lamps-all-lit",
+      "file": "screenshots/immersion-origin-lamps-all-lit.png",
+      "area": "origin",
+      "state": "all-lit",
+      "position": {
+        "x": -2.9,
+        "z": 6.15,
+        "yaw": 1.068
+      },
+      "perf": {
+        "fps": 16.3,
+        "frameMs": 61.28,
+        "worstMs": 179.8,
+        "drawCalls": 65,
+        "triangles": 52800,
+        "geometries": 301,
+        "textures": 8,
+        "quality": "high"
+      }
+    },
+    {
+      "name": "immersion-alive-haze-before",
+      "file": "screenshots/immersion-alive-haze-before.png",
+      "area": "alive",
+      "state": "no-sensors",
+      "position": {
+        "x": 0,
+        "z": -124.2,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 14.7,
+        "frameMs": 67.96,
+        "worstMs": 95.7,
+        "drawCalls": 162,
+        "triangles": 108932,
+        "geometries": 189,
+        "textures": 19,
+        "quality": "high"
+      }
+    },
+    {
+      "name": "immersion-alive-sensor-one-inactive-detail",
+      "file": "screenshots/immersion-alive-sensor-one-inactive-detail.png",
+      "area": "alive",
+      "state": "inactive-sensor",
+      "position": {
+        "x": 0,
+        "z": -135.35,
+        "yaw": -0.525
+      },
+      "perf": {
+        "fps": 17.2,
+        "frameMs": 58.13,
+        "worstMs": 84,
+        "drawCalls": 124,
+        "triangles": 96058,
+        "geometries": 189,
+        "textures": 19,
+        "quality": "high"
+      }
+    },
+    {
+      "name": "immersion-alive-haze-one-sensor",
+      "file": "screenshots/immersion-alive-haze-one-sensor.png",
+      "area": "alive",
+      "state": "one-sensor",
+      "position": {
+        "x": 0,
+        "z": -124.2,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 14.9,
+        "frameMs": 67.1,
+        "worstMs": 83.8,
+        "drawCalls": 162,
+        "triangles": 108932,
+        "geometries": 189,
+        "textures": 19,
+        "quality": "high"
+      }
+    },
+    {
+      "name": "immersion-alive-haze-all-sensors",
+      "file": "screenshots/immersion-alive-haze-all-sensors.png",
+      "area": "alive",
+      "state": "all-sensors",
+      "position": {
+        "x": 0,
+        "z": -124.2,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 15.3,
+        "frameMs": 65.3,
+        "worstMs": 79.4,
+        "drawCalls": 162,
+        "triangles": 109636,
+        "geometries": 189,
+        "textures": 19,
+        "quality": "high"
+      }
+    },
+    {
+      "name": "immersion-alive-sensor-one-active-detail",
+      "file": "screenshots/immersion-alive-sensor-one-active-detail.png",
+      "area": "alive",
+      "state": "active-sensor",
+      "position": {
+        "x": 0,
+        "z": -135.35,
+        "yaw": -0.525
+      },
+      "perf": {
+        "fps": 15.3,
+        "frameMs": 65.3,
+        "worstMs": 79.4,
+        "drawCalls": 162,
+        "triangles": 109636,
+        "geometries": 189,
+        "textures": 19,
+        "quality": "high"
+      }
+    },
+    {
+      "name": "immersion-ent-rear-portal-fix-check",
+      "file": "screenshots/immersion-ent-rear-portal-fix-check.png",
+      "area": "ent",
+      "check": "lane-fix-regression",
+      "position": {
+        "x": 0,
+        "z": -224.25,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 15.7,
+        "frameMs": 63.61,
+        "worstMs": 82.4,
+        "drawCalls": 115,
+        "triangles": 85118,
+        "geometries": 296,
+        "textures": 25,
+        "quality": "high"
+      }
+    },
+    {
+      "name": "immersion-clean-weekend-wisps",
+      "file": "screenshots/immersion-clean-weekend-wisps.png",
+      "area": "weekend",
+      "state": "complete",
+      "position": {
+        "x": 0,
+        "z": -87.85,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 9.7,
+        "frameMs": 103.13,
+        "worstMs": 110.8,
+        "drawCalls": 155,
+        "triangles": 118282,
+        "geometries": 290,
+        "textures": 37,
+        "quality": "high"
+      }
+    },
+    {
+      "name": "immersion-clean-signflow-wisps",
+      "file": "screenshots/immersion-clean-signflow-wisps.png",
+      "area": "signflow",
+      "state": "complete",
+      "position": {
+        "x": 0,
+        "z": -175.8,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 9,
+        "frameMs": 111.04,
+        "worstMs": 131.2,
+        "drawCalls": 138,
+        "triangles": 105526,
+        "geometries": 417,
+        "textures": 41,
+        "quality": "high"
+      }
+    },
+    {
+      "name": "immersion-clean-ent-wisps",
+      "file": "screenshots/immersion-clean-ent-wisps.png",
+      "area": "ent",
+      "state": "complete",
+      "position": {
+        "x": 0,
+        "z": -221,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 6.3,
+        "frameMs": 158.37,
+        "worstMs": 172.4,
+        "drawCalls": 135,
+        "triangles": 96544,
+        "geometries": 413,
+        "textures": 44,
+        "quality": "high"
+      }
+    },
+    {
+      "name": "immersion-clean-coagent-wisps",
+      "file": "screenshots/immersion-clean-coagent-wisps.png",
+      "area": "coagent",
+      "state": "complete",
+      "position": {
+        "x": 0,
+        "z": -265,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 8.2,
+        "frameMs": 122.25,
+        "worstMs": 138.2,
+        "drawCalls": 152,
+        "triangles": 138692,
+        "geometries": 509,
+        "textures": 53,
+        "quality": "high"
+      }
+    },
+    {
+      "name": "immersion-workshop-finale-modal",
+      "file": "screenshots/immersion-workshop-finale-modal.png",
+      "area": "finale",
+      "state": "workshop-complete",
+      "position": {
+        "x": 0,
+        "z": -265,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 6.1,
+        "frameMs": 164.8,
+        "worstMs": 292.7,
+        "drawCalls": 158,
+        "triangles": 139148,
+        "geometries": 515,
+        "textures": 53,
+        "quality": "high"
+      }
+    },
+    {
+      "name": "immersion-clean-workshop-wisps",
+      "file": "screenshots/immersion-clean-workshop-wisps.png",
+      "area": "workshop/future",
+      "state": "complete",
+      "position": {
+        "x": 0,
+        "z": -316.15,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 16.3,
+        "frameMs": 61.43,
+        "worstMs": 69.1,
+        "drawCalls": 50,
+        "triangles": 72430,
+        "geometries": 365,
+        "textures": 53,
+        "quality": "high"
+      }
+    }
+  ],
+  "errors": [],
+  "checks": {
+    "noMergeScene": {
+      "noMergeNodes": 6,
+      "mergedNoMergeNodes": 0,
+      "sceneStats": {
+        "visibleMeshes": 191,
+        "mergedMeshes": 84
+      }
+    }
+  }
+}
