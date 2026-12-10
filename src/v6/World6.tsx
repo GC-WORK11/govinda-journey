@@ -11,6 +11,8 @@ import { setAudioChapter } from './engine/audio'
 
 export function World6() {
   const quality = useGame((state) => state.quality)
+  const coarsePointer = useMemo(() => typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches, [])
+  const shadows = quality === 'high' || (quality === 'auto' && !coarsePointer)
   const initialDpr = useMemo(() => {
     if (typeof window === 'undefined') return 1
     if (quality === 'high') return Math.min(window.devicePixelRatio || 1, 2)
@@ -21,7 +23,7 @@ export function World6() {
   return (
     <Canvas
       className="v6-canvas"
-      shadows={quality === 'high' || quality === 'auto' ? 'soft' : false}
+      shadows={shadows ? 'soft' : false}
       dpr={initialDpr}
       camera={{ fov: 68, near: 0.08, far: 130, position: [0, 1.62, 10.5] }}
       gl={{ antialias: true, powerPreference: 'high-performance', alpha: false, stencil: false }}
@@ -185,10 +187,11 @@ function Atmosphere() {
 function Lights() {
   const quality = useGame((state) => state.quality)
   const current = useGame((state) => state.currentChapter)
+  const coarsePointer = useMemo(() => typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches, [])
   const light = useRef<THREE.DirectionalLight>(null)
   const target = useRef<THREE.Group>(null)
   const z = chapterZ(current)
-  const shadows = quality === 'high' || quality === 'auto'
+  const shadows = quality === 'high' || (quality === 'auto' && !coarsePointer)
 
   useEffect(() => {
     if (!light.current || !target.current) return
