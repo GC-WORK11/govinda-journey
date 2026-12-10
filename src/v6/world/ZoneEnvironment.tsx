@@ -7,6 +7,7 @@ import SignFlowLabScene from '../art/environments/SignFlowLab'
 import EntComputeRoomScene from '../art/environments/EntComputeRoom'
 import CoAgentStudioScene from '../art/environments/CoAgentStudio'
 import HackathonClassroomScene from '../art/environments/HackathonClassroom'
+import FutureHorizonScene from '../art/environments/FutureHorizon'
 import { BookStack, HazeVeil, NoticeBoard, PathStones, SensorPost } from '../art/props'
 import { AutoMerge } from '../../v5/world/AutoMerge'
 import {
@@ -300,6 +301,11 @@ function WorkshopDetails() {
       <group position={[0, 0, -1.43]} scale={1.4}>
         <AutoMerge>
           <HackathonClassroomScene quality="high" reducedMotion includeCharacters={false} includeLights={false} />
+        </AutoMerge>
+      </group>
+      <group position={[0, 0, -10.5]} scale={0.9}>
+        <AutoMerge>
+          <FutureHorizonScene quality="high" reducedMotion includeCharacters={false} includeLights={false} />
         </AutoMerge>
       </group>
       <Label text="the open classroom" position={[0, 2.75, -6.1]} width={3.8} />

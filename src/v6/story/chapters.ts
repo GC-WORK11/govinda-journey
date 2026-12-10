@@ -576,7 +576,7 @@ export const CHAPTERS: ChapterDef[] = [
         afterLines: ['The first step is small enough to start.'],
       },
       {
-        id: 'future-echo', name: 'Future echo', role: 'symbolic future self', position: [0, 0, -7.0], color: '#3b3330', accent: '#8a6fb0',
+        id: 'future-echo', name: 'Future echo', role: 'symbolic future self', position: [2.2, 0, -8.2], color: '#3b3330', accent: '#8a6fb0',
         lines: [
           'The work is not valuable because it is complex.',
           'It is valuable when it gives someone else a larger range of motion.',
