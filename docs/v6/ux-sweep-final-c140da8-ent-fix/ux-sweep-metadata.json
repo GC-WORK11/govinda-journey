@@ -1,0 +1,329 @@
+{
+  "baseline": "c140da8+lane-ent-plaque-fix",
+  "capturedAt": "2026-12-10T23:18:28.400Z",
+  "passes": [
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "shotCount": 5
+    },
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "shotCount": 3
+    }
+  ],
+  "shots": [
+    {
+      "name": "ux-start-menu",
+      "file": "screenshots/desktop-ux-start-menu.png",
+      "viewport": "desktop",
+      "category": "start-menu",
+      "chapter": null,
+      "cameraLocal": null,
+      "cameraGlobal": null,
+      "targetLocal": null,
+      "perf": null
+    },
+    {
+      "name": "ux-ent-mechanic-closeup",
+      "file": "screenshots/desktop-ux-ent-mechanic-closeup.png",
+      "viewport": "desktop",
+      "category": "mechanic-closeup/label-collision",
+      "chapter": "ent",
+      "chapterIndex": 5,
+      "cameraLocal": {
+        "x": 0,
+        "z": 0.45
+      },
+      "cameraGlobal": {
+        "x": 0,
+        "z": -219.55,
+        "yaw": 0
+      },
+      "targetLocal": null,
+      "perf": {
+        "fps": 11.6,
+        "frameMs": 86.54,
+        "worstMs": 106.3,
+        "drawCalls": 124,
+        "triangles": 96232,
+        "geometries": 171,
+        "textures": 16,
+        "quality": "high"
+      }
+    },
+    {
+      "name": "ux-ent-mechanic-closeup-open",
+      "file": "screenshots/desktop-ux-ent-mechanic-closeup-open.png",
+      "viewport": "desktop",
+      "category": "mechanic-closeup/label-collision/mechanic-ui",
+      "chapter": "ent",
+      "chapterIndex": 5,
+      "cameraLocal": {
+        "x": 0,
+        "z": 0.45
+      },
+      "cameraGlobal": {
+        "x": 0,
+        "z": -219.55,
+        "yaw": 0
+      },
+      "targetLocal": null,
+      "perf": {
+        "fps": 11.6,
+        "frameMs": 86.54,
+        "worstMs": 106.3,
+        "drawCalls": 124,
+        "triangles": 96232,
+        "geometries": 171,
+        "textures": 16,
+        "quality": "high"
+      }
+    },
+    {
+      "name": "ux-ent-rear-door-continuity",
+      "file": "screenshots/desktop-ux-ent-rear-door-continuity.png",
+      "viewport": "desktop",
+      "category": "rear-door-continuity",
+      "chapter": "ent",
+      "chapterIndex": 5,
+      "cameraLocal": {
+        "x": 0,
+        "z": -4.25
+      },
+      "cameraGlobal": {
+        "x": 0,
+        "z": -224.25,
+        "yaw": 0
+      },
+      "targetLocal": null,
+      "perf": {
+        "fps": 12.5,
+        "frameMs": 80.19,
+        "worstMs": 105.6,
+        "drawCalls": 115,
+        "triangles": 85118,
+        "geometries": 171,
+        "textures": 16,
+        "quality": "high"
+      }
+    },
+    {
+      "name": "ux-ent-researcher-framing",
+      "file": "screenshots/desktop-ux-ent-researcher-framing.png",
+      "viewport": "desktop",
+      "category": "character-framing",
+      "chapter": "ent",
+      "chapterIndex": 5,
+      "cameraLocal": {
+        "x": 1.6,
+        "z": 7
+      },
+      "cameraGlobal": {
+        "x": 1.6,
+        "z": -213,
+        "yaw": -0.944
+      },
+      "targetLocal": {
+        "x": 4.5,
+        "z": 4.9
+      },
+      "perf": {
+        "fps": 18.6,
+        "frameMs": 53.8,
+        "worstMs": 64.6,
+        "drawCalls": 59,
+        "triangles": 38636,
+        "geometries": 177,
+        "textures": 17,
+        "quality": "high"
+      }
+    },
+    {
+      "name": "ux-start-menu",
+      "file": "screenshots/mobile-ux-start-menu.png",
+      "viewport": "mobile",
+      "category": "start-menu",
+      "chapter": null,
+      "cameraLocal": null,
+      "cameraGlobal": null,
+      "targetLocal": null,
+      "perf": null
+    },
+    {
+      "name": "ux-mobile-ent-mechanic",
+      "file": "screenshots/mobile-ux-mobile-ent-mechanic.png",
+      "viewport": "mobile",
+      "category": "mobile-mechanic-closeup",
+      "chapter": "ent",
+      "chapterIndex": 5,
+      "cameraLocal": {
+        "x": 0,
+        "z": 0.45
+      },
+      "cameraGlobal": {
+        "x": 0,
+        "z": -219.55,
+        "yaw": 0
+      },
+      "targetLocal": null,
+      "perf": {
+        "fps": 32.8,
+        "frameMs": 30.47,
+        "worstMs": 37.7,
+        "drawCalls": 110,
+        "triangles": 88518,
+        "geometries": 291,
+        "textures": 10,
+        "quality": "high"
+      }
+    },
+    {
+      "name": "ux-mobile-ent-mechanic-open",
+      "file": "screenshots/mobile-ux-mobile-ent-mechanic-open.png",
+      "viewport": "mobile",
+      "category": "mobile-mechanic-closeup/mechanic-ui",
+      "chapter": "ent",
+      "chapterIndex": 5,
+      "cameraLocal": {
+        "x": 0,
+        "z": 0.45
+      },
+      "cameraGlobal": {
+        "x": 0,
+        "z": -219.55,
+        "yaw": 0
+      },
+      "targetLocal": null,
+      "perf": {
+        "fps": 32.8,
+        "frameMs": 30.47,
+        "worstMs": 37.7,
+        "drawCalls": 110,
+        "triangles": 88518,
+        "geometries": 291,
+        "textures": 10,
+        "quality": "high"
+      }
+    }
+  ],
+  "hudMeasurements": [
+    {
+      "passViewport": "mobile",
+      "shotName": "ux-start-menu",
+      "rects": {
+        "topline": null,
+        "objective": null,
+        "prompt": null,
+        "stick": null,
+        "touchButtons": null,
+        "chapterCard": null
+      },
+      "overlaps": {
+        "objectiveTopline": null,
+        "promptStick": null,
+        "promptTouchButtons": null,
+        "objectiveChapterCard": null
+      },
+      "coarsePointer": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "passViewport": "mobile",
+      "shotName": "ux-mobile-ent-mechanic",
+      "rects": {
+        "topline": {
+          "x": 14,
+          "y": 16,
+          "width": 362,
+          "height": 38,
+          "right": 376,
+          "bottom": 54,
+          "visible": true
+        },
+        "objective": {
+          "x": 23.40625,
+          "y": 62,
+          "width": 343.1875,
+          "height": 87.15625,
+          "right": 366.59375,
+          "bottom": 149.15625,
+          "visible": true
+        },
+        "prompt": null,
+        "stick": {
+          "x": 24,
+          "y": 688,
+          "width": 112,
+          "height": 112,
+          "right": 136,
+          "bottom": 800,
+          "visible": true
+        },
+        "touchButtons": {
+          "x": 296,
+          "y": 682,
+          "width": 72,
+          "height": 114,
+          "right": 368,
+          "bottom": 796,
+          "visible": true
+        },
+        "chapterCard": null
+      },
+      "overlaps": {
+        "objectiveTopline": {
+          "x": 343.1875,
+          "y": 0,
+          "area": 0
+        },
+        "promptStick": null,
+        "promptTouchButtons": null,
+        "objectiveChapterCard": null
+      },
+      "coarsePointer": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "passViewport": "mobile",
+      "shotName": "ux-mobile-ent-mechanic-open",
+      "rects": {
+        "topline": {
+          "x": 14,
+          "y": 16,
+          "width": 362,
+          "height": 38,
+          "right": 376,
+          "bottom": 54,
+          "visible": true
+        },
+        "objective": null,
+        "prompt": null,
+        "stick": null,
+        "touchButtons": null,
+        "chapterCard": null
+      },
+      "overlaps": {
+        "objectiveTopline": null,
+        "promptStick": null,
+        "promptTouchButtons": null,
+        "objectiveChapterCard": null
+      },
+      "coarsePointer": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    }
+  ],
+  "errors": []
+}
