@@ -101,22 +101,22 @@ export const CHAPTERS: ChapterDef[] = [
     interactions: [
       {
         id: 'origin-lamp-0', kind: 'lamp', title: 'The lamp by the door', prompt: 'Wake the lamp', flag: 'origin-lamp-0',
-        body: ['The lamp answers with a small warm click. Not magic. Just a complete circuit.'], position: [-6.5, 0.75, 5.5],
+        body: ['The lamp answers with a small warm click. Not magic. Just a complete circuit.'], position: [-6.45, 0.75, 4.2],
       },
       {
         id: 'origin-lamp-1', kind: 'lamp', title: 'The lamp by the notebook', prompt: 'Wake the lamp', flag: 'origin-lamp-1',
-        body: ['A second pool of light opens over the page.'], position: [4.2, 0.75, 6.4],
+        body: ['A second pool of light opens over the page.'], position: [-4.6, 0.75, 2.45],
       },
       {
         id: 'origin-lamp-2', kind: 'lamp', title: 'The lamp by the screen', prompt: 'Wake the lamp', flag: 'origin-lamp-2',
-        body: ['The screen glows faintly, waiting for a question.'], position: [7.2, 0.75, -3.6],
+        body: ['The screen glows faintly, waiting for a question.'], position: [-2.75, 0.75, 0.65],
       },
       {
         id: 'origin-notebook', kind: 'memory', title: 'A plain notebook', prompt: 'Read the notebook',
         body: [
           'The pages are empty except for one line: build something another person can open.',
           'That line is not a claim about childhood. It is the rule the rest of the journey tests.',
-        ], position: [-1.8, 0.72, 3.4],
+        ], position: [-7.15, 0.72, -0.85],
       },
       {
         id: 'origin-screen', kind: 'memory', title: 'The first screen', prompt: 'Touch the screen',

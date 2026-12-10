@@ -6,14 +6,16 @@ export type Obstacle =
 
 /** Solid props only. Small pickups and signs stay walk-through so exploration never feels sticky. */
 export const OBSTACLES: Obstacle[] = [
-  { chapter: 'origin', kind: 'box', x: -8.3, z: -5.0, hx: 3.3, hz: 2.3 },
+  { chapter: 'origin', kind: 'box', x: -4.6, z: -2.75, hx: 1.85, hz: 0.35 },
+  { chapter: 'origin', kind: 'circle', x: -7.15, z: -0.85, r: 0.9 },
   { chapter: 'origin', kind: 'circle', x: 6.8, z: -4.1, r: 1.0 },
   { chapter: 'origin', kind: 'circle', x: -1.8, z: 3.4, r: 0.55 },
   { chapter: 'origin', kind: 'circle', x: -10.8, z: 7.5, r: 0.7 },
   { chapter: 'origin', kind: 'circle', x: 10.4, z: 8.0, r: 0.7 },
 
-  { chapter: 'iit', kind: 'box', x: -6.5, z: -8.2, hx: 5.0, hz: 2.0 },
-  { chapter: 'iit', kind: 'box', x: 6.5, z: -8.2, hx: 4.5, hz: 2.0 },
+  { chapter: 'iit', kind: 'box', x: -4.7, z: -3.78, hx: 3.65, hz: 0.45 },
+  { chapter: 'iit', kind: 'box', x: -5.91, z: 5.66, hx: 0.2, hz: 0.22 },
+  { chapter: 'iit', kind: 'box', x: -3.49, z: 5.66, hx: 0.2, hz: 0.22 },
   { chapter: 'iit', kind: 'circle', x: 0.2, z: -5.5, r: 0.7 },
   { chapter: 'iit', kind: 'box', x: 7.3, z: 3.8, hx: 1.6, hz: 0.55 },
   { chapter: 'iit', kind: 'circle', x: -10.3, z: 5.2, r: 0.7 },
@@ -30,8 +32,8 @@ export const OBSTACLES: Obstacle[] = [
   { chapter: 'weekend', kind: 'circle', x: 10.4, z: 7.0, r: 0.7 },
   { chapter: 'weekend', kind: 'circle', x: -10.3, z: 6.5, r: 0.7 },
 
-  { chapter: 'alive', kind: 'box', x: -8.7, z: -5.2, hx: 3.5, hz: 2.3 },
-  { chapter: 'alive', kind: 'box', x: 8.7, z: -5.0, hx: 3.3, hz: 2.2 },
+  { chapter: 'alive', kind: 'box', x: -4.23, z: 0, hx: 0.55, hz: 2.85 },
+  { chapter: 'alive', kind: 'box', x: 4.23, z: 0, hx: 0.55, hz: 2.85 },
   { chapter: 'alive', kind: 'circle', x: -7.2, z: 2.8, r: 0.45 },
   { chapter: 'alive', kind: 'circle', x: 0.5, z: -6.8, r: 0.45 },
   { chapter: 'alive', kind: 'circle', x: 7.5, z: 3.4, r: 0.45 },

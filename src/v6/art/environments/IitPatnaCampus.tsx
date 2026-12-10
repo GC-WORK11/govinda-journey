@@ -8,7 +8,7 @@ import { InstancedBoxes, useScatterInstances } from '../instancing'
 import { lodFor, type EnvironmentSceneProps } from '../../world/types'
 
 /** IIT Patna campus court: brick academic edge, tree walk, lamps and students as archetypes. */
-export default function IitPatnaCampus({ quality, densityScale = 1, reducedMotion = false, includeCharacters = true, includeLights = true }: EnvironmentSceneProps) {
+export default function IitPatnaCampus({ quality, densityScale = 1, reducedMotion = false, includeCharacters = true, includeLights = true, includePlatform = true }: EnvironmentSceneProps) {
   const lod = lodFor(quality)
   const windows = useMemo(() => {
     const out = []
@@ -20,10 +20,8 @@ export default function IitPatnaCampus({ quality, densityScale = 1, reducedMotio
   }, [])
   const tuftCount = Math.min(lod.maxScatterInstances, Math.round(64 * lod.density * densityScale))
   const tufts = useScatterInstances({ count: tuftCount, radius: 5.1, seed: 21, scale: [0.035, 0.12, 0.035], band: [0.35, 0.9], y: 0.06 })
-  return (
-    <group>
-      {includeLights ? <ClayLightRig intensity={1.05} /> : null}
-      <ClayPlatform radius={5.25} color={V6C.moss} seed={21}>
+      const sceneContent = (
+        <>
         <MergedGroundScatter radius={5.05} seed={21} density={lod.density * densityScale} ground={V6C.moss} avoid={[[0, 0, 1.5], [0, -2.1, 2.0]]} />
         <InstancedBoxes instances={tufts} color={V6C.leafDark} castShadow={false} />
 
@@ -70,7 +68,18 @@ export default function IitPatnaCampus({ quality, densityScale = 1, reducedMotio
         {includeCharacters && quality !== 'low' ? (
           <ClayCharacter archetype="student" pose="seated" position={[1.42, 0.22, 0.72]} rotation={[0, -1.7, 0]} scale={0.72} skin={CHARACTER_SKINS[2]} reducedMotion={reducedMotion} />
         ) : null}
-      </ClayPlatform>
+        </>
+      )
+
+  return (
+    <group>
+      {includeLights ? <ClayLightRig intensity={1.05} /> : null}
+      {includePlatform ? (
+        <ClayPlatform radius={5.25} color={V6C.moss} seed={21}>
+          {sceneContent}
+        </ClayPlatform>
+      ) : sceneContent}
+
     </group>
   )
 }

@@ -667,13 +667,13 @@ async function testControls(cdp, mobile, recorder) {
   const afterQuick = await position(cdp)
   recorder.record('controls', 'desktop-quick-tap', afterQuick.z - beforeQuick.z < -0.05, { zDelta: afterQuick.z - beforeQuick.z })
 
-  await teleport(cdp, -8.3, -1.4, 0)
+  await teleport(cdp, -4.6, -1.4, 0)
   await key(cdp, 'keyDown', 'w')
   await sleep(650)
   await key(cdp, 'keyUp', 'w')
   await sleep(130)
   const afterCollision = await position(cdp)
-  recorder.record('controls', 'collision-blocks-solid-prop', afterCollision.z > -2.75 && afterCollision.z < -2.0 && Math.abs(afterCollision.x + 8.3) < 0.05, { x: afterCollision.x, z: afterCollision.z })
+  recorder.record('controls', 'collision-blocks-solid-prop', afterCollision.z > -2.75 && afterCollision.z < -2.0 && Math.abs(afterCollision.x + 4.6) < 0.05, { x: afterCollision.x, z: afterCollision.z })
 
   await teleport(cdp, 4, 10.5, 0)
   await clickSelector(cdp, '.v6-canvas canvas', false)
