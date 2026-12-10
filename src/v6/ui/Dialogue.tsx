@@ -1,10 +1,11 @@
-import { useEffect } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useGame } from '../state'
 import { suppressInteraction } from '../engine/input'
 
 export function DialogueBox() {
   const dialogue = useGame((state) => state.dialogue)
   const advance = useGame((state) => state.advanceDialogue)
+  const coarsePointer = useMemo(() => typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches, [])
 
   useEffect(() => {
     if (!dialogue) return
@@ -30,7 +31,7 @@ export function DialogueBox() {
           {dialogue.role && <small>{dialogue.role}</small>}
         </span>
         <span className="v6-dialogue-line">{dialogue.lines[dialogue.index]}</span>
-        <span className="v6-dialogue-next">{last ? 'Close' : 'Continue'} <kbd>E</kbd></span>
+        <span className="v6-dialogue-next">{coarsePointer ? (last ? 'Tap to close' : 'Tap to continue') : <>{last ? 'Close' : 'Continue'} <kbd>E</kbd></>}</span>
       </button>
     </div>
   )

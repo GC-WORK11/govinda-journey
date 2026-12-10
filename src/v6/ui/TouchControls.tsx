@@ -5,6 +5,7 @@ import { useGame } from '../state'
 export function TouchControls() {
   const phase = useGame((state) => state.phase)
   const blocked = useGame((state) => !!state.dialogue || !!state.mechanic || state.journalOpen)
+  const hasPrompt = useGame((state) => !!state.prompt)
   const stick = useRef<HTMLDivElement>(null)
   const knob = useRef<HTMLDivElement>(null)
   const activeStick = useRef<number | null>(null)
@@ -89,7 +90,7 @@ export function TouchControls() {
         <div ref={knob} className="v6-stick-knob" />
       </div>
       <div className="v6-touch-buttons">
-        <button onPointerDown={(event) => { event.preventDefault(); queueInteract() }}>Use</button>
+        <button disabled={!hasPrompt} onPointerDown={(event) => { event.preventDefault(); queueInteract() }}>Use</button>
         <button onPointerDown={(event) => { event.preventDefault(); queueJump() }}>Jump</button>
       </div>
     </div>

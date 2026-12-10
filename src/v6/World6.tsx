@@ -167,13 +167,17 @@ function Atmosphere() {
   const { scene } = useThree()
   const target = useRef(new THREE.Color(CHAPTERS[0].sky))
   const fogColor = useRef(new THREE.Color(CHAPTERS[0].fog))
-  useMemo(() => {
+  const audioChapter = useRef(-1)
+  useEffect(() => {
     scene.fog = new THREE.Fog(CHAPTERS[0].fog, 24, 82)
     scene.background = new THREE.Color(CHAPTERS[0].sky)
   }, [scene])
   useFrame((_, dt) => {
     const chapter = CHAPTERS[current]
-    setAudioChapter(current)
+    if (audioChapter.current !== current) {
+      audioChapter.current = current
+      setAudioChapter(current)
+    }
     target.current.set(chapter.sky)
     fogColor.current.set(chapter.fog)
     const bg = scene.background as THREE.Color

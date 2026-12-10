@@ -20,8 +20,11 @@ export function StartMenu() {
     initAudio()
     if (reset) useGame.getState().reset()
     else useGame.getState().start()
-    const canvas = document.querySelector<HTMLCanvasElement>('.v6-canvas canvas')
-    canvas?.requestPointerLock?.()
+    if (!coarsePointer) {
+      const canvas = document.querySelector<HTMLCanvasElement>('.v6-canvas canvas')
+      const request = canvas?.requestPointerLock?.()
+      request?.catch?.(() => {})
+    }
   }
 
   return (

@@ -141,15 +141,17 @@ export function FirstPersonPlayer() {
       keyDownTimes.set(key, performance.now())
       input.usingTouch = false
       input.keys.add(key)
-      if (key === 'e' && performance.now() >= input.suppressUntil) input.interactQueued = true
+      const state = useGame.getState()
+      const overlayOpen = !!state.dialogue || !!state.mechanic
+      const inputBlocked = overlayOpen || state.journalOpen || state.phase !== 'playing'
+      if (!inputBlocked && key === 'e' && performance.now() >= input.suppressUntil) input.interactQueued = true
       if (key === ' ') {
-        input.jumpQueued = true
+        if (!inputBlocked) input.jumpQueued = true
         event.preventDefault()
       }
-      if (key === 'shift') input.sprint = true
-      if (key === 'j') useGame.getState().toggleJournal()
+      if (!inputBlocked && key === 'shift') input.sprint = true
+      if (!overlayOpen && state.phase === 'playing' && key === 'j') state.toggleJournal()
       if (key === 'escape') {
-        const state = useGame.getState()
         if (state.dialogue) state.closeDialogue()
         else if (state.mechanic) state.closeMechanic()
         else if (state.journalOpen) state.toggleJournal(false)
@@ -173,7 +175,8 @@ export function FirstPersonPlayer() {
     }
     const click = () => {
       if (!input.usingTouch && document.pointerLockElement !== dom) {
-        dom.requestPointerLock?.()
+        const request = dom.requestPointerLock?.()
+        request?.catch?.(() => {})
       }
     }
     const pointerdown = (event: PointerEvent) => {

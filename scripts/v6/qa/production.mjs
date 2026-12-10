@@ -12,11 +12,13 @@ const root = resolve(here, '../../..')
 const cliArgs = process.argv.slice(2)
 let outPath = '/tmp/v6-production-qa.json'
 let cliViewport = 'both'
+let finaleAction = 'keep-walking'
 let url = process.env.V6_PRODUCTION_URL || 'https://govinda-journey.vercel.app'
 for (const arg of cliArgs) {
   if (arg.startsWith('--out=')) outPath = arg.slice('--out='.length)
   else if (arg.startsWith('--mode=')) cliViewport = arg.slice('--mode='.length)
   else if (arg.startsWith('--url=')) url = arg.slice('--url='.length)
+  else if (arg.startsWith('--finale-action=')) finaleAction = arg.slice('--finale-action='.length)
 }
 const baseDebugPort = Number(process.env.V6_CDP_PORT || 9330)
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
@@ -69,7 +71,8 @@ class CDP {
         this.pending.delete(msg.id)
         if (msg.error) pending.reject(new Error(msg.error.message)); else pending.resolve(msg.result)
       } else if (msg.method === 'Runtime.exceptionThrown') {
-        this.pageErrors.push(msg.params?.exceptionDetails?.text || msg.params?.exceptionDetails?.exception?.description || 'exception')
+        const details = msg.params?.exceptionDetails
+        this.pageErrors.push(details?.exception?.description || details?.exception?.value || details?.text || 'exception')
       } else if (msg.method === 'Runtime.consoleAPICalled' && msg.params?.type === 'error') {
         this.consoleErrors.push((msg.params.args || []).map((arg) => arg.value ?? arg.description ?? '').join(' '))
       } else if (msg.method === 'Page.javascriptDialogOpening') {
@@ -363,7 +366,17 @@ function planWorldRoute(start, end, chapters, radius = PLAYER_RADIUS) {
     }
   }
   simplified.push(points[points.length - 1])
-  return { pass: true, waypoints: simplified, clearStart, clearEnd, rawCells: points.length }
+  const dense = [simplified[0]]
+  for (let i = 1; i < simplified.length; i++) {
+    const from = simplified[i - 1]
+    const to = simplified[i]
+    const distance = Math.hypot(to.x - from.x, to.z - from.z)
+    const pieces = Math.max(1, Math.ceil(distance / 2.0))
+    for (let piece = 1; piece <= pieces; piece++) {
+      dense.push({ x: from.x + (to.x - from.x) * (piece / pieces), z: from.z + (to.z - from.z) * (piece / pieces) })
+    }
+  }
+  return { pass: true, waypoints: dense, clearStart, clearEnd, rawCells: points.length }
 }
 
 function inputVectorForWorld(dx, dz, yaw) {
@@ -387,17 +400,59 @@ async function releaseDesktopKeys(cdp, active) {
   }
 }
 
+function normalizeAngle(angle) {
+  return Math.atan2(Math.sin(angle), Math.cos(angle))
+}
+function yawToward(dx, dz) {
+  return Math.atan2(-dx, -dz)
+}
+const desktopMouse = { x: 720, y: 450 }
+async function ensureDesktopPointerLock(cdp) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const state = await perfState(cdp)
+    if (state?.pointerLocked) return true
+    await clickSelector(cdp, '.v6-canvas canvas', false)
+    await sleep(180)
+    if ((await perfState(cdp))?.pointerLocked) return true
+    await sleep(620)
+  }
+  return !!(await perfState(cdp))?.pointerLocked
+}
+async function mouseLookStep(cdp, mouse, error, limit = 72) {
+  const pixels = Math.max(-limit, Math.min(limit, -error / 0.00225))
+  mouse.x += pixels
+  await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: mouse.x, y: mouse.y, button: 'none' })
+}
+async function rotateDesktopToward(cdp, mouse, targetYaw, tolerance = 0.07, timeoutMs = 1800) {
+  const t0 = Date.now()
+  for (;;) {
+    const pos = await position(cdp)
+    const error = normalizeAngle(targetYaw - (pos.yaw || 0))
+    if (Math.abs(error) <= tolerance) return { pass: true, yaw: pos.yaw, error }
+    if (Date.now() - t0 > timeoutMs) return { pass: false, yaw: pos.yaw, error }
+    await mouseLookStep(cdp, mouse, error, 86)
+    await sleep(38)
+  }
+}
+
 async function driveDesktop(cdp, target, tolerance = 0.28, timeoutMs = 12000) {
   const active = { w: false, a: false, s: false, d: false, shift: false }
+  const mouse = desktopMouse
   const t0 = Date.now()
   let best = Infinity
   let lastImprove = t0
   let pos = await position(cdp)
   try {
+    await ensureDesktopPointerLock(cdp)
+    let dx = target.x - pos.x
+    let dz = target.z - pos.z
+    await rotateDesktopToward(cdp, mouse, yawToward(dx, dz))
+    await key(cdp, 'keyDown', 'w')
+    active.w = true
     for (;;) {
       pos = await position(cdp)
-      const dx = target.x - pos.x
-      const dz = target.z - pos.z
+      dx = target.x - pos.x
+      dz = target.z - pos.z
       const distance = Math.hypot(dx, dz)
       if (distance <= tolerance) return { pass: true, x: pos.x, z: pos.z, distance, elapsedMs: Date.now() - t0 }
       if (Date.now() - t0 > timeoutMs) return { pass: false, reason: 'timeout', x: pos.x, z: pos.z, distance, elapsedMs: Date.now() - t0 }
@@ -407,21 +462,14 @@ async function driveDesktop(cdp, target, tolerance = 0.28, timeoutMs = 12000) {
       } else if (Date.now() - lastImprove > 2600) {
         return { pass: false, reason: 'stalled', x: pos.x, z: pos.z, distance, elapsedMs: Date.now() - t0 }
       }
-      const vector = inputVectorForWorld(dx, dz, pos.yaw || 0)
-      const desired = {
-        w: vector.z > 0.2,
-        s: vector.z < -0.2,
-        d: vector.x > 0.2,
-        a: vector.x < -0.2,
-        shift: distance > 3.0,
+      const yawError = normalizeAngle(yawToward(dx, dz) - (pos.yaw || 0))
+      if (Math.abs(yawError) > 0.025) await mouseLookStep(cdp, mouse, yawError, 58)
+      const wantShift = distance > 3.0
+      if (wantShift !== active.shift) {
+        await key(cdp, wantShift ? 'keyDown' : 'keyUp', 'shift')
+        active.shift = wantShift
       }
-      for (const name of Object.keys(desired)) {
-        if (desired[name] !== active[name]) {
-          await key(cdp, desired[name] ? 'keyDown' : 'keyUp', name)
-          active[name] = desired[name]
-        }
-      }
-      await sleep(65)
+      await sleep(62)
     }
   } finally {
     await releaseDesktopKeys(cdp, active)
@@ -500,9 +548,7 @@ async function navigateTo(cdp, mobile, target, recorder, scope, label) {
     if (!segmentFailure && (clearRemaining < 0.42 || remaining < 0.82)) return { pass: true, attempts, end, remaining, clearRemaining }
     await sleep(180)
   }
-  const result = { pass: false, attempts, target, label }
-  recorder.record(scope, `navigate:${label}`, false, result)
-  return result
+  return { pass: false, attempts, target, label }
 }
 
 function targetWorld(chapter, target) {
@@ -520,6 +566,36 @@ function approachCandidates(chapter, target) {
     { x: center.x - 0.95, z: center.z, side: 'west' },
     { x: center.x, z: center.z + 1.9, side: 'north-far' },
   ].map((point) => ({ ...point, target: center }))
+}
+
+async function rotateMobileToward(cdp, targetYaw, tolerance = 0.08, timeoutMs = 1900) {
+  const touchId = 55
+  let x = 320
+  const y = 420
+  const t0 = Date.now()
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y, id: touchId }] })
+  try {
+    for (;;) {
+      const pos = await position(cdp)
+      const error = normalizeAngle(targetYaw - (pos.yaw || 0))
+      if (Math.abs(error) <= tolerance) return { pass: true, yaw: pos.yaw, error }
+      if (Date.now() - t0 > timeoutMs) return { pass: false, yaw: pos.yaw, error }
+      const pixels = Math.max(-42, Math.min(42, -error / 0.00495))
+      x += pixels
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y, id: touchId }] })
+      await sleep(42)
+    }
+  } finally {
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [{ x, y, id: touchId }] }).catch(() => {})
+  }
+}
+
+async function faceWorldPoint(cdp, mobile, point) {
+  const pos = await position(cdp)
+  const targetYaw = yawToward(point.x - pos.x, point.z - pos.z)
+  if (mobile) return rotateMobileToward(cdp, targetYaw)
+  await ensureDesktopPointerLock(cdp)
+  return rotateDesktopToward(cdp, desktopMouse, targetYaw)
 }
 
 async function useCurrentTarget(cdp, mobile) {
@@ -543,14 +619,15 @@ async function interactTarget(cdp, mobile, chapter, target, recorder, scope, opt
   for (const candidate of approachCandidates(chapter, target)) {
     const nav = await navigateTo(cdp, mobile, candidate, recorder, scope, `${target.id}:${candidate.side}`)
     if (!nav.pass) {
-      attempts.push({ side: candidate.side, nav: false })
+      attempts.push({ side: candidate.side, nav: false, navDetails: { end: nav.end, remaining: nav.remaining, clearRemaining: nav.clearRemaining, reason: nav.reason || null } })
       continue
     }
-    await sleep(160)
+    await faceWorldPoint(cdp, mobile, center)
+    await sleep(170)
     let state = await gameState(cdp)
     const pos = await position(cdp)
     const distance = Math.hypot(center.x - pos.x, center.z - pos.z)
-    attempts.push({ side: candidate.side, nav: true, prompt: state?.prompt?.id || null, x: pos.x, z: pos.z, distance })
+    attempts.push({ side: candidate.side, nav: true, prompt: state?.prompt?.id || null, x: pos.x, z: pos.z, distance, yaw: pos.yaw })
     if (state?.prompt?.id !== target.id) continue
     await useCurrentTarget(cdp, mobile)
     await sleep(260)
@@ -687,7 +764,10 @@ async function testInitialMenuAndControls(cdp, mobile, recorder) {
     qualityButtons: [...document.querySelectorAll('.v6-quality-row button')].map((e) => e.textContent.trim()),
   }))()`)
   recorder.record('menu', 'first-load-menu', menu.visible && menu.primary === 'Begin walking' && !menu.startOver, menu)
-  recorder.record('menu', 'control-copy-complete', menu.controls.some((line) => line.includes('Shift')) && menu.controls.some((line) => line.includes('J — journal')), { controls: menu.controls })
+  const controlCopyPass = mobile
+    ? menu.controls.some((line) => line.includes('Left stick')) && menu.controls.some((line) => line.includes('Drag right side')) && menu.controls.some((line) => line.includes('Journal'))
+    : menu.controls.some((line) => line.includes('Shift')) && menu.controls.some((line) => line.includes('J — journal'))
+  recorder.record('menu', 'control-copy-complete', controlCopyPass, { controls: menu.controls, mobile })
   await startFromMenu(cdp, mobile)
   await waitPlaying(cdp)
   const startPos = await position(cdp)
@@ -750,6 +830,18 @@ async function testInitialMenuAndControls(cdp, mobile, recorder) {
     await sleep(180)
     const afterLook = await perfState(cdp)
     recorder.record('controls', 'desktop-pointer-lock-mouse-look', !!afterLook?.pointerLocked && Math.abs(afterLook.yaw - beforeLook.yaw) > 0.008, { yawDelta: afterLook?.yaw - beforeLook?.yaw, pointerLocked: afterLook?.pointerLocked })
+
+    const errorsBeforeReacquire = cdp.pageErrors.length
+    const lockedBeforeEscape = await cdp.eval(`!!document.pointerLockElement`)
+    await pressKey(cdp, 'escape')
+    await sleep(90)
+    const exitedPointerLock = !(await cdp.eval(`!!document.pointerLockElement`))
+    await clickSelector(cdp, '.v6-canvas canvas', false)
+    await sleep(260)
+    const reacquireErrors = cdp.pageErrors.slice(errorsBeforeReacquire).filter((error) => String(error).includes('Pointer lock'))
+    recorder.record('controls', 'pointer-lock-immediate-reacquire-no-page-error', lockedBeforeEscape && exitedPointerLock && reacquireErrors.length === 0, { lockedBeforeEscape, exitedPointerLock, errors: reacquireErrors })
+    await sleep(720)
+    await ensureDesktopPointerLock(cdp)
   }
 }
 
@@ -860,6 +952,15 @@ async function testFinaleAndFinalJournal(cdp, mobile, recorder) {
   recorder.record('finale', 'overlay-visible', finale.visible, finale)
   recorder.record('finale', 'overlay-links', finale.links.length === 3 && finale.links.every((link) => link.target === '_blank' && link.rel.includes('noreferrer')) && finale.links.some((link) => link.href === expectedHrefs[0]) && finale.links.some((link) => link.href === expectedHrefs[1]) && finale.links.some((link) => link.href === expectedHrefs[2]), finale)
   recorder.record('finale', 'overlay-buttons-present', finale.buttons.includes('Keep walking') && finale.buttons.includes('Play again'), finale)
+  if (finale.visible && finaleAction === 'play-again') {
+    await clickText(cdp, 'Play again', mobile)
+    await sleep(360)
+    const state = await gameState(cdp)
+    const pos = await position(cdp)
+    const overlayGone = !(await cdp.eval(`!!document.querySelector('.v6-finale')`))
+    recorder.record('finale', 'play-again-resets-journey', overlayGone && state.phase === 'playing' && state.finished === false && Object.keys(state.flags).length === 0 && Object.keys(state.chapters).length === 0 && Math.abs(pos.x) < 0.05 && Math.abs(pos.z - 10.5) < 0.05, { overlayGone, phase: state.phase, finished: state.finished, flags: Object.keys(state.flags).length, chapters: Object.keys(state.chapters).length, x: pos.x, z: pos.z })
+    return
+  }
   if (finale.visible) {
     await clickText(cdp, 'Keep walking', mobile)
     await sleep(300)
@@ -917,7 +1018,8 @@ async function runViewport(viewport, debugPortOffset = 0) {
     await cdp.send('Page.navigate', { url })
     await waitEval(cdp, `document.readyState !== 'loading'`, 25000, 'document ready')
     await waitEval(cdp, `!!window.__v6?.state && !!document.querySelector('.v6-start')`, 25000, 'production app boot')
-    recorder.record('boot', 'production-first-load', true, { elapsedMs: Date.now() - navStart, url })
+    const bootAsset = await cdp.eval(`document.querySelector('script[type="module"]')?.src || null`).catch(() => null)
+    recorder.record('boot', 'production-first-load', true, { elapsedMs: Date.now() - navStart, url, asset: bootAsset })
     await testWebGLAndPerf(cdp, recorder)
     await testInitialMenuAndControls(cdp, mobile, recorder)
     await testSavePauseResetMute(cdp, mobile, recorder)

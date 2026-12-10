@@ -8,11 +8,24 @@ type AudioGraph = {
 }
 
 let graph: AudioGraph | null = null
-let muted = typeof window !== 'undefined' && window.localStorage.getItem('govinda-journey-v6-muted') === '1'
+let muted = readMutedPreference()
+
+function readMutedPreference() {
+  if (typeof window === 'undefined') return false
+  try {
+    return window.localStorage.getItem('govinda-journey-v6-muted') === '1'
+  } catch {
+    return false
+  }
+}
 
 export function setAudioMuted(next: boolean) {
   muted = next
-  if (typeof window !== 'undefined') window.localStorage.setItem('govinda-journey-v6-muted', next ? '1' : '0')
+  try {
+    if (typeof window !== 'undefined') window.localStorage.setItem('govinda-journey-v6-muted', next ? '1' : '0')
+  } catch {
+    // Sound still toggles for the session when persistent storage is unavailable.
+  }
   if (graph) graph.master.gain.setTargetAtTime(next ? 0 : 0.22, graph.ctx.currentTime, 0.05)
 }
 
