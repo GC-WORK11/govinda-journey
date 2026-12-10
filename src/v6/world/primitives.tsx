@@ -283,6 +283,7 @@ export function Bridge({ z, accent }: { z: number; accent: string }) {
   )
 }
 
+const labelWorldPos = new THREE.Vector3()
 export function Label({ text, position, rotation = [0, 0, 0], width = 2.4, color = C.paper, ink = C.ink }: {
   text: string
   position: [number, number, number]
@@ -291,6 +292,7 @@ export function Label({ text, position, rotation = [0, 0, 0], width = 2.4, color
   color?: string
   ink?: string
 }) {
+  const meshRef = useRef<THREE.Mesh>(null!)
   const texture = useMemo(() => {
     const canvas = document.createElement('canvas')
     canvas.width = 512
@@ -314,8 +316,16 @@ export function Label({ text, position, rotation = [0, 0, 0], width = 2.4, color
     return tex
   }, [text, color, ink])
   const height = width * 0.3125
+  useFrame(({ camera }) => {
+    const mesh = meshRef.current
+    if (!mesh) return
+    mesh.getWorldPosition(labelWorldPos)
+    const distance = camera.position.distanceTo(labelWorldPos)
+    const material = mesh.material as THREE.MeshBasicMaterial
+    material.opacity = Math.max(0, Math.min(1, (distance - 3.8) / 2.8))
+  })
   return (
-    <mesh position={position} rotation={rotation}>
+    <mesh ref={meshRef} position={position} rotation={rotation}>
       <planeGeometry args={[width, height]} />
       <meshBasicMaterial map={texture} transparent toneMapped={false} />
     </mesh>
@@ -474,8 +484,8 @@ function LampVisual({ active, accent }: { active: boolean; accent: string }) {
 function SensorVisual({ active, accent }: { active: boolean; accent: string }) {
   return (
     <group>
-      <mesh position={[0, -0.3, 0]} castShadow>
-        <cylinderGeometry args={[0.035, 0.045, 0.64, 8]} />
+      <mesh position={[0, -0.45, 0]} castShadow>
+        <cylinderGeometry args={[0.035, 0.045, 0.9, 8]} />
         <V6Mat color={C.ink} roughness={0.8} />
       </mesh>
       <mesh castShadow>

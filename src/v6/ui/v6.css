@@ -202,6 +202,7 @@
 @media (pointer: coarse) {
   .v6-touch { display: block; }
   .v6-prompt { bottom: calc(max(24px, env(safe-area-inset-bottom)) + 150px); }
+  .v6-prompt kbd { display: none; }
 }
 
 @media (max-width: 760px) {

@@ -8,7 +8,7 @@ import EntComputeRoomScene from '../art/environments/EntComputeRoom'
 import CoAgentStudioScene from '../art/environments/CoAgentStudio'
 import HackathonClassroomScene from '../art/environments/HackathonClassroom'
 import FutureHorizonScene from '../art/environments/FutureHorizon'
-import { BookStack, HazeVeil, NoticeBoard, PathStones, SensorPost } from '../art/props'
+import { BookStack, HazeVeil, NoticeBoard, PathStones } from '../art/props'
 import { AutoMerge } from '../../v5/world/AutoMerge'
 import {
   C, DustPoints, InstancedBoxes, InstancedCylinders, InteractionNode, CharacterNode, Label,
@@ -166,7 +166,7 @@ function IitDetails() {
       <BookStack count={4} position={[0.42, 0.67, -5.58]} rotation={[0, 0.28, 0]} />
       <NoticeBoard title="campus notes" notes={['classes', 'builds', 'people']} position={[-6.5, 1.35, -6.8]} />
       <PathStones count={12} length={6.4} seed={28} position={[0.2, 0.02, 4.8]} rotation={[0, 0.08, 0]} />
-      <Label text="IIT Patna" position={[0, 2.65, -5.7]} width={3.2} />
+      <Label text="IIT Patna" position={[0, 2.65, -5.7]} width={2.55} />
       <DustPoints count={70} seed={8} color="#eff7df" opacity={0.28} />
     </group>
   )
@@ -182,7 +182,7 @@ function WeekendDetails() {
           <WeekendBuilderDeskScene quality="high" reducedMotion includeCharacters={false} includeLights={false} />
         </AutoMerge>
       </group>
-      <Label text="weekend desk" position={[0, 2.45, -4.0]} width={2.8} />
+      <Label text="weekend desk" position={[0, 2.45, -4.0]} width={2.1} />
       <ScreenTotem position={[-6.9, 0, -1.8]} title="Doorway" color="#e7eef0" />
       <ScreenTotem position={[6.6, 0, -1.9]} title="Chalk" color="#f1dfc2" />
       <DustPoints count={70} seed={15} color="#ffe0a8" opacity={0.3} />
@@ -227,16 +227,13 @@ function AliveDetails() {
           <pointLight position={[0, 1.8, 0]} color="#f4c86c" intensity={0.45} distance={5} />
         </group>
       ))}
-      {[[-7.2, 2.8], [0.5, -6.8], [7.5, 3.4]].map(([x, z], i) => (
-        <SensorPost key={i} position={[x + 0.28, 0, z - 0.22]} height={1.15 + i * 0.08} />
-      ))}
       <HazeVeil width={10.5} height={1.9} opacity={0.16} position={[0, 1.15, -8.2]} />
       <HazeVeil width={9.0} height={1.45} opacity={0.11} position={[0, 1.05, 4.2]} />
       <mesh position={[0, 0.035, 8.8]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[2.5, 5.5]} />
         <meshBasicMaterial color="#8fc1c9" transparent opacity={placed / 3 * 0.48} />
       </mesh>
-      <Label text="street by street" position={[0, 2.35, -5.3]} width={3.0} />
+      <Label text="street by street" position={[0, 2.35, -5.3]} width={2.35} />
       <DustPoints count={170} seed={24} color="#b8b2a0" opacity={smokeOpacity} smoke />
     </group>
   )
@@ -256,7 +253,7 @@ function SignFlowDetails() {
       </group>
       <ScreenTotem position={[-6.8, 0, 0.8]} title="camera" color="#e6eef0" />
       <ScreenTotem position={[6.8, 0, 0.6]} title="output" color="#f0dfc8" />
-      <Label text="we sign with you" position={[0, 2.6, -6.8]} width={3.8} />
+      <Label text="we sign with you" position={[0, 2.6, -6.8]} width={3.0} />
       <DustPoints count={65} seed={33} color="#fff1dc" opacity={0.28} />
     </group>
   )
@@ -276,7 +273,7 @@ function EntDetails() {
       </group>
       <ScreenTotem position={[-7.1, 0, 0.2]} title="router" color="#e5e0ef" />
       <ScreenTotem position={[7.0, 0, 0.4]} title="120 / 120" color="#dfe9ee" />
-      <Label text="shared across machines" position={[0, 2.5, -5.0]} width={4.2} />
+      <Label text="shared across machines" position={[0, 2.5, -5.0]} width={3.3} />
       <DustPoints count={80} seed={42} color="#d8eef2" opacity={0.3} />
     </group>
   )
@@ -296,7 +293,7 @@ function CoAgentDetails() {
       </group>
       <ScreenTotem position={[-6.7, 0, 0.6]} title="voice" color="#eee5d5" />
       <ScreenTotem position={[6.9, 0, 0.4]} title="private" color="#e5e0ef" />
-      <Label text="evidence before noise" position={[0, 2.55, -5.6]} width={4.0} />
+      <Label text="evidence before noise" position={[0, 2.55, -5.6]} width={3.1} />
       <DustPoints count={75} seed={55} color="#eee1f4" opacity={0.3} />
     </group>
   )
@@ -319,7 +316,7 @@ function WorkshopDetails() {
           <FutureHorizonScene quality="high" reducedMotion includeCharacters={false} includeLights={false} />
         </AutoMerge>
       </group>
-      <Label text="the open classroom" position={[0, 2.75, -6.1]} width={3.8} />
+      <Label text="the open classroom" position={[0, 2.75, -6.1]} width={2.9} />
       <DustPoints count={85} seed={72} color="#fff0ce" opacity={0.34} />
     </group>
   )
