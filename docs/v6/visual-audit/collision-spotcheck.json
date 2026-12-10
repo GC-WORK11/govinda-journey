@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-10T20:36:31.698Z",
+  "capturedAt": "2026-12-10T20:52:45.978Z",
   "results": [
     {
       "kind": "origin-center",
@@ -10,7 +10,7 @@
       },
       "after": {
         "x": 0,
-        "z": -11.099
+        "z": -11.167
       },
       "crossed": true
     },
@@ -23,7 +23,7 @@
       },
       "after": {
         "x": 0.5,
-        "z": -11.037
+        "z": -10.996
       },
       "crossed": true
     },
@@ -36,7 +36,7 @@
       },
       "after": {
         "x": -0.5,
-        "z": -11.099
+        "z": -11.174
       },
       "crossed": true
     },
@@ -49,9 +49,9 @@
       },
       "after": {
         "x": 0,
-        "z": -48.479
+        "z": -55.265
       },
-      "crossed": false
+      "crossed": true
     },
     {
       "kind": "iit-center",
@@ -62,9 +62,9 @@
       },
       "after": {
         "x": 0.5,
-        "z": -48.503
+        "z": -54.981
       },
-      "crossed": false
+      "crossed": true
     },
     {
       "kind": "iit-center",
@@ -75,9 +75,9 @@
       },
       "after": {
         "x": -0.5,
-        "z": -48.729
+        "z": -55.021
       },
-      "crossed": false
+      "crossed": true
     },
     {
       "kind": "alive-road",
@@ -88,9 +88,9 @@
       },
       "after": {
         "x": 0,
-        "z": -138.185
+        "z": -142.492
       },
-      "crossed": false
+      "crossed": true
     },
     {
       "kind": "alive-road",
@@ -101,9 +101,9 @@
       },
       "after": {
         "x": 0.7,
-        "z": -138.036
+        "z": -142.389
       },
-      "crossed": false
+      "crossed": true
     },
     {
       "kind": "alive-road",
@@ -114,7 +114,7 @@
       },
       "after": {
         "x": -0.7,
-        "z": -142.418
+        "z": -142.355
       },
       "crossed": true
     },

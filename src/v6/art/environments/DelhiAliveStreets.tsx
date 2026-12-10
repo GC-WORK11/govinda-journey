@@ -80,8 +80,8 @@ export default function DelhiAliveStreets({ quality, densityScale = 1, reducedMo
         ) : null}
 
         {/* small signs of street life kept archetypal */}
-        <ClayTree position={[-1.55, 0.02, 2.05]} height={0.95} color={V6C.leafDark} />
-        <ClayTree position={[1.55, 0.02, 1.25]} height={0.82} color={V6C.moss} />
+        <ClayTree position={[-2.35, 0.02, 2.25]} height={0.88} color={V6C.leafDark} />
+        <ClayTree position={[2.05, 0.02, 1.05]} height={0.78} color={V6C.moss} />
         <StreetLamp position={[1.2, 0.03, -1.6]} height={1.45} lit={quality !== 'low'} />
 
         {/* embedded mode: flat handmade footpaths explain why the outer sensors stand away from the road */}

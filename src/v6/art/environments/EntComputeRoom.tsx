@@ -11,13 +11,14 @@ import type { EnvironmentSceneProps } from '../../world/types'
 export default function EntComputeRoom({ quality, reducedMotion = false, includeCharacters = true, includeLights = true }: EnvironmentSceneProps) {
   const shardInstances = useMemo(() => {
     const colors = [V6C.entCopper, V6C.brass, V6C.signBlue, V6C.moss]
-    return Array.from({ length: quality === 'low' ? 16 : 28 }, (_, i) => {
+    const lanes = [-0.72, -0.38, 0.38, 0.72]
+    return Array.from({ length: quality === 'low' ? 16 : 24 }, (_, i) => {
       const lane = i % 4
       const stack = Math.floor(i / 4)
       return {
-        position: [-0.48 + lane * 0.32, 0.79 + stack * 0.045, -0.92] as [number, number, number],
+        position: [lanes[lane] ?? 0, 0.78 + stack * 0.04, -0.92] as [number, number, number],
         rotation: [0, (lane - 1.5) * 0.03, 0] as [number, number, number],
-        scale: [0.24, 0.036, 0.18] as [number, number, number],
+        scale: [0.22, 0.032, 0.17] as [number, number, number],
         color: colors[lane],
       }
     })
