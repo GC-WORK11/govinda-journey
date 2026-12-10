@@ -273,6 +273,7 @@ function Backdrop() {
 type PerfSample = {
   frames: number
   elapsed: number
+  dts: number[]
   minDt: number
   worst: number
   lastAdjust: number
@@ -281,21 +282,27 @@ type PerfSample = {
 
 const KNOWN_REFRESH_HZ = [60, 75, 90, 120, 144, 165, 240]
 
-function refreshCapHz(minDt: number) {
-  if (!Number.isFinite(minDt) || minDt <= 0) return 0
-  const hz = 1 / minDt
+function refreshCapHz(dt: number) {
+  if (!Number.isFinite(dt) || dt <= 0) return 0
+  const hz = 1 / dt
   return KNOWN_REFRESH_HZ.find((rate) => Math.abs(hz - rate) / rate < 0.12) ?? 0
+}
+
+function lowerQuartileHz(dts: number[]) {
+  const sorted = [...dts].sort((a, b) => a - b)
+  return refreshCapHz(sorted[Math.floor((sorted.length - 1) * 0.25)] ?? 0)
 }
 
 function PerfGovernor() {
   const { gl, setDpr, scene } = useThree()
   const quality = useGame((state) => state.quality)
-  const sample = useRef<PerfSample>({ frames: 0, elapsed: 0, minDt: Number.POSITIVE_INFINITY, worst: 0, lastAdjust: 0, level: 0 })
+  const sample = useRef<PerfSample>({ frames: 0, elapsed: 0, dts: [], minDt: Number.POSITIVE_INFINITY, worst: 0, lastAdjust: 0, level: 0 })
 
   useFrame(({ gl: renderer }, dt) => {
     const s = sample.current
     s.frames++
     s.elapsed += dt
+    s.dts.push(dt)
     if (dt > 0) s.minDt = Math.min(s.minDt, dt)
     s.worst = Math.max(s.worst, dt)
     if (s.elapsed < 1.5) return
@@ -313,7 +320,9 @@ function PerfGovernor() {
       }
     })
     ;(window as unknown as { __v6SceneStats?: unknown }).__v6SceneStats = { visibleMeshes, mergedMeshes }
-    const refreshHz = refreshCapHz(s.minDt)
+    let refreshHz = lowerQuartileHz(s.dts)
+    const minHz = refreshCapHz(s.minDt)
+    if (refreshHz <= 60 && minHz >= 120) refreshHz = minHz
     ;(window as unknown as { __v6Perf?: unknown }).__v6Perf = {
       fps: Math.round(fps * 10) / 10,
       frameMs: Math.round((s.elapsed / s.frames) * 1000 * 100) / 100,
@@ -347,6 +356,7 @@ function PerfGovernor() {
 
     s.frames = 0
     s.elapsed = 0
+    s.dts = []
     s.worst = 0
   })
   return null
