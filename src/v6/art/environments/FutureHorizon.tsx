@@ -9,6 +9,8 @@ import { ClayCharacter, CHARACTER_SKINS } from '../characters'
 import { InstancedSpheres, useScatterInstances, type InstanceTransform } from '../instancing'
 import { lodFor, type EnvironmentSceneProps } from '../../world/types'
 
+const horizonStepX = [0, -0.16, 0.14, -0.08, 0.1, 0]
+
 /** Future horizon: open, unresolved and hopeful without claiming what happens next. */
 export default function FutureHorizon({ quality, densityScale = 1, reducedMotion = false, includeCharacters = true, includeLights = true }: EnvironmentSceneProps) {
   const lod = lodFor(quality)
@@ -22,7 +24,7 @@ export default function FutureHorizon({ quality, densityScale = 1, reducedMotion
     for (let cloud = 0; cloud < cloudCount; cloud++) {
       const cx = -3.4 + (cloud % 4) * 2.15 + (rnd(cloud * 5 + 1) - 0.5) * 0.5
       const cy = 2.0 + Math.floor(cloud / 4) * 0.38 + (rnd(cloud * 5 + 2) - 0.5) * 0.16
-      const cz = -2.45 - (cloud % 2) * 0.34 + (rnd(cloud * 5 + 3) - 0.5) * 0.28
+      const cz = -3.35 - (cloud % 2) * 0.34 + (rnd(cloud * 5 + 3) - 0.5) * 0.28
       for (let lobe = 0; lobe < 3; lobe++) {
         const n = cloud * 15 + lobe * 3
         instances.push({
@@ -55,18 +57,23 @@ export default function FutureHorizon({ quality, densityScale = 1, reducedMotion
         {/* open clay gate, not a finish line */}
         <group position={[0, 0.02, -2.25]}>
           {[-1, 1].map((side) => (
-            <ClayBox key={side} size={[0.24, 2.2, 0.28]} color={V6C.wood} radius={0.06} position={[side * 1.05, 1.1, 0]} />
+            <ClayBox key={side} size={[0.24, 2.55, 0.28]} color={V6C.wood} radius={0.06} position={[side * 1.05, 1.27, 0]} />
           ))}
-          <ClayBox size={[2.45, 0.22, 0.32]} color={V6C.woodLight} radius={0.06} position={[0, 2.12, 0]} />
+          <ClayBox size={[2.45, 0.22, 0.32]} color={V6C.woodLight} radius={0.06} position={[0, 2.42, 0]} />
           {[-1, 1].map((side) => (
             <ClayBox key={side} size={[0.46, 1.12, 0.08]} color={V6C.terracotta} radius={0.055} position={[side * 0.82, 0.66, 0.1]} rotation={[0, side * 1.15, 0]} />
           ))}
         </group>
 
         {/* unfinished stepping stones beyond the gate: possibility without a promised outcome */}
-        {[0, 1, 2].map((i) => (
-          <ClayBox key={i} size={[0.62 - i * 0.07, 0.08, 0.38]} color={i % 2 ? V6C.stoneLight : V6C.stone} radius={0.06} position={[(i - 1) * 0.32, 0.16 + i * 0.12, -2.9 - i * 0.45]} rotation={[0, (i - 1) * 0.14, 0]} />
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <ClayBox key={i} size={[0.62 - i * 0.055, 0.08, 0.38]} color={i % 2 ? V6C.stoneLight : V6C.stone} radius={0.06} position={[horizonStepX[i] ?? 0, 0.16 + i * 0.1, -2.9 - i * 0.55]} rotation={[0, (i - 1) * 0.14, 0]} />
         ))}
+
+        {/* small beyond-gate silhouettes keep the horizon inhabited instead of empty */}
+        <ClayTree position={[-1.55, 0.02, -3.85]} height={0.72} color={V6C.leafDark} />
+        <ClayTree position={[1.72, 0.02, -4.15]} height={0.82} color={V6C.moss} />
+        <ClayTree position={[0.95, 0.02, -3.55]} height={0.52} color={V6C.leaf} />
 
         {/* sunrise rings on the horizon, matte paper/clay rather than neon */}
         <group position={[0, 1.25, -7.2]}>

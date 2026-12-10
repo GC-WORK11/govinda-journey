@@ -496,12 +496,12 @@ function SensorVisual({ active, accent }: { active: boolean; accent: string }) {
         <cylinderGeometry args={[0.018, 0.018, 0.22, 8]} />
         <V6Mat color={active ? accent : C.stoneLight} roughness={0.82} />
       </mesh>
-      {[-0.055, 0, 0.055].map((x) => (
-        <mesh key={x} position={[x, 0.025, -0.096]}>
+      {[-0.096, 0.096].map((z) => [-0.055, 0, 0.055].map((x) => (
+        <mesh key={`${x}:${z}`} position={[x, 0.025, z]}>
           <sphereGeometry args={[0.016, 8, 6]} />
           <meshBasicMaterial color={active ? accent : '#e7eee2'} transparent opacity={active ? 0.95 : 0.62} toneMapped={false} />
         </mesh>
-      ))}
+      )))}
     </group>
   )
 }

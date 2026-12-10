@@ -253,3 +253,16 @@ No runtime-source patch was made in this round. No runtime defect was found duri
 2. record interaction target positions in prompt evidence;
 3. add the focused `--origin-only` lamp/notebook probe;
 4. add close-range ALive sensor-density reporting so distant prompt prioritization is not misclassified as a UX blocker.
+
+## Follow-up: immersion-defect integration batch
+
+After the `c8c28be` report above, the parent integrated the reactive-immersion audit fixes: two-sided ALive sensor dots, stronger dynamic smog thinning, quieter/repositioned Sign-Flow and Co-Agent completion wisps, a less intrusive ALive commuter position, handmade HazeVeil alpha texture, Future Horizon composition improvements, and the weekend chair adjustment.
+
+A fresh full real-browser regression on that integration batch passed:
+
+| viewport | full playthrough | chapters | console/page errors |
+|---|---:|---:|---:|
+| desktop 1440×900 | PASS 232/232 | 8/8 | 0/0 |
+| mobile 390×844 touch emulation | PASS 221/221 | 8/8 | 0/0 |
+
+Hardware renderer remained `ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)` from the live game canvas. Frame-time budget evidence remained far inside the unlocked-headless 120fps engineering budget: desktop p50/p95/p99 `1.10/1.80/2.20ms`; mobile `1.10/1.50/1.80ms`. Draw calls remained modest: desktop p50/p95 `86/111`; mobile `73/97`. These remain unlocked-headless upper bounds, not physical display-vsync proof.

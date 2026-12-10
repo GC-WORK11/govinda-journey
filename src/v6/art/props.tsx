@@ -101,9 +101,42 @@ export function SensorPost({ height = 1.1, active = true, ...transform }: Transf
   )
 }
 
+let hazeAlphaTexture: THREE.DataTexture | null = null
+
+function handmadeHazeAlphaTexture() {
+  if (hazeAlphaTexture) return hazeAlphaTexture
+  const width = 64
+  const height = 24
+  const data = new Uint8Array(width * height * 4)
+  const smooth = (edge0: number, edge1: number, value: number) => {
+    const t = Math.max(0, Math.min(1, (value - edge0) / (edge1 - edge0)))
+    return t * t * (3 - 2 * t)
+  }
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const u = x / (width - 1)
+      const v = y / (height - 1)
+      const horizontal = smooth(0, 0.16, u) * (1 - smooth(0.84, 1, u))
+      const vertical = smooth(0, 0.2, v) * (1 - smooth(0.8, 1, v))
+      const grain = 0.86 + 0.14 * (Math.sin(x * 12.9898 + y * 78.233) * 0.5 + 0.5)
+      const alpha = Math.round(255 * horizontal * vertical * grain)
+      const offset = (y * width + x) * 4
+      data[offset] = alpha
+      data[offset + 1] = alpha
+      data[offset + 2] = alpha
+      data[offset + 3] = 255
+    }
+  }
+  hazeAlphaTexture = new THREE.DataTexture(data, width, height, THREE.RGBAFormat)
+  hazeAlphaTexture.magFilter = THREE.LinearFilter
+  hazeAlphaTexture.minFilter = THREE.LinearFilter
+  hazeAlphaTexture.needsUpdate = true
+  return hazeAlphaTexture
+}
+
 export function HazeVeil({ width = 7, height = 1.8, opacity = 0.18, ...transform }: TransformProps & { width?: number; height?: number; opacity?: number }) {
   const material = useMemo(
-    () => new THREE.MeshBasicMaterial({ color: V6C.airHaze, transparent: true, opacity, depthWrite: false, side: THREE.DoubleSide }),
+    () => new THREE.MeshBasicMaterial({ color: V6C.airHaze, transparent: true, opacity, alphaMap: handmadeHazeAlphaTexture(), depthWrite: false, side: THREE.DoubleSide }),
     [opacity],
   )
   return (
