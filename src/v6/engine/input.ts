@@ -22,6 +22,18 @@ export const input: InputState = {
   usingTouch: false,
 }
 
+export type LookDelta = { dx: number; dy: number }
+
+/** Allocation-free form for fixed-step runtime code. */
+export function consumeLookInto(out: LookDelta) {
+  out.dx = input.lookDX
+  out.dy = input.lookDY
+  input.lookDX = 0
+  input.lookDY = 0
+  return out
+}
+
+/** Compatibility API for parent/UI lanes. Prefer consumeLookInto in hot paths. */
 export function consumeLook() {
   const dx = input.lookDX
   const dy = input.lookDY
