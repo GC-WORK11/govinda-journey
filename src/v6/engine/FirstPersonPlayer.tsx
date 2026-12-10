@@ -173,7 +173,8 @@ export function FirstPersonPlayer() {
     }
     const click = () => {
       if (!input.usingTouch && document.pointerLockElement !== dom) {
-        dom.requestPointerLock?.()
+        const request = dom.requestPointerLock?.()
+        request?.catch?.(() => {})
       }
     }
     const pointerdown = (event: PointerEvent) => {
