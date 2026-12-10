@@ -1,0 +1,91 @@
+{
+  "deployment": "https://govinda-journey-3raie17vz-govindasince2004-6895s-projects.vercel.app/",
+  "capturedAt": "2026-12-10T23:42:55.899Z",
+  "shots": [
+    {
+      "shot": "desktop-start-menu",
+      "pos": null
+    },
+    {
+      "shot": "desktop-ent",
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -219.55,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 11.9,
+        "frameMs": 83.82,
+        "worstMs": 88.2,
+        "drawCalls": 124,
+        "triangles": 96232,
+        "geometries": 171,
+        "textures": 16,
+        "quality": "high"
+      }
+    },
+    {
+      "shot": "desktop-finale",
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -316.15,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 19.5,
+        "frameMs": 51.28,
+        "worstMs": 58.7,
+        "drawCalls": 44,
+        "triangles": 71974,
+        "geometries": 249,
+        "textures": 17,
+        "quality": "high"
+      }
+    },
+    {
+      "shot": "mobile-start-menu",
+      "pos": null
+    },
+    {
+      "shot": "mobile-ent",
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -219.55,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 32.1,
+        "frameMs": 31.2,
+        "worstMs": 43,
+        "drawCalls": 110,
+        "triangles": 88518,
+        "geometries": 301,
+        "textures": 11,
+        "quality": "high"
+      }
+    },
+    {
+      "shot": "mobile-finale",
+      "pos": {
+        "x": 0,
+        "y": 1.62,
+        "z": -316.15,
+        "yaw": 0
+      },
+      "perf": {
+        "fps": 42.7,
+        "frameMs": 23.4,
+        "worstMs": 26.3,
+        "drawCalls": 34,
+        "triangles": 70574,
+        "geometries": 309,
+        "textures": 11,
+        "quality": "high"
+      }
+    }
+  ],
+  "errors": []
+}
