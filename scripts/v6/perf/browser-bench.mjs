@@ -86,6 +86,14 @@ async function controlEvidence(cdp, mobile) {
   const keyboardZDelta = afterKey.z - beforeKey.z
   const keyboardPass = keyboardZDelta < -0.35
 
+  await cdp.eval('window.__v6Perf.resetPlayer(); true')
+  await cdp.send('Input.dispatchKeyEvent', { type: 'keyDown', code: 'KeyW', key: 'w', windowsVirtualKeyCode: 87, nativeVirtualKeyCode: 87 })
+  await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', code: 'KeyW', key: 'w', windowsVirtualKeyCode: 87 })
+  await sleep(220)
+  const afterQuick = await cdp.eval('window.__v6Perf.state().pos')
+  const quickTapZDelta = afterQuick.z - 10
+  const quickTapPass = quickTapZDelta < -0.05
+
   let mouseYawDelta = null, pointerLocked = null, mouseLookPass = null
   if (!mobile) {
     await cdp.eval('window.__v6Perf.resetPlayer(); true')
@@ -117,7 +125,7 @@ async function controlEvidence(cdp, mobile) {
     touchPass = touchZDelta < -0.25
   }
   await cdp.eval('window.__v6Perf.resetPlayer(); window.__v6Perf.autopilot(true); true')
-  return { keyboardZDelta, keyboardPass, mouseYawDelta, pointerLocked, mouseLookPass, touchZDelta, touchPass }
+  return { keyboardZDelta, keyboardPass, quickTapZDelta, quickTapPass, mouseYawDelta, pointerLocked, mouseLookPass, touchZDelta, touchPass }
 }
 
 async function measureViewport(cdp, name, width, height, mobile) {
@@ -160,7 +168,7 @@ try {
   const consoleErrors = cdp.events.filter((e) => e.method === 'Runtime.exceptionThrown').length
   const result = {
     at: new Date().toISOString(), gpuMode, seconds, desktop, mobile, consoleErrors,
-    pass: !consoleErrors && desktop.summary.frameMsP95 < 8.33 && desktop.summary.drawCallsP50 > 0 && desktop.state.step > 0 && desktop.controls.keyboardPass && desktop.controls.mouseLookPass && mobile.controls.keyboardPass && mobile.controls.touchPass && desktop.state.interactionSeen === 'perf-node' && mobile.state.interactionSeen === 'perf-node',
+    pass: !consoleErrors && desktop.summary.frameMsP95 < 8.33 && desktop.summary.drawCallsP50 > 0 && desktop.state.step > 0 && desktop.controls.keyboardPass && desktop.controls.quickTapPass && desktop.controls.mouseLookPass && mobile.controls.keyboardPass && mobile.controls.quickTapPass && mobile.controls.touchPass && desktop.state.interactionSeen === 'perf-node' && mobile.state.interactionSeen === 'perf-node',
   }
   mkdirSync(dirname(outPath), { recursive: true })
   writeFileSync(outPath, JSON.stringify(result, null, 2))

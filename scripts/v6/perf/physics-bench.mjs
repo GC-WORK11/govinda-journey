@@ -1,8 +1,18 @@
 #!/usr/bin/env node
 // Deterministic collision/player stepping benchmark. No browser or renderer required.
 import { writeFileSync } from 'node:fs'
-import { pathToFileURL } from 'node:url'
-import { execFileSync } from 'node:child_process'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { execFileSync, spawnSync } from 'node:child_process'
+
+// heapUsed deltas are only meaningful if the harness can collect before/after. Re-exec
+// once with --expose-gc so the default `node scripts/...` command measures real retained growth.
+if (!globalThis.gc && process.env.V6_PHYSICS_GC_REEXEC !== '1') {
+  const child = spawnSync(process.execPath, ['--expose-gc', fileURLToPath(import.meta.url), ...process.argv.slice(2)], {
+    stdio: 'inherit',
+    env: { ...process.env, V6_PHYSICS_GC_REEXEC: '1' },
+  })
+  process.exit(child.status ?? 1)
+}
 
 const compiled = execFileSync(process.execPath, ['scripts/v6/perf/compile-engine.mjs'], { encoding: 'utf8' }).trim()
 const E = await import(pathToFileURL(compiled).href + '?t=' + Date.now())
@@ -77,7 +87,7 @@ const result = {
   bitIdentical,
   final: { x: posA.x, y: posA.y, z: posA.z, grounded: a.state.grounded, groundId: a.state.groundId },
   heapDeltaBytesHotLoop: hotHeapDelta,
-  pass: bitIdentical && posA.y >= -0.01 && posA.y < 8 && Number.isFinite(posA.x + posA.y + posA.z),
+  pass: bitIdentical && posA.y >= -0.01 && posA.y < 8 && Number.isFinite(posA.x + posA.y + posA.z) && hotHeapDelta < 65536,
 }
 writeFileSync(outPath, JSON.stringify(result, null, 2))
 console.log(JSON.stringify(result, null, 2))

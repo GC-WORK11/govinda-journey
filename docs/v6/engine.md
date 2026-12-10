@@ -95,7 +95,7 @@ Touch behavior:
 - UI lanes can instead call `virtualMove(x,z)`, `virtualSprint(on)`, `pressJump()`, `holdJump(on)`, and `pressUse()` from their own buttons/joysticks
 - `input.touchMoveVisual` exposes normalized active joystick state (`active/startX/startY/x/y/dx/dy/nx/ny`) so UI lanes can render a clay-styled stick without duplicating gesture logic
 
-Input sampling is controller-owned. Do not read raw key state directly in world/story code.
+Genuine short keyboard taps shorter than one display frame are latched for at most 160 ms from keydown, so low-FPS devices do not miss them; keys already held longer release immediately without sticky movement. Input sampling is controller-owned. Do not read raw key state directly in world/story code.
 
 ### `src/v6/player/controller.ts`
 
@@ -213,7 +213,7 @@ node scripts/v6/perf/browser-bench.mjs /tmp/v6-engine-browser-perf.json 6
 ```
 
 - `contracts-test` validates fixed-step behavior, interaction selection/use-once, save roundtrip/checksum rejection, wall/step collision, broadphase exactness after removal, object pooling, and instancing slots.
-- `physics-bench` runs two independent deterministic player simulations and requires bit-identical final state.
+- `physics-bench` runs two independent deterministic player simulations and requires bit-identical final state. It re-executes itself with `--expose-gc` when needed and fails if forced-GC retained heap growth in the 4,800-step hot loop is positive by more than 65,536 bytes.
 - `browser-bench` starts Vite and headless Chrome without puppeteer, opens `/src/v6/perf/index.html`, and writes JSON containing fps/frame-time percentiles, draw calls, triangles, heap, quality state, and mobile/desktop viewport results. It passes `--disable-frame-rate-limit --disable-gpu-vsync`, so fps is an engine/render upper-bound measurement, not a display-vsync claim.
 
 Environment knobs for browser QA:
@@ -228,8 +228,8 @@ Environment: Linux x86_64, Node 24, headless Chrome 156, 1440×900 desktop viewp
 
 - TypeScript: `npx tsc -p . --noEmit` passes with zero errors.
 - Contracts: all 12 contract checks pass.
-- Physics: 12,000 fixed steps against 161 colliders completed in 9.673 ms; 0.806 µs/step; 1,240,610 fixed steps/s; repeated independent runs bit-identical; final state grounded. The speedup comes from the static broadphase; measured heap growth in a repeated hot loop was 93,120 bytes across 4,800 steps (about 19 bytes/step, dominated by VM noise rather than intentional API allocations).
-- Browser harness, unlocked frame rate, hardware-GPU mode requested: desktop average 1,923 fps, frame p50 0.40 ms, frame p95 0.80 ms, frame p99 2.10 ms, CPU/render p95 0.6 ms, median draw calls 13, draw-call p95 13, median triangles 11,652, heap 9.09 MB. Mobile viewport average 2,072 fps, frame p50 0.40 ms, frame p95 0.80 ms, frame p99 1.51 ms, CPU p95 0.6 ms/render p95 0.5 ms, median draw calls 7, draw-call p95 7, median triangles 11,580, heap 12.77 MB. Zero console exceptions. Real CDP input validation passed: desktop keyboard W moved −2.189 m in 420 ms; pointer lock engaged and mouse movement changed yaw by −0.176 rad; mobile keyboard moved −2.233 m and touch joystick moved −2.189 m. Browser interaction validation also passed: both desktop and mobile focused `perf-node` while walking through the harness.
+- Physics: 12,000 fixed steps against 161 colliders completed in 9.21 ms; 0.767 µs/step; 1,302,972 fixed steps/s; repeated independent runs bit-identical; final state grounded. The forced-GC hot-loop heap delta was −63,488 bytes across 4,800 steps, meaning no positive retained heap growth was measured in the collision/stepping loop.
+- Browser harness, unlocked frame rate, hardware-GPU mode requested: desktop average 1,923 fps, frame p50 0.40 ms, frame p95 0.80 ms, frame p99 2.10 ms, CPU/render p95 0.6 ms, median draw calls 13, draw-call p95 13, median triangles 11,652, heap 9.09 MB. Mobile viewport average 2,072 fps, frame p50 0.40 ms, frame p95 0.80 ms, frame p99 1.51 ms, CPU p95 0.6 ms/render p95 0.5 ms, median draw calls 7, draw-call p95 7, median triangles 11,580, heap 12.77 MB. Zero console exceptions. Real CDP input validation passed: desktop keyboard W moved −2.189 m in 420 ms and a zero-duration quick tap still moved −0.802 m through the short-tap latch; pointer lock engaged and mouse movement changed yaw by −0.176 rad; mobile keyboard moved −1.973 m, quick tap moved −0.802 m, and touch joystick moved −2.189 m. Browser interaction validation also passed: both desktop and mobile focused `perf-node` while walking through the harness.
 - Because browser QA disables vsync, the fps numbers prove engine headroom in a simple harness, not final 120 fps product performance. Integrated-world lanes must rerun `browser-bench` or add equivalent scene budgets after real art/story content lands.
 
 ## Integration rules for other lanes

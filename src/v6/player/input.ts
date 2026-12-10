@@ -16,6 +16,8 @@ export const DEFAULT_INPUT_OPTIONS: InputOptions = {
   preventGameKeyScroll: true,
 }
 
+const MIN_KEY_HOLD_MS = 160
+
 const GAME_KEYS = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'ShiftLeft', 'ShiftRight', 'KeyE', 'Enter'])
 type TouchTrack = { id: number; kind: 'move' | 'look'; startX: number; startY: number; x: number; y: number }
 
@@ -38,11 +40,17 @@ export class FirstPersonInput {
   private opts: InputOptions = { ...DEFAULT_INPUT_OPTIONS }
   private disposers: Array<() => void> = []
   private touches = new Map<number, TouchTrack>()
+  private keyLatches = new Map<string, number>()
+  private keyDownTimes = new Map<string, number>()
   private moveTouch: TouchTrack | null = null
   private virtualX = 0
   private virtualZ = 0
   private externalSprint = false
   private jumpPulse = false
+
+  private keyDown(code: string) {
+    return this.keys.has(code) || (this.keyLatches.get(code) ?? 0) > performance.now()
+  }
 
   private updateTouchVisual(t: TouchTrack | null) {
     const v = this.touchMoveVisual
@@ -60,6 +68,7 @@ export class FirstPersonInput {
     const onKeyDown = (e: KeyboardEvent) => {
       if (!this.enabled || isEditable(e.target)) return
       if (this.opts.preventGameKeyScroll && GAME_KEYS.has(e.code)) e.preventDefault()
+      if (!e.repeat) this.keyDownTimes.set(e.code, performance.now())
       this.keys.add(e.code)
       this.usingTouch = false
       if (!e.repeat && (e.code === 'KeyE' || e.code === 'Enter')) this.useQueued = true
@@ -67,8 +76,15 @@ export class FirstPersonInput {
     }
     const onKeyUp = (e: KeyboardEvent) => {
       this.keys.delete(e.code)
+      // Low-FPS devices can otherwise miss a real quick tap entirely when keydown+keyup
+      // both land inside one rAF gap. Extend only genuinely short taps; releasing a key
+      // that was already held long enough stays immediate and does not feel sticky.
+      const downAt = this.keyDownTimes.get(e.code)
+      const now = performance.now()
+      if (downAt !== undefined && now - downAt < MIN_KEY_HOLD_MS) this.keyLatches.set(e.code, downAt + MIN_KEY_HOLD_MS)
+      this.keyDownTimes.delete(e.code)
     }
-    const onBlur = () => { this.keys.clear(); this.jumpHeld = false; this.touches.clear(); this.updateTouchVisual(null) }
+    const onBlur = () => { this.keys.clear(); this.keyLatches.clear(); this.keyDownTimes.clear(); this.jumpHeld = false; this.touches.clear(); this.moveTouch = null; this.updateTouchVisual(null) }
     const onMouseMove = (e: MouseEvent) => {
       if (!this.enabled) return
       if (this.pointerLocked) {
@@ -142,6 +158,8 @@ export class FirstPersonInput {
     this.disposers.length = 0
     this.canvas = null
     this.keys.clear()
+    this.keyLatches.clear()
+    this.keyDownTimes.clear()
     this.touches.clear()
     this.updateTouchVisual(null)
     this.pointerLocked = false
@@ -159,10 +177,10 @@ export class FirstPersonInput {
   sample(out: MoveInput = this.state): MoveInput {
     let x = this.virtualX
     let z = this.virtualZ
-    if (this.keys.has('KeyA') || this.keys.has('ArrowLeft')) x -= 1
-    if (this.keys.has('KeyD') || this.keys.has('ArrowRight')) x += 1
-    if (this.keys.has('KeyW') || this.keys.has('ArrowUp')) z += 1
-    if (this.keys.has('KeyS') || this.keys.has('ArrowDown')) z -= 1
+    if (this.keyDown('KeyA') || this.keyDown('ArrowLeft')) x -= 1
+    if (this.keyDown('KeyD') || this.keyDown('ArrowRight')) x += 1
+    if (this.keyDown('KeyW') || this.keyDown('ArrowUp')) z += 1
+    if (this.keyDown('KeyS') || this.keyDown('ArrowDown')) z -= 1
 
     const t = this.moveTouch
     if (t) {
@@ -176,7 +194,7 @@ export class FirstPersonInput {
     if (mag > 1) { x /= mag; z /= mag }
     out.x = x
     out.z = z
-    out.sprint = this.externalSprint || this.keys.has('ShiftLeft') || this.keys.has('ShiftRight')
+    out.sprint = this.externalSprint || this.keyDown('ShiftLeft') || this.keyDown('ShiftRight')
     out.jump = this.jumpHeld || this.jumpPulse
     this.jumpPulse = false
     out.lookX = this.lookX
