@@ -140,12 +140,14 @@ async function measureViewport(cdp, name, width, height, mobile) {
     await sleep(250)
   }
   await sleep(500)
+  const qualityTest = await cdp.eval('window.__v6Perf.qualityTest()')
+  const qualityPass = qualityTest.degraded === 'balanced' && qualityTest.recovered === 'high'
   const controls = await controlEvidence(cdp, mobile)
   await sleep(180)
   await cdp.eval('window.__v6Perf.autopilot(true); window.__v6Perf.reset(); true')
   await sleep(seconds * 1000)
   const sample = await cdp.eval('({summary: window.__v6Perf.summary(), renderer: window.__v6Perf.renderer(), state: window.__v6Perf.state(), nav: {dpr: devicePixelRatio, ua: navigator.userAgent}})')
-  return { name, width, height, mobile, controls, ...sample }
+  return { name, width, height, mobile, qualityTest, qualityPass, controls, ...sample }
 }
 
 const vite = spawn(process.execPath, [resolve(root, 'node_modules/vite/bin/vite.js'), '--host', '127.0.0.1', '--port', String(vitePort), '--strictPort'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] })

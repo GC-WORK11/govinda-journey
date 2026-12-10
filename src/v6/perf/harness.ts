@@ -172,6 +172,14 @@ const hook = {
   resetPlayer: () => controller.spawn(0, 0.02, 10, 0),
   jump: () => controller.input.pressJump(),
   use: () => controller.input.pressUse(),
+  qualityTest: () => {
+    const applied: string[] = []
+    const testQuality = new AdaptiveQuality((level) => { applied.push(level.name) }, { mobile: false, initialLevel: 1, holdFrames: 1 })
+    for (let i = 0; i < 60; i++) testQuality.sample(20)
+    const degraded = testQuality.level.name
+    for (let i = 0; i < 300; i++) testQuality.sample(1)
+    return { applied, degraded, recovered: testQuality.level.name }
+  },
   reset: () => { rec.head = 0; rec.count = 0; rec.frame = 0; rec.begin(performance.now()) },
   stop: () => { running = false },
 }
