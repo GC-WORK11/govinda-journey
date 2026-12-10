@@ -128,7 +128,7 @@ export const CHAPTERS: ChapterDef[] = [
     ],
     characters: [
       {
-        id: 'younger-echo', name: 'Younger echo', role: 'a symbolic younger self', position: [-2.3, 0, 5.1], color: '#3b3330', accent: '#f3e9da',
+        id: 'younger-echo', name: 'Younger echo', role: 'a symbolic younger self', position: [-1.45, 0, 2.5], color: '#3b3330', accent: '#f3e9da',
         lines: [
           'I do not know what a system is yet.',
           'I only know that some things feel alive when they answer back.',

@@ -23,7 +23,7 @@ const targetYaw = (chapter, camera, target) => yawTo(camera[0], z(chapter, camer
 
 const desktopShots = [
   { name: 'ux-origin-entrance-labels', chapter: 'origin', category: 'chapter-entrance/label-collision', camera: [0, 8.2], settle: 4200 },
-  { name: 'ux-origin-younger-echo-framing', chapter: 'origin', category: 'character-framing', camera: [0.2, 7.6], target: [-2.3, 5.1], settle: 1200 },
+  { name: 'ux-origin-younger-echo-framing', chapter: 'origin', category: 'character-framing', camera: [0.2, 7.6], target: [-1.45, 2.5], settle: 1200 },
   { name: 'ux-iit-entrance-labels', chapter: 'iit', category: 'chapter-entrance/label-collision', camera: [0, 8.2], settle: 3300 },
   { name: 'ux-iit-student-framing', chapter: 'iit', category: 'character-framing', camera: [1.5, 7.1], target: [4.7, 4.7], settle: 1200 },
   { name: 'ux-weekend-mechanic-closeup', chapter: 'weekend', category: 'mechanic-closeup/label-collision', mechanic: 'build-order', camera: [0, 0.35], settle: 3300 },
@@ -49,7 +49,7 @@ const desktopShots = [
 
 const mobileShots = [
   { name: 'ux-mobile-origin-entrance-hud', chapter: 'origin', category: 'mobile-hud/chapter-entrance', camera: [0, 8.2], settle: 4200, hud: true },
-  { name: 'ux-mobile-origin-character-framing', chapter: 'origin', category: 'mobile-character-framing', camera: [0.2, 7.6], target: [-2.3, 5.1], settle: 1200 },
+  { name: 'ux-mobile-origin-character-framing', chapter: 'origin', category: 'mobile-character-framing', camera: [0.2, 7.6], target: [-1.45, 2.5], settle: 1200 },
   { name: 'ux-mobile-weekend-mechanic', chapter: 'weekend', category: 'mobile-mechanic-closeup/hud', mechanic: 'build-order', camera: [0, 0.35], settle: 3300, hud: true },
   { name: 'ux-mobile-weekend-rear-door', chapter: 'weekend', category: 'mobile-rear-door-continuity', camera: [0, -4.25], settle: 1600 },
   { name: 'ux-mobile-alive-entrance-commuter', chapter: 'alive', category: 'mobile-hud/character-framing', camera: [0, 7.8], target: [-4.0, 3.8], settle: 3300, hud: true },
