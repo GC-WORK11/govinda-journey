@@ -213,13 +213,15 @@ async function measureViewport(cdp, name, width, height, mobile) {
   const controls = await controlEvidence(cdp, mobile)
 
   await resetPlayer(cdp)
+  await cdp.send('HeapProfiler.collectGarbage').catch(() => {})
   const beforeMeasure = await cdp.eval('window.__v6.position()')
   await key(cdp, 'keyDown')
   await sleep(80)
   await cdp.eval('window.__v6EnginePerf.reset(); true')
   await sleep(seconds * 1000)
   await key(cdp, 'keyUp')
-  await sleep(120)
+  await cdp.send('HeapProfiler.collectGarbage').catch(() => {})
+  await sleep(140)
   const afterMeasure = await cdp.eval('window.__v6.position()')
   const movementZDelta = afterMeasure.z - beforeMeasure.z
   const sample = await cdp.eval('({summary: window.__v6EnginePerf.summary(), renderer: window.__v6EnginePerf.renderer(), state: window.__v6EnginePerf.state(), game: { quality: window.__v6.state().quality, currentChapter: window.__v6.state().currentChapter }, nav: { dpr: devicePixelRatio, ua: navigator.userAgent }})')

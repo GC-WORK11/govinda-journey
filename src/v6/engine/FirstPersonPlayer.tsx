@@ -91,6 +91,7 @@ export function FirstPersonPlayer() {
   const bob = useRef(0)
   const jumpBuffer = useRef(0)
   const accumulator = useRef(0)
+  const fixedSteps = useRef(0)
   const lastTeleportVersion = useRef(playerRuntime.teleportVersion)
   const lastNearest = useRef(-1)
 
@@ -121,6 +122,8 @@ export function FirstPersonPlayer() {
         pointerLocked: document.pointerLockElement === gl.domElement,
         usingTouch: input.usingTouch,
         fixedDt: FIXED_DT,
+        fixedSteps: fixedSteps.current,
+        alpha: Math.min(1, accumulator.current / FIXED_DT),
         accumulator: accumulator.current,
       }),
     }
@@ -239,6 +242,7 @@ export function FirstPersonPlayer() {
       prevPos.current.copy(pos.current)
       stepPlayerFixed(FIXED_DT, state, uiBlocking, pos.current, prevPos.current, vel.current, vy, grounded, bob, jumpBuffer)
       accumulator.current -= FIXED_DT
+      fixedSteps.current++
       steps++
     }
     if (steps === MAX_CATCHUP_STEPS && accumulator.current >= FIXED_DT) accumulator.current %= FIXED_DT
