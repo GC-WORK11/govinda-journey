@@ -5,6 +5,27 @@ Full regression baseline: `v6-life-game` `3865839` (`Embed deep origin campus an
 Focused final baseline: `v6-life-game` `e5d0e35` (`Extend the ALive street through the chapter`)<br>
 Result artifacts: `/tmp/v6-playthrough-3865839-desktop-fixed.json`, `/tmp/v6-playthrough-3865839-mobile-fixed.json`, `/tmp/v6-alive-e5d0e35-desktop.json`, `/tmp/v6-alive-e5d0e35-mobile.json`
 
+
+## Parent integration result on `76ea57d`
+
+The exact ALive route-feedback issue above was fixed in the parent integration. The embedded street no longer renders its illustrative always-on route in game mode; the continuous world now renders a curved state-driven route ribbon above the extended street, with opacity driven by the three real sensor flags.
+
+Focused validation after the fix:
+
+| viewport | result | checks | route feedback | smog feedback | console/page errors |
+|---|---:|---:|---:|---:|---:|
+| desktop | PASS | 20/20 | PASS | PASS | 0/0 |
+| mobile | PASS | 20/20 | PASS | PASS | 0/0 |
+
+Full validation on the integrated commit:
+
+| viewport | result | checks | chapters | frame p50/p95 | draw calls p50/p95 | heap delta |
+|---|---:|---:|---:|---:|---:|---:|
+| desktop 1440×900 | PASS | 229/229 | 8/8 | 1.0 / 1.5 ms | 88 / 104 | −1.01 MB |
+| mobile 390×844 | PASS | 218/218 | 8/8 | 0.9 / 1.5 ms | 66 / 90 | −0.75 MB |
+
+Collision contract on the integrated commit: PASS, 14,000 samples, zero mismatches, exact=true, 3,941,665 resolutions/s.
+
 ## Method and honesty boundary
 
 `scripts/v6/qa/playthrough.mjs` drives real Chrome over raw CDP. It uses real keyboard events, mouse movement, pointer lock, touch events, DOM hit testing, and real mechanic-button clicks. It does not use puppeteer and never calls game-state mutators. `window.__v6.teleport` is used only to place the player near the next interaction or collision setup; progress is then made through the real interaction/control path.
@@ -194,11 +215,11 @@ Mobile:
 - Pause hit target is the real `BUTTON`; pause, resume, journal, and reset all pass
 - reset restores exactly `(0,10.5)` and clears all progress
 
-## Exact unfixed issues
+## Exact issue found by the lane and later fixed
 
-1. `e5d0e35` ALive cleaner-route feedback is not visible as a state change. Reproduction: run `node scripts/v6/qa/playthrough.mjs --mode=desktop --alive-only`; all three real sensor interactions complete and `sensorCount=3`, but the decoded route-region blue-score delta is `−0.0137` desktop / `−0.0261` mobile instead of a positive visible change. Two art/world causes are visible in source: `src/v6/art/environments/DelhiAliveStreets.tsx:66` renders a blue `RouteRibbon` even before sensors are placed, and the extended street bed at `src/v6/art/environments/DelhiAliveStreets.tsx:43` is scaled by `1.8` at `src/v6/world/ZoneEnvironment.tsx:181`, putting its top above the separate state-driven route plane at y `0.035` in `src/v6/world/ZoneEnvironment.tsx:188-190`. The dynamic feedback plane is therefore occluded or visually swamped by always-on route art. This is art/world ownership, so it was not edited in this lane.
+1. `e5d0e35` ALive cleaner-route feedback was not visible as a state change. Reproduction: run `node scripts/v6/qa/playthrough.mjs --mode=desktop --alive-only`; all three real sensor interactions complete and `sensorCount=3`, but the decoded route-region blue-score delta is `−0.0137` desktop / `−0.0261` mobile instead of a positive visible change. Two art/world causes are visible in source: `src/v6/art/environments/DelhiAliveStreets.tsx:66` renders a blue `RouteRibbon` even before sensors are placed, and the extended street bed at `src/v6/art/environments/DelhiAliveStreets.tsx:43` is scaled by `1.8` at `src/v6/world/ZoneEnvironment.tsx:181`, putting its top above the separate state-driven route plane at y `0.035` in `src/v6/world/ZoneEnvironment.tsx:188-190`. The dynamic feedback plane is therefore occluded or visually swamped by always-on route art. This is art/world ownership, so it was not edited in this lane.
 
-No engine/input/collision/fixed-step/pointer/touch/performance defect remains unfixed in the full `3865839` regression.
+No engine/input/collision/fixed-step/pointer/touch/performance defect remained unfixed in the full `3865839` regression. The sole ALive art-feedback defect was fixed and revalidated on `76ea57d` as documented above.
 
 ## Validation status
 
