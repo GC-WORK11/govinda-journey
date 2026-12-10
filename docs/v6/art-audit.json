@@ -28,7 +28,7 @@
     {
       "chapter": "weekend-builder-desk",
       "anchors": 5,
-      "collisionProxies": 6,
+      "collisionProxies": 7,
       "estimatedDrawCalls": {
         "high": 91,
         "medium": 73,
@@ -116,7 +116,7 @@
     "highBudgetMaxCalls": 112,
     "highBudgetTotalCalls": 814,
     "assetBytes": 20476,
-    "environmentSourceBytes": 44429,
+    "environmentSourceBytes": 46324,
     "externalModels": 0
   }
 }

@@ -24,10 +24,10 @@
         "canvas": 1,
         "stats": {
           "calls": 55,
-          "triangles": 29954,
+          "triangles": 29930,
           "points": 0,
           "lines": 0,
-          "frame": 36
+          "frame": 38
         },
         "errors": [],
         "body": 352
@@ -39,11 +39,11 @@
         "chapter": "weekend-builder-desk",
         "canvas": 1,
         "stats": {
-          "calls": 54,
-          "triangles": 33632,
+          "calls": 65,
+          "triangles": 39700,
           "points": 0,
           "lines": 0,
-          "frame": 46
+          "frame": 43
         },
         "errors": [],
         "body": 352
@@ -55,11 +55,11 @@
         "chapter": "delhi-alive-streets",
         "canvas": 1,
         "stats": {
-          "calls": 50,
+          "calls": 51,
           "triangles": 50246,
           "points": 0,
           "lines": 0,
-          "frame": 33
+          "frame": 37
         },
         "errors": [],
         "body": 352
@@ -91,7 +91,7 @@
           "triangles": 30614,
           "points": 0,
           "lines": 0,
-          "frame": 48
+          "frame": 47
         },
         "errors": [],
         "body": 352
@@ -107,7 +107,7 @@
           "triangles": 42462,
           "points": 0,
           "lines": 0,
-          "frame": 39
+          "frame": 46
         },
         "errors": [],
         "body": 352
@@ -119,11 +119,11 @@
         "chapter": "coagent-market-news-studio",
         "canvas": 1,
         "stats": {
-          "calls": 46,
-          "triangles": 26768,
+          "calls": 47,
+          "triangles": 26832,
           "points": 0,
           "lines": 0,
-          "frame": 46
+          "frame": 45
         },
         "errors": [],
         "body": 352
@@ -136,10 +136,10 @@
         "canvas": 1,
         "stats": {
           "calls": 43,
-          "triangles": 51826,
+          "triangles": 54994,
           "points": 0,
           "lines": 0,
-          "frame": 39
+          "frame": 41
         },
         "errors": [],
         "body": 352

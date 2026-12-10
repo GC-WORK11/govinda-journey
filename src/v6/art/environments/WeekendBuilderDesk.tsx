@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { V6C } from '../palette'
 import { ClayLightRig, AmbientMotion } from '../ambient'
 import { BookStack, NoticeBoard, StickyNotes, TileFloor } from '../props'
-import { ClayBox, ClayCable, ClayPlaque, ClaySphere, Desk, Laptop, PaperSheet, Chair } from '../primitives'
+import { ClayBox, ClayCable, ClayCylinder, ClayPlaque, ClaySphere, ClayTree, Desk, Laptop, PaperSheet, Chair } from '../primitives'
 import { InstancedBoxes } from '../instancing'
 import type { EnvironmentSceneProps } from '../../world/types'
 
@@ -42,6 +42,10 @@ export default function WeekendBuilderDesk({ quality, reducedMotion = false }: E
         <ClayBox size={[1.15, 0.035, 0.07]} color={V6C.paper} radius={0.012} position={[0, 0, 0.02]} />
       </group>
 
+      {/* a worn round rug anchors the compact cockpit without adding collision complexity */}
+      <ClayCylinder radius={1.35} height={0.018} color={V6C.rose} position={[0, 0.018, 0.08]} receiveShadow />
+      <ClayCylinder radius={1.02} height={0.01} color={V6C.paperDim} position={[0, 0.03, 0.08]} receiveShadow />
+
       {/* main desk cockpit */}
       <group position={[0, 0, -0.72]} rotation={[0, 0.02, 0]}>
         <Desk width={2.25} depth={0.9} height={0.72} />
@@ -68,6 +72,18 @@ export default function WeekendBuilderDesk({ quality, reducedMotion = false }: E
       </group>
       <group position={[2.69, 1.25, -0.6]} rotation={[0, -Math.PI / 2, 0]}>
         <StickyNotes count={quality === 'low' ? 8 : 14} width={1.15} height={1.05} seed={31} />
+      </group>
+
+      {/* left-wall shelf and a small plant keep the interior inhabited rather than staged */}
+      <group position={[-2.58, 1.02, 0.72]} rotation={[0, Math.PI / 2, 0]}>
+        <ClayBox size={[1.05, 0.08, 0.28]} color={V6C.woodLight} radius={0.03} />
+        {[-0.34, -0.18, 0.02, 0.22].map((x, i) => (
+          <ClayBox key={x} size={[0.11, 0.34 + (i % 2) * 0.06, 0.18]} color={[V6C.moss, V6C.rose, V6C.marigold, V6C.signBlue][i]} radius={0.018} position={[x, 0.2, 0]} rotation={[0, 0, (i - 1.5) * 0.025]} />
+        ))}
+      </group>
+      <group position={[2.05, 0.02, 1.35]}>
+        <ClayCylinder radius={0.18} height={0.22} color={V6C.terracotta} position={[0, 0.11, 0]} />
+        <ClayTree height={0.72} color={V6C.leafDark} position={[0, 0.18, 0]} />
       </group>
 
       {/* cable and warm lamp make the desk feel used, not staged */}

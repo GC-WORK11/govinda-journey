@@ -18,7 +18,7 @@ export default function SignFlowLab({ quality, reducedMotion = false }: Environm
       [0.17, 0.99, 0], [0.22, 1.09, 0.01], [0.25, 1.18, 0.01], [0.27, 1.26, 0.01],
       [0.22, 0.9, -0.01], [0.28, 0.98, -0.01], [0.32, 1.06, -0.01], [0.35, 1.13, -0.01],
     ]
-    return pts.map((p, i) => ({ position: p as [number, number, number], scale: i % 4 === 0 ? 0.025 : 0.019, color: i % 4 === 0 ? V6C.marigold : V6C.signBlue }))
+    return pts.map((p, i) => ({ position: [p[0], p[1], p[2] + 0.12] as [number, number, number], scale: i % 4 === 0 ? 0.025 : 0.019, color: i % 4 === 0 ? V6C.marigold : V6C.signBlue }))
   }, [])
   return (
     <group>

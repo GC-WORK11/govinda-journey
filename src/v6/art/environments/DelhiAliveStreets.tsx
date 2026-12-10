@@ -6,20 +6,22 @@ import { HazeVeil, MergedGroundScatter, SensorPost } from '../props'
 import { InstancedBoxes, InstancedSpheres, type InstanceTransform } from '../instancing'
 import { lodFor, type EnvironmentSceneProps } from '../../world/types'
 
-/** Delhi air / ALive streets: a warm street miniature crossed by sensors, haze and a lower-smoke walking route. */
-export default function DelhiAliveStreets({ quality, densityScale = 1, reducedMotion = false }: EnvironmentSceneProps) {
-  const lod = lodFor(quality)
-  const windows = useMemo(() => {
-    const out = []
-    for (const side of [-1, 1]) for (let house = 0; house < 3; house++) for (let floor = 0; floor < 2; floor++) for (let col = 0; col < 2; col++) {
-      out.push({
-        position: [side * 2.35, 0.75 + floor * 0.52, -1.45 + house * 1.1 + col * 0.34] as [number, number, number],
-        scale: [0.025, 0.24, 0.22] as [number, number, number],
+const facadeWindows: InstanceTransform[] = []
+for (let house = 0; house < 3; house++) {
+  for (let floor = 0; floor < 2; floor++) {
+    for (const offset of [-0.18, 0.18]) {
+      facadeWindows.push({
+        position: [-1.1 + house * 1.1 + offset, 0.75 + floor * 0.52, 0.185],
+        scale: [0.22, 0.24, 0.025],
         color: floor ? V6C.waterLight : V6C.screenPaper,
       })
     }
-    return out
-  }, [])
+  }
+}
+
+/** Delhi air / ALive streets: a warm street miniature crossed by sensors, haze and a lower-smoke walking route. */
+export default function DelhiAliveStreets({ quality, densityScale = 1, reducedMotion = false }: EnvironmentSceneProps) {
+  const lod = lodFor(quality)
   const motes = useMemo(() => {
     const count = Math.min(lod.maxScatterInstances, Math.round(42 * lod.density * densityScale))
     return Array.from({ length: count }, (_, i) => {
@@ -49,12 +51,12 @@ export default function DelhiAliveStreets({ quality, densityScale = 1, reducedMo
               <group key={house} position={[-1.1 + house * 1.1, 0, 0]}>
                 <ClayBox size={[0.94, 1.32 + house * 0.08, 0.36]} color={house % 2 ? V6C.cream : V6C.sand} radius={0.04} position={[0, 0.66, 0]} />
                 <ClayBox size={[1.02, 0.16, 0.44]} color={house % 2 ? V6C.terracotta : V6C.brick} radius={0.035} position={[0, 1.4 + house * 0.08, 0]} />
-                <ClayBox size={[0.28, 0.5, 0.06]} color={V6C.wood} radius={0.03} position={[0, 0.26, side * 0.2]} />
+                <ClayBox size={[0.28, 0.5, 0.06]} color={V6C.wood} radius={0.03} position={[0, 0.26, 0.2]} />
               </group>
             ))}
+            <InstancedBoxes instances={facadeWindows} color={V6C.waterLight} castShadow={false} />
           </group>
         ))}
-        <InstancedBoxes instances={windows} color={V6C.waterLight} castShadow={false} />
 
         {/* ALive sensor layer */}
         {[[-0.9, -1.45], [0.95, -0.25], [-0.95, 1.1]].map(([x, z], i) => (

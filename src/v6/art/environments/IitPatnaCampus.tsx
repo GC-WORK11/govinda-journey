@@ -12,8 +12,9 @@ export default function IitPatnaCampus({ quality, densityScale = 1, reducedMotio
   const lod = lodFor(quality)
   const windows = useMemo(() => {
     const out = []
-    for (let row = 0; row < 2; row++) for (let col = 0; col < 7; col++) {
-      out.push({ position: [(col - 3) * 0.55, 0.82 + row * 0.48, -2.735] as [number, number, number], scale: [0.28, 0.3, 0.025] as [number, number, number], color: row ? V6C.waterLight : V6C.screenPaper })
+    const columns = [-1.65, -1.1, -0.55, 0.55, 1.1, 1.65]
+    for (let row = 0; row < 2; row++) for (const x of columns) {
+      out.push({ position: [x, 0.82 + row * 0.48, 0.185] as [number, number, number], scale: [0.28, 0.3, 0.025] as [number, number, number], color: row ? V6C.waterLight : V6C.screenPaper })
     }
     return out
   }, [])

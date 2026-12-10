@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { V6C } from '../palette'
 import { ClayLightRig, AmbientMotion } from '../ambient'
-import { ClayBox, ClayCable, ClayPlaque, ClaySphere, Desk, Laptop, PaperSheet } from '../primitives'
+import { ClayBox, ClayCable, ClayCylinder, ClayPlaque, ClaySphere, Desk, Laptop, PaperSheet } from '../primitives'
 import { StickyNotes, TileFloor } from '../props'
 import { ClayCharacter, CHARACTER_SKINS } from '../characters'
 import { InstancedBoxes } from '../instancing'
@@ -60,6 +60,7 @@ export default function CoAgentStudio({ quality, reducedMotion = false }: Enviro
 
       {/* camera/studio lamp shapes kept clay and matte */}
       <group position={[-1.8, 0.02, 0.75]} rotation={[0, 0.62, 0]}>
+        <ClayCylinder radius={0.18} height={0.045} color={V6C.charcoal} position={[0, 0.025, 0]} />
         <ClayCable points={[[0, 0.05, 0], [0, 0.9, 0], [0.28, 1.12, -0.1]]} color={V6C.charcoal} radius={0.025} />
         <ClayBox size={[0.32, 0.2, 0.24]} color={V6C.charcoal} radius={0.04} position={[0.35, 1.1, -0.12]} />
         <ClaySphere radius={0.075} color={V6C.marigold} position={[0.51, 1.1, -0.12]} castShadow={false} />

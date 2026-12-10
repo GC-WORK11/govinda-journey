@@ -109,14 +109,14 @@ A runtime smoke measurement was also taken in the local Vite dev server with `qu
 | chapter | measured draw calls | measured triangles |
 | --- | ---: | ---: |
 | `home-origin` | 55 | 38,606 |
-| `iit-patna-campus` | 55 | 29,954 |
-| `weekend-builder-desk` | 54 | 33,632 |
-| `delhi-alive-streets` | 50 | 50,246 |
+| `iit-patna-campus` | 55 | 29,930 |
+| `weekend-builder-desk` | 65 | 39,700 |
+| `delhi-alive-streets` | 51 | 50,246 |
 | `hackathon-workshop-classroom` | 87 | 36,662 |
 | `sign-flow-accessibility-lab` | 46 | 30,614 |
 | `ent-distributed-compute-room` | 61 | 42,462 |
-| `coagent-market-news-studio` | 46 | 26,768 |
-| `future-horizon` | 43 | 51,826 |
+| `coagent-market-news-studio` | 47 | 26,832 |
+| `future-horizon` | 43 | 54,994 |
 
 The raw capture is committed as `docs/v6/runtime-measurement.json`. The densest measured environment is **87 draw calls**, leaving roughly 33 calls of headroom before the 120-call environment budget. Triangle counts remain small for a modern desktop GPU; the 120fps risk is much more likely to come from engine postprocessing or simultaneous chapter mounting than from these scenes.
 

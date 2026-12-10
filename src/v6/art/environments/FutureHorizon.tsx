@@ -6,19 +6,33 @@ import { ClayLightRig, AmbientMotion } from '../ambient'
 import { ClayBox, ClayPlatform, ClayPlaque, ClaySphere, ClayTree } from '../primitives'
 import { MergedGroundScatter, PathStones } from '../props'
 import { ClayCharacter, CHARACTER_SKINS } from '../characters'
-import { InstancedSpheres, useScatterInstances } from '../instancing'
+import { InstancedSpheres, useScatterInstances, type InstanceTransform } from '../instancing'
 import { lodFor, type EnvironmentSceneProps } from '../../world/types'
 
 /** Future horizon: open, unresolved and hopeful without claiming what happens next. */
 export default function FutureHorizon({ quality, densityScale = 1, reducedMotion = false }: EnvironmentSceneProps) {
   const lod = lodFor(quality)
   const clouds = useMemo(() => {
-    const count = quality === 'low' ? 8 : 16
-    return Array.from({ length: count }, (_, i) => ({
-      position: [-3.2 + (i % 8) * 0.9, 2.0 + Math.floor(i / 8) * 0.34, -2.6 - (i % 3) * 0.25] as [number, number, number],
-      scale: [0.28 + (i % 3) * 0.08, 0.1, 0.13 + (i % 2) * 0.04] as [number, number, number],
-      color: i % 2 ? V6C.paper : V6C.sky,
-    }))
+    const cloudCount = quality === 'low' ? 4 : 8
+    const instances: InstanceTransform[] = []
+    const rnd = (n: number) => {
+      const x = Math.sin(91 * 17.31 + n * 12.9898) * 43758.5453
+      return x - Math.floor(x)
+    }
+    for (let cloud = 0; cloud < cloudCount; cloud++) {
+      const cx = -3.4 + (cloud % 4) * 2.15 + (rnd(cloud * 5 + 1) - 0.5) * 0.5
+      const cy = 2.0 + Math.floor(cloud / 4) * 0.38 + (rnd(cloud * 5 + 2) - 0.5) * 0.16
+      const cz = -2.45 - (cloud % 2) * 0.34 + (rnd(cloud * 5 + 3) - 0.5) * 0.28
+      for (let lobe = 0; lobe < 3; lobe++) {
+        const n = cloud * 15 + lobe * 3
+        instances.push({
+          position: [cx + (lobe - 1) * (0.18 + rnd(n) * 0.08), cy + (rnd(n + 1) - 0.5) * 0.08, cz + (rnd(n + 2) - 0.5) * 0.1] as [number, number, number],
+          scale: [0.2 + rnd(n + 3) * 0.14, 0.07 + rnd(n + 4) * 0.04, 0.11 + rnd(n + 5) * 0.06] as [number, number, number],
+          color: (cloud + lobe) % 2 ? V6C.paper : V6C.sky,
+        })
+      }
+    }
+    return instances
   }, [quality])
   const fireflies = useScatterInstances({
     count: Math.min(lod.maxScatterInstances, Math.round(36 * lod.density * densityScale)),

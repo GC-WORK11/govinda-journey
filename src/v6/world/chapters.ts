@@ -166,6 +166,7 @@ export const CHAPTERS: Record<EnvironmentDefinition['id'], EnvironmentDefinition
       box('right-wall', [2.72, 1.17, 0], [0.18, 2.35, 4.6], 'room boundary'),
       box('builder-desk', [0, 0.36, -0.72], [2.25, 0.75, 0.92], 'main desk'),
       box('desk-chair', [0, 0.35, 0.16], [0.6, 0.7, 0.55], 'chair'),
+      cylinder('desk-plant', [2.05, 0.34, 1.35], 0.22, 0.75, 'small floor plant'),
     ],
     anchors: [
       anchor('spawn-room-door', 'spawn', 'Step into the workroom', [0, 0.04, 2.15], 0.65, [0, 0.8, -0.7], undefined, 10),
@@ -195,7 +196,7 @@ export const CHAPTERS: Record<EnvironmentDefinition['id'], EnvironmentDefinition
     palette: { ground: '#c9bfb0', primary: '#ddd5c6', secondary: '#78a9ad', accent: '#eec978' },
     collisionProxies: [
       walkable('street-floor', [0, -0.02, 0], [9.9, 0.08, 9.9], 'platform top'),
-      box('street-center', [0, 0.04, 0], [1.35, 0.08, 5.2], 'walkable street bed'),
+      walkable('street-center', [0, 0.04, 0], [1.35, 0.08, 5.2], 'walkable street bed'),
       box('west-facades', [-2.35, 0.75, 0], [0.5, 1.5, 3.8], 'street facade row'),
       box('east-facades', [2.35, 0.75, 0], [0.5, 1.5, 3.8], 'street facade row'),
       cylinder('sensor-west-a', [-0.9, 0.5, -1.45], 0.16, 1.0, 'sensor post'),
