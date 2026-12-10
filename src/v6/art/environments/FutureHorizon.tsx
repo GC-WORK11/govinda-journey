@@ -69,7 +69,7 @@ export default function FutureHorizon({ quality, densityScale = 1, reducedMotion
         ))}
 
         {/* sunrise rings on the horizon, matte paper/clay rather than neon */}
-        <group position={[0, 1.25, -3.15]}>
+        <group position={[0, 1.25, -4.15]}>
           {[1.1, 0.75, 0.42].map((r, i) => (
             <mesh key={r} rotation={[0, 0, 0]} material={clayMaterial(i === 1 ? V6C.horizonPink : V6C.marigold, { transparent: true, opacity: 0.24 - i * 0.045, side: THREE.DoubleSide })}>
               <torusGeometry args={[r, 0.025, 8, 64]} />
