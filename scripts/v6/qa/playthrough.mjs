@@ -317,6 +317,23 @@ async function waitState(cdp, predicateSource, timeoutMs = 5000, label = 'state'
   return waitEval(cdp, `(() => { const s = window.__v6?.state?.(); return !!s && (${predicateSource}); })()`, timeoutMs, label)
 }
 
+async function detectWebGLRenderer(cdp) {
+  return cdp.eval(`(() => {
+    const canvas = document.createElement('canvas')
+    const gl = canvas.getContext('webgl2') || canvas.getContext('webgl')
+    if (!gl) return { available: false, context: null, renderer: null, vendor: null, unmaskedRenderer: null, unmaskedVendor: null }
+    const debug = gl.getExtension('WEBGL_debug_renderer_info')
+    const renderer = gl.getParameter(gl.RENDERER)
+    const vendor = gl.getParameter(gl.VENDOR)
+    const unmaskedRenderer = debug ? gl.getParameter(debug.UNMASKED_RENDERER_WEBGL) : renderer
+    const unmaskedVendor = debug ? gl.getParameter(debug.UNMASKED_VENDOR_WEBGL) : vendor
+    const context = typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext ? 'webgl2' : 'webgl'
+    gl.getExtension('WEBGL_lose_context')?.loseContext()
+    canvas.remove()
+    return { available: true, context, renderer, vendor, unmaskedRenderer, unmaskedVendor }
+  })()`)
+}
+
 async function launchChrome(profileName, width, height) {
   const profile = `/tmp/${profileName}`
   rmSync(profile, { recursive: true, force: true })
@@ -1151,6 +1168,12 @@ async function runViewport(name, width, height, mobile) {
     }
     await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 }).catch(() => {})
     await waitEval(cdp, '!!(window.__v6 && window.__v6EnginePerf)', 20000, 'app hooks')
+    const webglRenderer = await detectWebGLRenderer(cdp).catch((error) => ({ available: false, context: null, renderer: null, vendor: null, unmaskedRenderer: null, unmaskedVendor: null, error: String(error?.message || error).slice(0, 200) }))
+    const webglRendererText = String(webglRenderer.unmaskedRenderer || webglRenderer.renderer || '')
+    const softwareRenderer = /swiftshader|llvmpipe|softpipe|software/i.test(webglRendererText)
+    const hardwareAccelerated = !!webglRenderer.available && !softwareRenderer
+    const nvidiaTesla = /nvidia/i.test(webglRendererText) && /tesla|t4/i.test(webglRendererText)
+    recorder.record('system', 'webgl-hardware-renderer', hardwareAccelerated, { ...webglRenderer, hardwareAccelerated, softwareRenderer, nvidiaTesla })
     const bootEvents = await cdp.eval('window.__v6BootEvents || []').catch(() => [])
     recorder.record('system', 'boot-loader-visible-before-world', bootEvents.length > 0, { events: bootEvents.slice(0, 1), waitedMs: Date.now() - bootWaitStart })
     await sleep(500)
@@ -1179,6 +1202,7 @@ async function runViewport(name, width, height, mobile) {
         chapters: recorder.chapters,
         issues: recorder.issues,
         perf: null,
+        webglRenderer,
         exceptions: exceptionEvents.length,
         consoleErrors: consoleErrors.length,
         logErrors: logErrors.length,
@@ -1205,6 +1229,7 @@ async function runViewport(name, width, height, mobile) {
         chapters: recorder.chapters,
         issues: recorder.issues,
         perf: null,
+        webglRenderer,
         exceptions: exceptionEvents.length,
         consoleErrors: consoleErrors.length,
         logErrors: logErrors.length,
@@ -1329,6 +1354,7 @@ async function runViewport(name, width, height, mobile) {
       chapters: recorder.chapters,
       issues: recorder.issues,
       perf,
+      webglRenderer,
       exceptions: exceptionEvents.length,
       consoleErrors: consoleErrors.length,
       logErrors: logErrors.length,
@@ -1361,6 +1387,7 @@ try {
       failed: v.issues.length,
       issueNames: v.issues.map((issue) => `${issue.scope}:${issue.name}`),
       chapters: Object.fromEntries(Object.entries(v.chapters).map(([id, chapter]) => [id, chapter.pass])),
+      webglRenderer: v.webglRenderer,
       perf: v.perf && {
         frameMsP50: v.perf.summary.frameMsP50,
         frameMsP95: v.perf.summary.frameMsP95,
