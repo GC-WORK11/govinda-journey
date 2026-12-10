@@ -1,0 +1,525 @@
+{
+  "at": "2026-12-10T23:17:34.082Z",
+  "pass": true,
+  "unlockedHeadlessUpperBound": true,
+  "viewports": [
+    {
+      "viewport": "desktop-hardware-unlocked",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "pass": true,
+      "checks": [
+        {
+          "scope": "system",
+          "name": "webgl-hardware-renderer",
+          "pass": true,
+          "available": true,
+          "context": "webgl2",
+          "renderer": "WebKit WebGL",
+          "vendor": "WebKit",
+          "unmaskedRenderer": "ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)",
+          "unmaskedVendor": "Google Inc. (NVIDIA Corporation)",
+          "canvasSource": "game-canvas",
+          "hardwareAccelerated": true,
+          "softwareRenderer": false,
+          "nvidiaTesla": true
+        },
+        {
+          "scope": "system",
+          "name": "boot-loader-visible-before-world",
+          "pass": true,
+          "events": [
+            {
+              "at": 5195.79999999702,
+              "text": "THE JOURNEY OF GOVINDA\nshaping the clay world"
+            }
+          ],
+          "waitedMs": 7011
+        },
+        {
+          "scope": "system",
+          "name": "start-playing",
+          "pass": true,
+          "phase": "playing"
+        },
+        {
+          "scope": "collision:interior",
+          "name": "workshop-center-aisle-front-to-rear",
+          "pass": true,
+          "z": -313.330544299223,
+          "targetZ": -313.3,
+          "elapsedMs": 1286,
+          "startZ": -305.85,
+          "startLocalZ": 2.15,
+          "targetLocalZ": -5.3
+        },
+        {
+          "scope": "collision:interior",
+          "name": "workshop-rear-passage-x:0.00:passes",
+          "pass": true,
+          "x": 0,
+          "shouldPass": true,
+          "localZ": -6.194305428286441,
+          "targetLocalZ": -5.5,
+          "traversal": {
+            "pass": true,
+            "z": -313.8105442708688,
+            "targetZ": -313.5,
+            "elapsedMs": 1445
+          },
+          "studentPositions": [
+            [
+              -1.1,
+              0,
+              -5.2
+            ],
+            [
+              1.1,
+              0,
+              -5.2
+            ]
+          ],
+          "studentScale": 0.78,
+          "characterCollisionRadius": 0.7144
+        },
+        {
+          "scope": "collision:interior",
+          "name": "workshop-rear-passage-x:-0.12:passes",
+          "pass": true,
+          "x": -0.12,
+          "shouldPass": true,
+          "localZ": -6.194305428286441,
+          "targetLocalZ": -5.5,
+          "traversal": {
+            "pass": true,
+            "z": -313.8105442708688,
+            "targetZ": -313.5,
+            "elapsedMs": 1446
+          },
+          "studentPositions": [
+            [
+              -1.1,
+              0,
+              -5.2
+            ],
+            [
+              1.1,
+              0,
+              -5.2
+            ]
+          ],
+          "studentScale": 0.78,
+          "characterCollisionRadius": 0.7144
+        },
+        {
+          "scope": "collision:interior",
+          "name": "workshop-rear-passage-x:0.12:passes",
+          "pass": true,
+          "x": 0.12,
+          "shouldPass": true,
+          "localZ": -6.140972095300299,
+          "targetLocalZ": -5.5,
+          "traversal": {
+            "pass": true,
+            "z": -313.7572109395003,
+            "targetZ": -313.5,
+            "elapsedMs": 1442
+          },
+          "studentPositions": [
+            [
+              -1.1,
+              0,
+              -5.2
+            ],
+            [
+              1.1,
+              0,
+              -5.2
+            ]
+          ],
+          "studentScale": 0.78,
+          "characterCollisionRadius": 0.7144
+        },
+        {
+          "scope": "collision:interior",
+          "name": "workshop-rear-passage-x:-0.20:passes",
+          "pass": true,
+          "x": -0.2,
+          "shouldPass": true,
+          "localZ": -6.194305428286441,
+          "targetLocalZ": -5.5,
+          "traversal": {
+            "pass": true,
+            "z": -313.8105442708688,
+            "targetZ": -313.5,
+            "elapsedMs": 1447
+          },
+          "studentPositions": [
+            [
+              -1.1,
+              0,
+              -5.2
+            ],
+            [
+              1.1,
+              0,
+              -5.2
+            ]
+          ],
+          "studentScale": 0.78,
+          "characterCollisionRadius": 0.7144
+        },
+        {
+          "scope": "collision:interior",
+          "name": "workshop-rear-passage-x:0.20:passes",
+          "pass": true,
+          "x": 0.2,
+          "shouldPass": true,
+          "localZ": -6.194305428286441,
+          "targetLocalZ": -5.5,
+          "traversal": {
+            "pass": true,
+            "z": -313.8105442708688,
+            "targetZ": -313.5,
+            "elapsedMs": 1446
+          },
+          "studentPositions": [
+            [
+              -1.1,
+              0,
+              -5.2
+            ],
+            [
+              1.1,
+              0,
+              -5.2
+            ]
+          ],
+          "studentScale": 0.78,
+          "characterCollisionRadius": 0.7144
+        },
+        {
+          "scope": "collision:interior",
+          "name": "workshop-rear-passage-x:-0.25:passes",
+          "pass": true,
+          "x": -0.25,
+          "shouldPass": true,
+          "localZ": -6.131548391913498,
+          "targetLocalZ": -5.5,
+          "traversal": {
+            "pass": true,
+            "z": -313.7572109395003,
+            "targetZ": -313.5,
+            "elapsedMs": 1438
+          },
+          "studentPositions": [
+            [
+              -1.1,
+              0,
+              -5.2
+            ],
+            [
+              1.1,
+              0,
+              -5.2
+            ]
+          ],
+          "studentScale": 0.78,
+          "characterCollisionRadius": 0.7144
+        },
+        {
+          "scope": "collision:interior",
+          "name": "workshop-rear-passage-x:0.25:passes",
+          "pass": true,
+          "x": 0.25,
+          "shouldPass": true,
+          "localZ": -6.149428252332029,
+          "targetLocalZ": -5.5,
+          "traversal": {
+            "pass": true,
+            "z": -313.7572109395003,
+            "targetZ": -313.5,
+            "elapsedMs": 1443
+          },
+          "studentPositions": [
+            [
+              -1.1,
+              0,
+              -5.2
+            ],
+            [
+              1.1,
+              0,
+              -5.2
+            ]
+          ],
+          "studentScale": 0.78,
+          "characterCollisionRadius": 0.7144
+        },
+        {
+          "scope": "collision:interior",
+          "name": "workshop-rear-passage-x:-0.30:passes",
+          "pass": true,
+          "x": -0.3,
+          "shouldPass": true,
+          "localZ": -6.140972095300299,
+          "targetLocalZ": -5.5,
+          "traversal": {
+            "pass": true,
+            "z": -313.7038776083566,
+            "targetZ": -313.5,
+            "elapsedMs": 1439
+          },
+          "studentPositions": [
+            [
+              -1.1,
+              0,
+              -5.2
+            ],
+            [
+              1.1,
+              0,
+              -5.2
+            ]
+          ],
+          "studentScale": 0.78,
+          "characterCollisionRadius": 0.7144
+        },
+        {
+          "scope": "collision:interior",
+          "name": "workshop-rear-passage-x:0.30:passes",
+          "pass": true,
+          "x": 0.3,
+          "shouldPass": true,
+          "localZ": -6.140972095300299,
+          "targetLocalZ": -5.5,
+          "traversal": {
+            "pass": true,
+            "z": -313.7038776083566,
+            "targetZ": -313.5,
+            "elapsedMs": 1435
+          },
+          "studentPositions": [
+            [
+              -1.1,
+              0,
+              -5.2
+            ],
+            [
+              1.1,
+              0,
+              -5.2
+            ]
+          ],
+          "studentScale": 0.78,
+          "characterCollisionRadius": 0.7144
+        },
+        {
+          "scope": "collision:interior",
+          "name": "workshop-rear-passage-x:-0.40:blocked-by-scaled-students",
+          "pass": true,
+          "x": -0.4,
+          "shouldPass": false,
+          "localZ": -5.057073360858055,
+          "targetLocalZ": -5.5,
+          "traversal": {
+            "pass": false,
+            "z": -313.05707336085806,
+            "targetZ": -313.5,
+            "elapsedMs": 3882
+          },
+          "studentPositions": [
+            [
+              -1.1,
+              0,
+              -5.2
+            ],
+            [
+              1.1,
+              0,
+              -5.2
+            ]
+          ],
+          "studentScale": 0.78,
+          "characterCollisionRadius": 0.7144
+        },
+        {
+          "scope": "collision:interior",
+          "name": "workshop-rear-passage-x:0.40:blocked-by-scaled-students",
+          "pass": true,
+          "x": 0.4,
+          "shouldPass": false,
+          "localZ": -5.057073360858055,
+          "targetLocalZ": -5.5,
+          "traversal": {
+            "pass": false,
+            "z": -313.05707336085806,
+            "targetZ": -313.5,
+            "elapsedMs": 3883
+          },
+          "studentPositions": [
+            [
+              -1.1,
+              0,
+              -5.2
+            ],
+            [
+              1.1,
+              0,
+              -5.2
+            ]
+          ],
+          "studentScale": 0.78,
+          "characterCollisionRadius": 0.7144
+        },
+        {
+          "scope": "chapter:workshop",
+          "name": "prompt:workshop-student-a",
+          "pass": true,
+          "prompt": "workshop-student-a",
+          "attempts": [
+            {
+              "x": -1.1,
+              "z": -311.59999999999997,
+              "yaw": 0,
+              "prompt": "workshop-student-a"
+            }
+          ]
+        },
+        {
+          "scope": "chapter:workshop",
+          "name": "dialogue-open:workshop-student-a",
+          "pass": true,
+          "speaker": "Student A"
+        },
+        {
+          "scope": "chapter:workshop",
+          "name": "dialogue-close-no-reopen:workshop-student-a",
+          "pass": true,
+          "closed": true,
+          "presses": 2,
+          "noReopen": true
+        },
+        {
+          "scope": "chapter:workshop",
+          "name": "prompt:workshop-student-b",
+          "pass": true,
+          "prompt": "workshop-student-b",
+          "attempts": [
+            {
+              "x": 1.1,
+              "z": -311.59999999999997,
+              "yaw": 0,
+              "prompt": "workshop-student-b"
+            }
+          ]
+        },
+        {
+          "scope": "chapter:workshop",
+          "name": "dialogue-open:workshop-student-b",
+          "pass": true,
+          "speaker": "Student B"
+        },
+        {
+          "scope": "chapter:workshop",
+          "name": "dialogue-close-no-reopen:workshop-student-b",
+          "pass": true,
+          "closed": true,
+          "presses": 2,
+          "noReopen": true
+        },
+        {
+          "scope": "system",
+          "name": "no-page-exceptions",
+          "pass": true,
+          "count": 0
+        },
+        {
+          "scope": "system",
+          "name": "no-console-or-log-errors",
+          "pass": true,
+          "consoleErrors": 0,
+          "logErrors": 0
+        }
+      ],
+      "chapters": {
+        "workshop": {
+          "checks": [
+            {
+              "scope": "chapter:workshop",
+              "name": "prompt:workshop-student-a",
+              "pass": true,
+              "prompt": "workshop-student-a",
+              "attempts": [
+                {
+                  "x": -1.1,
+                  "z": -311.59999999999997,
+                  "yaw": 0,
+                  "prompt": "workshop-student-a"
+                }
+              ]
+            },
+            {
+              "scope": "chapter:workshop",
+              "name": "dialogue-open:workshop-student-a",
+              "pass": true,
+              "speaker": "Student A"
+            },
+            {
+              "scope": "chapter:workshop",
+              "name": "dialogue-close-no-reopen:workshop-student-a",
+              "pass": true,
+              "closed": true,
+              "presses": 2,
+              "noReopen": true
+            },
+            {
+              "scope": "chapter:workshop",
+              "name": "prompt:workshop-student-b",
+              "pass": true,
+              "prompt": "workshop-student-b",
+              "attempts": [
+                {
+                  "x": 1.1,
+                  "z": -311.59999999999997,
+                  "yaw": 0,
+                  "prompt": "workshop-student-b"
+                }
+              ]
+            },
+            {
+              "scope": "chapter:workshop",
+              "name": "dialogue-open:workshop-student-b",
+              "pass": true,
+              "speaker": "Student B"
+            },
+            {
+              "scope": "chapter:workshop",
+              "name": "dialogue-close-no-reopen:workshop-student-b",
+              "pass": true,
+              "closed": true,
+              "presses": 2,
+              "noReopen": true
+            }
+          ],
+          "pass": true
+        }
+      },
+      "issues": [],
+      "perf": null,
+      "webglRenderer": {
+        "available": true,
+        "context": "webgl2",
+        "renderer": "WebKit WebGL",
+        "vendor": "WebKit",
+        "unmaskedRenderer": "ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)",
+        "unmaskedVendor": "Google Inc. (NVIDIA Corporation)",
+        "canvasSource": "game-canvas"
+      },
+      "exceptions": 0,
+      "consoleErrors": 0,
+      "logErrors": 0
+    }
+  ]
+}
