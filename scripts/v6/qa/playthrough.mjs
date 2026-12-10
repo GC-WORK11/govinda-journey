@@ -449,7 +449,7 @@ async function interactAndClose(cdp, mobile, chapter, target, recorder, scope) {
   const approached = await approachTarget(cdp, chapter, target)
   const before = approached.state
   const promptPass = before.prompt?.id === target.id
-  recorder.record(scope, `prompt:${target.id}`, promptPass, { prompt: before.prompt?.id || null, attempts: approached.attempts })
+  recorder.record(scope, `prompt:${target.id}`, promptPass, { prompt: before.prompt?.id || null, targetPosition: target.position, attempts: approached.attempts })
   await useCurrentTarget(cdp, mobile)
   await sleep(220)
   const opened = await gameState(cdp)
