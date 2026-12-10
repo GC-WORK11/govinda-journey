@@ -1,0 +1,26 @@
+{
+  "id": "v6-world-art-assets",
+  "generatedBy": "scripts/v6/art/generate-assets.mjs",
+  "deterministic": true,
+  "externalModels": 0,
+  "assets": [
+    {
+      "path": "/v6-assets/textures/paper-grain.svg",
+      "kind": "texture/svg",
+      "bytes": 7314,
+      "sha256": "a9fca5d01b40f208"
+    },
+    {
+      "path": "/v6-assets/textures/clay-speckle.svg",
+      "kind": "texture/svg",
+      "bytes": 8578,
+      "sha256": "0d66579b2d44b231"
+    },
+    {
+      "path": "/v6-assets/textures/haze-soft.svg",
+      "kind": "texture/svg",
+      "bytes": 4584,
+      "sha256": "970946f892f2dc59"
+    }
+  ]
+}

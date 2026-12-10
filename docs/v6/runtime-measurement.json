@@ -1,0 +1,149 @@
+{
+  "measuredAt": "local vite dev server, reducedMotion=true, dpr up to 1.5, quality high",
+  "results": [
+    {
+      "chapter": "home-origin",
+      "value": {
+        "chapter": "home-origin",
+        "canvas": 1,
+        "stats": {
+          "calls": 55,
+          "triangles": 38606,
+          "points": 0,
+          "lines": 0,
+          "frame": 38
+        },
+        "errors": [],
+        "body": 352
+      }
+    },
+    {
+      "chapter": "iit-patna-campus",
+      "value": {
+        "chapter": "iit-patna-campus",
+        "canvas": 1,
+        "stats": {
+          "calls": 55,
+          "triangles": 29954,
+          "points": 0,
+          "lines": 0,
+          "frame": 36
+        },
+        "errors": [],
+        "body": 352
+      }
+    },
+    {
+      "chapter": "weekend-builder-desk",
+      "value": {
+        "chapter": "weekend-builder-desk",
+        "canvas": 1,
+        "stats": {
+          "calls": 54,
+          "triangles": 33632,
+          "points": 0,
+          "lines": 0,
+          "frame": 46
+        },
+        "errors": [],
+        "body": 352
+      }
+    },
+    {
+      "chapter": "delhi-alive-streets",
+      "value": {
+        "chapter": "delhi-alive-streets",
+        "canvas": 1,
+        "stats": {
+          "calls": 50,
+          "triangles": 50246,
+          "points": 0,
+          "lines": 0,
+          "frame": 33
+        },
+        "errors": [],
+        "body": 352
+      }
+    },
+    {
+      "chapter": "hackathon-workshop-classroom",
+      "value": {
+        "chapter": "hackathon-workshop-classroom",
+        "canvas": 1,
+        "stats": {
+          "calls": 87,
+          "triangles": 36662,
+          "points": 0,
+          "lines": 0,
+          "frame": 42
+        },
+        "errors": [],
+        "body": 352
+      }
+    },
+    {
+      "chapter": "sign-flow-accessibility-lab",
+      "value": {
+        "chapter": "sign-flow-accessibility-lab",
+        "canvas": 1,
+        "stats": {
+          "calls": 46,
+          "triangles": 30614,
+          "points": 0,
+          "lines": 0,
+          "frame": 48
+        },
+        "errors": [],
+        "body": 352
+      }
+    },
+    {
+      "chapter": "ent-distributed-compute-room",
+      "value": {
+        "chapter": "ent-distributed-compute-room",
+        "canvas": 1,
+        "stats": {
+          "calls": 61,
+          "triangles": 42462,
+          "points": 0,
+          "lines": 0,
+          "frame": 39
+        },
+        "errors": [],
+        "body": 352
+      }
+    },
+    {
+      "chapter": "coagent-market-news-studio",
+      "value": {
+        "chapter": "coagent-market-news-studio",
+        "canvas": 1,
+        "stats": {
+          "calls": 46,
+          "triangles": 26768,
+          "points": 0,
+          "lines": 0,
+          "frame": 46
+        },
+        "errors": [],
+        "body": 352
+      }
+    },
+    {
+      "chapter": "future-horizon",
+      "value": {
+        "chapter": "future-horizon",
+        "canvas": 1,
+        "stats": {
+          "calls": 43,
+          "triangles": 51826,
+          "points": 0,
+          "lines": 0,
+          "frame": 39
+        },
+        "errors": [],
+        "body": 352
+      }
+    }
+  ]
+}
