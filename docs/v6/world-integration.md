@@ -101,3 +101,4 @@ Use the metadata rather than visual meshes. The central desks/tables remain inte
 - Hackathon's teaching board is compressed above the doorway; long board content should remain parent UI rather than texture copy.
 - Co-Agent source cards are split into left/right banks around the opening.
 - The rooms are still open toward the original camera/spawn side. They are walk-through rear exits, not fully enclosed front/back tunnel shells.
+- In standalone art harnesses the opening shows the empty cream background, so it can read as a bright panel despite the dark wood frame and floor runner. In the continuous parent world, the bridge/path visible beyond the opening should make the portal read correctly.

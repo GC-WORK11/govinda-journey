@@ -15,6 +15,8 @@ import {
   chapterAnchors,
   chapterCollisionProxies,
   chapterSpawn,
+  interiorMountAlignment,
+  INTERIOR_MOUNT_ALIGNMENTS,
   type ChapterId,
 } from '../v6/world' // adjust the relative depth to the importing src module
 ```
@@ -47,6 +49,8 @@ const definition = CHAPTERS[chapter]
 | `quality` | `'low' \| 'medium' \| 'high'` | Selects scatter density, character detail and shadow policy. Default `high`. |
 | `densityScale` | `number` | Multiplies non-essential scatter density without changing landmarks or collision. |
 | `reducedMotion` | `boolean` | Freezes ambient motion hooks and character idle/walking animation. |
+| `includeCharacters` | `boolean` | Scenes render local archetype figures when true. Default `true`; set false when parent NPC/player systems own characters. |
+| `includeLights` | `boolean` | Scenes render local clay light rigs when true. Default `true`; set false when parent continuous lighting exists. |
 | `debug` | `boolean` | Renders collision proxies and anchor rings for engine integration. Do not ship enabled. |
 | `onReady` | `(definition) => void` | Gives the engine immutable chapter metadata when the scene mounts. |
 
@@ -70,7 +74,10 @@ Helper accessors:
 chapterSpawn(chapter)
 chapterCollisionProxies(chapter)
 chapterAnchors(chapter)
+interiorMountAlignment(chapter)
 ```
+
+Walk-through interior mounting, rear-doorway collision shape and z-alignment math are documented in `docs/v6/world-integration.md`.
 
 ### Runtime measurement
 
@@ -110,15 +117,15 @@ A runtime smoke measurement was also taken in the local Vite dev server with `qu
 | --- | ---: | ---: |
 | `home-origin` | 55 | 38,606 |
 | `iit-patna-campus` | 60 | 34,950 |
-| `weekend-builder-desk` | 65 | 39,700 |
+| `weekend-builder-desk` | 72 | 46,728 |
 | `delhi-alive-streets` | 51 | 50,246 |
-| `hackathon-workshop-classroom` | 87 | 36,662 |
-| `sign-flow-accessibility-lab` | 46 | 30,614 |
-| `ent-distributed-compute-room` | 61 | 42,462 |
-| `coagent-market-news-studio` | 47 | 26,832 |
+| `hackathon-workshop-classroom` | 94 | 43,690 |
+| `sign-flow-accessibility-lab` | 53 | 37,642 |
+| `ent-distributed-compute-room` | 68 | 49,490 |
+| `coagent-market-news-studio` | 54 | 33,860 |
 | `future-horizon` | 43 | 54,994 |
 
-The raw capture is committed as `scripts/v6/art/runtime-measurement.json` so generated measurement output stays inside this lane's ownership boundary. The densest measured environment is **87 draw calls**, leaving roughly 33 calls of headroom before the 120-call environment budget. Triangle counts remain small for a modern desktop GPU; the 120fps risk is much more likely to come from engine postprocessing or simultaneous chapter mounting than from these scenes.
+The raw capture is committed as `scripts/v6/art/runtime-measurement.json` so generated measurement output stays inside this lane's ownership boundary. The densest measured environment is **94 draw calls**, leaving roughly 26 calls of headroom before the 120-call environment budget. Triangle counts remain small for a modern desktop GPU; the 120fps risk is much more likely to come from engine postprocessing or simultaneous chapter mounting than from these scenes.
 
 ## Fact-safe interaction anchors
 

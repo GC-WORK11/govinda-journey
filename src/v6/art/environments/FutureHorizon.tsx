@@ -10,7 +10,7 @@ import { InstancedSpheres, useScatterInstances, type InstanceTransform } from '.
 import { lodFor, type EnvironmentSceneProps } from '../../world/types'
 
 /** Future horizon: open, unresolved and hopeful without claiming what happens next. */
-export default function FutureHorizon({ quality, densityScale = 1, reducedMotion = false }: EnvironmentSceneProps) {
+export default function FutureHorizon({ quality, densityScale = 1, reducedMotion = false, includeCharacters = true, includeLights = true }: EnvironmentSceneProps) {
   const lod = lodFor(quality)
   const clouds = useMemo(() => {
     const cloudCount = quality === 'low' ? 4 : 8
@@ -44,7 +44,7 @@ export default function FutureHorizon({ quality, densityScale = 1, reducedMotion
   })
   return (
     <group>
-      <ClayLightRig intensity={1.12} />
+      {includeLights ? <ClayLightRig intensity={1.12} /> : null}
       <ClayPlatform radius={5.35} color={V6C.moss} seed={91}>
         <MergedGroundScatter radius={5.1} seed={91} density={lod.density * densityScale} ground={V6C.moss} avoid={[[0, 1.2, 1.1]]} />
 
@@ -91,7 +91,7 @@ export default function FutureHorizon({ quality, densityScale = 1, reducedMotion
         <ClayTree position={[-2.2, 0.02, -1.0]} height={1.25} color={V6C.leafDark} />
         <ClayTree position={[2.35, 0.02, -0.55]} height={1.45} color={V6C.moss} />
         <ClayTree position={[-2.5, 0.02, 1.65]} height={0.9} color={V6C.leaf} />
-        <ClayCharacter archetype="student" pose="walking" position={[0.15, 0.05, -0.6]} rotation={[0, Math.PI, 0]} scale={0.78} skin={CHARACTER_SKINS[0]} reducedMotion={reducedMotion} />
+        {includeCharacters ? <ClayCharacter archetype="student" pose="walking" position={[0.15, 0.05, -0.6]} rotation={[0, Math.PI, 0]} scale={0.78} skin={CHARACTER_SKINS[0]} reducedMotion={reducedMotion} /> : null}
       </ClayPlatform>
     </group>
   )

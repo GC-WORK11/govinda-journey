@@ -11,14 +11,14 @@ import { lodFor, type EnvironmentSceneProps } from '../../world/types'
  * Home/origin as a safe public-memory space: a warm threshold, a study corner,
  * and a road outward. It intentionally contains no private family facts.
  */
-export default function HomeOrigin({ quality, densityScale = 1, reducedMotion = false }: EnvironmentSceneProps) {
+export default function HomeOrigin({ quality, densityScale = 1, reducedMotion = false, includeCharacters = true, includeLights = true }: EnvironmentSceneProps) {
   const lod = lodFor(quality)
   const grassCount = Math.min(lod.maxScatterInstances, Math.round(72 * lod.density * densityScale))
   const grass = useScatterInstances({ count: grassCount, radius: 5, seed: 11, scale: [0.035, 0.14, 0.035], band: [0.32, 0.9], y: (d) => 0.05 + Math.max(0, 1 - d / 5) * 0.04 })
   const laneLights = useMemo(() => [0, 1, 2].map((i) => [-1.2 + i * 1.2, 0, 2.6 - i * 1.15] as [number, number, number]), [])
   return (
     <group>
-      <ClayLightRig intensity={0.92} />
+      {includeLights ? <ClayLightRig intensity={0.92} /> : null}
       <ClayPlatform radius={5.15} color={V6C.leaf} seed={11}>
         <MergedGroundScatter radius={5} seed={11} density={lod.density * densityScale} ground={V6C.leaf} avoid={[[0, 1.1, 1.2], [0, -1.8, 1.1]]} />
         <InstancedCones instances={grass} color={V6C.leafDark} castShadow={false} />
@@ -57,7 +57,7 @@ export default function HomeOrigin({ quality, densityScale = 1, reducedMotion = 
           <ClayBox size={[0.72, 0.18, 0.3]} color={V6C.earth} radius={0.05} position={[0, 0.29, 0]} />
         </group>
 
-        {quality !== 'low' ? (
+        {includeCharacters && quality !== 'low' ? (
           <ClayCharacter archetype="student" pose="walking" position={[0.7, 0.05, 1.25]} rotation={[0, 2.7, 0]} scale={0.76} reducedMotion={reducedMotion} />
         ) : null}
       </ClayPlatform>
