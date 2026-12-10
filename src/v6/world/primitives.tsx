@@ -426,10 +426,6 @@ export function CharacterNode({ chapter, character }: { chapter: ChapterDef; cha
   return (
     <group position={[character.position[0], 0, chapterZLocal(chapter, character.position[2])]}>
       <ClayFigure color={character.color} accent={character.accent} role={character.role} />
-      <mesh position={[0, 0.018, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <circleGeometry args={[0.48, 24]} />
-        <meshBasicMaterial color="#3b3330" transparent opacity={0.12} />
-      </mesh>
     </group>
   )
 }
@@ -559,16 +555,11 @@ export function Gate({ chapter, z }: { chapter: ChapterDef; z: number }) {
       </mesh>
       {!open && (
         <group>
-          {[-1.28, -0.43, 0.43, 1.28].map((x) => (
-            <mesh key={x} position={[x, 1.12, 0]} castShadow>
-              <boxGeometry args={[0.12, 1.9, 0.08]} />
-              <V6Mat color={C.paper} transparent opacity={0.66} roughness={0.86} />
-            </mesh>
-          ))}
-          <mesh position={[0, 1.55, 0.02]}>
-            <boxGeometry args={[3.65, 0.08, 0.06]} />
-            <meshBasicMaterial color={chapter.accent} transparent opacity={0.7} />
-          </mesh>
+          <InstancedBoxes
+            items={[-1.28, -0.43, 0.43, 1.28].map((x) => ({ position: [x, 1.12, 0] as [number, number, number] }))}
+            size={[0.12, 1.9, 0.08]}
+            color={C.paper}
+          />
         </group>
       )}
       {open && (
