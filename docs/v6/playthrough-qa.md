@@ -221,11 +221,37 @@ Mobile:
 
 No engine/input/collision/fixed-step/pointer/touch/performance defect remained unfixed in the full `3865839` regression. The sole ALive art-feedback defect was fixed and revalidated on `76ea57d` as documented above.
 
+## Parent integration result on `406c96e`
+
+Commit `406c96e` integrates the embedded visual audit/art fixes, the boot-loader and route-opacity harness updates, and parent level-design fixes for the two direct-center obstructions reported by the visual lane:
+
+- IIT terminal/table moved to x `2.8`, collision moved with it, and the table now has a grounded plinth plus legs.
+- ALive sensors moved to x `-3.0`, `2.0`, and `3.0`; collision moved with them, leaving the main stone road center clear while keeping the sensors at the street edge.
+- Origin notebook memory raised onto the desk surface.
+- ALive embedded road continuity, duplicate-sensor suppression, duplicate-mote suppression, and furniture-aware scatter avoidance integrated from the visual lane.
+
+Validation after integration:
+
+| validation | result |
+|---|---:|
+| focused ALive desktop | PASS, 21/21 |
+| focused ALive mobile | PASS, 21/21 |
+| full desktop real-browser playthrough | PASS, 230/230, 8/8 chapters, 0 errors |
+| full mobile real-browser playthrough | PASS, 219/219, 8/8 chapters, 0 errors |
+| collision contract | PASS, 14,000 samples, 0 mismatches, exact=true |
+| desktop frame time p50/p95/p99 | 1.00 / 1.30 / 1.70 ms |
+| mobile frame time p50/p95/p99 | 1.00 / 1.30 / 1.60 ms |
+| desktop draw calls p50/p95 | 83 / 104 |
+| mobile draw calls p50/p95 | 66 / 90 |
+| heap delta after forced GC | negative on both viewports |
+
+A separate unlocked-headless WebGL spot check on the machine's Tesla T4 (`ANGLE/NVIDIA Tesla T4`) measured approximately 683fps at origin, 617fps at IIT, 536fps at ALive, 619fps at Ent, and 650fps at workshop while stationary after warm-up. These are hardware-GL unlocked-headless upper bounds, not physical display-vsync proof, but they are far above the 120fps engineering budget.
+
 ## Validation status
 
 - `npx tsc -p . --noEmit`: PASS on rebased `e5d0e35` branch
 - `npm run build`: PASS on rebased `e5d0e35` branch (`6.59s`)
 - collision contract: PASS, 14,000 samples, zero mismatches, 3,607,504 resolutions/s (`0.277µs` per resolution)
-- desktop full real-browser playthrough on `3865839`: PASS, 229/229 checks
-- mobile full real-browser playthrough on `3865839`: PASS, 218/218 checks
+- desktop full real-browser playthrough on `3865839`: PASS, 229/229 checks; newer `406c96e`: PASS, 230/230 checks
+- mobile full real-browser playthrough on `3865839`: PASS, 218/218 checks; newer `406c96e`: PASS, 219/219 checks
 - focused ALive probe on `e5d0e35`: 19/20 desktop and 19/20 mobile; sole failure is the art-owned dynamic route-feedback visibility issue above
