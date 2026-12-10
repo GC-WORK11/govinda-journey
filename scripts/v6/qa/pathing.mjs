@@ -23,7 +23,7 @@ function obstacleBlocksLocal(chapter, obstacles, x, z, radius) {
   for (const character of chapter.characters) {
     const dx = x - character.position[0]
     const dz = z - character.position[2]
-    const rr = CHARACTER_RADIUS + radius
+    const rr = CHARACTER_RADIUS * (character.scale ?? 1) + radius
     if (dx * dx + dz * dz < rr * rr) return true
   }
   return false
