@@ -1,9 +1,14 @@
 /// <reference types="vite/client" />
 import { Component, lazy, Suspense, useEffect } from 'react'
 
+const initialQuery = new URLSearchParams(location.search)
+const preloadV6 = initialQuery.has('v4') || initialQuery.has('v5') || initialQuery.has('sandbox')
+  ? null
+  : import('./v6/V6App')
+
 const World = lazy(() => import('./world/World'))
 const World5 = lazy(() => import('./v5/World5'))
-const V6App = lazy(() => import('./v6/V6App'))
+const V6App = lazy(() => preloadV6 ?? import('./v6/V6App'))
 // V4-only chrome — keep it (and registry/store) off the V5/V6 cold path.
 const Overlay = lazy(() => import('./ui/Overlay'))
 
