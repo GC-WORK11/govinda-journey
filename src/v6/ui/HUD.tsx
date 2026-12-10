@@ -46,8 +46,8 @@ export function HUD() {
 
       {prompt && !dialogueOpen && !mechanicOpen && !journalOpen && (
         <div className="v6-prompt">
-          <kbd>E</kbd>
-          <span>{coarsePointer ? `Tap Use — ${prompt.label}` : prompt.label}</span>
+          {prompt.kind !== 'gate' && <kbd>E</kbd>}
+          <span>{coarsePointer && prompt.kind !== 'gate' ? `Tap Use — ${prompt.label}` : prompt.label}</span>
         </div>
       )}
       {hint && <div className="v6-hint">{hint}</div>}
