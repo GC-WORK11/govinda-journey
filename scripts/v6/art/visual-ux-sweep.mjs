@@ -7,7 +7,7 @@ import { execSync } from 'node:child_process'
 import { connectPage, sleep } from './cdp.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../../..')
-const outDir = join(root, 'docs/v6/ux-sweep')
+const outDir = join(root, process.env.UX_OUT_DIR || 'docs/v6/ux-sweep')
 const shotDir = join(outDir, 'screenshots')
 mkdirSync(shotDir, { recursive: true })
 
@@ -60,6 +60,10 @@ const mobileShots = [
   { name: 'ux-mobile-final-horizon', chapter: 'workshop', category: 'mobile-final-horizon/character-framing', camera: [0, -6.4], target: [2.2, -8.2], settle: 1800, hud: true },
   { name: 'ux-mobile-final-horizon-wide', chapter: 'workshop', category: 'mobile-final-horizon', camera: [0, -8.15], settle: 1600, hud: true },
 ]
+
+const focusChapters = process.env.UX_FOCUS?.split(',').map((chapter) => chapter.trim()).filter(Boolean)
+const focusedDesktopShots = focusChapters?.length ? desktopShots.filter((spec) => focusChapters.includes(spec.chapter)) : desktopShots
+const focusedMobileShots = focusChapters?.length ? mobileShots.filter((spec) => focusChapters.includes(spec.chapter)) : mobileShots
 
 const page = await connectPage()
 await page.init()
@@ -190,8 +194,8 @@ async function runPass(viewport, shots) {
   metadata.passes.push({ viewport: viewport.name, width: viewport.metrics.width, height: viewport.metrics.height, shotCount: shots.length + 1 + shots.filter((spec) => spec.mechanic).length })
 }
 
-await runPass({ name: 'desktop', coarse: false, metrics: { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false, touch: false } }, desktopShots)
-await runPass({ name: 'mobile', coarse: true, metrics: { width: 390, height: 844, deviceScaleFactor: 1, mobile: true, touch: true } }, mobileShots)
+await runPass({ name: 'desktop', coarse: false, metrics: { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false, touch: false } }, focusedDesktopShots)
+await runPass({ name: 'mobile', coarse: true, metrics: { width: 390, height: 844, deviceScaleFactor: 1, mobile: true, touch: true } }, focusedMobileShots)
 
 await page.clearViewport()
 metadata.errors = await page.evaluate('window.__v6UxErrors || []').catch(() => [])
