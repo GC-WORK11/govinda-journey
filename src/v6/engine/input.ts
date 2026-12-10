@@ -8,6 +8,7 @@ export type InputState = {
   interactQueued: boolean
   sprint: boolean
   usingTouch: boolean
+  suppressUntil: number
 }
 
 export const input: InputState = {
@@ -20,6 +21,7 @@ export const input: InputState = {
   interactQueued: false,
   sprint: false,
   usingTouch: false,
+  suppressUntil: 0,
 }
 
 export type LookDelta = { dx: number; dy: number }
@@ -43,7 +45,12 @@ export function consumeLook() {
 }
 
 export function queueInteract() {
-  input.interactQueued = true
+  if (performance.now() >= input.suppressUntil) input.interactQueued = true
+}
+
+export function suppressInteraction(ms = 90) {
+  input.suppressUntil = performance.now() + ms
+  input.interactQueued = false
 }
 
 export function queueJump() {

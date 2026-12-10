@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useGame } from '../state'
+import { suppressInteraction } from '../engine/input'
 
 export function DialogueBox() {
   const dialogue = useGame((state) => state.dialogue)
@@ -10,6 +11,7 @@ export function DialogueBox() {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'e' || event.key === 'E' || event.key === 'Enter' || event.key === ' ') {
         event.preventDefault()
+        suppressInteraction()
         advance()
       }
     }
@@ -22,7 +24,7 @@ export function DialogueBox() {
 
   return (
     <div className="v6-dialogue-wrap" role="dialog" aria-live="polite" aria-label={`${dialogue.speaker} dialogue`}>
-      <button className="v6-dialogue" onClick={advance}>
+      <button className="v6-dialogue" onClick={() => { suppressInteraction(); advance() }}>
         <span className="v6-dialogue-speaker">
           {dialogue.speaker}
           {dialogue.role && <small>{dialogue.role}</small>}

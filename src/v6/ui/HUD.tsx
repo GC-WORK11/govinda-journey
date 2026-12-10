@@ -50,6 +50,7 @@ export function HUD() {
       )}
       {hint && <div className="v6-hint">{hint}</div>}
       <CompletionToast />
+      <ChapterTitleCard />
       <Journal />
       <PauseMenu />
       {finished && <Finale />}
@@ -84,6 +85,27 @@ function CompletionToast() {
   }, [chapters])
   if (!toast) return null
   return <div className="v6-completion">{toast}</div>
+}
+
+function ChapterTitleCard() {
+  const current = useGame((state) => state.currentChapter)
+  const phase = useGame((state) => state.phase)
+  const [shown, setShown] = useState<number | null>(null)
+  useEffect(() => {
+    if (phase !== 'playing') return
+    setShown(current)
+    const timer = window.setTimeout(() => setShown(null), current === 0 ? 3400 : 2700)
+    return () => window.clearTimeout(timer)
+  }, [current, phase])
+  if (shown === null || phase !== 'playing') return null
+  const chapter = CHAPTERS[shown]
+  return (
+    <div className="v6-chapter-card" key={shown}>
+      <span>{String(shown + 1).padStart(2, '0')} · {chapter.place}</span>
+      <strong>{chapter.title}</strong>
+      <em>{chapter.kicker}</em>
+    </div>
+  )
 }
 
 function Journal() {

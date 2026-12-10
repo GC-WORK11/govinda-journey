@@ -136,7 +136,7 @@ export function FirstPersonPlayer() {
       const key = event.key.toLowerCase()
       keyDownTimes.set(key, performance.now())
       input.keys.add(key)
-      if (key === 'e') input.interactQueued = true
+      if (key === 'e' && performance.now() >= input.suppressUntil) input.interactQueued = true
       if (key === ' ') {
         input.jumpQueued = true
         event.preventDefault()

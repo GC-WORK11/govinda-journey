@@ -5,12 +5,31 @@ import { useGame } from '../state'
 import { AutoMerge } from '../../v5/world/AutoMerge'
 import {
   C, DustPoints, InstancedBoxes, InstancedCylinders, InteractionNode, CharacterNode, Label, Transform,
-  Trees, ZoneGround, scatterRing, treePositions, V6Mat,
+  Trees, ZoneGround, scatterRing, treePositions, V6Mat, InstancedCones, InstancedSpheres, meadowTufts, pathStones, petalScatter,
 } from './primitives'
 
 export function ZoneEnvironment({ chapter }: { chapter: ChapterDef }) {
   const currentChapter = useGame((state) => state.currentChapter)
   const visible = Math.abs(chapter.index - currentChapter) <= 1
+  const tufts = useMemo(() => {
+    const urban = chapter.index >= 3
+    return meadowTufts(urban ? 36 : 68, chapter.index * 91 + 17).filter((item) => {
+      if (!urban) return true
+      const nx = item.position[0] / ZONE_RX
+      const nz = item.position[2] / ZONE_RZ
+      return nx * nx + nz * nz > 0.48
+    })
+  }, [chapter.index])
+  const petals = useMemo(() => {
+    const urban = chapter.index >= 3
+    return petalScatter(urban ? 14 : 30, chapter.index * 47 + 23, chapter.accent).filter((item) => {
+      if (!urban) return true
+      const nx = item.position[0] / ZONE_RX
+      const nz = item.position[2] / ZONE_RZ
+      return nx * nx + nz * nz > 0.55
+    })
+  }, [chapter.index, chapter.accent])
+  const stones = useMemo(() => pathStones(chapter.index * 19 + 5), [chapter.index])
   if (!visible) return null
   return (
     <group>
@@ -19,6 +38,9 @@ export function ZoneEnvironment({ chapter }: { chapter: ChapterDef }) {
         <InstancedBoxes items={scatterRing(22, chapter.index * 31 + 8)} size={[0.34, 0.11, 0.24]} color={C.stone} />
         <ChapterDetails chapter={chapter} />
       </AutoMerge>
+      <InstancedCylinders items={stones} radius={0.42} height={0.055} color={C.stoneLight} segments={12} />
+      <InstancedCones items={tufts} radius={0.07} height={0.34} color={C.leaf} segments={5} />
+      <InstancedSpheres items={petals} radius={0.07} color={C.paper} segments={8} />
       {chapter.interactions.map((interaction) => <InteractionNode key={interaction.id} chapter={chapter} interaction={interaction} />)}
       {chapter.characters.map((character) => <CharacterNode key={character.id} chapter={chapter} character={character} />)}
     </group>

@@ -30,7 +30,7 @@ export function MechanicsOverlay() {
 
 function FinishButton({ chapterId, children }: { chapterId: ChapterId; children: string }) {
   const completeMechanic = useGame((state) => state.completeMechanic)
-  return <button className="v6-primary" onClick={() => completeMechanic(chapterId)}>{children}</button>
+  return <button className="v6-primary" onClick={() => { chime('complete'); completeMechanic(chapterId) }}>{children}</button>
 }
 
 function BuildOrder({ chapterId }: { chapterId: ChapterId }) {

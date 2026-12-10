@@ -7,6 +7,7 @@ import { StartMenu } from './ui/StartMenu'
 import { TouchControls } from './ui/TouchControls'
 import { useGame, writeSave } from './state'
 import { playerRuntime } from './engine/playerRuntime'
+import { CHAPTERS, chapterZ } from './story/chapters'
 import './ui/v6.css'
 
 export default function V6App() {
@@ -16,6 +17,7 @@ export default function V6App() {
       teleport: (x: number, z: number, yaw = 0) => playerRuntime.teleport(x, z, yaw),
       position: () => ({ x: playerRuntime.position.x, y: playerRuntime.position.y, z: playerRuntime.position.z, yaw: playerRuntime.yaw }),
       perf: () => (window as unknown as { __v6Perf?: unknown }).__v6Perf,
+      chapters: () => CHAPTERS.map((chapter) => ({ id: chapter.id, index: chapter.index, z: chapterZ(chapter.index), interactions: chapter.interactions, characters: chapter.characters })),
     }
     const onVisibility = () => {
       if (document.hidden) useGame.getState().pause()

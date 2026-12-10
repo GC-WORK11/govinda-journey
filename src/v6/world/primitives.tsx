@@ -166,6 +166,58 @@ export function scatterRing(count: number, seed: number, radiusX = ZONE_RX * 0.8
   return items
 }
 
+export function pathStones(seed: number): Transform[] {
+  const rnd = seeded(seed)
+  const items: Transform[] = []
+  for (let i = 0; i < 15; i++) {
+    const z = 13.2 - i * 1.88
+    items.push({
+      position: [Math.sin(i * 0.72 + seed) * 0.34 + (rnd() - 0.5) * 0.16, 0.035, z],
+      rotation: [0, rnd() * Math.PI, 0],
+      scale: [1 + rnd() * 0.28, 1, 0.72 + rnd() * 0.25],
+      color: rnd() > 0.42 ? '#d8c9ae' : C.stoneLight,
+    })
+  }
+  return items
+}
+
+export function meadowTufts(count: number, seed: number): Transform[] {
+  const rnd = seeded(seed)
+  const items: Transform[] = []
+  for (let i = 0; i < count; i++) {
+    const a = rnd() * Math.PI * 2
+    const r = Math.sqrt(rnd()) * 0.86
+    const x = Math.cos(a) * ZONE_RX * r
+    const z = Math.sin(a) * ZONE_RZ * r
+    if (Math.abs(x) < 1.25 && Math.abs(z) < 13.8) continue
+    items.push({
+      position: [x, 0.16, z],
+      rotation: [(rnd() - 0.5) * 0.28, rnd() * Math.PI * 2, (rnd() - 0.5) * 0.28],
+      scale: [0.55 + rnd() * 0.6, 0.72 + rnd() * 0.82, 0.55 + rnd() * 0.6],
+      color: rnd() > 0.55 ? '#7da95e' : rnd() > 0.28 ? C.leaf : C.moss,
+    })
+  }
+  return items
+}
+
+export function petalScatter(count: number, seed: number, accent: string): Transform[] {
+  const rnd = seeded(seed)
+  const items: Transform[] = []
+  for (let i = 0; i < count; i++) {
+    const a = rnd() * Math.PI * 2
+    const r = Math.sqrt(rnd()) * 0.78
+    const x = Math.cos(a) * ZONE_RX * r
+    const z = Math.sin(a) * ZONE_RZ * r
+    if (Math.abs(x) < 1.45 && Math.abs(z) < 13.5) continue
+    items.push({
+      position: [x, 0.105, z],
+      scale: [0.55 + rnd() * 0.45, 0.34 + rnd() * 0.22, 0.55 + rnd() * 0.45],
+      color: rnd() > 0.7 ? accent : rnd() > 0.42 ? '#f3e9da' : '#e9c986',
+    })
+  }
+  return items
+}
+
 export function treePositions(count: number, seed: number, avoidCenter = 7): Transform[] {
   const rnd = seeded(seed)
   const items: Transform[] = []
