@@ -56,7 +56,7 @@ export default function CoAgentStudio({ quality, reducedMotion = false, includeC
       </group>
 
       {/* automation monitor as a physical side screen */}
-      <group position={[1.65, 0.82, -0.82]} rotation={[0, -0.3, 0]}>
+      <group position={[1.78, 0.82, -1.08]} rotation={[0, -0.3, 0]} scale={0.86}>
         <ClayBox size={[0.75, 0.56, 0.08]} color={V6C.charcoal} radius={0.045} />
         <ClayBox size={[0.65, 0.45, 0.025]} color={V6C.screenPaper} radius={0.03} position={[0, 0, 0.05]} castShadow={false} />
         {[-0.16, 0, 0.16].map((y, i) => (
@@ -65,7 +65,7 @@ export default function CoAgentStudio({ quality, reducedMotion = false, includeC
       </group>
 
       {/* camera/studio lamp shapes kept clay and matte */}
-      <group position={[-1.8, 0.02, 0.75]} rotation={[0, 0.62, 0]}>
+      <group position={[-1.95, 0.02, 0.1]} rotation={[0, 0.62, 0]} scale={0.86}>
         <ClayCylinder radius={0.18} height={0.045} color={V6C.charcoal} position={[0, 0.025, 0]} />
         <ClayCable points={[[0, 0.05, 0], [0, 0.9, 0], [0.28, 1.12, -0.1]]} color={V6C.charcoal} radius={0.025} />
         <ClayBox size={[0.32, 0.2, 0.24]} color={V6C.charcoal} radius={0.04} position={[0.35, 1.1, -0.12]} />
