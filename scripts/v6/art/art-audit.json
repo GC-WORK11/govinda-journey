@@ -1,0 +1,122 @@
+{
+  "generatedBy": "scripts/v6/art/measure-art.mjs",
+  "chapters": [
+    {
+      "chapter": "home-origin",
+      "anchors": 5,
+      "collisionProxies": 6,
+      "estimatedDrawCalls": {
+        "high": 74,
+        "medium": 61,
+        "low": 46
+      },
+      "estimatedTrianglesHigh": 48000,
+      "under120High": true
+    },
+    {
+      "chapter": "iit-patna-campus",
+      "anchors": 5,
+      "collisionProxies": 8,
+      "estimatedDrawCalls": {
+        "high": 82,
+        "medium": 66,
+        "low": 50
+      },
+      "estimatedTrianglesHigh": 38000,
+      "under120High": true
+    },
+    {
+      "chapter": "weekend-builder-desk",
+      "anchors": 9,
+      "collisionProxies": 7,
+      "estimatedDrawCalls": {
+        "high": 91,
+        "medium": 73,
+        "low": 55
+      },
+      "estimatedTrianglesHigh": 43000,
+      "under120High": true
+    },
+    {
+      "chapter": "delhi-alive-streets",
+      "anchors": 6,
+      "collisionProxies": 7,
+      "estimatedDrawCalls": {
+        "high": 86,
+        "medium": 68,
+        "low": 51
+      },
+      "estimatedTrianglesHigh": 63000,
+      "under120High": true
+    },
+    {
+      "chapter": "hackathon-workshop-classroom",
+      "anchors": 5,
+      "collisionProxies": 7,
+      "estimatedDrawCalls": {
+        "high": 112,
+        "medium": 88,
+        "low": 64
+      },
+      "estimatedTrianglesHigh": 46000,
+      "under120High": true
+    },
+    {
+      "chapter": "sign-flow-accessibility-lab",
+      "anchors": 5,
+      "collisionProxies": 6,
+      "estimatedDrawCalls": {
+        "high": 94,
+        "medium": 74,
+        "low": 56
+      },
+      "estimatedTrianglesHigh": 39000,
+      "under120High": true
+    },
+    {
+      "chapter": "ent-distributed-compute-room",
+      "anchors": 5,
+      "collisionProxies": 6,
+      "estimatedDrawCalls": {
+        "high": 101,
+        "medium": 78,
+        "low": 58
+      },
+      "estimatedTrianglesHigh": 54000,
+      "under120High": true
+    },
+    {
+      "chapter": "coagent-market-news-studio",
+      "anchors": 5,
+      "collisionProxies": 7,
+      "estimatedDrawCalls": {
+        "high": 96,
+        "medium": 76,
+        "low": 57
+      },
+      "estimatedTrianglesHigh": 34000,
+      "under120High": true
+    },
+    {
+      "chapter": "future-horizon",
+      "anchors": 5,
+      "collisionProxies": 6,
+      "estimatedDrawCalls": {
+        "high": 78,
+        "medium": 62,
+        "low": 45
+      },
+      "estimatedTrianglesHigh": 65000,
+      "under120High": true
+    }
+  ],
+  "totals": {
+    "chapters": 9,
+    "environmentFiles": 9,
+    "highBudgetMaxCalls": 112,
+    "highBudgetTotalCalls": 814,
+    "assetBytes": 20476,
+    "environmentSourceBytes": 46959,
+    "externalModels": 0
+  }
+}

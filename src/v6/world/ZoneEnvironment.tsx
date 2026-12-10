@@ -2,10 +2,16 @@ import { useMemo } from 'react'
 import * as THREE from 'three'
 import { ChapterDef, ZONE_RX, ZONE_RZ } from '../story/chapters'
 import { useGame } from '../state'
+import WeekendBuilderDeskScene from '../art/environments/WeekendBuilderDesk'
+import SignFlowLabScene from '../art/environments/SignFlowLab'
+import EntComputeRoomScene from '../art/environments/EntComputeRoom'
+import CoAgentStudioScene from '../art/environments/CoAgentStudio'
+import HackathonClassroomScene from '../art/environments/HackathonClassroom'
+import { BookStack, HazeVeil, NoticeBoard, PathStones, SensorPost } from '../art/props'
 import { AutoMerge } from '../../v5/world/AutoMerge'
 import {
-  C, DustPoints, InstancedBoxes, InstancedCylinders, InteractionNode, CharacterNode, Label, Transform,
-  Trees, ZoneGround, scatterRing, treePositions, V6Mat, InstancedCones, InstancedSpheres, meadowTufts, pathStones, petalScatter,
+  C, DustPoints, InstancedBoxes, InstancedCylinders, InteractionNode, CharacterNode, Label,
+  Trees, ZoneGround, scatterRing, treePositions, V6Mat, InstancedCones, InstancedSpheres, meadowTufts, pathStones, petalScatter, LifePulses,
 } from './primitives'
 
 export function ZoneEnvironment({ chapter }: { chapter: ChapterDef }) {
@@ -41,6 +47,7 @@ export function ZoneEnvironment({ chapter }: { chapter: ChapterDef }) {
       <InstancedCylinders items={stones} radius={0.42} height={0.055} color={C.stoneLight} segments={12} />
       <InstancedCones items={tufts} radius={0.07} height={0.34} color={C.leaf} segments={5} />
       <InstancedSpheres items={petals} radius={0.07} color={C.paper} segments={8} />
+      <LifePulses seed={chapter.index * 37 + 11} accent={chapter.accent} urban={chapter.index >= 3} />
       {chapter.interactions.map((interaction) => <InteractionNode key={interaction.id} chapter={chapter} interaction={interaction} />)}
       {chapter.characters.map((character) => <CharacterNode key={character.id} chapter={chapter} character={character} />)}
     </group>
@@ -96,6 +103,9 @@ function OriginDetails() {
           <V6Mat color="#e9eef0" emissive="#cfe3e8" emissiveIntensity={0.22} roughness={0.75} />
         </mesh>
       </group>
+      <BookStack count={5} position={[6.55, 0.66, -4.2]} rotation={[0, -0.18, 0]} />
+      <NoticeBoard title="first notes" notes={['small', 'working', 'online']} position={[-8.3, 1.34, -3.08]} />
+      <PathStones count={13} length={7.0} seed={17} position={[0.25, 0.02, 6.1]} rotation={[0, -0.18, 0]} />
       <Label text="begin small" position={[-4.8, 2.55, 8.2]} rotation={[0, Math.PI * 0.88, 0]} width={2.4} />
       <DustPoints count={90} seed={3} color="#fff2c9" opacity={0.42} />
     </group>
@@ -141,6 +151,9 @@ function IitDetails() {
         {[0, 0.72].map((x) => <mesh key={x} position={[x, 0, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.28, 0.025, 8, 20]} /><V6Mat color={C.ink} roughness={0.82} /></mesh>)}
         <mesh position={[0.36, 0.05, 0]} rotation={[0, 0, -0.2]}><boxGeometry args={[0.7, 0.05, 0.05]} /><V6Mat color="#64736f" roughness={0.82} /></mesh>
       </group>
+      <BookStack count={4} position={[0.42, 0.67, -5.58]} rotation={[0, 0.28, 0]} />
+      <NoticeBoard title="campus notes" notes={['classes', 'builds', 'people']} position={[-6.5, 1.35, -6.8]} />
+      <PathStones count={12} length={6.4} seed={28} position={[0.2, 0.02, 4.8]} rotation={[0, 0.08, 0]} />
       <Label text="IIT Patna" position={[0, 2.65, -5.7]} width={3.2} />
       <DustPoints count={70} seed={8} color="#eff7df" opacity={0.28} />
     </group>
@@ -152,27 +165,14 @@ function WeekendDetails() {
   return (
     <group>
       <Trees items={trees} leaf="#8aa856" />
-      <group position={[0, 0, -4.15]}>
-        <mesh position={[0, 0.58, 0]} castShadow receiveShadow><boxGeometry args={[6.0, 0.22, 1.55]} /><V6Mat color={C.woodLight} roughness={0.88} /></mesh>
-        {[-2.55, 2.55].map((x) => <mesh key={x} position={[x, 0.28, 0]} castShadow><boxGeometry args={[0.18, 0.58, 0.18]} /><V6Mat color={C.wood} roughness={0.9} /></mesh>)}
-        {[-1.75, 0, 1.75].map((x, i) => (
-          <group key={x} position={[x, 1.17, -0.18]} rotation={[-0.06, 0, 0]}>
-            <mesh castShadow><boxGeometry args={[1.34, 0.78, 0.08]} /><V6Mat color={i === 0 ? '#e7eef0' : i === 1 ? '#efe4c8' : '#e9e0ef'} emissive={i === 1 ? '#e0a458' : '#8fc1c9'} emissiveIntensity={0.12} roughness={0.78} /></mesh>
-            <mesh position={[0, -0.49, 0.04]}><boxGeometry args={[0.12, 0.32, 0.08]} /><V6Mat color={C.ink} roughness={0.8} /></mesh>
-          </group>
-        ))}
+      <group position={[0, 0, -2.3]} scale={1.65}>
+        <AutoMerge>
+          <WeekendBuilderDeskScene quality="high" reducedMotion />
+        </AutoMerge>
       </group>
       <Label text="weekend desk" position={[0, 2.45, -4.0]} width={2.8} />
       <ScreenTotem position={[-6.9, 0, -1.8]} title="Doorway" color="#e7eef0" />
       <ScreenTotem position={[6.6, 0, -1.9]} title="Chalk" color="#f1dfc2" />
-      <group position={[0, 0, 6.9]}>
-        {[-2.8, 0, 2.8].map((x, i) => (
-          <mesh key={x} position={[x, 0.6, 0]} castShadow>
-            <boxGeometry args={[1.2, 1.2, 0.9]} />
-            <V6Mat color={i === 1 ? '#dfc7a5' : '#d6c3a7'} roughness={0.9} />
-          </mesh>
-        ))}
-      </group>
       <DustPoints count={70} seed={15} color="#ffe0a8" opacity={0.3} />
     </group>
   )
@@ -215,6 +215,11 @@ function AliveDetails() {
           <pointLight position={[0, 1.8, 0]} color="#f4c86c" intensity={0.45} distance={5} />
         </group>
       ))}
+      {[[-7.2, 2.8], [0.5, -6.8], [7.5, 3.4]].map(([x, z], i) => (
+        <SensorPost key={i} position={[x + 0.28, 0, z - 0.22]} height={1.15 + i * 0.08} />
+      ))}
+      <HazeVeil width={10.5} height={1.9} opacity={0.16} position={[0, 1.15, -8.2]} />
+      <HazeVeil width={9.0} height={1.45} opacity={0.11} position={[0, 1.05, 4.2]} />
       <mesh position={[0, 0.035, 8.8]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[2.5, 5.5]} />
         <meshBasicMaterial color="#8fc1c9" transparent opacity={placed / 3 * 0.48} />
@@ -232,16 +237,11 @@ function SignFlowDetails() {
         <circleGeometry args={[8.3, 48]} />
         <V6Mat color="#d9c7a8" roughness={0.94} />
       </mesh>
-      <group position={[0.2, 0, -3.65]}>
-        <mesh position={[0, 0.48, 0]} castShadow receiveShadow><cylinderGeometry args={[2.0, 2.2, 0.22, 32]} /><V6Mat color={C.woodLight} roughness={0.88} /></mesh>
-        <mesh position={[0, 0.24, 0]} castShadow><cylinderGeometry args={[0.28, 0.34, 0.48, 12]} /><V6Mat color={C.wood} roughness={0.9} /></mesh>
+      <group position={[0, 0, -2.3]} scale={1.65}>
+        <AutoMerge>
+          <SignFlowLabScene quality="high" reducedMotion />
+        </AutoMerge>
       </group>
-      {[-4.8, 0, 4.8].map((x, i) => (
-        <group key={x} position={[x, 0, -7.0]} rotation={[0, x * -0.05, 0]}>
-          <mesh position={[0, 1.35, 0]} castShadow><boxGeometry args={[1.45, 1.45, 0.12]} /><V6Mat color={i === 0 ? '#efe0c9' : i === 1 ? '#e6d4c2' : '#e8d6b8'} roughness={0.88} /></mesh>
-          <HandGlyph x={0} y={1.36} z={-0.09} accent="#d07a5a" variant={i} />
-        </group>
-      ))}
       <ScreenTotem position={[-6.8, 0, 0.8]} title="camera" color="#e6eef0" />
       <ScreenTotem position={[6.8, 0, 0.6]} title="output" color="#f0dfc8" />
       <Label text="we sign with you" position={[0, 2.6, -6.8]} width={3.8} />
@@ -250,63 +250,18 @@ function SignFlowDetails() {
   )
 }
 
-function HandGlyph({ x, y, z, accent, variant }: { x: number; y: number; z: number; accent: string; variant: number }) {
-  const fingerRot = [-0.36, -0.15, 0, 0.15, 0.36]
-  return (
-    <group position={[x, y, z]}>
-      <mesh position={[0, -0.14, 0]} scale={[0.8, 1.05, 0.24]}>
-        <sphereGeometry args={[0.24, 14, 10]} />
-        <V6Mat color={accent} roughness={0.86} />
-      </mesh>
-      {fingerRot.map((rot, i) => {
-        const visible = variant === 0 ? i !== 0 : variant === 1 ? i < 3 : i % 2 === 0
-        if (!visible) return null
-        return (
-          <mesh key={i} position={[(i - 2) * 0.09, 0.12 + (i === 2 ? 0.06 : 0), 0]} rotation={[0, 0, rot]}>
-            <capsuleGeometry args={[0.032, 0.28 - Math.abs(i - 2) * 0.025, 4, 8]} />
-            <V6Mat color={accent} roughness={0.86} />
-          </mesh>
-        )
-      })}
-    </group>
-  )
-}
-
 function EntDetails() {
-  const stations = useMemo(() => [
-    [-7.8, 4.8, '#5f86a8'], [7.8, 4.8, '#8fc1c9'], [-7.8, -5.6, '#c99c6e'], [7.8, -5.6, '#8fb36b'],
-  ] as const, [])
   return (
     <group>
       <mesh position={[0, 0.02, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[15.5, 15.5]} />
         <V6Mat color="#d4cfbd" roughness={0.94} />
       </mesh>
-      <group position={[0.1, 0, -3.9]}>
-        <mesh position={[0, 0.55, 0]} castShadow receiveShadow><boxGeometry args={[6.2, 0.22, 1.6]} /><V6Mat color={C.woodLight} roughness={0.88} /></mesh>
-        {[-2.5, 0, 2.5].map((x, i) => (
-          <mesh key={x} position={[x, 1.06, -0.2]} rotation={[-0.08, 0, 0]} castShadow>
-            <boxGeometry args={[1.35, 0.72, 0.08]} />
-            <V6Mat color={i === 0 ? '#dfe9ee' : i === 1 ? '#e9efe1' : '#e9e0ef'} emissive="#7caec2" emissiveIntensity={0.13} roughness={0.78} />
-          </mesh>
-        ))}
+      <group position={[0, 0, -2.55]} scale={1.7}>
+        <AutoMerge>
+          <EntComputeRoomScene quality="high" reducedMotion />
+        </AutoMerge>
       </group>
-      {stations.map(([x, z, color], i) => (
-        <group key={`${x}:${z}`} position={[x, 0, z]}>
-          <mesh position={[0, 0.42, 0]} castShadow><boxGeometry args={[1.55, 0.18, 1.0]} /><V6Mat color={C.woodLight} roughness={0.9} /></mesh>
-          <mesh position={[0, 0.78, 0]} rotation={[-0.16, i % 2 ? -0.24 : 0.24, 0]} castShadow><boxGeometry args={[1.05, 0.62, 0.12]} /><V6Mat color={color} emissive={color} emissiveIntensity={0.12} roughness={0.82} /></mesh>
-          <mesh position={[0, 0.55, 0.34]}><boxGeometry args={[0.9, 0.06, 0.52]} /><V6Mat color={C.ink} roughness={0.82} /></mesh>
-        </group>
-      ))}
-      {[
-        [-3.95, -1.7, 8.0, 0.02, 0.16, 0.0], [3.95, -1.7, 8.0, 0.02, 0.16, 0.0],
-        [-3.95, 1.1, 0.14, 0.02, 7.2, 0.0], [3.95, 1.1, 0.14, 0.02, 7.2, 0.0],
-      ].map(([x, z, sx, sy, sz], i) => (
-        <mesh key={i} position={[x, 0.04, z]} receiveShadow>
-          <boxGeometry args={[sx, 0.035, sz]} />
-          <V6Mat color="#5f86a8" emissive="#5f86a8" emissiveIntensity={0.18} roughness={0.82} />
-        </mesh>
-      ))}
       <ScreenTotem position={[-7.1, 0, 0.2]} title="router" color="#e5e0ef" />
       <ScreenTotem position={[7.0, 0, 0.4]} title="120 / 120" color="#dfe9ee" />
       <Label text="shared across machines" position={[0, 2.5, -5.0]} width={4.2} />
@@ -322,26 +277,11 @@ function CoAgentDetails() {
         <planeGeometry args={[16.5, 15]} />
         <V6Mat color="#d6c8b4" roughness={0.94} />
       </mesh>
-      <group position={[0.1, 0, -4.0]}>
-        <mesh position={[0, 0.56, 0]} castShadow receiveShadow><cylinderGeometry args={[2.9, 3.1, 0.22, 32]} /><V6Mat color={C.woodLight} roughness={0.88} /></mesh>
-        <mesh position={[0, 0.25, 0]} castShadow><cylinderGeometry args={[0.42, 0.52, 0.5, 14]} /><V6Mat color={C.wood} roughness={0.9} /></mesh>
-        {[-1.55, 0, 1.55].map((x, i) => (
-          <mesh key={x} position={[x, 1.02, -0.2]} rotation={[-0.16, x * -0.06, 0]} castShadow>
-            <boxGeometry args={[1.05, 0.66, 0.06]} />
-            <V6Mat color={i === 0 ? '#eee5d5' : i === 1 ? '#e5e0ef' : '#dfe9ee'} emissive="#8a6fb0" emissiveIntensity={0.1} roughness={0.82} />
-          </mesh>
-        ))}
+      <group position={[0, 0, -2.65]} scale={1.7}>
+        <AutoMerge>
+          <CoAgentStudioScene quality="high" reducedMotion />
+        </AutoMerge>
       </group>
-      {[-9.4, 9.4].map((x, side) => (
-        <group key={x} position={[x, 0, -6.2]} rotation={[0, side ? -0.35 : 0.35, 0]}>
-          {[0, 1, 2].map((i) => (
-            <mesh key={i} position={[0, 0.8 + i * 0.62, i * 0.08]} castShadow>
-              <boxGeometry args={[3.4 - i * 0.2, 0.48, 0.1]} />
-              <V6Mat color={i === 0 ? '#f1e8d7' : i === 1 ? '#e5e0ef' : '#dfe9ee'} emissive={i === 1 ? '#8a6fb0' : '#d9825b'} emissiveIntensity={0.08} roughness={0.84} />
-            </mesh>
-          ))}
-        </group>
-      ))}
       <ScreenTotem position={[-6.7, 0, 0.6]} title="voice" color="#eee5d5" />
       <ScreenTotem position={[6.9, 0, 0.4]} title="private" color="#e5e0ef" />
       <Label text="evidence before noise" position={[0, 2.55, -5.6]} width={4.0} />
@@ -351,35 +291,16 @@ function CoAgentDetails() {
 }
 
 function WorkshopDetails() {
-  const desks = useMemo<Transform[]>(() => {
-    const items: Transform[] = []
-    for (let row = 0; row < 2; row++) {
-      for (let col = 0; col < 3; col++) {
-        items.push({ position: [-3.2 + col * 3.2, 0.42, 1.2 + row * 2.0], scale: 1, color: row ? '#c99c6e' : '#d5aa78' })
-      }
-    }
-    return items
-  }, [])
   return (
     <group>
       <mesh position={[0, 0.02, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[16.5, 16]} />
         <V6Mat color="#dbc9aa" roughness={0.94} />
       </mesh>
-      <group position={[0, 0, -6.2]}>
-        <mesh position={[0, 1.55, 0]} castShadow><boxGeometry args={[5.5, 2.1, 0.14]} /><V6Mat color="#536356" roughness={0.9} /></mesh>
-        <mesh position={[0, 1.55, -0.08]}><boxGeometry args={[5.15, 1.75, 0.05]} /><V6Mat color="#e8dfc8" roughness={0.86} /></mesh>
-        <Label text="plain words first" position={[0, 1.58, -0.12]} width={3.2} />
-      </group>
-      <InstancedBoxes items={desks} size={[1.55, 0.16, 0.85]} color={C.woodLight} />
-      {[-3.2, 0, 3.2].flatMap((x) => [1.2, 3.2].map((z) => ({ x, z }))).map(({ x, z }) => (
-        <group key={`${x}:${z}`} position={[x, 0.16, z + 0.55]}>
-          <mesh castShadow><boxGeometry args={[0.42, 0.32, 0.38]} /><V6Mat color={C.wood} roughness={0.9} /></mesh>
-        </group>
-      ))}
-      <group position={[0, 0, 8.5]}>
-        <mesh position={[0, 1.5, 0]} castShadow><boxGeometry args={[5.8, 3.0, 0.16]} /><V6Mat color="#e9d5b6" roughness={0.9} /></mesh>
-        <mesh position={[0, 1.55, -0.09]}><boxGeometry args={[4.6, 2.15, 0.06]} /><V6Mat color="#cfe3e8" emissive="#cfe3e8" emissiveIntensity={0.24} roughness={0.8} /></mesh>
+      <group position={[0, 0, -1.275]} scale={1.5}>
+        <AutoMerge>
+          <HackathonClassroomScene quality="high" reducedMotion />
+        </AutoMerge>
       </group>
       <Label text="the open classroom" position={[0, 2.75, -6.1]} width={3.8} />
       <DustPoints count={85} seed={72} color="#fff0ce" opacity={0.34} />

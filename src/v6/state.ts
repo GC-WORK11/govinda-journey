@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { CHAPTER_ORDER, CHAPTERS, ChapterId, MechanicType, chapterById } from './story/chapters'
+import { playerRuntime } from './engine/playerRuntime'
 
 export type GamePhase = 'menu' | 'playing' | 'paused'
 export type QualityMode = 'auto' | 'high' | 'balanced' | 'lite'
@@ -72,6 +73,9 @@ function readSave(): SaveData {
       flags: parsed.flags && typeof parsed.flags === 'object' ? parsed.flags as Record<string, true> : {},
       chapters: parsed.chapters && typeof parsed.chapters === 'object' ? parsed.chapters as Record<string, true> : {},
       quality: parsed.quality === 'high' || parsed.quality === 'balanced' || parsed.quality === 'lite' ? parsed.quality : 'auto',
+      position: parsed.position && Number.isFinite(parsed.position.x) && Number.isFinite(parsed.position.z)
+        ? { x: parsed.position.x, z: parsed.position.z, yaw: Number.isFinite(parsed.position.yaw) ? parsed.position.yaw : 0 }
+        : undefined,
     }
   } catch {
     return emptySave()
@@ -81,7 +85,12 @@ function readSave(): SaveData {
 export function writeSave(state: Pick<GameState, 'flags' | 'chapters' | 'quality'>) {
   if (typeof window === 'undefined') return
   try {
-    window.localStorage.setItem(SAVE_KEY, JSON.stringify({ flags: state.flags, chapters: state.chapters, quality: state.quality }))
+    window.localStorage.setItem(SAVE_KEY, JSON.stringify({
+      flags: state.flags,
+      chapters: state.chapters,
+      quality: state.quality,
+      position: { x: playerRuntime.position.x, z: playerRuntime.position.z, yaw: playerRuntime.yaw },
+    }))
   } catch {
     // localStorage can be unavailable in private browsing; the game remains playable without persistence.
   }
@@ -120,6 +129,7 @@ export const useGame = create<GameState>((set, get) => ({
   resume: () => set({ phase: 'playing' }),
   reset: () => {
     try { window.localStorage.removeItem(SAVE_KEY) } catch { /* ignore */ }
+    playerRuntime.teleport(0, 10.5, 0)
     set({
       phase: 'playing', flags: {}, chapters: {}, currentChapter: 0, furthestChapter: 0,
       prompt: null, dialogue: null, mechanic: null, mechanicChapter: null, journalOpen: false,
@@ -191,6 +201,14 @@ export const useGame = create<GameState>((set, get) => ({
   setHint: (hint) => set({ hint }),
 }))
 
+const bootPosition = initialSave.position
+if (bootPosition) playerRuntime.teleport(bootPosition.x, bootPosition.z, bootPosition.yaw)
+
+export function hasSavedJourney() {
+  const save = readSave()
+  return Boolean(save.position) || Object.keys(save.flags).length > 0 || Object.keys(save.chapters).length > 0
+}
+
 export const isChapterComplete = (id: ChapterId) => !!useGame.getState().chapters[id]
 export const isChapterUnlocked = (index: number, chapters: Record<string, true>) =>
   index === 0 || !!chapters[CHAPTER_ORDER[index - 1]]
@@ -198,7 +216,8 @@ export const isChapterUnlocked = (index: number, chapters: Record<string, true>)
 export function chapterProgress(id: ChapterId, flags: Record<string, true>, chapters: Record<string, true>) {
   const chapter = chapterById(id)
   if (chapters[id]) return 1
-  if (chapter.mechanic) return 0
-  if (!chapter.requiredFlags.length) return 0
-  return chapter.requiredFlags.filter((flag) => flags[flag]).length / chapter.requiredFlags.length
+  const trackable = chapter.interactions.filter((interaction) => interaction.kind !== 'mechanic')
+  if (!trackable.length) return 0
+  const seen = trackable.filter((interaction) => flags[interaction.flag ?? `seen-${interaction.id}`]).length
+  return seen / trackable.length
 }

@@ -440,7 +440,7 @@ function chapterZLocal(_chapter: ChapterDef, z: number) {
 
 export function InteractionNode({ chapter, interaction }: { chapter: ChapterDef; interaction: ChapterDef['interactions'][number] }) {
   const flags = useGame((state) => state.flags)
-  const active = interaction.flag ? !!flags[interaction.flag] : false
+  const active = !!flags[interaction.flag ?? `seen-${interaction.id}`]
   const ref = useRef<THREE.Group>(null!)
   useFrame(({ clock }) => {
     if (interaction.kind === 'memory' || interaction.kind === 'mechanic') {
@@ -580,6 +580,41 @@ export function Gate({ chapter, z }: { chapter: ChapterDef; z: number }) {
     </group>
   )
 }
+
+const pulseObject = new THREE.Object3D()
+export function LifePulses({ seed, accent, count = 9, urban = false }: { seed: number; accent: string; count?: number; urban?: boolean }) {
+  const ref = useRef<THREE.InstancedMesh>(null!)
+  const seeds = useMemo(() => {
+    const rnd = seeded(seed)
+    return Array.from({ length: count }, (_, i) => ({
+      phase: rnd() * Math.PI * 2,
+      radiusX: (urban ? 4.5 : 6.5) + rnd() * (urban ? 3.5 : 5.2),
+      radiusZ: (urban ? 4.8 : 6.8) + rnd() * (urban ? 3.8 : 5.3),
+      height: 0.7 + rnd() * 2.4,
+      speed: 0.12 + rnd() * 0.22 + i * 0.004,
+      scale: 0.45 + rnd() * 0.55,
+    }))
+  }, [count, seed, urban])
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime
+    for (let i = 0; i < seeds.length; i++) {
+      const p = seeds[i]
+      const a = p.phase + t * p.speed
+      pulseObject.position.set(Math.cos(a) * p.radiusX, p.height + Math.sin(t * 0.9 + p.phase) * 0.12, Math.sin(a) * p.radiusZ)
+      pulseObject.scale.setScalar(p.scale)
+      pulseObject.updateMatrix()
+      ref.current.setMatrixAt(i, pulseObject.matrix)
+    }
+    ref.current.instanceMatrix.needsUpdate = true
+  })
+  return (
+    <instancedMesh ref={ref} args={[undefined, undefined, seeds.length]}>
+      <sphereGeometry args={[0.045, 8, 6]} />
+      <meshStandardMaterial color={accent} emissive={accent} emissiveIntensity={0.65} roughness={0.8} transparent opacity={0.72} />
+    </instancedMesh>
+  )
+}
+
 
 export function DustPoints({ count = 90, seed = 1, color = '#fbf6ee', opacity = 0.36, smoke = false }: {
   count?: number

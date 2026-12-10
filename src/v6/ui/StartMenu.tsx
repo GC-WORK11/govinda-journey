@@ -1,11 +1,9 @@
 import { useEffect, useState } from 'react'
-import { CHAPTER_ORDER } from '../story/chapters'
-import { useGame } from '../state'
+import { hasSavedJourney, useGame } from '../state'
 import { initAudio } from '../engine/audio'
 
 export function StartMenu() {
   const phase = useGame((state) => state.phase)
-  const chapters = useGame((state) => state.chapters)
   const quality = useGame((state) => state.quality)
   const [ready, setReady] = useState(false)
 
@@ -15,7 +13,7 @@ export function StartMenu() {
   }, [])
 
   if (phase !== 'menu') return null
-  const hasSave = CHAPTER_ORDER.some((id) => chapters[id])
+  const hasSave = hasSavedJourney()
 
   const start = (reset = false) => {
     initAudio()

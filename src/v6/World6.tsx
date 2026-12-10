@@ -1,4 +1,4 @@
-import { Suspense, useMemo, useRef } from 'react'
+import { Suspense, useEffect, useMemo, useRef } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { CHAPTERS, ZONE_RZ, chapterZ } from './story/chapters'
@@ -60,10 +60,70 @@ function Scene() {
         return <CulledGate key={`gate-${chapter.id}`} chapter={chapter} index={index} z={z} />
       })}
       <FirstPersonPlayer />
+      <PlayerHand />
       <PerfGovernor />
     </group>
   )
 }
+
+function PlayerHand() {
+  const { camera, scene } = useThree()
+  useEffect(() => {
+    const group = new THREE.Group()
+    group.position.set(0, -0.025, 0)
+    group.scale.setScalar(0.42)
+    const skin = new THREE.MeshStandardMaterial({ color: '#c99468', roughness: 0.86 })
+    const paper = new THREE.MeshStandardMaterial({ color: '#fbf6ee', roughness: 0.88 })
+    const ink = new THREE.MeshStandardMaterial({ color: '#3b3330', roughness: 0.82 })
+    const accent = new THREE.MeshStandardMaterial({ color: '#d9825b', roughness: 0.84 })
+
+    const notebook = new THREE.Group()
+    notebook.position.set(-0.43, -0.43, -0.78)
+    notebook.rotation.set(-0.42, 0.25, -0.1)
+    const pages = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.018, 0.17), paper)
+    const cover = new THREE.Mesh(new THREE.BoxGeometry(0.255, 0.012, 0.182), accent)
+    cover.position.y = -0.016
+    const lineGeo = new THREE.BoxGeometry(0.15, 0.003, 0.006)
+    for (let i = 0; i < 3; i++) {
+      const line = new THREE.Mesh(lineGeo, ink)
+      line.position.set(-0.015, 0.012, -0.045 + i * 0.04)
+      notebook.add(line)
+    }
+    notebook.add(cover, pages)
+    group.add(notebook)
+
+    const hand = new THREE.Group()
+    hand.position.set(0.44, -0.44, -0.78)
+    hand.rotation.set(-0.18, -0.24, 0.08)
+    const palm = new THREE.Mesh(new THREE.SphereGeometry(0.075, 14, 10), skin)
+    palm.scale.set(1.0, 0.58, 1.28)
+    hand.add(palm)
+    const fingerGeo = new THREE.CapsuleGeometry(0.012, 0.06, 4, 8)
+    for (let i = 0; i < 3; i++) {
+      const finger = new THREE.Mesh(fingerGeo, skin)
+      finger.position.set(-0.028 + i * 0.028, 0.006, -0.075)
+      finger.rotation.x = Math.PI / 2.35
+      hand.add(finger)
+    }
+    const pen = new THREE.Mesh(new THREE.CapsuleGeometry(0.008, 0.18, 4, 8), ink)
+    pen.position.set(0.035, 0.025, -0.055)
+    pen.rotation.set(Math.PI / 2.1, 0.15, -0.35)
+    hand.add(pen)
+    group.add(hand)
+
+    scene.add(camera)
+    camera.add(group)
+    return () => {
+      camera.remove(group)
+      scene.remove(camera)
+      lineGeo.dispose()
+      fingerGeo.dispose()
+      skin.dispose(); paper.dispose(); ink.dispose(); accent.dispose()
+    }
+  }, [camera, scene])
+  return null
+}
+
 
 function CulledBridge({ index, z, accent }: { index: number; z: number; accent: string }) {
   const current = useGame((state) => state.currentChapter)

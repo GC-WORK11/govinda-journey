@@ -483,8 +483,9 @@ function triggerPrompt(state: ReturnType<typeof useGame.getState>) {
     return
   }
 
-  const already = interaction.flag ? !!state.flags[interaction.flag] : false
-  if (interaction.flag && !already) state.setFlag(interaction.flag)
+  const trackingFlag = interaction.flag ?? `seen-${interaction.id}`
+  const already = !!state.flags[trackingFlag]
+  if (!already) state.setFlag(trackingFlag)
   const completionNow = chapter.requiredFlags.length > 0 && chapter.requiredFlags.every((flag) => useGame.getState().flags[flag])
   const lines = already && interaction.kind !== 'lamp' && interaction.kind !== 'sensor'
     ? interaction.body
