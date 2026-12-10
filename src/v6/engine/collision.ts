@@ -21,7 +21,7 @@ const SOLIDS_BY_CHAPTER: CompiledSolid[][] = CHAPTERS.map((chapter) => {
     else solids.push({ kind: 'box', x: obstacle.x, z: cz + obstacle.z, hx: obstacle.hx, hz: obstacle.hz })
   }
   for (const character of chapter.characters) {
-    solids.push({ kind: 'circle', x: character.position[0], z: cz + character.position[2], r: CHARACTER_RADIUS })
+    solids.push({ kind: 'circle', x: character.position[0], z: cz + character.position[2], r: CHARACTER_RADIUS * (character.scale ?? 1) })
   }
   return solids
 })

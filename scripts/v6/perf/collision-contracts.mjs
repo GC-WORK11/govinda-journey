@@ -74,7 +74,7 @@ function refObstacleBlocks(x, z, radius) {
     for (const character of chapter.characters) {
       const dx = x - character.position[0]
       const dz = z - (cz + character.position[2])
-      const rr = 0.48 + radius
+      const rr = 0.48 * (character.scale ?? 1) + radius
       if (dx * dx + dz * dz < rr * rr) return true
     }
   }
