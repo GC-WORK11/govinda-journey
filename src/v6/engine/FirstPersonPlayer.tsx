@@ -7,6 +7,7 @@ import { nearestChapterIndex, resolveMoveInto, gateZ } from './collision'
 import { useGame, type Prompt } from '../state'
 import { playerRuntime } from './playerRuntime'
 import { recordIntegratedFrame, resetIntegratedPerf, summarizeIntegratedPerf } from '../perf/integrated'
+import { installPointerCaptureGuard } from './pointerCaptureGuard'
 
 const EYE = 1.62
 const RADIUS = 0.34
@@ -116,6 +117,8 @@ export function FirstPersonPlayer() {
         yaw: playerRuntime.yaw,
         pitch: playerRuntime.pitch,
         grounded: grounded.current,
+        pointerLocked: document.pointerLockElement === gl.domElement,
+        usingTouch: input.usingTouch,
         fixedDt: FIXED_DT,
         accumulator: accumulator.current,
       }),
@@ -124,6 +127,7 @@ export function FirstPersonPlayer() {
   }, [gl, camera])
 
   useEffect(() => {
+    installPointerCaptureGuard()
     const dom = gl.domElement
     const keydown = (event: KeyboardEvent) => {
       if (event.repeat) return
