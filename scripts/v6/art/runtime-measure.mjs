@@ -102,10 +102,10 @@ ws.onopen = async () => {
     }
     const root = join(dirname(fileURLToPath(import.meta.url)), '../../..')
     writeFileSync(
-      join(root, 'docs/v6/runtime-measurement.json'),
+      join(root, 'scripts/v6/art/runtime-measurement.json'),
       `${JSON.stringify({ measuredAt: 'local vite dev server, reducedMotion=true, dpr up to 1.5, quality high', results }, null, 2)}\n`,
     )
-    console.log('wrote docs/v6/runtime-measurement.json')
+    console.log('wrote scripts/v6/art/runtime-measurement.json')
   } catch (error) {
     console.error(error)
     process.exitCode = 1

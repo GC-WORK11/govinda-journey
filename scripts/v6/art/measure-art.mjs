@@ -49,7 +49,7 @@ const report = {
     externalModels: manifest.externalModels,
   },
 }
-mkdirSync(join(root, 'docs/v6'), { recursive: true })
-writeFileSync(join(root, 'docs/v6/art-audit.json'), `${JSON.stringify(report, null, 2)}\n`)
+mkdirSync(join(root, 'scripts/v6/art'), { recursive: true })
+writeFileSync(join(root, 'scripts/v6/art/art-audit.json'), `${JSON.stringify(report, null, 2)}\n`)
 console.table(rows.map((row) => ({ chapter: row.chapter, high: row.estimatedDrawCalls.high, med: row.estimatedDrawCalls.medium, low: row.estimatedDrawCalls.low, anchors: row.anchors, proxies: row.collisionProxies })))
 console.log(`asset bytes=${assetBytes}; max high calls=${report.totals.highBudgetMaxCalls}; externalModels=${manifest.externalModels}`)

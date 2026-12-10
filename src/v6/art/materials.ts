@@ -5,6 +5,37 @@ const materialCache = new Map<string, THREE.MeshStandardMaterial>()
 const textureCache = new Map<string, THREE.CanvasTexture>()
 const labelMaterialCache = new Map<string, THREE.MeshBasicMaterial>()
 
+let clayBumpTexture: THREE.DataTexture | null = null
+
+/** Tiny deterministic procedural grain used as a bump map; no download, no external texture dependency. */
+export function proceduralClayBumpTexture() {
+  if (clayBumpTexture) return clayBumpTexture
+  const size = 64
+  const data = new Uint8Array(size * size * 4)
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const fine = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453
+      const coarse = Math.sin((x + y * 0.7) * 0.31) + Math.cos((y - x * 0.35) * 0.23)
+      const grain = fine - Math.floor(fine)
+      const value = Math.max(0, Math.min(255, 178 + grain * 46 + coarse * 9))
+      const index = (y * size + x) * 4
+      data[index] = value
+      data[index + 1] = value
+      data[index + 2] = value
+      data[index + 3] = 255
+    }
+  }
+  clayBumpTexture = new THREE.DataTexture(data, size, size, THREE.RGBAFormat)
+  clayBumpTexture.wrapS = THREE.RepeatWrapping
+  clayBumpTexture.wrapT = THREE.RepeatWrapping
+  clayBumpTexture.repeat.set(1.75, 1.75)
+  clayBumpTexture.magFilter = THREE.LinearFilter
+  clayBumpTexture.minFilter = THREE.LinearMipmapLinearFilter
+  clayBumpTexture.generateMipmaps = true
+  clayBumpTexture.needsUpdate = true
+  return clayBumpTexture
+}
+
 export interface ClayMaterialOptions {
   roughness?: number
   metalness?: number
@@ -44,6 +75,7 @@ export function clayMaterial(color: string, opts: ClayMaterialOptions = {}) {
       flatShading: opts.flatShading ?? false,
       vertexColors: opts.vertexColors ?? false,
       side: opts.side ?? THREE.FrontSide,
+      ...(opts.transparent ? {} : { bumpMap: proceduralClayBumpTexture(), bumpScale: 0.014 }),
     })
     materialCache.set(key, material)
   }
@@ -52,7 +84,15 @@ export function clayMaterial(color: string, opts: ClayMaterialOptions = {}) {
 
 let vertexClay: THREE.MeshStandardMaterial | null = null
 export function clayVertexMaterial() {
-  if (!vertexClay) vertexClay = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.94, metalness: 0 })
+  if (!vertexClay) {
+    vertexClay = new THREE.MeshStandardMaterial({
+      vertexColors: true,
+      roughness: 0.94,
+      metalness: 0,
+      bumpMap: proceduralClayBumpTexture(),
+      bumpScale: 0.012,
+    })
+  }
   return vertexClay
 }
 

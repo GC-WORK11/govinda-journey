@@ -16,7 +16,7 @@
     {
       "chapter": "iit-patna-campus",
       "anchors": 5,
-      "collisionProxies": 6,
+      "collisionProxies": 8,
       "estimatedDrawCalls": {
         "high": 82,
         "medium": 66,
@@ -27,7 +27,7 @@
     },
     {
       "chapter": "weekend-builder-desk",
-      "anchors": 5,
+      "anchors": 9,
       "collisionProxies": 7,
       "estimatedDrawCalls": {
         "high": 91,
@@ -39,7 +39,7 @@
     },
     {
       "chapter": "delhi-alive-streets",
-      "anchors": 5,
+      "anchors": 6,
       "collisionProxies": 7,
       "estimatedDrawCalls": {
         "high": 86,
@@ -116,7 +116,7 @@
     "highBudgetMaxCalls": 112,
     "highBudgetTotalCalls": 814,
     "assetBytes": 20476,
-    "environmentSourceBytes": 46324,
+    "environmentSourceBytes": 46959,
     "externalModels": 0
   }
 }

@@ -65,10 +65,12 @@ const ambient = (id: string, type: AmbientSpec['type'], targetHint: string, ampl
 })
 
 const textureAssets: AssetRef[] = [
-  { id: 'paper-grain', url: '/v6-assets/textures/paper-grain.svg', kind: 'texture', bytesApprox: 1300 },
-  { id: 'clay-speckle', url: '/v6-assets/textures/clay-speckle.svg', kind: 'texture', bytesApprox: 1400 },
-  { id: 'manifest', url: '/v6-assets/v6-asset-manifest.json', kind: 'manifest', bytesApprox: 2400 },
+  { id: 'paper-grain', url: '/v6-assets/textures/paper-grain.svg', kind: 'texture', bytesApprox: 7314 },
+  { id: 'clay-speckle', url: '/v6-assets/textures/clay-speckle.svg', kind: 'texture', bytesApprox: 8578 },
+  { id: 'manifest', url: '/v6-assets/v6-asset-manifest.json', kind: 'manifest', bytesApprox: 607 },
 ]
+
+const hazeAsset: AssetRef = { id: 'haze-soft', url: '/v6-assets/textures/haze-soft.svg', kind: 'texture', bytesApprox: 4584 }
 
 const budgets = (high: number, medium: number, low: number, triangles: number, notes: string[]): DrawBudget[] => [
   { quality: 'high', estimatedCalls: high, estimatedTriangles: triangles, notes },
@@ -103,7 +105,7 @@ export const CHAPTERS: Record<EnvironmentDefinition['id'], EnvironmentDefinition
       anchor('spawn-road', 'spawn', 'Arrive from the road', [0, 0.08, 3.75], 0.7, [0, 0.8, -1.8], undefined, 10),
       anchor('threshold', 'story', 'The first threshold', [0, 0.08, -0.75], 1.0, [0, 0.85, -1.9], ['origin.threshold'], 9),
       anchor('study-corner', 'interaction', 'First notes and laptop', [-1.25, 0.08, -0.15], 0.9, [-1.7, 0.8, -0.7], ['origin.study'], 8),
-      anchor('road-out', 'exit', 'The road outward', [0.45, 0.08, 3.0], 1.1, [0.4, 0.2, 4.5], ['journey.forward'], 8),
+      anchor('road-out', 'exit', 'The road outward', [0.45, 0.08, 3.0], 1.1, [0.4, 0.2, 4.5], ['journey.forward', 'origin.path'], 8),
       anchor('courtyard-lamp', 'ambient', 'Evening courtyard lamp', [-1.2, 0.08, 2.6], 0.65, [-1.2, 1.2, 2.6]),
     ],
     ambient: [...outdoorAmbient, ambient('desk-lamp', 'flicker', 'small study lamp', 0.018, 1.8)],
@@ -130,12 +132,14 @@ export const CHAPTERS: Record<EnvironmentDefinition['id'], EnvironmentDefinition
       box('academic-block', [0, 0.78, -2.55], [4.4, 1.55, 0.44], 'brick academic edge'),
       box('bench-west', [-1.45, 0.13, 0.2], [1.2, 0.26, 0.68], 'stone bench', 0.35),
       box('bench-east', [1.5, 0.13, 0.75], [1.2, 0.26, 0.68], 'stone bench', -0.35),
+      box('campus-gate-west', [-0.82, 0.825, 3.35], [0.22, 1.65, 0.26], 'entrance gate pillar'),
+      box('campus-gate-east', [0.82, 0.825, 3.35], [0.22, 1.65, 0.26], 'entrance gate pillar'),
       cylinder('tree-west', [-2.7, 0.8, -0.75], 0.38, 1.7),
       cylinder('tree-east', [2.65, 0.72, -0.65], 0.35, 1.55),
     ],
     anchors: [
       anchor('spawn-campus-gate', 'spawn', 'Enter the campus court', [0, 0.08, 3.9], 0.7, [0, 1.0, -2.5], undefined, 10),
-      anchor('academic-block', 'story', 'Brick academic edge', [0, 0.08, -1.45], 1.1, [0, 1.0, -2.55], ['education.iit-patna'], 9),
+      anchor('academic-block', 'story', 'Brick academic edge', [0, 0.08, -1.45], 1.1, [0, 1.0, -2.55], ['education.iit-patna', 'campus.buildings'], 9),
       anchor('tree-walk', 'story', 'Tree-lined walk', [-1.6, 0.08, 1.45], 1.0, [-2.6, 1.2, -0.7], ['campus.walk'], 7),
       anchor('bench-circle', 'interaction', 'Court benches', [1.05, 0.08, 0.65], 0.9, [1.5, 0.5, 0.75], ['campus.students'], 6),
       anchor('exit-next-chapter', 'exit', 'Toward the weekend desk', [0, 0.08, 3.35], 0.9, [0, 0.3, 4.5]),
@@ -172,6 +176,10 @@ export const CHAPTERS: Record<EnvironmentDefinition['id'], EnvironmentDefinition
       anchor('spawn-room-door', 'spawn', 'Step into the workroom', [0, 0.04, 2.15], 0.65, [0, 0.8, -0.7], undefined, 10),
       anchor('main-desk', 'interaction', 'The weekend desk', [0, 0.04, 0.25], 1.0, [0, 0.8, -0.72], ['projects.weekend-builds'], 10),
       anchor('product-wall', 'story', 'Four small product cards', [0, 0.04, -1.0], 1.1, [0, 1.4, -2.1], ['projects.weekend-builds'], 9),
+      anchor('ceo-hunt-card', 'interaction', 'CEO Hunt card', [-0.78, 0.04, -0.95], 0.48, [-0.78, 1.42, -2.1], ['projects.ceo-hunt'], 7),
+      anchor('flow-pitch-card', 'interaction', 'Flow Pitch card', [-0.26, 0.04, -0.95], 0.48, [-0.26, 1.42, -2.1], ['projects.flow-pitch'], 7),
+      anchor('delegators-workbench-card', 'interaction', 'Delegators Workbench card', [0.26, 0.04, -0.95], 0.48, [0.26, 1.42, -2.1], ['projects.delegators-workbench'], 7),
+      anchor('doorway-ide-card', 'interaction', 'Doorway IDE card', [0.78, 0.04, -0.95], 0.48, [0.78, 1.42, -2.1], ['projects.doorway-ide'], 7),
       anchor('notice-board', 'interaction', 'Next small steps', [-1.35, 0.04, -1.2], 0.9, [-1.55, 1.3, -2.1], ['builder.process'], 7),
       anchor('morning-window', 'ambient', 'Morning window', [1.4, 0.04, -1.1], 0.8, [1.55, 1.35, -2.1]),
     ],
@@ -207,12 +215,13 @@ export const CHAPTERS: Record<EnvironmentDefinition['id'], EnvironmentDefinition
       anchor('spawn-street-end', 'spawn', 'Enter the street', [0, 0.08, 3.75], 0.75, [0, 1.0, -1.5], undefined, 10),
       anchor('first-sensor', 'interaction', 'Street sensor post', [-0.55, 0.08, -1.15], 0.8, [-0.9, 1.0, -1.45], ['alive.sensors'], 9),
       anchor('clean-route', 'story', 'A lower-smoke route', [0.15, 0.08, 0.1], 1.2, [0.2, 0.3, -0.3], ['alive.routing'], 9),
+      anchor('street-haze', 'ambient', 'Layered street air', [-0.35, 0.08, 0.7], 0.9, [0, 1.0, 0.3], ['alive.street-haze'], 6),
       anchor('alive-sign', 'story', 'ALive street sign', [0, 0.08, -1.85], 0.9, [0, 1.55, -2.35], ['projects.alive'], 8),
       anchor('street-exit', 'exit', 'Leave the street', [0.25, 0.08, -2.55], 0.8, [0.2, 0.4, -3.4]),
     ],
     ambient: [ambient('alive-air-motes', 'drift', 'air particulate field', 0.12, 0.18), ambient('alive-sensor-pulse', 'pulse', 'sensor heads', 0.018, 1.4)],
     lods: LOD_PROFILES,
-    assets: textureAssets,
+    assets: [...textureAssets, hazeAsset],
     budgets: budgets(86, 68, 51, 63000, [
       'facade windows and air motes are instanced',
       'haze is at most two transparent planes on medium/high and omitted on low',
@@ -379,7 +388,7 @@ export const CHAPTERS: Record<EnvironmentDefinition['id'], EnvironmentDefinition
       anchor('spawn-horizon-path', 'spawn', 'Start on the open path', [0, 0.08, 3.85], 0.75, [0, 1.1, -2.3], undefined, 10),
       anchor('open-gate', 'story', 'An open gate', [0, 0.08, -1.55], 1.1, [0, 1.15, -2.25], ['future.open-path'], 10),
       anchor('unfinished-stones', 'interaction', 'Unfinished stepping stones', [0, 0.08, -2.55], 1.0, [0, 0.5, -3.2], ['future.unfinished'], 8),
-      anchor('sunrise-rings', 'camera', 'Sunrise horizon rings', [0, 0.08, -1.1], 1.2, [0, 1.35, -3.15], undefined, 7),
+      anchor('sunrise-rings', 'camera', 'Sunrise horizon rings', [0, 0.08, -1.1], 1.2, [0, 1.35, -3.15], ['future.horizon'], 7),
       anchor('what-next-sign', 'story', 'What next?', [-0.8, 0.08, -1.0], 0.85, [-1.15, 0.92, -1.55], ['future.question'], 8),
     ],
     ambient: [ambient('horizon-clouds', 'drift', 'paper clouds', 0.18, 0.12), ambient('horizon-fireflies', 'bob', 'horizon motes', 0.08, 0.65)],

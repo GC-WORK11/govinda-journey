@@ -109,7 +109,7 @@ A runtime smoke measurement was also taken in the local Vite dev server with `qu
 | chapter | measured draw calls | measured triangles |
 | --- | ---: | ---: |
 | `home-origin` | 55 | 38,606 |
-| `iit-patna-campus` | 55 | 29,930 |
+| `iit-patna-campus` | 60 | 34,950 |
 | `weekend-builder-desk` | 65 | 39,700 |
 | `delhi-alive-streets` | 51 | 50,246 |
 | `hackathon-workshop-classroom` | 87 | 36,662 |
@@ -118,7 +118,7 @@ A runtime smoke measurement was also taken in the local Vite dev server with `qu
 | `coagent-market-news-studio` | 47 | 26,832 |
 | `future-horizon` | 43 | 54,994 |
 
-The raw capture is committed as `docs/v6/runtime-measurement.json`. The densest measured environment is **87 draw calls**, leaving roughly 33 calls of headroom before the 120-call environment budget. Triangle counts remain small for a modern desktop GPU; the 120fps risk is much more likely to come from engine postprocessing or simultaneous chapter mounting than from these scenes.
+The raw capture is committed as `scripts/v6/art/runtime-measurement.json` so generated measurement output stays inside this lane's ownership boundary. The densest measured environment is **87 draw calls**, leaving roughly 33 calls of headroom before the 120-call environment budget. Triangle counts remain small for a modern desktop GPU; the 120fps risk is much more likely to come from engine postprocessing or simultaneous chapter mounting than from these scenes.
 
 ## Fact-safe interaction anchors
 
@@ -176,7 +176,7 @@ Performance techniques already used:
 - repeated grass/pebbles/windows/keys/notes/shards use `InstancedMesh`
 - ground scatter is merged into one vertex-colored static geometry per environment
 - unit box/sphere/cylinder/cone geometries are cached and reused
-- clay materials are cached by material key
+- clay materials are cached by material key and use a tiny deterministic procedural bump grain
 - canvas label textures and label materials are cached
 - decorative asset count scales through `quality` and `densityScale`
 - reduced-motion freezes transform animation while preserving the scene layout
@@ -212,7 +212,7 @@ Audit with:
 node scripts/v6/art/measure-art.mjs
 ```
 
-The audit writes `docs/v6/art-audit.json` and prints the per-chapter budgets.
+The audit writes `scripts/v6/art/art-audit.json` and prints the per-chapter budgets.
 
 Runtime renderer stats can be reproduced while `pnpm dev` is running and Chrome exposes a CDP page websocket:
 
@@ -220,7 +220,7 @@ Runtime renderer stats can be reproduced while `pnpm dev` is running and Chrome 
 node scripts/v6/art/runtime-measure.mjs ws://localhost:29229/devtools/page/<target-id>
 ```
 
-That script mounts each chapter through `ChapterEnvironment`, collects `RenderStatsProbe` output and rewrites `docs/v6/runtime-measurement.json`.
+That script mounts each chapter through `ChapterEnvironment`, collects `RenderStatsProbe` output and rewrites `scripts/v6/art/runtime-measurement.json`.
 
 ## Art direction rules
 

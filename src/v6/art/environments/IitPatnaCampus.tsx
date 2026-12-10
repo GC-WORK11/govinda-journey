@@ -40,6 +40,16 @@ export default function IitPatnaCampus({ quality, densityScale = 1, reducedMotio
 
         <ClayPlaque lines={['IIT Patna']} small="campus chapter" size={[1.2, 0.42]} position={[0, 1.52, -2.31]} />
 
+        {/* brick entrance gate on the spawn path, high enough for a first-person camera */}
+        <group position={[0, 0.02, 3.35]}>
+          {[-0.82, 0.82].map((x) => (
+            <ClayBox key={x} size={[0.2, 1.65, 0.24]} color={V6C.brick} radius={0.035} position={[x, 0.825, 0]} />
+          ))}
+          <ClayBox size={[1.9, 0.16, 0.26]} color={V6C.terracotta} radius={0.045} position={[0, 1.72, 0]} />
+          <ClayBox size={[1.05, 0.14, 0.035]} color={V6C.paper} radius={0.03} position={[0, 1.72, 0.145]} />
+          <ClayBox size={[0.74, 0.03, 0.018]} color={V6C.leafDark} radius={0.01} position={[0, 1.72, 0.17]} castShadow={false} />
+        </group>
+
         {/* central walk and court */}
         <PathStones count={quality === 'low' ? 9 : 14} length={5.7} position={[0, 0.02, 1.6]} rotation={[0, 0.02, 0]} />
         <ClayBox size={[1.15, 0.16, 0.62]} color={V6C.stoneLight} radius={0.06} position={[-1.45, 0.11, 0.2]} rotation={[0, 0.35, 0]} />
