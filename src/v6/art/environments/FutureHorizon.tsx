@@ -55,9 +55,9 @@ export default function FutureHorizon({ quality, densityScale = 1, reducedMotion
         {/* open clay gate, not a finish line */}
         <group position={[0, 0.02, -2.25]}>
           {[-1, 1].map((side) => (
-            <ClayBox key={side} size={[0.24, 1.75, 0.28]} color={V6C.wood} radius={0.06} position={[side * 1.05, 0.86, 0]} />
+            <ClayBox key={side} size={[0.24, 2.2, 0.28]} color={V6C.wood} radius={0.06} position={[side * 1.05, 1.1, 0]} />
           ))}
-          <ClayBox size={[2.45, 0.22, 0.32]} color={V6C.woodLight} radius={0.06} position={[0, 1.76, 0]} />
+          <ClayBox size={[2.45, 0.22, 0.32]} color={V6C.woodLight} radius={0.06} position={[0, 2.12, 0]} />
           {[-1, 1].map((side) => (
             <ClayBox key={side} size={[0.46, 1.12, 0.08]} color={V6C.terracotta} radius={0.055} position={[side * 0.82, 0.66, 0.1]} rotation={[0, side * 1.15, 0]} />
           ))}
@@ -69,7 +69,7 @@ export default function FutureHorizon({ quality, densityScale = 1, reducedMotion
         ))}
 
         {/* sunrise rings on the horizon, matte paper/clay rather than neon */}
-        <group position={[0, 1.25, -4.15]}>
+        <group position={[0, 1.25, -7.2]}>
           {[1.1, 0.75, 0.42].map((r, i) => (
             <mesh key={r} rotation={[0, 0, 0]} material={clayMaterial(i === 1 ? V6C.horizonPink : V6C.marigold, { transparent: true, opacity: 0.24 - i * 0.045, side: THREE.DoubleSide })}>
               <torusGeometry args={[r, 0.025, 8, 64]} />

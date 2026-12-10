@@ -13,6 +13,7 @@ import HackathonClassroomScene from '../art/environments/HackathonClassroom'
 import FutureHorizonScene from '../art/environments/FutureHorizon'
 import { BookStack, HazeVeil, NoticeBoard, PathStones } from '../art/props'
 import { AutoMerge } from '../../v5/world/AutoMerge'
+import { curveTube } from '../art/geometry'
 import {
   C, DustPoints, InstancedBoxes, InstancedCylinders, InteractionNode, CharacterNode, Label,
   Trees, ZoneGround, scatterRing, treePositions, V6Mat, InstancedCones, InstancedSpheres, meadowTufts, pathStones, petalScatter, LifePulses,
@@ -176,19 +177,19 @@ function AliveDetails() {
   const flags = useGame((state) => state.flags)
   const placed = ['alive-sensor-0', 'alive-sensor-1', 'alive-sensor-2'].filter((flag) => flags[flag]).length
   const smokeOpacity = Math.max(0.12, 0.52 - placed * 0.13)
+  const routeGeometry = useMemo(() => curveTube([[-0.25, 0.13, 6.4], [-0.42, 0.15, 4.1], [0.3, 0.17, 1.6], [0.1, 0.15, -1.6], [0.42, 0.13, -6.4]], 0.07, '#78a9ad', 56), [])
   return (
     <group>
       <group scale={1.8}>
         <AutoMerge>
-          <DelhiAliveStreetsScene quality="high" reducedMotion includeLights={false} includePlatform={false} />
+          <DelhiAliveStreetsScene quality="high" reducedMotion includeLights={false} includePlatform={false} includeRoute={false} />
         </AutoMerge>
+        <mesh geometry={routeGeometry} renderOrder={2}>
+          <meshBasicMaterial vertexColors transparent opacity={placed / 3 * 0.95} depthWrite={false} toneMapped={false} />
+        </mesh>
       </group>
       <HazeVeil width={10.5} height={1.9} opacity={0.16} position={[0, 1.15, -8.2]} />
       <HazeVeil width={9.0} height={1.45} opacity={0.11} position={[0, 1.05, 4.2]} />
-      <mesh position={[0, 0.035, 8.8]} rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[2.5, 5.5]} />
-        <meshBasicMaterial color="#8fc1c9" transparent opacity={placed / 3 * 0.48} />
-      </mesh>
       <Label text="street by street" position={[0, 2.35, -5.3]} width={2.35} />
       <DustPoints count={170} seed={24} color="#b8b2a0" opacity={smokeOpacity} smoke />
     </group>

@@ -98,6 +98,8 @@ export interface EnvironmentSceneProps {
   includeLights?: boolean
   /** Standalone art audits render the circular island base; the continuous world can omit it. */
   includePlatform?: boolean
+  /** ALive renders its illustrative route in standalone audits; the game replaces it with state-driven feedback. */
+  includeRoute?: boolean
 }
 
 export interface EnvironmentDefinition {

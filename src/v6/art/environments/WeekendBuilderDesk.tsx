@@ -88,7 +88,7 @@ export default function WeekendBuilderDesk({ quality, reducedMotion = false, inc
 
       {/* cable and warm lamp make the desk feel used, not staged */}
       <ClayCable points={[[0.3, 0.76, -0.88], [0.55, 0.5, -1.12], [0.9, 0.12, -1.45]]} color={V6C.charcoal} radius={0.014} />
-      <group position={[-1.12, 0.78, -0.75]}>
+      <group position={[-0.92, 0.78, -0.75]} scale={0.85}>
         <ClayBox size={[0.18, 0.06, 0.18]} color={V6C.brass} radius={0.035} />
         <AmbientMotion spec={{ id: 'desk-lamp-pool', type: 'flicker', targetHint: 'desk lamp shade', amplitude: 0.018, speed: 1.8 }} reducedMotion={reducedMotion}>
           <ClaySphere radius={0.16} color={V6C.marigold} position={[0, 0.42, 0]} scale={[1.15, 0.72, 1.15]} />
