@@ -68,8 +68,30 @@ function Scene() {
 
 function PlayerHand() {
   const { camera, scene } = useThree()
+  const groupRef = useRef<THREE.Group | null>(null)
+  const lastCameraPosition = useRef<THREE.Vector3 | null>(null)
+  const bobAmount = useRef(0)
+  useFrame(({ clock }, dt) => {
+    const group = groupRef.current
+    if (!group) return
+    if (!lastCameraPosition.current) {
+      lastCameraPosition.current = camera.position.clone()
+      return
+    }
+    const last = lastCameraPosition.current
+    const distance = Math.hypot(camera.position.x - last.x, camera.position.z - last.z)
+    const speed = dt > 0 ? distance / dt : 0
+    last.copy(camera.position)
+    const target = Math.min(1, speed / 3.2)
+    bobAmount.current += (target - bobAmount.current) * Math.min(1, dt * 7)
+    const stride = clock.elapsedTime * (5.6 + speed * 0.55)
+    group.position.y = -0.025 + Math.sin(stride) * 0.011 * bobAmount.current
+    group.rotation.x = Math.sin(stride) * 0.006 * bobAmount.current
+    group.rotation.z = Math.sin(stride * 0.5) * 0.016 * bobAmount.current
+  })
   useEffect(() => {
     const group = new THREE.Group()
+    groupRef.current = group
     group.position.set(0, -0.025, 0)
     group.scale.setScalar(0.34)
     const skin = new THREE.MeshStandardMaterial({ color: '#c99468', roughness: 0.86 })
@@ -114,6 +136,7 @@ function PlayerHand() {
     scene.add(camera)
     camera.add(group)
     return () => {
+      groupRef.current = null
       camera.remove(group)
       scene.remove(camera)
       lineGeo.dispose()
