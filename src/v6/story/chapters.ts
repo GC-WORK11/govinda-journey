@@ -101,15 +101,15 @@ export const CHAPTERS: ChapterDef[] = [
     interactions: [
       {
         id: 'origin-lamp-0', kind: 'lamp', title: 'The lamp by the door', prompt: 'Wake the lamp', flag: 'origin-lamp-0',
-        body: ['The lamp answers with a small warm click. Not magic. Just a complete circuit.'], position: [-6.45, 0.75, 4.2],
+        body: ['The lamp answers with a small warm click. Not magic. Just a complete circuit.'], position: [-6.45, 0.42, 4.2],
       },
       {
         id: 'origin-lamp-1', kind: 'lamp', title: 'The lamp by the notebook', prompt: 'Wake the lamp', flag: 'origin-lamp-1',
-        body: ['A second pool of light opens over the page.'], position: [-4.6, 0.75, 2.45],
+        body: ['A second pool of light opens over the page.'], position: [-4.6, 0.42, 2.45],
       },
       {
         id: 'origin-lamp-2', kind: 'lamp', title: 'The lamp by the screen', prompt: 'Wake the lamp', flag: 'origin-lamp-2',
-        body: ['The screen glows faintly, waiting for a question.'], position: [-2.75, 0.75, 0.65],
+        body: ['The screen glows faintly, waiting for a question.'], position: [-2.75, 0.42, 0.65],
       },
       {
         id: 'origin-notebook', kind: 'memory', title: 'A plain notebook', prompt: 'Read the notebook',

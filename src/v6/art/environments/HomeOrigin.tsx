@@ -11,7 +11,7 @@ import { lodFor, type EnvironmentSceneProps } from '../../world/types'
  * Home/origin as a safe public-memory space: a warm threshold, a study corner,
  * and a road outward. It intentionally contains no private family facts.
  */
-export default function HomeOrigin({ quality, densityScale = 1, reducedMotion = false, includeCharacters = true, includeLights = true, includePlatform = true }: EnvironmentSceneProps) {
+export default function HomeOrigin({ quality, densityScale = 1, reducedMotion = false, includeCharacters = true, includeLights = true, includePlatform = true, lampLit }: EnvironmentSceneProps) {
   const lod = lodFor(quality)
   const grassCount = Math.min(lod.maxScatterInstances, Math.round(72 * lod.density * densityScale))
   const grass = useScatterInstances({ count: grassCount, radius: 5, seed: 11, scale: [0.035, 0.14, 0.035], band: [0.32, 0.9], y: (d) => 0.05 + Math.max(0, 1 - d / 5) * 0.04, avoid: [[0, -1.9, 1.3], [-1.7, -0.7, 0.95], [1.85, 0.95, 0.6]] })
@@ -43,7 +43,7 @@ export default function HomeOrigin({ quality, densityScale = 1, reducedMotion = 
         <PathStones count={quality === 'low' ? 8 : 13} length={5.6} position={[0.38, 0.02, 2.25]} rotation={[0, -0.32, 0]} />
         {laneLights.map((p, i) => (
           <AmbientMotion key={i} spec={{ id: `home-lamp-${i}`, type: 'flicker', targetHint: 'lane lamp', amplitude: 0.025, speed: 2.1 + i * 0.2, phase: i }} reducedMotion={reducedMotion}>
-            <StreetLamp position={p} height={1.28 + i * 0.08} />
+            <StreetLamp position={p} height={1.28 + i * 0.08} lit={lampLit?.[i] ?? true} />
           </AmbientMotion>
         ))}
 

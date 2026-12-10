@@ -88,10 +88,10 @@ export default function DelhiAliveStreets({ quality, densityScale = 1, reducedMo
         {!includePlatform ? (
           <group>
             {[[-1.05, 1.55], [-1.78, 1.52], [-2.52, 1.58], [-3.25, 1.55], [-3.9, 1.57]].map(([x, z], i) => (
-              <ClayBox key={`crossing-left-${i}`} size={[0.42, 0.025, 0.22]} color={i % 2 ? V6C.sand : V6C.clay} radius={0.035} position={[x, 0.08, z]} rotation={[0, (i - 1.5) * 0.07, 0]} />
+              <ClayBox key={`crossing-left-${i}`} size={[0.42, 0.025, 0.22]} color={i % 2 ? V6C.sand : V6C.clay} radius={0.035} position={[x, 0.035, z]} rotation={[0, (i - 1.5) * 0.07, 0]} />
             ))}
             {[[1.05, 1.86], [1.82, 1.88], [2.58, 1.84], [3.35, 1.9], [3.95, 1.87]].map(([x, z], i) => (
-              <ClayBox key={`crossing-right-${i}`} size={[0.42, 0.025, 0.22]} color={i % 2 ? V6C.clay : V6C.sand} radius={0.035} position={[x, 0.08, z]} rotation={[0, (1.5 - i) * 0.07, 0]} />
+              <ClayBox key={`crossing-right-${i}`} size={[0.42, 0.025, 0.22]} color={i % 2 ? V6C.clay : V6C.sand} radius={0.035} position={[x, 0.035, z]} rotation={[0, (1.5 - i) * 0.07, 0]} />
             ))}
             <ClayTree position={[-4.15, 0.02, 2.15]} height={0.58} color={V6C.leafDark} />
             <ClayTree position={[4.2, 0.02, 2.45]} height={0.62} color={V6C.moss} />
