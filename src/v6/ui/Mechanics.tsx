@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { CHAPTERS, ChapterId, chapterById } from '../story/chapters'
 import { useGame } from '../state'
+import { chime } from '../engine/audio'
 
 export function MechanicsOverlay() {
   const mechanic = useGame((state) => state.mechanic)

@@ -23,6 +23,7 @@ type SaveData = {
   flags: Record<string, true>
   chapters: Record<string, true>
   quality: QualityMode
+  position?: { x: number; z: number; yaw: number }
 }
 
 type GameState = {
@@ -77,7 +78,7 @@ function readSave(): SaveData {
   }
 }
 
-function writeSave(state: Pick<GameState, 'flags' | 'chapters' | 'quality'>) {
+export function writeSave(state: Pick<GameState, 'flags' | 'chapters' | 'quality'>) {
   if (typeof window === 'undefined') return
   try {
     window.localStorage.setItem(SAVE_KEY, JSON.stringify({ flags: state.flags, chapters: state.chapters, quality: state.quality }))

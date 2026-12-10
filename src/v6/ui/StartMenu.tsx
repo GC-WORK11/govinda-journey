@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { CHAPTER_ORDER } from '../story/chapters'
 import { useGame } from '../state'
+import { initAudio } from '../engine/audio'
 
 export function StartMenu() {
   const phase = useGame((state) => state.phase)
@@ -17,6 +18,7 @@ export function StartMenu() {
   const hasSave = CHAPTER_ORDER.some((id) => chapters[id])
 
   const start = (reset = false) => {
+    initAudio()
     if (reset) useGame.getState().reset()
     else useGame.getState().start()
     const canvas = document.querySelector<HTMLCanvasElement>('.v6-canvas canvas')

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { CHAPTERS, CHAPTER_ORDER } from '../story/chapters'
 import { chapterProgress, isChapterUnlocked, useGame } from '../state'
+import { audioMuted, setAudioMuted } from '../engine/audio'
 
 export function HUD() {
   const phase = useGame((state) => state.phase)
@@ -11,6 +12,7 @@ export function HUD() {
   const mechanicOpen = useGame((state) => !!state.mechanic)
   const journalOpen = useGame((state) => state.journalOpen)
   const finished = useGame((state) => state.finished)
+  const [soundOn, setSoundOn] = useState(!audioMuted())
   const chapter = CHAPTERS[current]
   if (phase === 'menu') return null
 
@@ -23,6 +25,7 @@ export function HUD() {
         </div>
         <ProgressRail />
         <div className="v6-hud-actions">
+          <button onClick={() => { const next = !soundOn; setSoundOn(next); setAudioMuted(!next) }} aria-label="Toggle sound">{soundOn ? 'Sound' : 'Muted'}</button>
           <button onClick={() => useGame.getState().toggleJournal()} aria-label="Open journal">Journal</button>
           <button onClick={() => useGame.getState().pause()} aria-label="Pause game">Pause</button>
         </div>

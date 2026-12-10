@@ -6,6 +6,7 @@ import { input, consumeLook } from './input'
 import { nearestChapterIndex, resolveMove, gatePosition } from './collision'
 import { useGame } from '../state'
 import { playerRuntime } from './playerRuntime'
+import { chime, footstep } from './audio'
 
 const EYE = 1.62
 const RADIUS = 0.34
@@ -37,6 +38,7 @@ export function FirstPersonPlayer() {
   const vy = useRef(0)
   const grounded = useRef(true)
   const bob = useRef(0)
+  const lastStepPhase = useRef(0)
   const lastNearest = useRef(-1)
 
   useEffect(() => {
@@ -163,7 +165,14 @@ export function FirstPersonPlayer() {
     }
 
     const horizontalSpeed = Math.hypot(vel.current.x, vel.current.z)
-    if (horizontalSpeed > 0.35 && grounded.current) bob.current += dt * horizontalSpeed * 2.4
+    if (horizontalSpeed > 0.35 && grounded.current) {
+      bob.current += dt * horizontalSpeed * 2.4
+      const phase = Math.floor(bob.current / Math.PI)
+      if (phase !== lastStepPhase.current) {
+        lastStepPhase.current = phase
+        footstep(Math.min(1, horizontalSpeed / RUN))
+      }
+    }
     const bobY = Math.sin(bob.current) * Math.min(0.035, horizontalSpeed * 0.006)
 
     playerRuntime.pitch = pitch.pitch
@@ -209,7 +218,7 @@ function scanInteractions(
     for (const interaction of chapter.interactions) {
       candidateVec.set(interaction.position[0], interaction.position[1], cz + interaction.position[2])
       const distance = candidateVec.distanceTo(pos)
-      const radius = interaction.radius ?? 2.35
+      const radius = interaction.radius ?? 2.8
       if (distance > radius) continue
       targetVec.copy(candidateVec).sub(pos).normalize()
       if (targetVec.dot(forwardVec) < 0.18 && distance > 1.05) continue
@@ -219,7 +228,7 @@ function scanInteractions(
     for (const character of chapter.characters) {
       candidateVec.set(character.position[0], 1.15, cz + character.position[2])
       const distance = candidateVec.distanceTo(pos)
-      const radius = character.radius ?? 2.55
+      const radius = character.radius ?? 2.9
       if (distance > radius) continue
       targetVec.copy(candidateVec).sub(pos).normalize()
       if (targetVec.dot(forwardVec) < 0.08 && distance > 1.15) continue
@@ -275,12 +284,14 @@ function triggerPrompt(state: ReturnType<typeof useGame.getState>) {
         lines = ['The courtyard is still dim.', 'Wake the three lamps first. Then I will know you are ready.']
       }
     }
+    chime('interact')
     state.openDialogue({ speaker: character.name, role: character.role, lines, afterFlag })
     return
   }
 
   const { interaction, chapter } = candidate
   if (interaction.kind === 'mechanic' && interaction.mechanic) {
+    chime('open')
     state.openMechanic(interaction.mechanic, chapter.id)
     return
   }
@@ -293,5 +304,6 @@ function triggerPrompt(state: ReturnType<typeof useGame.getState>) {
     : completionNow
       ? [...interaction.body, chapter.completionLine]
       : interaction.body
+  chime('interact')
   state.openDialogue({ speaker: interaction.title, role: chapter.place, lines })
 }

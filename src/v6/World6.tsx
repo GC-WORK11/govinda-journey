@@ -7,6 +7,7 @@ import { useGame } from './state'
 import { ZoneEnvironment } from './world/ZoneEnvironment'
 import { Bridge, C, Gate, InstancedSpheres, Transform } from './world/primitives'
 import { gatePosition } from './engine/collision'
+import { setAudioChapter } from './engine/audio'
 
 export function World6() {
   const quality = useGame((state) => state.quality)
@@ -52,16 +53,28 @@ function Scene() {
         const front = chapterZ(index) - ZONE_RZ
         const rear = chapterZ(index + 1) + ZONE_RZ
         const mid = (front + rear) / 2
-        return <Bridge key={`bridge-${chapter.id}`} z={mid} accent={chapter.accent} />
+        return <CulledBridge key={`bridge-${chapter.id}`} index={index} z={mid} accent={chapter.accent} />
       })}
       {CHAPTERS.slice(0, -1).map((chapter, index) => {
         const [x, y, z] = gatePosition(index)
-        return <Gate key={`gate-${chapter.id}`} chapter={chapter} z={z} />
+        return <CulledGate key={`gate-${chapter.id}`} chapter={chapter} index={index} z={z} />
       })}
       <FirstPersonPlayer />
       <PerfGovernor />
     </group>
   )
+}
+
+function CulledBridge({ index, z, accent }: { index: number; z: number; accent: string }) {
+  const current = useGame((state) => state.currentChapter)
+  if (Math.abs(index - current) > 1 && Math.abs(index + 1 - current) > 1) return null
+  return <Bridge z={z} accent={accent} />
+}
+
+function CulledGate({ chapter, index, z }: { chapter: (typeof CHAPTERS)[number]; index: number; z: number }) {
+  const current = useGame((state) => state.currentChapter)
+  if (Math.abs(index - current) > 1 && Math.abs(index + 1 - current) > 1) return null
+  return <Gate chapter={chapter} z={z} />
 }
 
 function Atmosphere() {
@@ -75,6 +88,7 @@ function Atmosphere() {
   }, [scene])
   useFrame((_, dt) => {
     const chapter = CHAPTERS[current]
+    setAudioChapter(current)
     target.current.set(chapter.sky)
     fogColor.current.set(chapter.fog)
     const bg = scene.background as THREE.Color
@@ -158,7 +172,7 @@ type PerfSample = {
 }
 
 function PerfGovernor() {
-  const { gl, setDpr } = useThree()
+  const { gl, setDpr, scene } = useThree()
   const quality = useGame((state) => state.quality)
   const sample = useRef<PerfSample>({ frames: 0, elapsed: 0, worst: 0, lastAdjust: 0, level: 0 })
 
@@ -171,6 +185,17 @@ function PerfGovernor() {
 
     const fps = s.frames / s.elapsed
     const info = renderer.info
+    ;(window as unknown as { __v6Scene?: unknown }).__v6Scene = scene
+    let visibleMeshes = 0
+    let mergedMeshes = 0
+    scene.traverse((object) => {
+      const mesh = object as THREE.Mesh
+      if (mesh.isMesh && mesh.visible) {
+        visibleMeshes++
+        if (mesh.userData.autoMerged) mergedMeshes++
+      }
+    })
+    ;(window as unknown as { __v6SceneStats?: unknown }).__v6SceneStats = { visibleMeshes, mergedMeshes }
     ;(window as unknown as { __v6Perf?: unknown }).__v6Perf = {
       fps: Math.round(fps * 10) / 10,
       frameMs: Math.round((s.elapsed / s.frames) * 1000 * 100) / 100,

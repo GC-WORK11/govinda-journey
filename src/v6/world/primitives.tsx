@@ -3,6 +3,7 @@ import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { ChapterDef, ZONE_RX, ZONE_RZ } from '../story/chapters'
 import { useGame } from '../state'
+import { AutoMerge } from '../../v5/world/AutoMerge'
 
 export const C = {
   cream: '#f3e9da', paper: '#fbf6ee', sand: '#e8d6b8', terracotta: '#d9825b', brick: '#b5654a',
@@ -25,6 +26,18 @@ export function clay(color: string, emissive = 0) {
     matCache.set(key, material)
   }
   return material
+}
+
+const jsxMatCache = new Map<string, THREE.MeshStandardMaterial>()
+/** Shared JSX material: identical props reuse one material so static baking can merge them. */
+export function V6Mat(props: THREE.MeshStandardMaterialParameters) {
+  const key = JSON.stringify(props)
+  let material = jsxMatCache.get(key)
+  if (!material) {
+    material = new THREE.MeshStandardMaterial(props)
+    jsxMatCache.set(key, material)
+  }
+  return <primitive object={material} attach="material" />
 }
 
 export type Transform = {
@@ -60,7 +73,7 @@ export function InstancedBoxes({ items, size = [1, 1, 1], color = C.stone, radiu
   return (
     <instancedMesh ref={ref} args={[undefined, undefined, items.length]} castShadow receiveShadow>
       <boxGeometry args={[size[0], size[1], size[2], 2, 2, 2]} />
-      <meshStandardMaterial color={color} roughness={0.9} metalness={0} />
+      <V6Mat color={color} roughness={0.9} metalness={0} />
     </instancedMesh>
   )
 }
@@ -81,7 +94,7 @@ export function InstancedCylinders({ items, radius = 0.5, height = 1, color = C.
   return (
     <instancedMesh ref={ref} args={[undefined, undefined, items.length]} castShadow receiveShadow>
       <cylinderGeometry args={[radius, radius * 0.9, height, segments]} />
-      <meshStandardMaterial color={color} roughness={0.9} metalness={0} />
+      <V6Mat color={color} roughness={0.9} metalness={0} />
     </instancedMesh>
   )
 }
@@ -101,7 +114,7 @@ export function InstancedSpheres({ items, radius = 0.5, color = C.paper, segment
   return (
     <instancedMesh ref={ref} args={[undefined, undefined, items.length]} castShadow receiveShadow>
       <sphereGeometry args={[radius, segments, Math.max(8, Math.floor(segments * 0.66))]} />
-      <meshStandardMaterial color={color} roughness={0.92} metalness={0} />
+      <V6Mat color={color} roughness={0.92} metalness={0} />
     </instancedMesh>
   )
 }
@@ -122,7 +135,7 @@ export function InstancedCones({ items, radius = 0.5, height = 1, color = C.leaf
   return (
     <instancedMesh ref={ref} args={[undefined, undefined, items.length]} castShadow receiveShadow>
       <coneGeometry args={[radius, height, segments]} />
-      <meshStandardMaterial color={color} roughness={0.92} metalness={0} />
+      <V6Mat color={color} roughness={0.92} metalness={0} />
     </instancedMesh>
   )
 }
@@ -179,15 +192,15 @@ export function ZoneGround({ chapter }: { chapter: ChapterDef }) {
     <group>
       <mesh position={[0, -0.22, 0]} scale={[ZONE_RX, 0.42, ZONE_RZ]} receiveShadow castShadow>
         <cylinderGeometry args={[1, 0.92, 1, 56]} />
-        <meshStandardMaterial color={chapter.ground} roughness={0.94} metalness={0} />
+        <V6Mat color={chapter.ground} roughness={0.94} metalness={0} />
       </mesh>
       <mesh position={[0, -0.5, 0]} scale={[ZONE_RX * 0.88, 0.34, ZONE_RZ * 0.88]} receiveShadow>
         <cylinderGeometry args={[1, 0.78, 1, 48]} />
-        <meshStandardMaterial color={C.earth} roughness={0.95} metalness={0} />
+        <V6Mat color={C.earth} roughness={0.95} metalness={0} />
       </mesh>
       <mesh position={[0, 0.015, 0]} scale={[ZONE_RX * 0.55, 1, ZONE_RZ * 0.66]} rotation={[-Math.PI / 2, 0, 0]}>
         <circleGeometry args={[1, 48]} />
-        <meshStandardMaterial color="#d8c9ae" roughness={0.95} metalness={0} transparent opacity={0.26} />
+        <V6Mat color="#d8c9ae" roughness={0.95} metalness={0} transparent opacity={0.26} />
       </mesh>
     </group>
   )
@@ -205,13 +218,13 @@ export function Bridge({ z, accent }: { z: number; accent: string }) {
     <group position={[0, 0, z]}>
       <mesh position={[0, -0.12, 0]} receiveShadow>
         <boxGeometry args={[4.7, 0.22, 11.6]} />
-        <meshStandardMaterial color={C.earthDark} roughness={0.92} />
+        <V6Mat color={C.earthDark} roughness={0.92} />
       </mesh>
       <InstancedBoxes items={planks} size={[4.35, 0.13, 0.72]} color={C.woodLight} />
       {[-2.25, 2.25].map((x) => (
         <mesh key={x} position={[x, 0.48, 0]} castShadow>
           <boxGeometry args={[0.12, 0.12, 11.2]} />
-          <meshStandardMaterial color={accent} roughness={0.85} />
+          <V6Mat color={accent} roughness={0.85} />
         </mesh>
       ))}
     </group>
@@ -289,53 +302,54 @@ export function ClayFigure({ color, accent, scale = 1 }: {
   const pants = '#344048'
   return (
     <group ref={group} scale={scale}>
+      <AutoMerge>
       {[-0.11, 0.11].map((x) => (
         <mesh key={`leg-${x}`} position={[x, 0.31, 0]} castShadow>
           <capsuleGeometry args={[0.075, 0.42, 4, 8]} />
-          <meshStandardMaterial color={pants} roughness={0.9} />
+          <V6Mat color={pants} roughness={0.9} />
         </mesh>
       ))}
       {[-0.13, 0.13].map((x) => (
         <mesh key={`foot-${x}`} position={[x, 0.065, -0.055]} castShadow>
           <boxGeometry args={[0.17, 0.09, 0.28]} />
-          <meshStandardMaterial color={C.ink} roughness={0.88} />
+          <V6Mat color={C.ink} roughness={0.88} />
         </mesh>
       ))}
       <mesh position={[0, 0.83, 0]} castShadow>
         <capsuleGeometry args={[0.24, 0.47, 6, 14]} />
-        <meshStandardMaterial color={accent} roughness={0.9} />
+        <V6Mat color={accent} roughness={0.9} />
       </mesh>
       <mesh position={[0, 1.02, -0.18]} castShadow>
         <boxGeometry args={[0.22, 0.18, 0.06]} />
-        <meshStandardMaterial color={color} roughness={0.88} />
+        <V6Mat color={color} roughness={0.88} />
       </mesh>
       {[-0.3, 0.3].map((x) => (
         <group key={`arm-${x}`} position={[x, 0.86, 0]} rotation={[0.08, 0, x > 0 ? -0.16 : 0.16]}>
           <mesh position={[0, -0.02, 0]} castShadow>
             <capsuleGeometry args={[0.066, 0.22, 4, 8]} />
-            <meshStandardMaterial color={accent} roughness={0.9} />
+            <V6Mat color={accent} roughness={0.9} />
           </mesh>
           <mesh position={[0, -0.28, 0]} castShadow>
             <capsuleGeometry args={[0.055, 0.22, 4, 8]} />
-            <meshStandardMaterial color={skin} roughness={0.86} />
+            <V6Mat color={skin} roughness={0.86} />
           </mesh>
         </group>
       ))}
       <mesh position={[0, 1.24, 0]} castShadow>
         <cylinderGeometry args={[0.075, 0.09, 0.14, 10]} />
-        <meshStandardMaterial color={skin} roughness={0.86} />
+        <V6Mat color={skin} roughness={0.86} />
       </mesh>
       <mesh position={[0, 1.46, 0]} castShadow>
         <sphereGeometry args={[0.255, 20, 14]} />
-        <meshStandardMaterial color={skin} roughness={0.86} />
+        <V6Mat color={skin} roughness={0.86} />
       </mesh>
       <mesh position={[0, 1.59, 0.02]} scale={[1.02, 0.53, 0.98]} castShadow>
         <sphereGeometry args={[0.26, 18, 10]} />
-        <meshStandardMaterial color={color} roughness={0.88} />
+        <V6Mat color={color} roughness={0.88} />
       </mesh>
       <mesh position={[0, 1.53, -0.205]} scale={[0.82, 0.22, 0.32]} castShadow>
         <sphereGeometry args={[0.18, 14, 8]} />
-        <meshStandardMaterial color={color} roughness={0.88} />
+        <V6Mat color={color} roughness={0.88} />
       </mesh>
       {[-0.088, 0.088].map((x) => (
         <mesh key={`eye-${x}`} position={[x, 1.47, -0.232]}>
@@ -345,12 +359,13 @@ export function ClayFigure({ color, accent, scale = 1 }: {
       ))}
       <mesh position={[0, 1.42, -0.25]} castShadow>
         <sphereGeometry args={[0.028, 8, 6]} />
-        <meshStandardMaterial color="#b87e55" roughness={0.86} />
+        <V6Mat color="#b87e55" roughness={0.86} />
       </mesh>
       <mesh position={[0, 1.35, -0.238]}>
         <boxGeometry args={[0.09, 0.012, 0.012]} />
         <meshBasicMaterial color="#6f4638" />
       </mesh>
+      </AutoMerge>
     </group>
   )
 }
@@ -397,11 +412,11 @@ function LampVisual({ active, accent }: { active: boolean; accent: string }) {
     <group>
       <mesh position={[0, -0.34, 0]} castShadow>
         <cylinderGeometry args={[0.045, 0.06, 0.72, 8]} />
-        <meshStandardMaterial color={C.wood} roughness={0.88} />
+        <V6Mat color={C.wood} roughness={0.88} />
       </mesh>
       <mesh castShadow>
         <sphereGeometry args={[0.17, 14, 10]} />
-        <meshStandardMaterial color={active ? accent : C.stoneLight} emissive={active ? accent : '#000000'} emissiveIntensity={active ? 0.75 : 0} roughness={0.75} />
+        <V6Mat color={active ? accent : C.stoneLight} emissive={active ? accent : '#000000'} emissiveIntensity={active ? 0.75 : 0} roughness={0.75} />
       </mesh>
       {active && <pointLight color={accent} intensity={0.65} distance={4.2} />}
     </group>
@@ -413,15 +428,15 @@ function SensorVisual({ active, accent }: { active: boolean; accent: string }) {
     <group>
       <mesh position={[0, -0.3, 0]} castShadow>
         <cylinderGeometry args={[0.035, 0.045, 0.64, 8]} />
-        <meshStandardMaterial color={C.ink} roughness={0.8} />
+        <V6Mat color={C.ink} roughness={0.8} />
       </mesh>
       <mesh castShadow>
         <boxGeometry args={[0.26, 0.18, 0.18]} />
-        <meshStandardMaterial color={active ? accent : C.stone} emissive={active ? accent : '#000000'} emissiveIntensity={active ? 0.5 : 0} roughness={0.82} />
+        <V6Mat color={active ? accent : C.stone} emissive={active ? accent : '#000000'} emissiveIntensity={active ? 0.5 : 0} roughness={0.82} />
       </mesh>
       <mesh position={[0.17, 0.03, 0]} rotation={[0, 0, Math.PI / 2]}>
         <cylinderGeometry args={[0.018, 0.018, 0.22, 8]} />
-        <meshStandardMaterial color={active ? accent : C.stoneLight} roughness={0.82} />
+        <V6Mat color={active ? accent : C.stoneLight} roughness={0.82} />
       </mesh>
     </group>
   )
@@ -432,11 +447,11 @@ function ArtifactVisual({ active, accent }: { active: boolean; accent: string })
     <group>
       <mesh rotation={[-0.18, 0.35, 0]} castShadow>
         <boxGeometry args={[0.46, 0.1, 0.34]} />
-        <meshStandardMaterial color={active ? accent : C.paper} roughness={0.86} />
+        <V6Mat color={active ? accent : C.paper} roughness={0.86} />
       </mesh>
       <mesh position={[0, 0.065, 0]} rotation={[-0.18, 0.35, 0]}>
         <boxGeometry args={[0.34, 0.012, 0.2]} />
-        <meshStandardMaterial color={active ? C.paper : accent} roughness={0.86} />
+        <V6Mat color={active ? C.paper : accent} roughness={0.86} />
       </mesh>
     </group>
   )
@@ -447,7 +462,7 @@ function MemoryVisual({ accent }: { accent: string }) {
     <group>
       <mesh rotation={[-0.35, 0.2, 0.08]} castShadow>
         <boxGeometry args={[0.42, 0.025, 0.3]} />
-        <meshStandardMaterial color={C.paper} roughness={0.88} />
+        <V6Mat color={C.paper} roughness={0.88} />
       </mesh>
       <mesh position={[0, -0.02, 0]} rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[0.31, 0.012, 8, 32]} />
@@ -462,15 +477,15 @@ function MechanicVisual({ active, accent }: { active: boolean; accent: string })
     <group>
       <mesh position={[0, -0.25, 0]} castShadow>
         <cylinderGeometry args={[0.42, 0.5, 0.18, 20]} />
-        <meshStandardMaterial color={active ? accent : C.woodLight} roughness={0.86} />
+        <V6Mat color={active ? accent : C.woodLight} roughness={0.86} />
       </mesh>
       <mesh position={[0, 0.02, 0]} rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[0.34, 0.022, 8, 36]} />
-        <meshStandardMaterial color={active ? accent : C.paper} emissive={active ? accent : '#000000'} emissiveIntensity={active ? 0.5 : 0} roughness={0.82} />
+        <V6Mat color={active ? accent : C.paper} emissive={active ? accent : '#000000'} emissiveIntensity={active ? 0.5 : 0} roughness={0.82} />
       </mesh>
       <mesh position={[0, 0.16, 0]} castShadow>
         <icosahedronGeometry args={[0.13, 0]} />
-        <meshStandardMaterial color={active ? accent : C.paper} emissive={active ? accent : '#000000'} emissiveIntensity={active ? 0.65 : 0.08} roughness={0.8} />
+        <V6Mat color={active ? accent : C.paper} emissive={active ? accent : '#000000'} emissiveIntensity={active ? 0.65 : 0.08} roughness={0.8} />
       </mesh>
     </group>
   )
@@ -483,19 +498,19 @@ export function Gate({ chapter, z }: { chapter: ChapterDef; z: number }) {
       {[-2.15, 2.15].map((x) => (
         <mesh key={x} position={[x, 1.18, 0]} castShadow>
           <cylinderGeometry args={[0.16, 0.2, 2.35, 10]} />
-          <meshStandardMaterial color={chapter.accent} roughness={0.88} />
+          <V6Mat color={chapter.accent} roughness={0.88} />
         </mesh>
       ))}
       <mesh position={[0, 2.35, 0]} castShadow>
         <boxGeometry args={[4.7, 0.28, 0.28]} />
-        <meshStandardMaterial color={chapter.accent} roughness={0.88} />
+        <V6Mat color={chapter.accent} roughness={0.88} />
       </mesh>
       {!open && (
         <group>
           {[-1.28, -0.43, 0.43, 1.28].map((x) => (
             <mesh key={x} position={[x, 1.12, 0]} castShadow>
               <boxGeometry args={[0.12, 1.9, 0.08]} />
-              <meshStandardMaterial color={C.paper} transparent opacity={0.66} roughness={0.86} />
+              <V6Mat color={C.paper} transparent opacity={0.66} roughness={0.86} />
             </mesh>
           ))}
           <mesh position={[0, 1.55, 0.02]}>

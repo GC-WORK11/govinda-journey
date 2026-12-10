@@ -5,7 +5,7 @@ import { DialogueBox } from './ui/Dialogue'
 import { MechanicsOverlay } from './ui/Mechanics'
 import { StartMenu } from './ui/StartMenu'
 import { TouchControls } from './ui/TouchControls'
-import { useGame } from './state'
+import { useGame, writeSave } from './state'
 import { playerRuntime } from './engine/playerRuntime'
 import './ui/v6.css'
 
@@ -22,6 +22,13 @@ export default function V6App() {
     }
     document.addEventListener('visibilitychange', onVisibility)
     return () => document.removeEventListener('visibilitychange', onVisibility)
+  }, [])
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      if (useGame.getState().phase === 'playing') writeSave(useGame.getState())
+    }, 1600)
+    return () => window.clearInterval(timer)
   }, [])
 
   return (
