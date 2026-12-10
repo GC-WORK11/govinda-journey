@@ -27,8 +27,8 @@
     },
     {
       "chapter": "weekend-builder-desk",
-      "anchors": 9,
-      "collisionProxies": 7,
+      "anchors": 10,
+      "collisionProxies": 10,
       "estimatedDrawCalls": {
         "high": 91,
         "medium": 73,
@@ -51,8 +51,8 @@
     },
     {
       "chapter": "hackathon-workshop-classroom",
-      "anchors": 5,
-      "collisionProxies": 7,
+      "anchors": 6,
+      "collisionProxies": 10,
       "estimatedDrawCalls": {
         "high": 112,
         "medium": 88,
@@ -63,8 +63,8 @@
     },
     {
       "chapter": "sign-flow-accessibility-lab",
-      "anchors": 5,
-      "collisionProxies": 6,
+      "anchors": 6,
+      "collisionProxies": 9,
       "estimatedDrawCalls": {
         "high": 94,
         "medium": 74,
@@ -75,8 +75,8 @@
     },
     {
       "chapter": "ent-distributed-compute-room",
-      "anchors": 5,
-      "collisionProxies": 6,
+      "anchors": 6,
+      "collisionProxies": 9,
       "estimatedDrawCalls": {
         "high": 101,
         "medium": 78,
@@ -87,8 +87,8 @@
     },
     {
       "chapter": "coagent-market-news-studio",
-      "anchors": 5,
-      "collisionProxies": 7,
+      "anchors": 6,
+      "collisionProxies": 10,
       "estimatedDrawCalls": {
         "high": 96,
         "medium": 76,
@@ -116,7 +116,7 @@
     "highBudgetMaxCalls": 112,
     "highBudgetTotalCalls": 814,
     "assetBytes": 20476,
-    "environmentSourceBytes": 46959,
+    "environmentSourceBytes": 48217,
     "externalModels": 0
   }
 }

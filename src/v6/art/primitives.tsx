@@ -56,6 +56,43 @@ export function ClayBox({
   )
 }
 
+export function RearDoorwayWall({
+  width,
+  height,
+  thickness = 0.16,
+  doorWidth = 1.75,
+  doorHeight = 1.65,
+  color = V6C.cream,
+  trimColor = V6C.woodDark,
+  ...transform
+}: TransformProps & {
+  width: number
+  height: number
+  thickness?: number
+  doorWidth?: number
+  doorHeight?: number
+  color?: string
+  trimColor?: string
+}) {
+  const sideWidth = (width - doorWidth) / 2
+  const sideX = doorWidth / 2 + sideWidth / 2
+  const lintelHeight = height - doorHeight
+  const frontZ = thickness / 2 + 0.018
+  return (
+    <group {...transformProps(transform)}>
+      <ClayBox size={[sideWidth, height, thickness]} color={color} radius={0.03} position={[-sideX, height / 2, 0]} receiveShadow />
+      <ClayBox size={[sideWidth, height, thickness]} color={color} radius={0.03} position={[sideX, height / 2, 0]} receiveShadow />
+      <ClayBox size={[doorWidth, lintelHeight, thickness]} color={color} radius={0.03} position={[0, doorHeight + lintelHeight / 2, 0]} receiveShadow />
+      {[-1, 1].map((side) => (
+        <ClayBox key={side} size={[0.095, doorHeight, 0.06]} color={trimColor} radius={0.018} position={[side * (doorWidth * 0.5 + 0.0475), doorHeight / 2, frontZ]} />
+      ))}
+      <ClayBox size={[doorWidth + 0.14, 0.105, 0.06]} color={trimColor} radius={0.018} position={[0, doorHeight + 0.052, frontZ]} />
+      <ClayBox size={[doorWidth + 0.18, 0.035, thickness + 0.14]} color={V6C.stoneDark} radius={0.018} position={[0, 0.018, 0.02]} receiveShadow />
+      <ClayBox size={[doorWidth * 0.72, 0.014, 1.58]} color={trimColor} radius={0.018} position={[0, 0.012, 0.9]} castShadow={false} receiveShadow />
+    </group>
+  )
+}
+
 export function ClayCylinder({
   radius = 0.5,
   height = 1,

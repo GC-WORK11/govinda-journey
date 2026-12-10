@@ -20,7 +20,7 @@ for (let house = 0; house < 3; house++) {
 }
 
 /** Delhi air / ALive streets: a warm street miniature crossed by sensors, haze and a lower-smoke walking route. */
-export default function DelhiAliveStreets({ quality, densityScale = 1, reducedMotion = false }: EnvironmentSceneProps) {
+export default function DelhiAliveStreets({ quality, densityScale = 1, reducedMotion = false, includeLights = true }: EnvironmentSceneProps) {
   const lod = lodFor(quality)
   const motes = useMemo(() => {
     const count = Math.min(lod.maxScatterInstances, Math.round(42 * lod.density * densityScale))
@@ -36,7 +36,7 @@ export default function DelhiAliveStreets({ quality, densityScale = 1, reducedMo
   }, [lod.maxScatterInstances, lod.density, densityScale])
   return (
     <group>
-      <ClayLightRig intensity={0.86} />
+      {includeLights ? <ClayLightRig intensity={0.86} /> : null}
       <ClayPlatform radius={5.35} color={V6C.stone} seed={41}>
         <MergedGroundScatter radius={5.1} seed={41} density={0.45 * lod.density} ground={V6C.stone} avoid={[[0, 0, 1.3]]} />
 

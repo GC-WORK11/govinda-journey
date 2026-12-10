@@ -167,7 +167,7 @@ function WeekendDetails() {
       <Trees items={trees} leaf="#8aa856" />
       <group position={[0, 0, -2.3]} scale={1.65}>
         <AutoMerge>
-          <WeekendBuilderDeskScene quality="high" reducedMotion />
+          <WeekendBuilderDeskScene quality="high" reducedMotion includeCharacters={false} includeLights={false} />
         </AutoMerge>
       </group>
       <Label text="weekend desk" position={[0, 2.45, -4.0]} width={2.8} />
@@ -239,7 +239,7 @@ function SignFlowDetails() {
       </mesh>
       <group position={[0, 0, -2.3]} scale={1.65}>
         <AutoMerge>
-          <SignFlowLabScene quality="high" reducedMotion />
+          <SignFlowLabScene quality="high" reducedMotion includeCharacters={false} includeLights={false} />
         </AutoMerge>
       </group>
       <ScreenTotem position={[-6.8, 0, 0.8]} title="camera" color="#e6eef0" />
@@ -259,7 +259,7 @@ function EntDetails() {
       </mesh>
       <group position={[0, 0, -2.55]} scale={1.7}>
         <AutoMerge>
-          <EntComputeRoomScene quality="high" reducedMotion />
+          <EntComputeRoomScene quality="high" reducedMotion includeCharacters={false} includeLights={false} />
         </AutoMerge>
       </group>
       <ScreenTotem position={[-7.1, 0, 0.2]} title="router" color="#e5e0ef" />
@@ -279,7 +279,7 @@ function CoAgentDetails() {
       </mesh>
       <group position={[0, 0, -2.65]} scale={1.7}>
         <AutoMerge>
-          <CoAgentStudioScene quality="high" reducedMotion />
+          <CoAgentStudioScene quality="high" reducedMotion includeCharacters={false} includeLights={false} />
         </AutoMerge>
       </group>
       <ScreenTotem position={[-6.7, 0, 0.6]} title="voice" color="#eee5d5" />
@@ -297,9 +297,9 @@ function WorkshopDetails() {
         <planeGeometry args={[16.5, 16]} />
         <V6Mat color="#dbc9aa" roughness={0.94} />
       </mesh>
-      <group position={[0, 0, -1.275]} scale={1.5}>
+      <group position={[0, 0, -1.43]} scale={1.4}>
         <AutoMerge>
-          <HackathonClassroomScene quality="high" reducedMotion />
+          <HackathonClassroomScene quality="high" reducedMotion includeCharacters={false} includeLights={false} />
         </AutoMerge>
       </group>
       <Label text="the open classroom" position={[0, 2.75, -6.1]} width={3.8} />

@@ -9,6 +9,8 @@ export interface ChapterEnvironmentProps {
   quality?: QualityLevel
   densityScale?: number
   reducedMotion?: boolean
+  includeCharacters?: boolean
+  includeLights?: boolean
   /** Draw collision proxies and landmark anchor rings for engine integration/debugging. */
   debug?: boolean
   /** Receives immutable metadata when the chapter mounts. */
@@ -21,6 +23,8 @@ export function ChapterEnvironment({
   quality = 'high',
   densityScale = 1,
   reducedMotion = false,
+  includeCharacters = true,
+  includeLights = true,
   debug = false,
   onReady,
 }: ChapterEnvironmentProps) {
@@ -31,7 +35,7 @@ export function ChapterEnvironment({
   }, [definition, onReady])
   return (
     <group userData={{ chapter, definition }}>
-      <Scene quality={quality} densityScale={densityScale} reducedMotion={reducedMotion} />
+      <Scene quality={quality} densityScale={densityScale} reducedMotion={reducedMotion} includeCharacters={includeCharacters} includeLights={includeLights} />
       {debug ? <DebugWorldOverlays definition={definition} /> : null}
     </group>
   )

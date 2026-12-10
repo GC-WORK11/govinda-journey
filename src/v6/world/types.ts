@@ -92,6 +92,10 @@ export interface EnvironmentSceneProps {
   quality: QualityLevel
   densityScale?: number
   reducedMotion?: boolean
+  /** Parent integrations can disable local archetype figures when their own player/NPC system is active. */
+  includeCharacters?: boolean
+  /** Parent integrations can disable local light rigs when the continuous world supplies lighting. */
+  includeLights?: boolean
 }
 
 export interface EnvironmentDefinition {
@@ -114,6 +118,19 @@ export interface EnvironmentDefinition {
   lods: LodProfile[]
   assets: AssetRef[]
   budgets: DrawBudget[]
+}
+
+export interface ChapterMountAlignment {
+  chapter: ChapterId
+  /** Uniform parent scale recommended for the room diorama. */
+  parentScale: number
+  /** Local z coordinate of the desk/table interaction reference inside this art scene. */
+  referenceLocalZ: number
+  /** Parent continuous-path z position that the reference should land on. */
+  targetParentZ: number
+  /** Parent z translation for the scene origin: targetParentZ - parentScale * referenceLocalZ. */
+  parentZOffset: number
+  note: string
 }
 
 export interface RenderStats {
