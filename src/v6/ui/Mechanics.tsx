@@ -132,7 +132,7 @@ function SignMatch({ chapterId }: { chapterId: ChapterId }) {
       </div>
       <p className="v6-mechanic-note">
         {done
-          ? '92.1% of signs read correctly by five people the system had never seen. 0 wrong words out of 1,200.'
+          ? 'The system recognized 92.1% of signs correctly across five people it had never seen. Zero wrong words across 1,200 outputs.'
           : 'Choose a sign, then choose the action it should mean.'}
       </p>
       {done && <FinishButton chapterId={chapterId}>Let the signs carry meaning</FinishButton>}
