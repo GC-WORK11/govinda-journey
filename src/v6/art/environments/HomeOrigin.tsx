@@ -36,7 +36,7 @@ export default function HomeOrigin({ quality, densityScale = 1, reducedMotion = 
           <Desk width={1.25} depth={0.62} height={0.58} />
           <Laptop position={[0.1, 0.64, -0.03]} scale={0.75} />
           <BookStack count={quality === 'low' ? 3 : 5} position={[-0.43, 0.65, 0.05]} />
-          <ClayPlaque lines={['first notes']} small="a starting point" size={[0.72, 0.34]} position={[0.02, 1.18, -0.38]} />
+          <ClayPlaque lines={['first notes']} size={[0.9, 0.42]} position={[0.02, 1.18, -0.38]} />
         </group>
 
         {/* path outward */}

@@ -235,22 +235,29 @@ function Lights() {
 function Backdrop() {
   const clouds = useMemo<Transform[]>(() => {
     const items: Transform[] = []
+    const addCloud = (x: number, y: number, z: number, scale: number, rotationY: number, warm: boolean) => {
+      const shades = warm ? ['#fffaf0', '#fbf6ee', '#f6eddf'] : ['#fbf6ee', '#f8f0e4', '#f3e9da']
+      const lobes: Array<[number, number, number, number, number, number]> = [
+        [0, 0, 0, 2.0, 0.58, 0.95],
+        [-1.15, 0.05, 0.12, 1.12, 0.48, 0.72],
+        [1.25, 0.04, -0.06, 1.28, 0.5, 0.82],
+        [0.32, 0.32, 0.04, 0.98, 0.46, 0.68],
+      ]
+      lobes.forEach(([ox, oy, oz, sx, sy, sz], lobeIndex) => {
+        items.push({
+          position: [x + ox * scale, y + oy * scale, z + oz * scale],
+          scale: [sx * scale, sy * scale, sz * scale],
+          rotation: [0, rotationY + lobeIndex * 0.08, 0],
+          color: shades[lobeIndex % shades.length],
+        })
+      })
+    }
     for (let i = 0; i < 28; i++) {
       const z = -i * 12 - 4
       const side = i % 2 ? 1 : -1
-      items.push({
-        position: [side * (18 + (i % 5) * 3), 7 + (i % 4) * 1.7, z],
-        scale: [2.8 + (i % 3) * 0.8, 0.55 + (i % 2) * 0.2, 1.0 + (i % 4) * 0.28],
-        rotation: [0, i * 0.3, 0],
-        color: i % 3 ? '#fbf6ee' : '#f3e9da',
-      })
+      addCloud(side * (18 + (i % 5) * 3), 7 + (i % 4) * 1.7, z, 1.0 + (i % 3) * 0.12, i * 0.3, i % 3 !== 0)
       if (i % 2 === 0) {
-        items.push({
-          position: [side * (4.5 + (i % 4) * 2.2), 9.2 + (i % 3) * 1.15, z - 5],
-          scale: [2.0 + (i % 3) * 0.55, 0.42 + (i % 2) * 0.14, 0.78 + (i % 4) * 0.16],
-          rotation: [0, -i * 0.22, 0],
-          color: i % 4 ? '#fbf6ee' : '#f7edde',
-        })
+        addCloud(side * (4.5 + (i % 4) * 2.2), 9.2 + (i % 3) * 1.15, z - 5, 0.66 + (i % 3) * 0.08, -i * 0.22, i % 4 !== 0)
       }
     }
     return items
@@ -271,7 +278,7 @@ function Backdrop() {
   }, [])
   return (
     <group>
-      <InstancedSpheres items={clouds} radius={1} color={C.paper} segments={12} />
+      <InstancedSpheres items={clouds} radius={1} color={C.paper} segments={12} castShadow={false} receiveShadow={false} />
       <InstancedSpheres items={hills} radius={1} color={C.moss} segments={10} />
       <mesh position={[0, -4.2, -170]} rotation={[-Math.PI / 2, 0, 0]}>
         <circleGeometry args={[150, 48]} />
