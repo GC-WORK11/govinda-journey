@@ -45,7 +45,7 @@ export default function CoAgentStudio({ quality, reducedMotion = false, includeC
       {/* editorial source wall */}
       <InstancedBoxes instances={sourceCards} color={V6C.paper} castShadow={false} />
       <InstancedBoxes instances={tickerBlocks} color={V6C.studioGreen} castShadow={false} />
-      <ClayPlaque lines={['Co-Agent']} small="market desk" size={[1.15, 0.42]} position={[0, 2.0, -2.05]} />
+      <ClayPlaque lines={['Co-Agent']} small="market desk" size={[1.15, 0.42]} position={[0, 1.9, -2.05]} />
 
       {/* central producer desk */}
       <group position={[0, 0, -0.55]}>

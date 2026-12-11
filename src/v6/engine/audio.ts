@@ -100,7 +100,7 @@ export function initAudio() {
   graph = { ctx, master, wind, windFilter, hum, humGain, padA, padB, padC, padGain, padFilter }
 }
 
-const CHAPTER_ROOTS = [164.8, 174.6, 196, 220, 233.1, 246.9, 261.6, 293.7]
+const CHAPTER_ROOTS = [164.8, 174.6, 196, 220, 233.1, 246.9, 261.6, 293.7, 329.6]
 
 export function setAudioChapter(index: number) {
   if (!graph) return

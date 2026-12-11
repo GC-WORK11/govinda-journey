@@ -90,7 +90,7 @@ function missionStatus(chapter: ChapterDef, flags: Record<string, true>, chapter
   if (chapters[chapter.id]) {
     return {
       ratio: 1,
-      next: chapter.id === 'workshop' ? 'The classroom is open. The horizon is yours.' : 'Signal restored — walk through the open gate.',
+      next: chapter.id === 'workshop' ? 'All stops complete. Keep exploring or open the journal.' : 'Stop complete — walk through the open gate.',
     }
   }
   if (chapter.requiredFlags.length) {
@@ -98,12 +98,12 @@ function missionStatus(chapter: ChapterDef, flags: Record<string, true>, chapter
     const total = chapter.requiredFlags.length
     const missingInteraction = chapter.interactions.find((interaction) => interaction.flag && chapter.requiredFlags.includes(interaction.flag) && !flags[interaction.flag])
     if (missingInteraction) {
-      return { ratio: done / total, next: `${done}/${total} signals — ${missingInteraction.prompt.toLowerCase()}` }
+      return { ratio: done / total, next: `${done}/${total} steps — ${missingInteraction.prompt.toLowerCase()}` }
     }
     if (chapter.id === 'origin' && !flags['origin-echo-heard']) {
-      return { ratio: done / total, next: `${done}/${total} signals — listen to the younger echo` }
+      return { ratio: done / total, next: `${done}/${total} steps — talk to the courtyard guide` }
     }
-    return { ratio: done / total, next: `${done}/${total} signals recovered` }
+    return { ratio: done / total, next: `${done}/${total} steps done` }
   }
   const mechanic = chapter.interactions.find((interaction) => interaction.kind === 'mechanic')
   const support = chapter.interactions.filter((interaction) => interaction.kind !== 'mechanic')
@@ -111,7 +111,7 @@ function missionStatus(chapter: ChapterDef, flags: Record<string, true>, chapter
   const ratio = support.length ? Math.min(0.68, seen / support.length * 0.68) : 0.18
   return {
     ratio,
-    next: mechanic ? `Main system waiting — ${mechanic.prompt.toLowerCase()}` : 'Explore this place',
+    next: mechanic ? `Try the demo — ${mechanic.prompt.toLowerCase()}` : 'Explore this stop',
   }
 }
 
@@ -143,9 +143,9 @@ function CompletionToast() {
   if (!toast) return null
   return (
     <div className="v6-completion">
-      <span>Signal restored</span>
+      <span>Stop complete</span>
       <strong>{toast.line}</strong>
-      <em>{toast.final ? 'The road is open.' : 'The next gate is open.'}</em>
+      <em>{toast.final ? 'All stops visited.' : 'The next gate is open.'}</em>
     </div>
   )
 }
@@ -181,9 +181,9 @@ function Journal() {
     <div className="v6-journal-wrap" role="dialog" aria-modal="true" aria-label="Journey journal">
       <div className="v6-journal">
         <button className="v6-icon-button v6-journal-close" onClick={() => toggle(false)} aria-label="Close journal">×</button>
-        <span className="v6-eyebrow">Signal log · truth-audited journal</span>
-        <h2>What the world is allowed to claim</h2>
-        <p className="v6-journal-note">The missing signal is the story frame. The project facts below remain tied to public proof.</p>
+        <span className="v6-eyebrow">Journey journal</span>
+        <h2>Chapters and project links</h2>
+        <p className="v6-journal-note">Your progress across all {CHAPTERS.length} stops, with project details and direct links.</p>
         <div className="v6-journal-list">
           {CHAPTERS.map((chapter) => {
             const unlocked = isChapterUnlocked(chapter.index, chapters)
@@ -269,14 +269,14 @@ function Finale() {
   return (
     <div className="v6-finale-wrap" role="dialog" aria-modal="true" aria-label="Journey complete">
       <div className="v6-finale">
-        <span className="v6-eyebrow">All eight signals restored</span>
-        <h2>The proof is awake again.</h2>
+        <span className="v6-eyebrow">All {CHAPTERS.length} stops complete</span>
+        <h2>Thanks for walking through.</h2>
         <p>
-          The street can be measured. The signs can carry meaning. Ordinary machines can share one model.
-          Evidence can become a team voice. The classroom door is open because the work reached someone else.
+          You visited every stop: IIT Patna, the weekend apps, ALive in Delhi, Sign-Flow, Ent and the
+          Model Runtime Router, AETHER, Co-Agent, and the school workshops.
         </p>
         <div className="v6-finale-stats" aria-label="Journey completion summary">
-          <span><b>8/8</b>signals</span>
+          <span><b>{CHAPTERS.length}/{CHAPTERS.length}</b>stops</span>
           <span><b>{discoveries.found}/{discoveries.total}</b>discoveries</span>
           <span><b>1</b>open road</span>
         </div>
