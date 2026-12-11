@@ -15,6 +15,14 @@ export const playerRuntime = {
   yaw: spawnYaw(),
   pitch: 0,
   teleportVersion: 0,
+  impactStrength: 0,
+  impactTime: 1,
+  impactSeed: 0,
+  impact(amount = 0.018) {
+    this.impactStrength = Math.max(this.impactStrength, amount)
+    this.impactTime = 0
+    this.impactSeed = Math.random() * 1000
+  },
   teleport(x: number, z: number, yaw = 0) {
     this.position.set(x, 1.62, z)
     this.yaw = yaw

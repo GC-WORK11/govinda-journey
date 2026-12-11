@@ -9,7 +9,7 @@ export function StartMenu() {
   const coarsePointer = useMemo(() => typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches, [])
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setReady(true), 240)
+    const timer = window.setTimeout(() => setReady(true), 120)
     return () => window.clearTimeout(timer)
   }, [])
 
@@ -32,10 +32,16 @@ export function StartMenu() {
       <div className="v6-start-inner">
         <span className="v6-eyebrow">A first-person story mode</span>
         <h1>The Journey<br />of Govinda</h1>
-        <p>
-          Walk through the public record: small weekend products, Delhi’s street air,
-          Sign-Flow, distributed inference, Co-Agent, and the classrooms the work is meant to reach.
+        <p className="v6-premise">
+          At 2:17 in the morning, the proof of the work goes quiet. Eight systems wait inside memory:
+          a street that needs cleaner air, hands the computer never learned to hear, machines learning
+          to carry one model together. Walk inside them. Restore the signal. Leave the classroom door open.
         </p>
+        <div className="v6-mission-strip" aria-label="Journey structure">
+          <span>8 signals</span>
+          <span>5 playable systems</span>
+          <span>1 open road</span>
+        </div>
         <div className="v6-start-actions">
           <button className="v6-primary" onClick={() => start(false)}>{hasSave ? 'Continue the journey' : 'Begin walking'}</button>
           {hasSave && <button onClick={() => { if (window.confirm('Start over and clear the saved journey?')) start(true) }}>Start over</button>}
@@ -64,7 +70,7 @@ export function StartMenu() {
           )}
         </div>
         <small className="v6-truth-note">
-          Symbolic characters are labelled as archetypes. Project claims are drawn from the public résumé and portfolio.
+          The missing signal is the game’s symbolic frame. Characters are archetypes, and project claims stay tied to the public résumé and portfolio.
         </small>
       </div>
     </div>

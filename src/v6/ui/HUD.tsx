@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { CHAPTERS, CHAPTER_ORDER, chapterZ } from '../story/chapters'
+import { CHAPTERS, CHAPTER_ORDER, ChapterDef, chapterZ } from '../story/chapters'
 import { chapterProgress, isChapterUnlocked, useGame } from '../state'
 import { audioMuted, setAudioMuted } from '../engine/audio'
 import { playerRuntime, spawnYaw } from '../engine/playerRuntime'
@@ -16,7 +16,10 @@ export function HUD() {
   const [soundOn, setSoundOn] = useState(!audioMuted())
   const coarsePointer = useMemo(() => typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches, [])
   const chapter = CHAPTERS[current]
+  const flags = useGame((state) => state.flags)
+  const chapters = useGame((state) => state.chapters)
   if (phase === 'menu') return null
+  const mission = missionStatus(chapter, flags, chapters)
 
   return (
     <div className="v6-hud" aria-hidden={phase !== 'playing'}>
@@ -39,8 +42,10 @@ export function HUD() {
             <span>{chapter.kicker}</span>
             <strong>{chapter.title}</strong>
             <p>{chapter.objective}</p>
+            <div className="v6-objective-meter" aria-hidden><i style={{ width: `${Math.round(mission.ratio * 100)}%` }} /></div>
+            <em>{mission.next}</em>
           </div>
-          <div className="v6-crosshair" />
+          <div className={`v6-crosshair ${prompt ? 'active' : ''}`} />
         </>
       )}
 
@@ -58,6 +63,49 @@ export function HUD() {
       {finished && <Finale />}
     </div>
   )
+}
+
+
+function discoveryStats(flags: Record<string, true>) {
+  let found = 0
+  let total = 0
+  for (const chapter of CHAPTERS) {
+    for (const interaction of chapter.interactions) {
+      if (interaction.kind === 'mechanic') continue
+      total++
+      if (flags[interaction.flag ?? `seen-${interaction.id}`]) found++
+    }
+  }
+  return { found, total }
+}
+
+function missionStatus(chapter: ChapterDef, flags: Record<string, true>, chapters: Record<string, true>) {
+  if (chapters[chapter.id]) {
+    return {
+      ratio: 1,
+      next: chapter.id === 'workshop' ? 'The classroom is open. The horizon is yours.' : 'Signal restored — walk through the open gate.',
+    }
+  }
+  if (chapter.requiredFlags.length) {
+    const done = chapter.requiredFlags.filter((flag) => flags[flag]).length
+    const total = chapter.requiredFlags.length
+    const missingInteraction = chapter.interactions.find((interaction) => interaction.flag && chapter.requiredFlags.includes(interaction.flag) && !flags[interaction.flag])
+    if (missingInteraction) {
+      return { ratio: done / total, next: `${done}/${total} signals — ${missingInteraction.prompt.toLowerCase()}` }
+    }
+    if (chapter.id === 'origin' && !flags['origin-echo-heard']) {
+      return { ratio: done / total, next: `${done}/${total} signals — listen to the younger echo` }
+    }
+    return { ratio: done / total, next: `${done}/${total} signals recovered` }
+  }
+  const mechanic = chapter.interactions.find((interaction) => interaction.kind === 'mechanic')
+  const support = chapter.interactions.filter((interaction) => interaction.kind !== 'mechanic')
+  const seen = support.filter((interaction) => flags[interaction.flag ?? `seen-${interaction.id}`]).length
+  const ratio = support.length ? Math.min(0.68, seen / support.length * 0.68) : 0.18
+  return {
+    ratio,
+    next: mechanic ? `Main system waiting — ${mechanic.prompt.toLowerCase()}` : 'Explore this place',
+  }
 }
 
 function ProgressRail() {
@@ -105,7 +153,7 @@ function ChapterTitleCard() {
     <div className="v6-chapter-card" key={shown}>
       <span>{String(shown + 1).padStart(2, '0')} · {chapter.place}</span>
       <strong>{chapter.title}</strong>
-      <em>{chapter.kicker}</em>
+      <em>{chapter.cinema}</em>
     </div>
   )
 }
@@ -120,8 +168,9 @@ function Journal() {
     <div className="v6-journal-wrap" role="dialog" aria-modal="true" aria-label="Journey journal">
       <div className="v6-journal">
         <button className="v6-icon-button v6-journal-close" onClick={() => toggle(false)} aria-label="Close journal">×</button>
-        <span className="v6-eyebrow">Truth-audited journal</span>
+        <span className="v6-eyebrow">Signal log · truth-audited journal</span>
         <h2>What the world is allowed to claim</h2>
+        <p className="v6-journal-note">The missing signal is the story frame. The project facts below remain tied to public proof.</p>
         <div className="v6-journal-list">
           {CHAPTERS.map((chapter) => {
             const unlocked = isChapterUnlocked(chapter.index, chapters)
@@ -200,17 +249,24 @@ function PauseMenu() {
 }
 
 function Finale() {
+  const flags = useGame((state) => state.flags)
   const [dismissed, setDismissed] = useState(false)
   if (dismissed) return null
+  const discoveries = discoveryStats(flags)
   return (
     <div className="v6-finale-wrap" role="dialog" aria-modal="true" aria-label="Journey complete">
       <div className="v6-finale">
-        <span className="v6-eyebrow">The horizon is open</span>
-        <h2>You walked the work, not the hype.</h2>
+        <span className="v6-eyebrow">All eight signals restored</span>
+        <h2>The proof is awake again.</h2>
         <p>
-          ALive, Sign-Flow, Ent, the Model Runtime Router, Co-Agent, the weekend tools and the workshops are linked in the journal.
-          The game’s claims are deliberately limited to the public résumé and portfolio.
+          The street can be measured. The signs can carry meaning. Ordinary machines can share one model.
+          Evidence can become a team voice. The classroom door is open because the work reached someone else.
         </p>
+        <div className="v6-finale-stats" aria-label="Journey completion summary">
+          <span><b>8/8</b>signals</span>
+          <span><b>{discoveries.found}/{discoveries.total}</b>discoveries</span>
+          <span><b>1</b>open road</span>
+        </div>
         <div className="v6-finale-links">
           <a href="https://govinda-01.vercel.app" target="_blank" rel="noreferrer">Portfolio</a>
           <a href="https://govinda-01.vercel.app/Govinda_Chauhan_Resume_Variant_B2.pdf" target="_blank" rel="noreferrer">Résumé</a>

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { CHAPTERS, ChapterId, chapterById } from '../story/chapters'
 import { useGame } from '../state'
+import { uiTone } from '../engine/audio'
 
 export function MechanicsOverlay() {
   const mechanic = useGame((state) => state.mechanic)
@@ -49,9 +50,11 @@ function BuildOrder({ chapterId }: { chapterId: ChapterId }) {
   const click = (id: string) => {
     if (done || picked.includes(id)) return
     if (correct[picked.length] === id) {
+      uiTone('select')
       setPicked([...picked, id])
       setMistake(false)
     } else {
+      uiTone('error')
       setMistake(true)
       window.setTimeout(() => {
         setPicked([])
@@ -70,6 +73,14 @@ function BuildOrder({ chapterId }: { chapterId: ChapterId }) {
           </button>
         ))}
       </div>
+      <div className="v6-order-track" aria-label="Build order progress">
+        {correct.map((id, index) => (
+          <span key={id} className={picked[index] === id ? 'filled' : ''}>
+            <i>{index + 1}</i>
+            <b>{id}</b>
+          </span>
+        ))}
+      </div>
       <p className="v6-mechanic-note">
         {mistake ? 'That order skips the person or the proof. Start again.' : done ? 'The work has a clean path now.' : 'Choose the next honest step.'}
       </p>
@@ -84,11 +95,11 @@ function SignMatch({ chapterId }: { chapterId: ChapterId }) {
     { id: 'pinch', label: 'Pinch', variant: 1 },
     { id: 'fist', label: 'Closed fist', variant: 2 },
   ]
-  const actions = [
-    { id: 'open', label: 'Type a word' },
+  const actions = useMemo(() => [
     { id: 'pinch', label: 'Click a small target' },
+    { id: 'open', label: 'Type a word' },
     { id: 'fist', label: 'Hold the pointer still' },
-  ]
+  ], [])
   const [selected, setSelected] = useState<string | null>(null)
   const [matches, setMatches] = useState<Record<string, string>>({})
   const [wrong, setWrong] = useState<string | null>(null)
@@ -97,10 +108,12 @@ function SignMatch({ chapterId }: { chapterId: ChapterId }) {
   const chooseAction = (actionId: string) => {
     if (!selected || matches[selected]) return
     if (selected === actionId) {
+      uiTone('select')
       setMatches({ ...matches, [selected]: actionId })
       setSelected(null)
       setWrong(null)
     } else {
+      uiTone('error')
       setWrong(actionId)
       window.setTimeout(() => setWrong(null), 500)
     }
@@ -192,10 +205,12 @@ function ShardBalance({ chapterId }: { chapterId: ChapterId }) {
     if (!part || assignments[part.id]) return
     const machine = MACHINES.find((item) => item.id === machineId)!
     if (usedByMachine(machineId) + part.weight > machine.capacity) {
+      uiTone('error')
       setError(machineId)
       window.setTimeout(() => setError(null), 520)
       return
     }
+    uiTone('select')
     setAssignments({ ...assignments, [part.id]: machineId })
     setSelected(null)
   }
@@ -247,6 +262,7 @@ function EvidencePost({ chapterId }: { chapterId: ChapterId }) {
   const useful = selected.filter((id) => EVIDENCE.find((item) => item.id === id)?.useful).length
   const ready = selected.length === 3 && useful === 3
   const toggle = (id: string) => {
+    uiTone('select')
     setSelected((old) => old.includes(id) ? old.filter((item) => item !== id) : old.length < 3 ? [...old, id] : old)
   }
   return (
@@ -313,7 +329,10 @@ const QUESTIONS = [
 function WorkshopQuestions({ chapterId }: { chapterId: ChapterId }) {
   const [answers, setAnswers] = useState<Record<number, number>>({})
   const done = QUESTIONS.every((_, index) => answers[index] === QUESTIONS[index].correct)
-  const answer = (question: number, option: number) => setAnswers({ ...answers, [question]: option })
+  const answer = (question: number, option: number) => {
+    uiTone(option === QUESTIONS[question].correct ? 'select' : 'error')
+    setAnswers({ ...answers, [question]: option })
+  }
   return (
     <div className="v6-workshop-q">
       {QUESTIONS.map((question, qIndex) => {

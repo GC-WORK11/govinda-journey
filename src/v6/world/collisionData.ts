@@ -83,4 +83,9 @@ export const OBSTACLES: Obstacle[] = [
   { chapter: 'workshop', kind: 'circle', x: 6.8, z: 0.7, r: 0.7 },
   { chapter: 'workshop', kind: 'circle', x: -9.8, z: 6.4, r: 0.7 },
   { chapter: 'workshop', kind: 'circle', x: 9.7, z: 6.2, r: 0.7 },
+  { chapter: 'alive', kind: 'circle', x: 4.75, z: -2.35, r: 0.52 },
+  { chapter: 'signflow', kind: 'circle', x: 2.45, z: -2.25, r: 0.5 },
+  { chapter: 'ent', kind: 'box', x: -2.9, z: -2.25, hx: 0.64, hz: 0.48 },
+  { chapter: 'coagent', kind: 'box', x: -2.9, z: -2.25, hx: 0.6, hz: 0.45 },
+  { chapter: 'workshop', kind: 'box', x: 3.35, z: -5.85, hx: 0.82, hz: 0.42 },
 ]

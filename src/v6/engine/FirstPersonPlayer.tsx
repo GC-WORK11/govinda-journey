@@ -90,6 +90,8 @@ export function FirstPersonPlayer() {
   const vy = useRef(0)
   const grounded = useRef(true)
   const bob = useRef(0)
+  const roll = useRef(0)
+  const wasGrounded = useRef(true)
   const lastStepPhase = useRef(0)
   const jumpBuffer = useRef(0)
   const accumulator = useRef(0)
@@ -268,9 +270,19 @@ export function FirstPersonPlayer() {
       prevPos.current.z + (pos.current.z - prevPos.current.z) * alpha,
     )
 
+    if (grounded.current && !wasGrounded.current && !reducedMotion) playerRuntime.impact(0.012)
+    wasGrounded.current = grounded.current
+
     playerRuntime.pitch = pitch.pitch
     playerRuntime.yaw = yaw.yaw
-    camera.position.set(renderPos.current.x, renderPos.current.y + bobY, renderPos.current.z)
+    playerRuntime.impactTime += frameDt
+    const impactEnvelope = reducedMotion ? 0 : Math.max(0, 1 - playerRuntime.impactTime / 0.34) * playerRuntime.impactStrength
+    if (playerRuntime.impactTime > 0.34) playerRuntime.impactStrength = 0
+    const shakeA = Math.sin(playerRuntime.impactTime * 91 + playerRuntime.impactSeed) * impactEnvelope
+    const shakeB = Math.cos(playerRuntime.impactTime * 117 + playerRuntime.impactSeed * 0.7) * impactEnvelope
+    const shakeRightX = Math.cos(yaw.yaw) * shakeA
+    const shakeRightZ = -Math.sin(yaw.yaw) * shakeA
+    camera.position.set(renderPos.current.x + shakeRightX, renderPos.current.y + bobY + shakeB * 0.55, renderPos.current.z + shakeRightZ)
     camera.rotation.set(pitch.pitch, yaw.yaw, 0)
 
     const perspective = camera as THREE.PerspectiveCamera
@@ -280,6 +292,11 @@ export function FirstPersonPlayer() {
       perspective.fov += (targetFov - perspective.fov) * Math.min(1, frameDt * 5.5)
       perspective.updateProjectionMatrix()
     }
+
+    const lateralInput = (keyHeld('d') || keyHeld('arrowright') ? 1 : 0) - (keyHeld('a') || keyHeld('arrowleft') ? 1 : 0) + input.joyX
+    const targetRoll = reducedMotion ? 0 : THREE.MathUtils.clamp(-lateralInput * (0.012 + runBlend * 0.012), -0.026, 0.026)
+    roll.current += (targetRoll - roll.current) * Math.min(1, frameDt * 7)
+    camera.rotation.z = roll.current + shakeA * 0.18
 
     const chapterIndex = nearestChapterIndex(pos.current.z)
     if (chapterIndex !== lastNearest.current) {
@@ -495,6 +512,7 @@ function triggerPrompt(state: ReturnType<typeof useGame.getState>) {
       }
     }
     chime('interact')
+    playerRuntime.impact(0.008)
     state.openDialogue({ speaker: character.name, role: character.role, lines, afterFlag })
     return
   }
@@ -503,6 +521,7 @@ function triggerPrompt(state: ReturnType<typeof useGame.getState>) {
   if (!interaction) return
   if (interaction.kind === 'mechanic' && interaction.mechanic) {
     chime('open')
+    playerRuntime.impact(0.01)
     state.openMechanic(interaction.mechanic, chapter.id)
     return
   }
@@ -517,5 +536,6 @@ function triggerPrompt(state: ReturnType<typeof useGame.getState>) {
       ? [...interaction.body, chapter.completionLine]
       : interaction.body
   chime('interact')
+  playerRuntime.impact(completionNow ? 0.02 : 0.01)
   state.openDialogue({ speaker: interaction.title, role: chapter.place, lines })
 }

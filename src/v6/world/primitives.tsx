@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { ChapterDef, ZONE_RX, ZONE_RZ } from '../story/chapters'
@@ -344,17 +344,19 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
 
 const characterWorldPos = new THREE.Vector3()
 
-export function ClayFigure({ color, accent, scale = 1 }: {
+export function ClayFigure({ color, accent, scale = 1, speaking = false }: {
   color: string
   accent: string
   scale?: number
   role?: string
+  speaking?: boolean
 }) {
   const group = useRef<THREE.Group>(null!)
   const { camera } = useThree()
   useFrame(({ clock }) => {
     const t = clock.elapsedTime
-    group.current.position.y = Math.sin(t * 1.7 + color.length) * 0.018
+    group.current.position.y = Math.sin(t * 1.7 + color.length) * (speaking ? 0.032 : 0.018)
+    group.current.rotation.z = speaking ? Math.sin(t * 5.2) * 0.018 : Math.sin(t * 0.9 + color.length) * 0.006
     group.current.getWorldPosition(characterWorldPos)
     const dx = camera.position.x - characterWorldPos.x
     const dz = camera.position.z - characterWorldPos.z
@@ -433,9 +435,10 @@ export function ClayFigure({ color, accent, scale = 1 }: {
 }
 
 export function CharacterNode({ chapter, character }: { chapter: ChapterDef; character: ChapterDef['characters'][number] }) {
+  const speaking = useGame((state) => state.dialogue?.speaker === character.name)
   return (
     <group position={[character.position[0], 0, chapterZLocal(chapter, character.position[2])]}>
-      <ClayFigure color={character.color} accent={character.accent} role={character.role} scale={character.scale} />
+      <ClayFigure color={character.color} accent={character.accent} role={character.role} scale={character.scale} speaking={speaking} />
     </group>
   )
 }
@@ -446,9 +449,21 @@ function chapterZLocal(_chapter: ChapterDef, z: number) {
 
 export function InteractionNode({ chapter, interaction }: { chapter: ChapterDef; interaction: ChapterDef['interactions'][number] }) {
   const flags = useGame((state) => state.flags)
-  const active = !!flags[interaction.flag ?? `seen-${interaction.id}`]
   const mechanicComplete = useGame((state) => !!state.chapters[chapter.id])
+  const interactionActive = !!flags[interaction.flag ?? `seen-${interaction.id}`]
+  const active = interaction.kind === 'mechanic' ? mechanicComplete : interactionActive
   const ref = useRef<THREE.Group>(null!)
+  const wasActive = useRef(active)
+  const [burstNonce, setBurstNonce] = useState(0)
+  useEffect(() => {
+    if (active && !wasActive.current) setBurstNonce((nonce) => nonce + 1)
+    wasActive.current = active
+  }, [active])
+  useEffect(() => {
+    if (!burstNonce) return
+    const timer = window.setTimeout(() => setBurstNonce(0), 1450)
+    return () => window.clearTimeout(timer)
+  }, [burstNonce])
   useFrame(({ clock }) => {
     if (interaction.kind === 'memory' || interaction.kind === 'mechanic') {
       ref.current.rotation.y = Math.sin(clock.elapsedTime * 0.75 + interaction.position[0]) * 0.08
@@ -460,8 +475,60 @@ export function InteractionNode({ chapter, interaction }: { chapter: ChapterDef;
       {interaction.kind === 'lamp' && <LampVisual active={active} accent={chapter.accent} />}
       {interaction.kind === 'sensor' && <SensorVisual active={active} accent={chapter.accent} />}
       {interaction.kind === 'artifact' && <ArtifactVisual active={active} accent={chapter.accent} />}
-      {interaction.kind === 'memory' && <MemoryVisual accent={chapter.accent} />}
+      {interaction.kind === 'memory' && <MemoryVisual active={active} accent={chapter.accent} />}
       {interaction.kind === 'mechanic' && <MechanicVisual active={mechanicComplete} accent={chapter.accent} />}
+      {burstNonce > 0 && <ActivationBurst key={burstNonce} accent={chapter.accent} />}
+    </group>
+  )
+}
+
+
+function ActivationBurst({ accent }: { accent: string }) {
+  const group = useRef<THREE.Group>(null!)
+  const ringMaterial = useMemo(() => new THREE.MeshBasicMaterial({ color: accent, transparent: true, opacity: 0.5, depthWrite: false, toneMapped: false }), [accent])
+  const particleMaterial = useMemo(() => new THREE.MeshBasicMaterial({ color: C.paper, transparent: true, opacity: 0.9, depthWrite: false, toneMapped: false }), [])
+  const particleRefs = useRef<(THREE.Mesh | null)[]>([])
+  const seeds = useMemo(() => Array.from({ length: 12 }, (_, index) => {
+    const angle = (index / 12) * Math.PI * 2 + (index % 3) * 0.18
+    return {
+      x: Math.cos(angle),
+      z: Math.sin(angle),
+      y: 0.45 + (index % 4) * 0.18,
+      size: 0.024 + (index % 3) * 0.007,
+      speed: 0.46 + (index % 5) * 0.08,
+    }
+  }), [])
+  const started = useRef<number | null>(null)
+  useFrame(({ clock }) => {
+    if (started.current === null) started.current = clock.elapsedTime
+    const age = clock.elapsedTime - started.current
+    const t = Math.min(1, age / 1.05)
+    const ease = 1 - Math.pow(1 - t, 2.4)
+    group.current.scale.setScalar(0.65 + ease * 1.45)
+    group.current.rotation.y = ease * 0.8
+    ringMaterial.opacity = (1 - t) * 0.5
+    particleMaterial.opacity = (1 - t) * 0.86
+    seeds.forEach((seed, index) => {
+      const mesh = particleRefs.current[index]
+      if (!mesh) return
+      mesh.position.set(seed.x * seed.speed * ease, seed.y * ease - t * t * 0.28, seed.z * seed.speed * ease)
+      mesh.scale.setScalar(seed.size * (1 - t * 0.35))
+    })
+  })
+  useEffect(() => () => {
+    ringMaterial.dispose()
+    particleMaterial.dispose()
+  }, [ringMaterial, particleMaterial])
+  return (
+    <group ref={group} userData={{ noMerge: true }}>
+      <mesh rotation={[Math.PI / 2, 0, 0]} material={ringMaterial}>
+        <torusGeometry args={[0.32, 0.014, 8, 36]} />
+      </mesh>
+      {seeds.map((seed, index) => (
+        <mesh key={index} ref={(node) => { particleRefs.current[index] = node }} material={particleMaterial}>
+          <sphereGeometry args={[1, 8, 6]} />
+        </mesh>
+      ))}
     </group>
   )
 }
@@ -522,16 +589,22 @@ function ArtifactVisual({ active, accent }: { active: boolean; accent: string })
   )
 }
 
-function MemoryVisual({ accent }: { accent: string }) {
+function MemoryVisual({ active, accent }: { active: boolean; accent: string }) {
   return (
     <group>
       <mesh rotation={[-0.35, 0.2, 0.08]} castShadow>
         <boxGeometry args={[0.42, 0.025, 0.3]} />
-        <V6Mat color={C.paper} roughness={0.88} />
+        <V6Mat color={active ? accent : C.paper} roughness={0.88} />
       </mesh>
+      {[-0.07, 0, 0.07].map((z, index) => (
+        <mesh key={z} position={[0.015, 0.026, z]} rotation={[-0.35, 0.2, 0.08]}>
+          <boxGeometry args={[0.22 - index * 0.035, 0.005, 0.008]} />
+          <meshBasicMaterial color={active ? C.paper : accent} transparent opacity={active ? 0.82 : 0.34} toneMapped={false} />
+        </mesh>
+      ))}
       <mesh position={[0, -0.02, 0]} rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[0.31, 0.012, 8, 32]} />
-        <meshBasicMaterial color={accent} transparent opacity={0.32} />
+        <meshBasicMaterial color={accent} transparent opacity={active ? 0.58 : 0.32} />
       </mesh>
     </group>
   )

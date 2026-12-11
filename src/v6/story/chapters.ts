@@ -49,6 +49,7 @@ export type ChapterDef = {
   index: number
   title: string
   kicker: string
+  cinema: string
   place: string
   year: string
   accent: string
@@ -80,6 +81,7 @@ export const CHAPTERS: ChapterDef[] = [
     index: 0,
     title: 'First light',
     kicker: 'A beginning, told as a memory',
+    cinema: 'Before there was proof, there was a lamp that answered.',
     place: 'Origin courtyard',
     year: 'before the work had a name',
     accent: '#d9825b',
@@ -152,6 +154,7 @@ export const CHAPTERS: ChapterDef[] = [
     index: 1,
     title: 'The campus years',
     kicker: 'Computer Science and Data Analytics',
+    cinema: 'The campus taught how much weight an idea could carry before it turned confusing.',
     place: 'IIT Patna',
     year: 'the public foundation',
     accent: '#6f9a55',
@@ -214,6 +217,7 @@ export const CHAPTERS: ChapterDef[] = [
     index: 2,
     title: 'The weekend desk',
     kicker: 'Small products, shipped online',
+    cinema: 'Small products had to survive the first person who did not care how they were built.',
     place: 'Weekend workshop',
     year: 'the shipping habit',
     accent: '#e0a458',
@@ -281,6 +285,7 @@ export const CHAPTERS: ChapterDef[] = [
     index: 3,
     title: 'The air you actually breathe',
     kicker: 'ALive in Delhi',
+    cinema: 'The city average was a lie told kindly. One street needed its own breath.',
     place: 'Delhi street',
     year: 'Oct 2026',
     accent: '#6fa58a',
@@ -343,6 +348,7 @@ export const CHAPTERS: ChapterDef[] = [
     index: 4,
     title: 'We sign with you',
     kicker: 'Sign-Flow and access',
+    cinema: 'Voice was becoming the interface. Silence needed a way in.',
     place: 'Sign plaza',
     year: 'Oct 2026',
     accent: '#d07a5a',
@@ -402,6 +408,7 @@ export const CHAPTERS: ChapterDef[] = [
     id: 'ent',
     index: 5,
     title: 'One model, many machines',
+    cinema: 'The model was too heavy for one machine. The work had to learn how to share itself.',
     kicker: 'Ent and the Model Runtime Router',
     place: 'Distributed compute yard',
     year: '2026 research',
@@ -464,6 +471,7 @@ export const CHAPTERS: ChapterDef[] = [
     index: 6,
     title: 'The market floor',
     kicker: 'Co-Agent and team intelligence',
+    cinema: 'Noise moved fast. Evidence had to move faster, without losing the team’s voice.',
     place: 'Co-Agent studio',
     year: 'private beta',
     accent: '#8a6fb0',
@@ -523,6 +531,7 @@ export const CHAPTERS: ChapterDef[] = [
     index: 7,
     title: 'The open classroom',
     kicker: 'Workshops and the road ahead',
+    cinema: 'The final proof was not what he built. It was who could begin after him.',
     place: 'Tier-2 / Tier-3 classroom',
     year: 'what comes next',
     accent: '#d9825b',

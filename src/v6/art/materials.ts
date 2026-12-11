@@ -75,7 +75,7 @@ export function clayMaterial(color: string, opts: ClayMaterialOptions = {}) {
       flatShading: opts.flatShading ?? false,
       vertexColors: opts.vertexColors ?? false,
       side: opts.side ?? THREE.FrontSide,
-      ...(opts.transparent ? {} : { bumpMap: proceduralClayBumpTexture(), bumpScale: 0.014 }),
+      ...(opts.transparent ? {} : { bumpMap: proceduralClayBumpTexture(), bumpScale: 0.026 }),
     })
     materialCache.set(key, material)
   }
@@ -90,7 +90,7 @@ export function clayVertexMaterial() {
       roughness: 0.94,
       metalness: 0,
       bumpMap: proceduralClayBumpTexture(),
-      bumpScale: 0.012,
+      bumpScale: 0.022,
     })
   }
   return vertexClay

@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { CHAPTER_ORDER, CHAPTERS, ChapterId, MechanicType, chapterById } from './story/chapters'
 import { playerRuntime, spawnYaw } from './engine/playerRuntime'
-import { chime } from './engine/audio'
+import { chime, tick } from './engine/audio'
 
 export type GamePhase = 'menu' | 'playing' | 'paused'
 export type QualityMode = 'auto' | 'high' | 'balanced' | 'lite'
@@ -164,7 +164,10 @@ export const useGame = create<GameState>((set, get) => ({
     }
     const completedNow = Object.keys(chapters).some((id) => chapters[id] && !state.chapters[id])
     set({ flags, chapters, furthestChapter: Math.min(furthestChapter, CHAPTER_ORDER.length - 1) })
-    if (completedNow) chime('complete')
+    if (completedNow) {
+      chime('complete')
+      playerRuntime.impact(0.024)
+    }
     writeSave({ ...state, flags, chapters })
   },
   openDialogue: (dialogue) => set({ dialogue: { ...dialogue, index: 0 }, prompt: null }),
@@ -172,6 +175,7 @@ export const useGame = create<GameState>((set, get) => ({
     const dialogue = get().dialogue
     if (!dialogue) return
     if (dialogue.index < dialogue.lines.length - 1) {
+      tick()
       set({ dialogue: { ...dialogue, index: dialogue.index + 1 } })
       return
     }
@@ -199,6 +203,7 @@ export const useGame = create<GameState>((set, get) => ({
     const finished = chapterId === 'workshop' || state.finished
     set({ chapters, furthestChapter, mechanic: null, mechanicChapter: null, finished })
     chime('complete')
+    playerRuntime.impact(0.026)
     writeSave({ ...state, chapters })
   },
   toggleJournal: (open) => set({ journalOpen: open ?? !get().journalOpen }),
