@@ -197,11 +197,16 @@ function IitDetails({ quality, reducedMotion }: { quality: QualityLevel; reduced
         <mesh position={[0, 0.42, 0]} castShadow><boxGeometry args={[3.0, 0.18, 0.72]} /><V6Mat color={C.woodLight} roughness={0.9} /></mesh>
         {[-1.1, 1.1].map((x) => <mesh key={x} position={[x, 0.2, 0]} castShadow><boxGeometry args={[0.13, 0.4, 0.13]} /><V6Mat color={C.wood} roughness={0.9} /></mesh>)}
       </group>
-      <group position={[-3.8, 0.52, 2.0]} rotation={[0, 0.45, 0]}>
-        {[0, 0.72].map((x) => <mesh key={x} position={[x, 0, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.28, 0.025, 8, 20]} /><V6Mat color={C.ink} roughness={0.82} /></mesh>)}
-        <mesh position={[0.36, 0.05, 0]} rotation={[0, 0, -0.2]}><boxGeometry args={[0.7, 0.05, 0.05]} /><V6Mat color="#64736f" roughness={0.82} /></mesh>
-      </group>
+      <ClayBicycle position={[-3.8, 0, 2.0]} rotation={[0, 0.45, -0.03]} />
       <BookStack count={4} position={[3.02, 0.67, -5.58]} rotation={[0, 0.28, 0]} />
+      <group position={[5.6, 0, 2.35]} rotation={[0, -0.42, 0]}>
+        <mesh position={[0, 0.34, 0]} castShadow>
+          <boxGeometry args={[1.05, 0.055, 0.055]} />
+          <V6Mat color={C.ink} roughness={0.84} />
+        </mesh>
+        {[-0.42, 0.42].map((x) => <mesh key={x} position={[x, 0.17, 0]} castShadow><boxGeometry args={[0.055, 0.34, 0.055]} /><V6Mat color={C.ink} roughness={0.84} /></mesh>)}
+      </group>
+      <ClayBicycle position={[5.58, 0, 2.58]} rotation={[0, -0.42, -0.03]} />
       <PathStones count={12} length={6.4} seed={28} position={[0.2, 0.02, 4.8]} rotation={[0, 0.08, 0]} />
       <DustPoints count={70} seed={8} color="#eff7df" opacity={0.28} />
     </group>
@@ -488,6 +493,102 @@ function TeaStall({ position, rotation = [0, 0, 0] }: { position: [number, numbe
   )
 }
 
+function StaticClayTube({ points, radius = 0.018, color = C.ink }: { points: [number, number, number][]; radius?: number; color?: string }) {
+  const geometry = useMemo(() => curveTube(points, radius, color, 36), [points, radius, color])
+  return (
+    <mesh geometry={geometry} castShadow>
+      <meshStandardMaterial vertexColors roughness={0.9} metalness={0} />
+    </mesh>
+  )
+}
+
+function ClayBicycle({ position, rotation = [0, 0, 0] }: { position: [number, number, number]; rotation?: [number, number, number] }) {
+  return (
+    <group position={position} rotation={rotation}>
+      {[-0.36, 0.36].map((x) => (
+        <mesh key={x} position={[x, 0.3, 0]} castShadow>
+          <torusGeometry args={[0.22, 0.025, 8, 24]} />
+          <V6Mat color={C.ink} roughness={0.82} />
+        </mesh>
+      ))}
+      <mesh position={[0, 0.46, 0]} rotation={[0, 0, -0.34]} castShadow>
+        <boxGeometry args={[0.66, 0.04, 0.04]} />
+        <V6Mat color="#64736f" roughness={0.82} />
+      </mesh>
+      <mesh position={[-0.08, 0.45, 0]} rotation={[0, 0, 0.48]} castShadow>
+        <boxGeometry args={[0.52, 0.035, 0.035]} />
+        <V6Mat color="#64736f" roughness={0.82} />
+      </mesh>
+      <mesh position={[-0.12, 0.67, 0]} castShadow>
+        <boxGeometry args={[0.22, 0.055, 0.12]} />
+        <V6Mat color={C.ink} roughness={0.86} />
+      </mesh>
+      <mesh position={[0.37, 0.64, 0]} rotation={[0, 0, -0.18]} castShadow>
+        <cylinderGeometry args={[0.018, 0.018, 0.32, 7]} />
+        <V6Mat color="#64736f" roughness={0.82} />
+      </mesh>
+      <mesh position={[0.43, 0.77, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow>
+        <cylinderGeometry args={[0.018, 0.018, 0.32, 7]} />
+        <V6Mat color={C.ink} roughness={0.82} />
+      </mesh>
+    </group>
+  )
+}
+
+function OverheadStreetWires() {
+  const crossWires = useMemo(() => [-5.4, -1.6, 2.6].map((z) => [
+    [-4.25, 2.55, z], [-2.1, 2.25, z], [0, 2.14, z], [2.1, 2.25, z], [4.25, 2.55, z],
+  ] as [number, number, number][]), [])
+  return (
+    <group>
+      {crossWires.map((points, index) => <StaticClayTube key={index} points={points} radius={0.01} color="#554437" />)}
+      {crossWires.flatMap((points) => [points[0], points[4]]).map((point, index) => (
+        <mesh key={index} position={point} castShadow>
+          <sphereGeometry args={[0.055, 8, 6]} />
+          <V6Mat color={C.paper} roughness={0.86} />
+        </mesh>
+      ))}
+    </group>
+  )
+}
+
+function AliveStreetDressing() {
+  const curbStones = useMemo(() => {
+    const items = []
+    for (let i = 0; i < 15; i++) {
+      const z = -7.7 + i * 1.1
+      for (const x of [-1.28, 1.28]) {
+        items.push({
+          position: [x * 0.94, 0.045, z] as [number, number, number],
+          rotation: [0, (i % 3 - 1) * 0.025, 0] as [number, number, number],
+          scale: [0.72 + (i % 4) * 0.04, 0.72, 0.48 + (i % 2) * 0.08] as [number, number, number],
+          color: i % 2 ? '#d8c9ae' : C.stoneLight,
+        })
+      }
+    }
+    return items
+  }, [])
+  return (
+    <group>
+      <InstancedBoxes items={curbStones} size={[0.18, 0.055, 0.72]} color={C.stoneLight} />
+      <OverheadStreetWires />
+      {[-1, 1].map((side) => [-1.35, 0.15, 1.55].map((z, index) => (
+        <group key={`${side}:${z}`} position={[side * 3.88, 1.34 + index * 0.03, z]} rotation={[0, 0, side * -0.1]}>
+          <mesh castShadow>
+            <boxGeometry args={[0.62, 0.075, 1.08]} />
+            <V6Mat color={index % 2 ? C.paper : C.terracotta} roughness={0.88} />
+          </mesh>
+          <mesh position={[side * -0.26, -0.08, 0]} castShadow>
+            <boxGeometry args={[0.055, 0.18, 1.0]} />
+            <V6Mat color={C.wood} roughness={0.9} />
+          </mesh>
+        </group>
+      )))}
+      <ClayBicycle position={[3.52, 0, 0.86]} rotation={[0, Math.PI / 2, -0.04]} />
+    </group>
+  )
+}
+
 function AliveDetails({ quality, reducedMotion }: { quality: QualityLevel; reducedMotion: boolean }) {
   const flags = useGame((state) => state.flags)
   const placed = ['alive-sensor-0', 'alive-sensor-1', 'alive-sensor-2'].filter((flag) => flags[flag]).length
@@ -505,6 +606,7 @@ function AliveDetails({ quality, reducedMotion }: { quality: QualityLevel; reduc
         </mesh>
       </group>
       <TeaStall position={[-3.15, 0, -4.65]} rotation={[0, 0.22, 0]} />
+      <AliveStreetDressing />
       <StoryKitAsset name="Asset_AirSensor" position={[-1.65, 0, -3.05]} rotation={[0, -0.28, 0]} scale={0.64} />
       <HazeVeil width={10.5} height={1.9} opacity={0.24 * hazeScale} position={[0, 1.15, -8.2]} />
       <HazeVeil width={9.0} height={1.45} opacity={0.17 * hazeScale} position={[0, 1.05, 4.2]} />

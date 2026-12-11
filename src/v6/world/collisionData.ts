@@ -18,6 +18,8 @@ export const OBSTACLES: Obstacle[] = [
   { chapter: 'iit', kind: 'box', x: -3.49, z: 5.66, hx: 0.2, hz: 0.22 },
   { chapter: 'iit', kind: 'circle', x: 2.8, z: -5.5, r: 0.7 },
   { chapter: 'iit', kind: 'box', x: 7.3, z: 3.8, hx: 1.6, hz: 0.55 },
+  { chapter: 'iit', kind: 'circle', x: 5.58, z: 2.58, r: 0.32 },
+  { chapter: 'iit', kind: 'circle', x: -3.8, z: 2.0, r: 0.32 },
   { chapter: 'iit', kind: 'circle', x: -10.3, z: 5.2, r: 0.7 },
   { chapter: 'iit', kind: 'circle', x: 10.3, z: 5.4, r: 0.7 },
 
@@ -80,6 +82,7 @@ export const OBSTACLES: Obstacle[] = [
   { chapter: 'workshop', kind: 'circle', x: -9.8, z: 6.4, r: 0.7 },
   { chapter: 'workshop', kind: 'circle', x: 9.7, z: 6.2, r: 0.7 },
   { chapter: 'alive', kind: 'circle', x: -1.65, z: -3.05, r: 0.52 },
+  { chapter: 'alive', kind: 'circle', x: 3.52, z: 0.86, r: 0.3 },
   { chapter: 'alive', kind: 'box', x: -3.15, z: -4.65, hx: 0.78, hz: 0.55 },
   { chapter: 'signflow', kind: 'circle', x: 2.45, z: -2.25, r: 0.5 },
   { chapter: 'ent', kind: 'box', x: -2.9, z: -2.25, hx: 0.64, hz: 0.48 },

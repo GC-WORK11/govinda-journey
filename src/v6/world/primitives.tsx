@@ -247,9 +247,9 @@ export function ZoneGround({ chapter }: { chapter: ChapterDef }) {
         <cylinderGeometry args={[1, 0.92, 1, 56]} />
         <V6Mat color={chapter.ground} roughness={0.94} metalness={0} />
       </mesh>
-      <mesh position={[0, -0.5, 0]} scale={[ZONE_RX * 0.88, 0.34, ZONE_RZ * 0.88]} receiveShadow>
-        <cylinderGeometry args={[1, 0.78, 1, 48]} />
-        <V6Mat color={C.earth} roughness={0.95} metalness={0} />
+      <mesh position={[0, -0.78, 0]} scale={[ZONE_RX * 1.025, 1.42, ZONE_RZ * 1.025]} receiveShadow>
+        <cylinderGeometry args={[1, 0.74, 1, 48, 1, true]} />
+        <V6Mat color={C.earth} roughness={0.95} metalness={0} side={THREE.DoubleSide} />
       </mesh>
       <mesh position={[0, 0.015, 0]} scale={[ZONE_RX * 0.55, 1, ZONE_RZ * 0.66]} rotation={[-Math.PI / 2, 0, 0]}>
         <circleGeometry args={[1, 48]} />
@@ -267,6 +267,20 @@ export function Bridge({ z, accent }: { z: number; accent: string }) {
     }
     return items
   }, [])
+  const posts = useMemo(() => {
+    const items: Transform[] = []
+    for (const x of [-2.25, 2.25]) {
+      for (const postZ of [-4.7, -2.35, 0, 2.35, 4.7]) {
+        items.push({ position: [x, 0.38, postZ], scale: [1, 1, 1], color: C.wood })
+      }
+    }
+    return items
+  }, [])
+  const postCaps = useMemo(() => posts.map((post, index) => ({
+    position: [post.position[0], 0.79, post.position[2]] as [number, number, number],
+    scale: 0.9 + (index % 3) * 0.08,
+    color: index % 2 ? accent : '#e4c990',
+  })), [accent, posts])
   return (
     <group position={[0, 0, z]}>
       <mesh position={[0, -0.12, 0]} receiveShadow>
@@ -274,11 +288,19 @@ export function Bridge({ z, accent }: { z: number; accent: string }) {
         <V6Mat color={C.earthDark} roughness={0.92} />
       </mesh>
       <InstancedBoxes items={planks} size={[4.35, 0.13, 0.72]} color={C.woodLight} />
+      <InstancedCylinders items={posts} radius={0.07} height={0.76} color={C.wood} segments={8} />
+      <InstancedSpheres items={postCaps} radius={0.095} color={accent} segments={10} />
       {[-2.25, 2.25].map((x) => (
-        <mesh key={x} position={[x, 0.48, 0]} castShadow>
-          <boxGeometry args={[0.12, 0.12, 11.2]} />
-          <V6Mat color={accent} roughness={0.85} />
-        </mesh>
+        <group key={x}>
+          <mesh position={[x, 0.73, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow>
+            <cylinderGeometry args={[0.06, 0.06, 11.2, 10]} />
+            <V6Mat color={accent} roughness={0.85} />
+          </mesh>
+          <mesh position={[x, 0.43, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow>
+            <cylinderGeometry args={[0.032, 0.032, 11.0, 8]} />
+            <V6Mat color={C.wood} roughness={0.9} />
+          </mesh>
+        </group>
       ))}
     </group>
   )

@@ -1,12 +1,12 @@
 import { Suspense, useEffect, useMemo, useRef } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { Bloom, EffectComposer, N8AO, SMAA } from '@react-three/postprocessing'
+import { Bloom, EffectComposer, N8AO, SMAA, Vignette } from '@react-three/postprocessing'
 import * as THREE from 'three'
 import { CHAPTERS, ZONE_RZ, chapterZ } from './story/chapters'
 import { FirstPersonPlayer } from './engine/FirstPersonPlayer'
 import { useGame } from './state'
 import { ZoneEnvironment } from './world/ZoneEnvironment'
-import { Bridge, C, Gate, InstancedSpheres, Transform } from './world/primitives'
+import { Bridge, C, Gate, InstancedSpheres, Transform, V6Mat } from './world/primitives'
 import { gatePosition } from './engine/collision'
 import { setAudioChapter } from './engine/audio'
 
@@ -47,6 +47,7 @@ function Scene() {
       <Atmosphere />
       <Lights />
       <Backdrop />
+      <SkyBirds />
       {CHAPTERS.map((chapter) => (
         <group key={chapter.id} position={[0, 0, chapterZ(chapter.index)]}>
           <ZoneEnvironment chapter={chapter} />
@@ -78,11 +79,76 @@ function QualityEffects() {
     <EffectComposer multisampling={0}>
       <N8AO halfRes quality="performance" intensity={1.35} aoRadius={1.15} distanceFalloff={0.9} color="#4a3a2a" />
       <Bloom mipmapBlur luminanceThreshold={1.05} luminanceSmoothing={0.18} intensity={0.3} />
+      <Vignette eskil={false} offset={0.2} darkness={0.16} />
       <SMAA />
     </EffectComposer>
   )
 }
 
+
+function SkyBirds() {
+  const reducedMotion = useMemo(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches, [])
+  const currentChapter = useGame((state) => state.currentChapter)
+  const birds = useMemo(() => Array.from({ length: 6 }, (_, index) => ({
+    z: -18 - index * 49,
+    y: 5.8 + (index % 3) * 0.9,
+    phase: 0.12 + index * 0.173,
+    speed: 0.034 + (index % 3) * 0.005,
+    direction: index % 2 ? -1 : 1,
+    scale: 1.35 + (index % 4) * 0.18,
+  })), [])
+  const refs = useRef<(THREE.Group | null)[]>([])
+  useFrame(({ clock }) => {
+    if (reducedMotion) return
+    const time = clock.elapsedTime
+    const centerZ = chapterZ(currentChapter)
+    birds.forEach((bird, index) => {
+      const birdGroup = refs.current[index]
+      if (!birdGroup) return
+      const cycle = (time * bird.speed + bird.phase) % 1
+      const travel = -25 + cycle * 50
+      const x = bird.direction > 0 ? travel : -travel
+      birdGroup.visible = Math.abs(bird.z - centerZ) < 78
+      birdGroup.position.set(
+        x,
+        bird.y + Math.sin(time * 0.74 + bird.phase * 19) * 0.16,
+        bird.z + Math.sin(time * 0.09 + bird.phase * 11) * 2.6,
+      )
+      birdGroup.rotation.y = bird.direction > 0 ? Math.PI / 2 : -Math.PI / 2
+      const flap = Math.sin(time * 5.2 + bird.phase * 31) * 0.18
+      const leftWing = birdGroup.children[1]
+      const rightWing = birdGroup.children[2]
+      if (leftWing) leftWing.rotation.z = 0.46 + flap
+      if (rightWing) rightWing.rotation.z = -0.46 - flap
+    })
+  })
+  if (reducedMotion) return null
+  return (
+    <group>
+      {birds.map((bird, index) => (
+        <group
+          key={index}
+          ref={(node) => { refs.current[index] = node }}
+          position={[0, bird.y, bird.z]}
+          scale={bird.scale}
+        >
+          <mesh>
+            <sphereGeometry args={[0.045, 7, 5]} />
+            <V6Mat color="#5a4738" roughness={0.9} />
+          </mesh>
+          <mesh position={[-0.16, 0, 0]} rotation={[0, 0, 0.46]}>
+            <boxGeometry args={[0.32, 0.022, 0.065]} />
+            <V6Mat color="#5a4738" roughness={0.9} />
+          </mesh>
+          <mesh position={[0.16, 0, 0]} rotation={[0, 0, -0.46]}>
+            <boxGeometry args={[0.32, 0.022, 0.065]} />
+            <V6Mat color="#5a4738" roughness={0.9} />
+          </mesh>
+        </group>
+      ))}
+    </group>
+  )
+}
 
 function CulledBridge({ index, z, accent }: { index: number; z: number; accent: string }) {
   const current = useGame((state) => state.currentChapter)
