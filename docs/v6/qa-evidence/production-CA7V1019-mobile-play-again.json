@@ -1,0 +1,1188 @@
+{
+  "url": "https://govinda-journey.vercel.app/",
+  "startedAt": "2026-12-11T00:12:11.134Z",
+  "results": [
+    {
+      "viewport": "mobile",
+      "mobile": true,
+      "url": "https://govinda-journey.vercel.app/",
+      "elapsedMs": 147142,
+      "total": 60,
+      "passed": 60,
+      "failed": 0,
+      "checks": [
+        {
+          "viewport": "mobile",
+          "scope": "boot",
+          "name": "production-first-load",
+          "pass": true,
+          "details": {
+            "elapsedMs": 706,
+            "url": "https://govinda-journey.vercel.app/",
+            "asset": "https://govinda-journey.vercel.app/assets/index-CA7V1019.js"
+          },
+          "at": "2026-12-11T00:09:44.718Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "boot",
+          "name": "no-student-glb-request-on-default-v6-load",
+          "pass": true,
+          "details": {
+            "studentGlbCount": 0,
+            "studentGlbUrls": [],
+            "v6Request": {
+              "url": "https://govinda-journey.vercel.app/assets/V6App-C85Ydb8S.js",
+              "timestamp": 24980.982905,
+              "type": "Script",
+              "initiatorType": "script"
+            },
+            "threeRequest": {
+              "url": "https://govinda-journey.vercel.app/assets/three-h7NrvzCW.js",
+              "timestamp": 24980.983388,
+              "type": "Script",
+              "initiatorType": "script"
+            },
+            "startDeltaMs": 0.48299999980372377,
+            "firstAssetRequests": [
+              {
+                "url": "https://govinda-journey.vercel.app/assets/index-CA7V1019.js",
+                "timestamp": 24980.937341,
+                "type": "Script",
+                "initiatorType": "parser"
+              },
+              {
+                "url": "https://govinda-journey.vercel.app/assets/index-BR8XZYJi.css",
+                "timestamp": 24980.93751,
+                "type": "Stylesheet",
+                "initiatorType": "parser"
+              },
+              {
+                "url": "https://govinda-journey.vercel.app/assets/V6App-C85Ydb8S.js",
+                "timestamp": 24980.982905,
+                "type": "Script",
+                "initiatorType": "script"
+              },
+              {
+                "url": "https://govinda-journey.vercel.app/assets/react-three-fiber.esm-BLkFrcAT.js",
+                "timestamp": 24980.983078,
+                "type": "Script",
+                "initiatorType": "script"
+              },
+              {
+                "url": "https://govinda-journey.vercel.app/assets/BufferGeometryUtils-Da-bvqU0.js",
+                "timestamp": 24980.983206,
+                "type": "Script",
+                "initiatorType": "script"
+              },
+              {
+                "url": "https://govinda-journey.vercel.app/assets/three-h7NrvzCW.js",
+                "timestamp": 24980.983388,
+                "type": "Script",
+                "initiatorType": "script"
+              },
+              {
+                "url": "https://govinda-journey.vercel.app/assets/react-Rxn9tb8k.js",
+                "timestamp": 24980.983548,
+                "type": "Script",
+                "initiatorType": "script"
+              },
+              {
+                "url": "https://govinda-journey.vercel.app/assets/AutoMerge-DWOP3ors.js",
+                "timestamp": 24980.983671,
+                "type": "Script",
+                "initiatorType": "script"
+              },
+              {
+                "url": "https://govinda-journey.vercel.app/assets/V6App-B-vp7k_f.css",
+                "timestamp": 24980.983813,
+                "type": "Stylesheet",
+                "initiatorType": "script"
+              }
+            ]
+          },
+          "at": "2026-12-11T00:09:44.719Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "boot",
+          "name": "v6-three-requests-start-in-parallel",
+          "pass": true,
+          "details": {
+            "studentGlbCount": 0,
+            "studentGlbUrls": [],
+            "v6Request": {
+              "url": "https://govinda-journey.vercel.app/assets/V6App-C85Ydb8S.js",
+              "timestamp": 24980.982905,
+              "type": "Script",
+              "initiatorType": "script"
+            },
+            "threeRequest": {
+              "url": "https://govinda-journey.vercel.app/assets/three-h7NrvzCW.js",
+              "timestamp": 24980.983388,
+              "type": "Script",
+              "initiatorType": "script"
+            },
+            "startDeltaMs": 0.48299999980372377,
+            "firstAssetRequests": [
+              {
+                "url": "https://govinda-journey.vercel.app/assets/index-CA7V1019.js",
+                "timestamp": 24980.937341,
+                "type": "Script",
+                "initiatorType": "parser"
+              },
+              {
+                "url": "https://govinda-journey.vercel.app/assets/index-BR8XZYJi.css",
+                "timestamp": 24980.93751,
+                "type": "Stylesheet",
+                "initiatorType": "parser"
+              },
+              {
+                "url": "https://govinda-journey.vercel.app/assets/V6App-C85Ydb8S.js",
+                "timestamp": 24980.982905,
+                "type": "Script",
+                "initiatorType": "script"
+              },
+              {
+                "url": "https://govinda-journey.vercel.app/assets/react-three-fiber.esm-BLkFrcAT.js",
+                "timestamp": 24980.983078,
+                "type": "Script",
+                "initiatorType": "script"
+              },
+              {
+                "url": "https://govinda-journey.vercel.app/assets/BufferGeometryUtils-Da-bvqU0.js",
+                "timestamp": 24980.983206,
+                "type": "Script",
+                "initiatorType": "script"
+              },
+              {
+                "url": "https://govinda-journey.vercel.app/assets/three-h7NrvzCW.js",
+                "timestamp": 24980.983388,
+                "type": "Script",
+                "initiatorType": "script"
+              },
+              {
+                "url": "https://govinda-journey.vercel.app/assets/react-Rxn9tb8k.js",
+                "timestamp": 24980.983548,
+                "type": "Script",
+                "initiatorType": "script"
+              },
+              {
+                "url": "https://govinda-journey.vercel.app/assets/AutoMerge-DWOP3ors.js",
+                "timestamp": 24980.983671,
+                "type": "Script",
+                "initiatorType": "script"
+              },
+              {
+                "url": "https://govinda-journey.vercel.app/assets/V6App-B-vp7k_f.css",
+                "timestamp": 24980.983813,
+                "type": "Stylesheet",
+                "initiatorType": "script"
+              }
+            ]
+          },
+          "at": "2026-12-11T00:09:44.719Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "boot",
+          "name": "og-image-static-asset",
+          "pass": true,
+          "details": {
+            "url": "https://govinda-journey.vercel.app/og.jpg",
+            "status": 200,
+            "contentType": "image/jpeg",
+            "bytes": 52366,
+            "error": null
+          },
+          "at": "2026-12-11T00:09:44.778Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "system",
+          "name": "hardware-webgl-renderer",
+          "pass": true,
+          "details": {
+            "renderer": "ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)",
+            "context": "webgl2"
+          },
+          "at": "2026-12-11T00:09:44.990Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "system",
+          "name": "perf-read-api-available",
+          "pass": true,
+          "details": {
+            "perf": null,
+            "engine": {
+              "x": 0,
+              "y": 1.62,
+              "z": 10.5,
+              "yaw": 0.16,
+              "pitch": 0,
+              "grounded": true,
+              "pointerLocked": false,
+              "usingTouch": false,
+              "fixedDt": 0.008333333333333333,
+              "fixedSteps": 12,
+              "alpha": 2.914335439641036e-15,
+              "accumulator": 2.42861286636753e-17
+            }
+          },
+          "at": "2026-12-11T00:09:44.999Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "menu",
+          "name": "first-load-menu",
+          "pass": true,
+          "details": {
+            "visible": true,
+            "primary": "Begin walking",
+            "startOver": false,
+            "controls": [
+              "Left stick — move · push farther to run",
+              "Drag right side — look · Use — interact",
+              "Jump — hop · Journal — journey and places"
+            ],
+            "qualityButtons": [
+              "auto",
+              "high",
+              "balanced",
+              "lite"
+            ]
+          },
+          "at": "2026-12-11T00:09:45.000Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "menu",
+          "name": "control-copy-complete",
+          "pass": true,
+          "details": {
+            "controls": [
+              "Left stick — move · push farther to run",
+              "Drag right side — look · Use — interact",
+              "Jump — hop · Journal — journey and places"
+            ],
+            "mobile": true
+          },
+          "at": "2026-12-11T00:09:45.000Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "menu",
+          "name": "begin-starts-at-origin",
+          "pass": true,
+          "details": {
+            "x": 0,
+            "y": 1.62,
+            "z": 10.5,
+            "yaw": 0.16
+          },
+          "at": "2026-12-11T00:09:45.215Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "controls",
+          "name": "mobile-joystick-forward",
+          "pass": true,
+          "details": {
+            "zDelta": -2.157645343810252
+          },
+          "at": "2026-12-11T00:09:45.834Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "controls",
+          "name": "mobile-jump-button",
+          "pass": true,
+          "details": {
+            "rise": 0.7266666666666661,
+            "endY": 1.62
+          },
+          "at": "2026-12-11T00:09:46.972Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "controls",
+          "name": "mobile-lookpad-swipe",
+          "pass": true,
+          "details": {
+            "yawDelta": -0.22769999999999999,
+            "usingTouch": true
+          },
+          "at": "2026-12-11T00:09:47.286Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "save",
+          "name": "reload-offers-continue-and-start-over",
+          "pass": true,
+          "details": {
+            "primary": "Continue the journey",
+            "startOver": true
+          },
+          "at": "2026-12-11T00:09:49.205Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "save",
+          "name": "continue-restores-position",
+          "pass": true,
+          "details": {
+            "beforeReload": {
+              "x": -0.3614843290990322,
+              "y": 1.62,
+              "z": 8.26003509088341,
+              "yaw": -0.06769999999999998
+            },
+            "resumed": {
+              "x": -0.3614843290990322,
+              "y": 1.62,
+              "z": 8.26003509088341,
+              "yaw": -0.06769999999999998
+            }
+          },
+          "at": "2026-12-11T00:09:49.841Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "save",
+          "name": "start-over-clears-save-and-restores-origin",
+          "pass": true,
+          "details": {
+            "flags": 0,
+            "chapters": 0,
+            "x": 0,
+            "z": 10.5,
+            "dialogsSeen": [
+              {
+                "type": "confirm",
+                "message": "Start over and clear the saved journey?"
+              },
+              {
+                "type": "confirm",
+                "message": "Reset the saved journey?"
+              }
+            ]
+          },
+          "at": "2026-12-11T00:09:50.417Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "system",
+          "name": "pause-opens",
+          "pass": true,
+          "details": {
+            "phase": "paused",
+            "pauseHit": {
+              "tag": "BUTTON",
+              "className": "",
+              "text": "Pau e"
+            }
+          },
+          "at": "2026-12-11T00:09:50.808Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "system",
+          "name": "resume-works",
+          "pass": true,
+          "details": {
+            "phase": "playing"
+          },
+          "at": "2026-12-11T00:09:51.129Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "system",
+          "name": "reset-clears-and-restores",
+          "pass": true,
+          "details": {
+            "phase": "playing",
+            "x": 0,
+            "z": 10.5,
+            "dialogsSeen": [
+              {
+                "type": "confirm",
+                "message": "Start over and clear the saved journey?"
+              },
+              {
+                "type": "confirm",
+                "message": "Reset the saved journey?"
+              }
+            ]
+          },
+          "at": "2026-12-11T00:09:51.933Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "audio",
+          "name": "mute-button-persists-localstorage",
+          "pass": true,
+          "details": {
+            "text": "Muted",
+            "stored": "1"
+          },
+          "at": "2026-12-11T00:09:52.219Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "audio",
+          "name": "mute-survives-reload",
+          "pass": true,
+          "details": {
+            "mutedButton": true,
+            "stored": "1"
+          },
+          "at": "2026-12-11T00:09:53.022Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "audio",
+          "name": "unmute-restores-sound-state",
+          "pass": true,
+          "details": {
+            "soundButton": true,
+            "stored": "0"
+          },
+          "at": "2026-12-11T00:09:53.333Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "journal",
+          "name": "initial-open",
+          "pass": true,
+          "details": {},
+          "at": "2026-12-11T00:09:53.708Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "journal",
+          "name": "initial-facts-links",
+          "pass": true,
+          "details": {
+            "sections": 8,
+            "complete": 0,
+            "locked": 7,
+            "facts": 2,
+            "links": [
+              {
+                "href": "https://govinda-01.vercel.app/",
+                "target": "_blank",
+                "rel": "noreferrer"
+              },
+              {
+                "href": "https://govinda-01.vercel.app/Govinda_Chauhan_Resume_Variant_B2.pdf",
+                "target": "_blank",
+                "rel": "noreferrer"
+              }
+            ],
+            "linkCount": 2
+          },
+          "at": "2026-12-11T00:09:53.709Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "journal",
+          "name": "initial-close",
+          "pass": true,
+          "details": {},
+          "at": "2026-12-11T00:09:54.029Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "world",
+          "name": "chapter-data-available",
+          "pass": true,
+          "details": {
+            "count": 8
+          },
+          "at": "2026-12-11T00:09:54.032Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "chapter:origin",
+          "name": "interact:origin-lamp-0",
+          "pass": true,
+          "details": {
+            "attempts": [
+              {
+                "side": "north-close",
+                "nav": true,
+                "prompt": "origin-lamp-0",
+                "x": -6.749050851435689,
+                "z": 4.881564221564608,
+                "distance": 0.7442856977407125,
+                "yaw": -0.1407327423095703
+              }
+            ],
+            "dialogueOpened": true,
+            "closed": true,
+            "flag": "origin-lamp-0",
+            "flagSet": true
+          },
+          "at": "2026-12-11T00:09:57.290Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "chapter:origin",
+          "name": "interact:origin-lamp-1",
+          "pass": true,
+          "details": {
+            "attempts": [
+              {
+                "side": "north-close",
+                "nav": true,
+                "prompt": "origin-lamp-1",
+                "x": -4.462122377691523,
+                "z": 3.2352368383263688,
+                "distance": 0.7972497293810957,
+                "yaw": -0.1407327423095703
+              }
+            ],
+            "dialogueOpened": true,
+            "closed": true,
+            "flag": "origin-lamp-1",
+            "flagSet": true
+          },
+          "at": "2026-12-11T00:09:58.874Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "chapter:origin",
+          "name": "interact:origin-lamp-2",
+          "pass": true,
+          "details": {
+            "attempts": [
+              {
+                "side": "north-close",
+                "nav": true,
+                "prompt": "origin-lamp-2",
+                "x": -2.718081874384708,
+                "z": 1.4669890979710776,
+                "distance": 0.8176123488220983,
+                "yaw": -0.1407327423095703
+              }
+            ],
+            "dialogueOpened": true,
+            "closed": true,
+            "flag": "origin-lamp-2",
+            "flagSet": true
+          },
+          "at": "2026-12-11T00:10:00.457Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "chapter:origin",
+          "name": "interact:younger-echo",
+          "pass": true,
+          "details": {
+            "attempts": [
+              {
+                "side": "north-close",
+                "nav": true,
+                "prompt": "younger-echo",
+                "x": -2.1672733254736847,
+                "z": 6.0948893156910255,
+                "distance": 1.0037037016007124,
+                "yaw": 0.025627470397949215
+              }
+            ],
+            "dialogueOpened": true,
+            "closed": true,
+            "flag": "origin-echo-heard",
+            "flagSet": true
+          },
+          "at": "2026-12-11T00:10:03.707Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "chapter:origin",
+          "name": "chapter-complete",
+          "pass": true,
+          "details": {
+            "interactionsOk": true,
+            "chapter": "origin"
+          },
+          "at": "2026-12-11T00:10:03.707Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "chapter:iit",
+          "name": "interact:iit-artifact-0",
+          "pass": true,
+          "details": {
+            "attempts": [
+              {
+                "side": "north-close",
+                "nav": true,
+                "prompt": "iit-artifact-0",
+                "x": -7.669593937001385,
+                "z": -38.65503344840183,
+                "distance": 0.5707456927813235,
+                "yaw": -0.05603408508300782
+              }
+            ],
+            "dialogueOpened": true,
+            "closed": true,
+            "flag": "iit-artifact-0",
+            "flagSet": true
+          },
+          "at": "2026-12-11T00:10:17.207Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "chapter:iit",
+          "name": "interact:iit-artifact-1",
+          "pass": true,
+          "details": {
+            "attempts": [
+              {
+                "side": "north-close",
+                "nav": true,
+                "prompt": "iit-artifact-1",
+                "x": 3.194327169274109,
+                "z": -48.437898083841304,
+                "distance": 1.1329405971787334,
+                "yaw": 0.24395377044677735
+              }
+            ],
+            "dialogueOpened": true,
+            "closed": true,
+            "flag": "iit-artifact-1",
+            "flagSet": true
+          },
+          "at": "2026-12-11T00:10:22.107Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "chapter:iit",
+          "name": "interact:iit-artifact-2",
+          "pass": true,
+          "details": {
+            "attempts": [
+              {
+                "side": "north-close",
+                "nav": true,
+                "prompt": "iit-artifact-2",
+                "x": 7.544629145836724,
+                "z": -39.25524353554564,
+                "distance": 0.9759140311119193,
+                "yaw": 0.03605377044677735
+              }
+            ],
+            "dialogueOpened": true,
+            "closed": true,
+            "flag": "iit-artifact-2",
+            "flagSet": true
+          },
+          "at": "2026-12-11T00:10:26.972Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "chapter:iit",
+          "name": "chapter-complete",
+          "pass": true,
+          "details": {
+            "interactionsOk": true,
+            "chapter": "iit"
+          },
+          "at": "2026-12-11T00:10:26.973Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "chapter:weekend",
+          "name": "mechanic-open:weekend-mechanic",
+          "pass": true,
+          "details": {
+            "attempts": [
+              {
+                "side": "north-close",
+                "nav": true,
+                "prompt": "weekend-mechanic",
+                "x": 0.4499999542386249,
+                "z": -90.36538396078376,
+                "distance": 1.503536876432118,
+                "yaw": 0.24395377044677735
+              }
+            ],
+            "mechanic": "build-order",
+            "mechanicChapter": "weekend"
+          },
+          "at": "2026-12-11T00:10:42.513Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "chapter:weekend",
+          "name": "mechanic-complete",
+          "pass": true,
+          "details": {
+            "clicked": true,
+            "complete": true,
+            "mechanicOpen": false
+          },
+          "at": "2026-12-11T00:10:44.101Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "chapter:weekend",
+          "name": "chapter-complete",
+          "pass": true,
+          "details": {
+            "interactionsOk": true,
+            "chapter": "weekend"
+          },
+          "at": "2026-12-11T00:10:44.102Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "chapter:alive",
+          "name": "interact:alive-sensor-0",
+          "pass": true,
+          "details": {
+            "attempts": [
+              {
+                "side": "north-close",
+                "nav": true,
+                "prompt": "commuter",
+                "x": -2.814031779748472,
+                "z": -128.37184087113795,
+                "distance": 0.8487824937291382,
+                "yaw": 0.24395377044677735
+              },
+              {
+                "side": "north",
+                "nav": true,
+                "prompt": "commuter",
+                "x": -3.0300855301556866,
+                "z": -127.9857913673586,
+                "distance": 1.2145813034563047,
+                "yaw": 0.03605377044677735
+              },
+              {
+                "side": "north-east",
+                "nav": true,
+                "prompt": "alive-sensor-0",
+                "x": -1.96938301921477,
+                "z": -128.48796247531007,
+                "distance": 1.252664678854405,
+                "yaw": 0.7433817001342773
+              }
+            ],
+            "dialogueOpened": true,
+            "closed": true,
+            "flag": "alive-sensor-0",
+            "flagSet": true
+          },
+          "at": "2026-12-11T00:10:57.872Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "chapter:alive",
+          "name": "interact:alive-sensor-1",
+          "pass": true,
+          "details": {
+            "attempts": [
+              {
+                "side": "north-close",
+                "nav": true,
+                "prompt": "alive-sensor-1",
+                "x": 2.0479797024492146,
+                "z": -138.0001720529253,
+                "distance": 0.8012657466589035,
+                "yaw": -0.05620629577636718
+              }
+            ],
+            "dialogueOpened": true,
+            "closed": true,
+            "flag": "alive-sensor-1",
+            "flagSet": true
+          },
+          "at": "2026-12-11T00:11:01.706Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "chapter:alive",
+          "name": "interact:alive-sensor-2",
+          "pass": true,
+          "details": {
+            "attempts": [
+              {
+                "side": "north-close",
+                "nav": true,
+                "prompt": "alive-sensor-2",
+                "x": 2.860352048824623,
+                "z": -127.62967876223698,
+                "distance": 0.9803187515912533,
+                "yaw": -0.2635626235961914
+              }
+            ],
+            "dialogueOpened": true,
+            "closed": true,
+            "flag": "alive-sensor-2",
+            "flagSet": true
+          },
+          "at": "2026-12-11T00:11:05.821Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "chapter:alive",
+          "name": "chapter-complete",
+          "pass": true,
+          "details": {
+            "interactionsOk": true,
+            "chapter": "alive"
+          },
+          "at": "2026-12-11T00:11:05.822Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "chapter:signflow",
+          "name": "mechanic-open:signflow-mechanic",
+          "pass": true,
+          "details": {
+            "attempts": [
+              {
+                "side": "north-close",
+                "nav": true,
+                "prompt": "signflow-mechanic",
+                "x": 0.19999987901905902,
+                "z": -178.4263801665233,
+                "distance": 0.9736198334767114,
+                "yaw": -0.055662623596191424
+              }
+            ],
+            "mechanic": "sign-match",
+            "mechanicChapter": "signflow"
+          },
+          "at": "2026-12-11T00:11:20.396Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "chapter:signflow",
+          "name": "mechanic-complete",
+          "pass": true,
+          "details": {
+            "clicked": true,
+            "complete": true,
+            "mechanicOpen": false
+          },
+          "at": "2026-12-11T00:11:22.180Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "chapter:signflow",
+          "name": "chapter-complete",
+          "pass": true,
+          "details": {
+            "interactionsOk": true,
+            "chapter": "signflow"
+          },
+          "at": "2026-12-11T00:11:22.182Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "chapter:ent",
+          "name": "mechanic-open:ent-mechanic",
+          "pass": true,
+          "details": {
+            "attempts": [
+              {
+                "side": "north-close",
+                "nav": true,
+                "prompt": "ent-mechanic",
+                "x": 0.19999998117988188,
+                "z": -221.9773696661629,
+                "distance": 1.5259105903547736,
+                "yaw": 0.060507537841796855
+              }
+            ],
+            "mechanic": "shard-balance",
+            "mechanicChapter": "ent"
+          },
+          "at": "2026-12-11T00:11:36.094Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "chapter:ent",
+          "name": "mechanic-complete",
+          "pass": true,
+          "details": {
+            "clicked": true,
+            "complete": true,
+            "mechanicOpen": false
+          },
+          "at": "2026-12-11T00:11:39.699Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "chapter:ent",
+          "name": "chapter-complete",
+          "pass": true,
+          "details": {
+            "interactionsOk": true,
+            "chapter": "ent"
+          },
+          "at": "2026-12-11T00:11:39.700Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "chapter:coagent",
+          "name": "mechanic-open:coagent-mechanic",
+          "pass": true,
+          "details": {
+            "attempts": [
+              {
+                "side": "north-close",
+                "nav": true,
+                "prompt": "coagent-mechanic",
+                "x": 0.4500000685669582,
+                "z": -266.3935695084017,
+                "distance": 1.2561745814396394,
+                "yaw": 0.26840753784179683
+              }
+            ],
+            "mechanic": "evidence-post",
+            "mechanicChapter": "coagent"
+          },
+          "at": "2026-12-11T00:11:54.078Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "chapter:coagent",
+          "name": "mechanic-complete",
+          "pass": true,
+          "details": {
+            "clicked": true,
+            "complete": true,
+            "mechanicOpen": false
+          },
+          "at": "2026-12-11T00:11:55.365Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "chapter:coagent",
+          "name": "chapter-complete",
+          "pass": true,
+          "details": {
+            "interactionsOk": true,
+            "chapter": "coagent"
+          },
+          "at": "2026-12-11T00:11:55.365Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "chapter:workshop",
+          "name": "mechanic-open:workshop-mechanic",
+          "pass": true,
+          "details": {
+            "attempts": [
+              {
+                "side": "north-close",
+                "nav": true,
+                "prompt": "workshop-mechanic",
+                "x": -0.04999992849838829,
+                "z": -311.0130149572359,
+                "distance": 0.5891107139397888,
+                "yaw": -0.06607155151367192
+              }
+            ],
+            "mechanic": "workshop-questions",
+            "mechanicChapter": "workshop"
+          },
+          "at": "2026-12-11T00:12:08.794Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "chapter:workshop",
+          "name": "mechanic-complete",
+          "pass": true,
+          "details": {
+            "clicked": true,
+            "complete": true,
+            "mechanicOpen": false
+          },
+          "at": "2026-12-11T00:12:10.133Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "chapter:workshop",
+          "name": "chapter-complete",
+          "pass": true,
+          "details": {
+            "interactionsOk": true,
+            "chapter": "workshop"
+          },
+          "at": "2026-12-11T00:12:10.133Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "finale",
+          "name": "overlay-visible",
+          "pass": true,
+          "details": {
+            "visible": true,
+            "links": [
+              {
+                "text": "Portfolio",
+                "href": "https://govinda-01.vercel.app/",
+                "target": "_blank",
+                "rel": "noreferrer"
+              },
+              {
+                "text": "Résumé",
+                "href": "https://govinda-01.vercel.app/Govinda_Chauhan_Resume_Variant_B2.pdf",
+                "target": "_blank",
+                "rel": "noreferrer"
+              },
+              {
+                "text": "GitHub",
+                "href": "https://github.com/GC-WORK11",
+                "target": "_blank",
+                "rel": "noreferrer"
+              }
+            ],
+            "buttons": [
+              "Keep walking",
+              "Play again"
+            ]
+          },
+          "at": "2026-12-11T00:12:10.639Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "finale",
+          "name": "overlay-links",
+          "pass": true,
+          "details": {
+            "visible": true,
+            "links": [
+              {
+                "text": "Portfolio",
+                "href": "https://govinda-01.vercel.app/",
+                "target": "_blank",
+                "rel": "noreferrer"
+              },
+              {
+                "text": "Résumé",
+                "href": "https://govinda-01.vercel.app/Govinda_Chauhan_Resume_Variant_B2.pdf",
+                "target": "_blank",
+                "rel": "noreferrer"
+              },
+              {
+                "text": "GitHub",
+                "href": "https://github.com/GC-WORK11",
+                "target": "_blank",
+                "rel": "noreferrer"
+              }
+            ],
+            "buttons": [
+              "Keep walking",
+              "Play again"
+            ]
+          },
+          "at": "2026-12-11T00:12:10.639Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "finale",
+          "name": "overlay-buttons-present",
+          "pass": true,
+          "details": {
+            "visible": true,
+            "links": [
+              {
+                "text": "Portfolio",
+                "href": "https://govinda-01.vercel.app/",
+                "target": "_blank",
+                "rel": "noreferrer"
+              },
+              {
+                "text": "Résumé",
+                "href": "https://govinda-01.vercel.app/Govinda_Chauhan_Resume_Variant_B2.pdf",
+                "target": "_blank",
+                "rel": "noreferrer"
+              },
+              {
+                "text": "GitHub",
+                "href": "https://github.com/GC-WORK11",
+                "target": "_blank",
+                "rel": "noreferrer"
+              }
+            ],
+            "buttons": [
+              "Keep walking",
+              "Play again"
+            ]
+          },
+          "at": "2026-12-11T00:12:10.639Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "finale",
+          "name": "play-again-resets-journey",
+          "pass": true,
+          "details": {
+            "overlayGone": true,
+            "phase": "playing",
+            "finished": false,
+            "flags": 0,
+            "chapters": 0,
+            "x": 0,
+            "z": 10.5
+          },
+          "at": "2026-12-11T00:12:11.099Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "system",
+          "name": "perf-governor-sample-valid",
+          "pass": true,
+          "details": {
+            "fps": 55.4,
+            "frameMs": 18.05,
+            "worstMs": 140.3,
+            "drawCalls": 67,
+            "triangles": 92248,
+            "geometries": 347,
+            "textures": 51,
+            "quality": "auto",
+            "refreshHz": 60,
+            "canvasWidth": 585,
+            "canvasHeight": 1266,
+            "devicePixelRatio": 2
+          },
+          "at": "2026-12-11T00:12:11.101Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "system",
+          "name": "zero-console-errors",
+          "pass": true,
+          "details": {
+            "consoleErrors": []
+          },
+          "at": "2026-12-11T00:12:11.101Z"
+        },
+        {
+          "viewport": "mobile",
+          "scope": "system",
+          "name": "zero-page-errors",
+          "pass": true,
+          "details": {
+            "pageErrors": []
+          },
+          "at": "2026-12-11T00:12:11.101Z"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "checks": 60,
+    "passed": 60,
+    "failed": 0
+  }
+}
