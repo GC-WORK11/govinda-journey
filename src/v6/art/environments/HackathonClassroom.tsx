@@ -70,7 +70,7 @@ export default function HackathonClassroom({ quality, reducedMotion = false, inc
         <ClayPlaque lines={['build, test, explain']} small="workshop board" size={[1.25, 0.24]} position={[0, 0.03, 0.055]} />
         <ClayBox size={[0.7, 0.055, 0.11]} color={V6C.woodLight} radius={0.02} position={[0, -0.28, 0.03]} />
       </group>
-      <group position={[-2.35, 1.3, -2.27]}><NoticeBoard title="hackathon" notes={['team', 'scope', 'demo', 'questions']} /></group>
+      <group position={[-2.35, 1.3, -2.27]}><NoticeBoard title="workshop" notes={['team', 'scope', 'demo', 'questions']} /></group>
       <group position={[2.98, 1.3, -0.65]} rotation={[0, -Math.PI / 2, 0]}><StickyNotes count={quality === 'low' ? 9 : 16} width={1.25} height={1.1} seed={52} /></group>
 
       {/* two rows of worktables, batched as repeated clay assemblies */}
