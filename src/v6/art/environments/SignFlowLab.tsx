@@ -37,7 +37,7 @@ export default function SignFlowLab({ quality, reducedMotion = false, includeCha
           <ClaySphere radius={0.035} color={V6C.signBlue} position={[0, 0.09, 0.025]} castShadow={false} />
           <ClayCable points={[[0, -0.02, 0], [0.08, -0.28, 0.02], [0.28, -0.62, 0.1]]} color={V6C.charcoal} radius={0.012} />
         </group>
-        <PaperSheet lines={['gesture', 'takes']} position={[0.15, 0.782, 0.15]} />
+        <PaperSheet lines={['gesture', 'samples']} position={[0.15, 0.782, 0.15]} />
       </group>
 
       {/* sculptural hand landmark diagram: soft clay, instructional rather than realistic */}

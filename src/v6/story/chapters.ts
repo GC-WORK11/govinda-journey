@@ -523,7 +523,7 @@ export const CHAPTERS: ChapterDef[] = [
     index: 7,
     title: 'The open classroom',
     kicker: 'Workshops and the road ahead',
-    place: 'Tier-2 / tier-3 classroom',
+    place: 'Tier-2 / Tier-3 classroom',
     year: 'what comes next',
     accent: '#d9825b',
     ground: '#a2c27c',
