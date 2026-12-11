@@ -34,10 +34,6 @@ export const OBSTACLES: Obstacle[] = [
 
   { chapter: 'alive', kind: 'box', x: -4.23, z: 0, hx: 0.55, hz: 2.85 },
   { chapter: 'alive', kind: 'box', x: 4.23, z: 0, hx: 0.55, hz: 2.85 },
-  { chapter: 'alive', kind: 'circle', x: -3.0, z: 2.8, r: 0.45 },
-  { chapter: 'alive', kind: 'circle', x: 2.0, z: -6.8, r: 0.45 },
-  { chapter: 'alive', kind: 'circle', x: 3.0, z: 3.4, r: 0.45 },
-  { chapter: 'alive', kind: 'circle', x: 2.8, z: 5.7, r: 0.55 },
 
   { chapter: 'signflow', kind: 'box', x: 0.2, z: -3.55, hx: 2.0, hz: 0.78 },
   { chapter: 'signflow', kind: 'box', x: -4.59, z: -2.3, hx: 0.16, hz: 3.71 },
