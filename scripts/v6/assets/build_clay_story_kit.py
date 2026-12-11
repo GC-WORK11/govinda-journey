@@ -171,18 +171,29 @@ def torus(name, loc, major_radius, minor_radius, mat, root=None, rot=(0, 0, 0)):
 
 
 def tube_curve(name, points, radius, mat, root=None, resolution=2, cyclic=False):
+    control = [Vector(p) for p in points]
+    dense = []
+    if len(control) > 2 and not cyclic:
+        extended = [control[0]] + control + [control[-1]]
+        samples = max(8, resolution * 4)
+        for i in range(1, len(extended) - 2):
+            p0, p1, p2, p3 = extended[i - 1], extended[i], extended[i + 1], extended[i + 2]
+            for j in range(samples):
+                t = j / samples
+                t2, t3 = t * t, t * t * t
+                dense.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3))
+        dense.append(control[-1])
+    else:
+        dense = control
     cu = bpy.data.curves.new(name + '_curve', 'CURVE')
     cu.dimensions = '3D'
-    cu.resolution_u = resolution
+    cu.resolution_u = max(3, resolution)
     cu.bevel_depth = radius
     cu.bevel_resolution = 2
-    cu.resolution_u = 2
-    sp = cu.splines.new('BEZIER')
-    sp.bezier_points.add(len(points) - 1)
-    for bp, co in zip(sp.bezier_points, points):
-        bp.co = co
-        bp.handle_left_type = 'AUTO'
-        bp.handle_right_type = 'AUTO'
+    sp = cu.splines.new('POLY')
+    sp.points.add(len(dense) - 1)
+    for bp, co in zip(sp.points, dense):
+        bp.co = (co.x, co.y, co.z, 1.0)
     sp.use_cyclic_u = cyclic
     obj = bpy.data.objects.new(name, cu)
     bpy.context.collection.objects.link(obj)
@@ -500,7 +511,8 @@ def asset_stats(root):
             local = world - root.location
             mins.x = min(mins.x, local.x); mins.y = min(mins.y, local.y); mins.z = min(mins.z, local.z)
             maxs.x = max(maxs.x, local.x); maxs.y = max(maxs.y, local.y); maxs.z = max(maxs.z, local.z)
-    dims = tuple(round(maxs[i] - mins[i], 3) for i in range(3))
+    # glTF export is Y-up: Blender X stays width, Blender Z becomes height, Blender Y becomes depth.
+    dims = (round(maxs.x - mins.x, 3), round(maxs.z - mins.z, 3), round(maxs.y - mins.y, 3))
     return {
         'rootNode': root.name,
         'kitOffset': [round(root.location.x, 3), round(root.location.y, 3), round(root.location.z, 3)],
@@ -540,7 +552,7 @@ def export_glb_and_manifest(roots):
         'file': 'public/models/v6/clay-story-kit.glb',
         'generator': 'scripts/v6/assets/build_clay_story_kit.py',
         'style': 'warm matte procedural clay; rounded imperfect handmade forms; no baked text; no external assets',
-        'coordinateNote': 'Each asset is under a named root node. Root offsets spread the kit for inspection; reposition roots in-game as needed. Dimensions are local to each root before suggestedScale.',
+        'coordinateNote': 'Each asset is under a named root node. Root offsets spread the kit for inspection; reposition roots in-game as needed. dimensionsMeters use glTF-style Y-up ordering (x width, y height, z depth), local to each root before suggestedScale.',
         'assets': []
     }
     for key, (use, scale) in suggested.items():

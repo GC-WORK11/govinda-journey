@@ -2,7 +2,7 @@
   "file": "public/models/v6/clay-story-kit.glb",
   "generator": "scripts/v6/assets/build_clay_story_kit.py",
   "style": "warm matte procedural clay; rounded imperfect handmade forms; no baked text; no external assets",
-  "coordinateNote": "Each asset is under a named root node. Root offsets spread the kit for inspection; reposition roots in-game as needed. Dimensions are local to each root before suggestedScale.",
+  "coordinateNote": "Each asset is under a named root node. Root offsets spread the kit for inspection; reposition roots in-game as needed. dimensionsMeters use glTF-style Y-up ordering (x width, y height, z depth), local to each root before suggestedScale.",
   "assets": [
     {
       "rootNode": "Asset_HandSign",
@@ -13,10 +13,10 @@
       ],
       "dimensionsMeters": {
         "x": 1.419,
-        "y": 0.72,
-        "z": 2.366
+        "y": 2.366,
+        "z": 0.72
       },
-      "triangleCount": 2888,
+      "triangleCount": 3464,
       "meshNodes": [
         "HandSign_clay_dimple_1",
         "HandSign_clay_dimple_2",
@@ -58,10 +58,10 @@
       ],
       "dimensionsMeters": {
         "x": 1.35,
-        "y": 0.943,
-        "z": 1.625
+        "y": 1.625,
+        "z": 0.945
       },
-      "triangleCount": 2976,
+      "triangleCount": 4128,
       "meshNodes": [
         "ComputeRack_base",
         "ComputeRack_cable_ink_lower_arc",
@@ -130,10 +130,10 @@
       ],
       "dimensionsMeters": {
         "x": 0.653,
-        "y": 0.483,
-        "z": 2.385
+        "y": 2.385,
+        "z": 0.483
       },
-      "triangleCount": 1492,
+      "triangleCount": 1780,
       "meshNodes": [
         "AirSensor_antenna_stem",
         "AirSensor_antenna_tip",
@@ -181,10 +181,10 @@
       ],
       "dimensionsMeters": {
         "x": 1.55,
-        "y": 1.029,
-        "z": 1.549
+        "y": 1.549,
+        "z": 1.029
       },
-      "triangleCount": 2914,
+      "triangleCount": 7234,
       "meshNodes": [
         "EvidenceDesk_card_1_ink_line_1",
         "EvidenceDesk_card_1_ink_line_2",
@@ -253,8 +253,8 @@
       ],
       "dimensionsMeters": {
         "x": 2.25,
-        "y": 0.934,
-        "z": 2.21
+        "y": 2.21,
+        "z": 0.934
       },
       "triangleCount": 2346,
       "meshNodes": [
@@ -301,7 +301,7 @@
   ],
   "totals": {
     "assets": 5,
-    "triangles": 12616,
+    "triangles": 18952,
     "materials": [
       "Clay_Amber",
       "Clay_Brick",

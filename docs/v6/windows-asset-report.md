@@ -4,7 +4,7 @@
 
 | File | Purpose |
 |---|---|
-| `public/models/v6/clay-story-kit.glb` | Single optimized GLB asset kit, 454,476 bytes uncompressed |
+| `public/models/v6/clay-story-kit.glb` | Single optimized GLB asset kit, 573,272 bytes uncompressed |
 | `public/models/v6/clay-story-kit.manifest.json` | Node names, dimensions, triangle counts, materials, suggested scales |
 | `public/models/v6/previews/handsign.png` | Blender render preview |
 | `public/models/v6/previews/computerack.png` | Blender render preview |
@@ -12,20 +12,21 @@
 | `public/models/v6/previews/evidencedesk.png` | Blender render preview |
 | `public/models/v6/previews/classroomhorizon.png` | Blender render preview |
 | `scripts/v6/assets/build_clay_story_kit.py` | Reproducible procedural Blender generator |
+| `scripts/v6/assets/validate_clay_story_kit.py` | Dependency-free GLB/manifest validator |
 
-SHA-256 for `clay-story-kit.glb`: `dd11aa9af7a8d92f7ea992627c8f0ee8327cc852cf25499ae106eb845a3d15d0`.
+SHA-256 for `clay-story-kit.glb`: `eaeff998f8ba417cac06087ac35239f655ad446498ad2f33da3b4d6ec543dbb1`.
 
 ## Asset roots
 
 | Root node | Triangles | Local dimensions before suggested scale (m) | Suggested scale |
 |---|---:|---:|---:|
-| `Asset_HandSign` | 2,888 | 1.419 × 0.720 × 2.366 | 0.72 |
-| `Asset_ComputeRack` | 2,976 | 1.350 × 0.943 × 1.625 | 0.82 |
-| `Asset_AirSensor` | 1,492 | 0.653 × 0.483 × 2.385 | 0.74 |
-| `Asset_EvidenceDesk` | 2,914 | 1.550 × 1.029 × 1.549 | 0.78 |
-| `Asset_ClassroomHorizon` | 2,346 | 2.250 × 0.934 × 2.210 | 0.86 |
+| `Asset_HandSign` | 3,464 | 1.419 × 2.366 × 0.720 | 0.72 |
+| `Asset_ComputeRack` | 4,128 | 1.350 × 1.625 × 0.945 | 0.82 |
+| `Asset_AirSensor` | 1,780 | 0.653 × 2.385 × 0.483 | 0.74 |
+| `Asset_EvidenceDesk` | 7,234 | 1.550 × 1.549 × 1.029 | 0.78 |
+| `Asset_ClassroomHorizon` | 2,346 | 2.250 × 2.210 × 0.934 | 0.86 |
 
-Totals: 12,616 triangles, 149 nodes, 144 mesh nodes, 20 named materials.
+Totals: 18,952 triangles, 149 nodes, 144 mesh nodes, 20 named materials. Dimensions use glTF-style Y-up ordering: x width, y height, z depth.
 
 ## Constraints verified
 
@@ -55,7 +56,8 @@ Suggested usage:
 
 - Blender 4.2.3 LTS generated the GLB and five PNG previews successfully.
 - Parsed the GLB header and JSON chunk directly: valid GLB magic, 5 asset roots, 20 materials, no extensions required.
-- Confirmed the GLB is 454,476 bytes, well under the 2 MB uncompressed target.
+- Ran `python scripts/v6/assets/validate_clay_story_kit.py`: valid GLB magic/version/length, expected scene roots, named mesh nodes, primitives with positions/materials, no required extensions, no images/textures/animations/skins.
+- Confirmed the GLB is 573,272 bytes, well under the 2 MB uncompressed target.
 - Confirmed all files are inside the authorized paths: `public/models/v6/`, `scripts/v6/assets/`, and `docs/v6/windows-asset-report.md`.
 
 ## Rough edges
