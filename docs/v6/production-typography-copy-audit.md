@@ -49,7 +49,7 @@ The loaded production resources were verified as `assets/index-CA7V1019.js` and 
 
 ### P2 — Sign-Flow completion sentence misstates the measurement subject
 
-Current production text in `src/v6/ui/Mechanics.tsx:135`:
+Production text in `src/v6/ui/Mechanics.tsx:135` before `b73a46b`:
 
 > 92.1% of signs read correctly by five people the system had never seen. 0 wrong words out of 1,200.
 
@@ -57,19 +57,19 @@ This reads as if the five people read the signs correctly. The journal fact at `
 
 Production evidence: `production-typography-ca7/screenshots/desktop-mechanic-sign-match.png` and `mobile-mechanic-sign-match.png`.
 
-Minimal parent-side replacement:
+Fixed in `b73a46b` as:
 
 > The system recognized 92.1% of signs correctly across five people it had never seen. Zero wrong words across 1,200 outputs.
 
 ### P3 — Tier capitalization is inconsistent
 
-`src/v6/story/chapters.ts:526` uses:
+`src/v6/story/chapters.ts:526` used:
 
 > Tier-2 / tier-3 classroom
 
 Evidence: `production-typography-ca7/screenshots/mobile-journal-bottom.png`.
 
-Minimal parent-side replacement:
+Fixed in `b73a46b` as:
 
 > Tier-2 / Tier-3 classroom
 
