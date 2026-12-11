@@ -114,6 +114,8 @@ function Atmosphere() {
     }
     target.current.set(chapter.sky)
     fogColor.current.set(chapter.fog)
+    if (!scene.background) scene.background = new THREE.Color(chapter.sky)
+    if (!scene.fog) scene.fog = new THREE.Fog(chapter.fog, 24, 82)
     const bg = scene.background as THREE.Color
     const fog = scene.fog as THREE.Fog
     bg.lerp(target.current, 1 - Math.exp(-dt * 1.4))
