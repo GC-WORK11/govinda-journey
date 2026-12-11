@@ -715,13 +715,13 @@ async function solveMechanic(cdp, mobile, chapter, target, recorder, scope) {
   if (target.mechanic === 'shard-balance') {
     const assignments = [
       ['Middle layers', 'Windows GPU'],
-      ['Early layers', 'Windows CPU'],
-      ['Late layers', 'Linux CPU'],
-      ['Router state', 'Windows CPU'],
-      ['Token stream', 'Linux CPU'],
-      ['Input embedding', 'Linux GPU'],
-      ['Output head', 'Linux GPU'],
-      ['Consensus check', 'Linux GPU'],
+      ['Early layers', 'Linux CPU'],
+      ['Late layers', 'Linux GPU'],
+      ['Router state', 'Linux CPU'],
+      ['Token stream', 'Linux GPU'],
+      ['Input embedding', 'Windows CPU'],
+      ['Output head', 'Windows CPU'],
+      ['Consensus check', 'Windows CPU'],
     ]
     for (const [part, machine] of assignments) {
       sequencePass = (await clickText(cdp, part, mobile)) && sequencePass
