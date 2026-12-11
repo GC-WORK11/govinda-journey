@@ -537,11 +537,11 @@ function ClayBicycle({ position, rotation = [0, 0, 0] }: { position: [number, nu
 
 function OverheadStreetWires() {
   const crossWires = useMemo(() => [-5.4, -1.6, 2.6].map((z) => [
-    [-4.25, 2.55, z], [-2.1, 2.25, z], [0, 2.14, z], [2.1, 2.25, z], [4.25, 2.55, z],
+    [-4.25, 3.02, z], [-2.1, 2.76, z], [0, 2.62, z], [2.1, 2.76, z], [4.25, 3.02, z],
   ] as [number, number, number][]), [])
   return (
     <group>
-      {crossWires.map((points, index) => <StaticClayTube key={index} points={points} radius={0.01} color="#554437" />)}
+      {crossWires.map((points, index) => <StaticClayTube key={index} points={points} radius={0.007} color="#6a5644" />)}
       {crossWires.flatMap((points) => [points[0], points[4]]).map((point, index) => (
         <mesh key={index} position={point} castShadow>
           <sphereGeometry args={[0.055, 8, 6]} />
