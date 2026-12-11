@@ -238,10 +238,10 @@ function Backdrop() {
     const addCloud = (x: number, y: number, z: number, scale: number, rotationY: number, warm: boolean) => {
       const shades = warm ? ['#fffaf0', '#fbf6ee', '#f6eddf'] : ['#fbf6ee', '#f8f0e4', '#f3e9da']
       const lobes: Array<[number, number, number, number, number, number]> = [
-        [0, 0, 0, 2.0, 0.58, 0.95],
-        [-1.15, 0.05, 0.12, 1.12, 0.48, 0.72],
-        [1.25, 0.04, -0.06, 1.28, 0.5, 0.82],
-        [0.32, 0.32, 0.04, 0.98, 0.46, 0.68],
+        [0, 0, 0, 1.7, 0.7, 0.95],
+        [-0.95, 0.04, 0.12, 0.95, 0.58, 0.72],
+        [1.02, 0.03, -0.06, 1.05, 0.6, 0.82],
+        [0.28, 0.32, 0.04, 0.9, 0.62, 0.68],
       ]
       lobes.forEach(([ox, oy, oz, sx, sy, sz], lobeIndex) => {
         items.push({
@@ -255,9 +255,9 @@ function Backdrop() {
     for (let i = 0; i < 28; i++) {
       const z = -i * 12 - 4
       const side = i % 2 ? 1 : -1
-      addCloud(side * (18 + (i % 5) * 3), 7 + (i % 4) * 1.7, z, 1.0 + (i % 3) * 0.12, i * 0.3, i % 3 !== 0)
+      addCloud(side * (23 + (i % 5) * 3.5), 10.5 + (i % 4) * 1.8, z, 0.78 + (i % 3) * 0.08, i * 0.3, i % 3 !== 0)
       if (i % 2 === 0) {
-        addCloud(side * (4.5 + (i % 4) * 2.2), 9.2 + (i % 3) * 1.15, z - 5, 0.66 + (i % 3) * 0.08, -i * 0.22, i % 4 !== 0)
+        addCloud(side * (8.5 + (i % 4) * 2.4), 13.2 + (i % 3) * 1.25, z - 5, 0.48 + (i % 3) * 0.06, -i * 0.22, i % 4 !== 0)
       }
     }
     return items
@@ -278,7 +278,7 @@ function Backdrop() {
   }, [])
   return (
     <group>
-      <InstancedSpheres items={clouds} radius={1} color={C.paper} segments={12} castShadow={false} receiveShadow={false} />
+      <InstancedSpheres items={clouds} radius={1} color="#ffffff" segments={12} castShadow={false} receiveShadow={false} basic />
       <InstancedSpheres items={hills} radius={1} color={C.moss} segments={10} />
       <mesh position={[0, -4.2, -170]} rotation={[-Math.PI / 2, 0, 0]}>
         <circleGeometry args={[150, 48]} />

@@ -100,13 +100,14 @@ export function InstancedCylinders({ items, radius = 0.5, height = 1, color = C.
   )
 }
 
-export function InstancedSpheres({ items, radius = 0.5, color = C.paper, segments = 12, castShadow = true, receiveShadow = true }: {
+export function InstancedSpheres({ items, radius = 0.5, color = C.paper, segments = 12, castShadow = true, receiveShadow = true, basic = false }: {
   items: Transform[]
   radius?: number
   color?: string
   segments?: number
   castShadow?: boolean
   receiveShadow?: boolean
+  basic?: boolean
 }) {
   const ref = useRef<THREE.InstancedMesh>(null!)
   useLayoutEffect(() => {
@@ -117,7 +118,7 @@ export function InstancedSpheres({ items, radius = 0.5, color = C.paper, segment
   return (
     <instancedMesh ref={ref} args={[undefined, undefined, items.length]} castShadow={castShadow} receiveShadow={receiveShadow}>
       <sphereGeometry args={[radius, segments, Math.max(8, Math.floor(segments * 0.66))]} />
-      <V6Mat color={color} roughness={0.92} metalness={0} />
+      {basic ? <meshBasicMaterial color={color} toneMapped={false} /> : <V6Mat color={color} roughness={0.92} metalness={0} />}
     </instancedMesh>
   )
 }
