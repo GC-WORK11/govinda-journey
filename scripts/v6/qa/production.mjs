@@ -1034,6 +1034,13 @@ async function runViewport(viewport, debugPortOffset = 0) {
     await testSavePauseResetMute(cdp, mobile, recorder)
     await playCriticalPath(cdp, mobile, recorder)
     await testFinaleAndFinalJournal(cdp, mobile, recorder)
+    const governor = await cdp.eval(`(() => {
+      const perf = window.__v6?.perf?.() || null
+      const canvas = document.querySelector('.v6-canvas canvas')
+      return perf && { ...perf, canvasWidth: canvas?.width || null, canvasHeight: canvas?.height || null, devicePixelRatio: window.devicePixelRatio || 1 }
+    })()`).catch(() => null)
+    const knownRefresh = [60, 75, 90, 120, 144, 165, 240]
+    recorder.record('system', 'perf-governor-sample-valid', !!governor && typeof governor.fps === 'number' && typeof governor.drawCalls === 'number' && (governor.refreshHz === null || knownRefresh.includes(governor.refreshHz)), governor || { perf: null })
     recorder.record('system', 'zero-console-errors', cdp.consoleErrors.length === 0, { consoleErrors: cdp.consoleErrors.slice(0, 10) })
     recorder.record('system', 'zero-page-errors', cdp.pageErrors.length === 0, { pageErrors: cdp.pageErrors.slice(0, 10) })
   } catch (error) {
