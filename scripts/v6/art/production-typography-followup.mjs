@@ -48,6 +48,15 @@ async function teleport(p, x, z, yaw, settle = 1300) {
   await p.evaluate(`window.__v6.teleport(${x},${z},${yaw})`)
   await sleep(settle)
 }
+async function extractTextures(p, prefix, textureInfo) {
+  const textures = await p.evaluate(`(()=>{const seen=new Set();const out=[];window.__v6Scene?.traverse?.((obj)=>{const mats=Array.isArray(obj.material)?obj.material:[obj.material];for(const mat of mats){const img=mat?.map?.image;if(img?.toDataURL&&!seen.has(img)){seen.add(img);out.push({width:img.width,height:img.height,data:img.toDataURL('image/png')})}}});return out})()`).catch(() => [])
+  for (let i = 0; i < textures.length; i++) {
+    const texture = textures[i]
+    const file = `${out}/textures/${prefix}-${String(i).padStart(2, '0')}-${texture.width}x${texture.height}.png`
+    writeFileSync(file, Buffer.from(texture.data.split(',')[1], 'base64'))
+    textureInfo.push({ file, width: texture.width, height: texture.height, prefix })
+  }
+}
 
 const page = await connectPage({ preferLocalhost: false })
 await page.init()
@@ -86,23 +95,16 @@ for (const viewport of viewports) {
 
   // Changed in-world plaque/note placements: context plus close reads.
   await clearOverlays(page)
-  await teleport(page, -1.75, -309.35, 0.42, 1500)
+  await teleport(page, -1.75, -309.35, 0.42, 2900)
   await shot(page, viewport.name, 'workshop-board-title-close', results)
-  await teleport(page, 0, -175.65, 0, 1500)
+  if (viewport.name === 'desktop') await extractTextures(page, 'workshop-label', textureInfo)
+  await teleport(page, 0, -175.65, 0, 2200)
   await shot(page, viewport.name, 'signflow-gesture-samples-context', results)
-  await teleport(page, -0.35, -220.05, 0.18, 1500)
+  await teleport(page, -0.35, -220.05, 0.18, 3200)
   await shot(page, viewport.name, 'ent-first-run-plaque-close', results)
 
   // Canvas-generated label textures are the authoritative small-text raster evidence.
-  if (viewport.name === 'desktop') {
-    const textures = await page.evaluate(`(()=>{const seen=new Set();const out=[];window.__v6Scene?.traverse?.((obj)=>{const mats=Array.isArray(obj.material)?obj.material:[obj.material];for(const mat of mats){const img=mat?.map?.image;if(img?.toDataURL&&!seen.has(img)){seen.add(img);out.push({width:img.width,height:img.height,data:img.toDataURL('image/png')})}}});return out})()`).catch(() => [])
-    for (let i = 0; i < textures.length; i++) {
-      const texture = textures[i]
-      const file = `${out}/textures/label-${String(i).padStart(2, '0')}-${texture.width}x${texture.height}.png`
-      writeFileSync(file, Buffer.from(texture.data.split(',')[1], 'base64'))
-      textureInfo.push({ file, width: texture.width, height: texture.height })
-    }
-  }
+  if (viewport.name === 'desktop') await extractTextures(page, 'label', textureInfo)
   for (const item of results.filter((item) => item.viewport === viewport.name && !item.assets)) item.assets = assets
 }
 writeFileSync(`${out}/metadata.json`, JSON.stringify({ url: baseInput, auditUrl: base, results, textureInfo }, null, 2))

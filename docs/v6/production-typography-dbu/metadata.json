@@ -1,6 +1,6 @@
 {
   "url": "https://govinda-journey.vercel.app/",
-  "auditUrl": "https://govinda-journey.vercel.app/?typography-followup=1796948668942",
+  "auditUrl": "https://govinda-journey.vercel.app/?typography-followup=1796949091971",
   "results": [
     {
       "viewport": "desktop",
@@ -43,12 +43,12 @@
       "assets": [
         "https://govinda-journey.vercel.app/assets/index-DBUAVggE.js",
         "https://govinda-journey.vercel.app/assets/index-BR8XZYJi.css",
-        "https://govinda-journey.vercel.app/assets/V6App-qWHH9Yf7.js",
         "https://govinda-journey.vercel.app/assets/react-three-fiber.esm-RsOrFQKD.js",
+        "https://govinda-journey.vercel.app/assets/V6App-qWHH9Yf7.js",
         "https://govinda-journey.vercel.app/assets/BufferGeometryUtils-ByRdRWCM.js",
         "https://govinda-journey.vercel.app/assets/three-h7NrvzCW.js",
-        "https://govinda-journey.vercel.app/assets/react-P95ZXT1t.js",
         "https://govinda-journey.vercel.app/assets/AutoMerge-Dn0ncw_-.js",
+        "https://govinda-journey.vercel.app/assets/react-P95ZXT1t.js",
         "https://govinda-journey.vercel.app/assets/V6App-B-vp7k_f.css"
       ]
     },
@@ -79,12 +79,12 @@
       "assets": [
         "https://govinda-journey.vercel.app/assets/index-DBUAVggE.js",
         "https://govinda-journey.vercel.app/assets/index-BR8XZYJi.css",
-        "https://govinda-journey.vercel.app/assets/V6App-qWHH9Yf7.js",
         "https://govinda-journey.vercel.app/assets/react-three-fiber.esm-RsOrFQKD.js",
+        "https://govinda-journey.vercel.app/assets/V6App-qWHH9Yf7.js",
         "https://govinda-journey.vercel.app/assets/BufferGeometryUtils-ByRdRWCM.js",
         "https://govinda-journey.vercel.app/assets/three-h7NrvzCW.js",
-        "https://govinda-journey.vercel.app/assets/react-P95ZXT1t.js",
         "https://govinda-journey.vercel.app/assets/AutoMerge-Dn0ncw_-.js",
+        "https://govinda-journey.vercel.app/assets/react-P95ZXT1t.js",
         "https://govinda-journey.vercel.app/assets/V6App-B-vp7k_f.css"
       ]
     },
@@ -182,12 +182,12 @@
       "assets": [
         "https://govinda-journey.vercel.app/assets/index-DBUAVggE.js",
         "https://govinda-journey.vercel.app/assets/index-BR8XZYJi.css",
-        "https://govinda-journey.vercel.app/assets/V6App-qWHH9Yf7.js",
         "https://govinda-journey.vercel.app/assets/react-three-fiber.esm-RsOrFQKD.js",
+        "https://govinda-journey.vercel.app/assets/V6App-qWHH9Yf7.js",
         "https://govinda-journey.vercel.app/assets/BufferGeometryUtils-ByRdRWCM.js",
         "https://govinda-journey.vercel.app/assets/three-h7NrvzCW.js",
-        "https://govinda-journey.vercel.app/assets/react-P95ZXT1t.js",
         "https://govinda-journey.vercel.app/assets/AutoMerge-Dn0ncw_-.js",
+        "https://govinda-journey.vercel.app/assets/react-P95ZXT1t.js",
         "https://govinda-journey.vercel.app/assets/V6App-B-vp7k_f.css"
       ]
     },
@@ -215,12 +215,12 @@
       "assets": [
         "https://govinda-journey.vercel.app/assets/index-DBUAVggE.js",
         "https://govinda-journey.vercel.app/assets/index-BR8XZYJi.css",
-        "https://govinda-journey.vercel.app/assets/V6App-qWHH9Yf7.js",
         "https://govinda-journey.vercel.app/assets/react-three-fiber.esm-RsOrFQKD.js",
+        "https://govinda-journey.vercel.app/assets/V6App-qWHH9Yf7.js",
         "https://govinda-journey.vercel.app/assets/BufferGeometryUtils-ByRdRWCM.js",
         "https://govinda-journey.vercel.app/assets/three-h7NrvzCW.js",
-        "https://govinda-journey.vercel.app/assets/react-P95ZXT1t.js",
         "https://govinda-journey.vercel.app/assets/AutoMerge-Dn0ncw_-.js",
+        "https://govinda-journey.vercel.app/assets/react-P95ZXT1t.js",
         "https://govinda-journey.vercel.app/assets/V6App-B-vp7k_f.css"
       ]
     },
@@ -251,12 +251,12 @@
       "assets": [
         "https://govinda-journey.vercel.app/assets/index-DBUAVggE.js",
         "https://govinda-journey.vercel.app/assets/index-BR8XZYJi.css",
-        "https://govinda-journey.vercel.app/assets/V6App-qWHH9Yf7.js",
         "https://govinda-journey.vercel.app/assets/react-three-fiber.esm-RsOrFQKD.js",
+        "https://govinda-journey.vercel.app/assets/V6App-qWHH9Yf7.js",
         "https://govinda-journey.vercel.app/assets/BufferGeometryUtils-ByRdRWCM.js",
         "https://govinda-journey.vercel.app/assets/three-h7NrvzCW.js",
-        "https://govinda-journey.vercel.app/assets/react-P95ZXT1t.js",
         "https://govinda-journey.vercel.app/assets/AutoMerge-Dn0ncw_-.js",
+        "https://govinda-journey.vercel.app/assets/react-P95ZXT1t.js",
         "https://govinda-journey.vercel.app/assets/V6App-B-vp7k_f.css"
       ]
     },
@@ -265,7 +265,7 @@
       "name": "ent-first-run-plaque-close",
       "screenshot": "docs/v6/production-typography-dbu/screenshots/desktop-ent-first-run-plaque-close.png",
       "metrics": {
-        "count": 11,
+        "count": 8,
         "minFont": 10,
         "horizontalOverflow": [],
         "verticalOverflow": [],
@@ -278,21 +278,18 @@
           "Pause",
           "Ent and the Model Runtime Router",
           "One model, many machines",
-          "Balance the model parts across four ordinary machines.",
-          "06 · Distributed compute yard",
-          "One model, many machines",
-          "Ent and the Model Runtime Router"
+          "Balance the model parts across four ordinary machines."
         ]
       },
       "assets": [
         "https://govinda-journey.vercel.app/assets/index-DBUAVggE.js",
         "https://govinda-journey.vercel.app/assets/index-BR8XZYJi.css",
-        "https://govinda-journey.vercel.app/assets/V6App-qWHH9Yf7.js",
         "https://govinda-journey.vercel.app/assets/react-three-fiber.esm-RsOrFQKD.js",
+        "https://govinda-journey.vercel.app/assets/V6App-qWHH9Yf7.js",
         "https://govinda-journey.vercel.app/assets/BufferGeometryUtils-ByRdRWCM.js",
         "https://govinda-journey.vercel.app/assets/three-h7NrvzCW.js",
-        "https://govinda-journey.vercel.app/assets/react-P95ZXT1t.js",
         "https://govinda-journey.vercel.app/assets/AutoMerge-Dn0ncw_-.js",
+        "https://govinda-journey.vercel.app/assets/react-P95ZXT1t.js",
         "https://govinda-journey.vercel.app/assets/V6App-B-vp7k_f.css"
       ]
     },
@@ -590,7 +587,7 @@
       "name": "ent-first-run-plaque-close",
       "screenshot": "docs/v6/production-typography-dbu/screenshots/mobile-ent-first-run-plaque-close.png",
       "metrics": {
-        "count": 10,
+        "count": 7,
         "minFont": 10,
         "horizontalOverflow": [],
         "verticalOverflow": [],
@@ -602,10 +599,7 @@
           "Pause",
           "Ent and the Model Runtime Router",
           "One model, many machines",
-          "Balance the model parts across four ordinary machines.",
-          "06 · Distributed compute yard",
-          "One model, many machines",
-          "Ent and the Model Runtime Router"
+          "Balance the model parts across four ordinary machines."
         ]
       },
       "assets": [
@@ -623,94 +617,202 @@
   ],
   "textureInfo": [
     {
+      "file": "docs/v6/production-typography-dbu/textures/workshop-label-00-512x256.png",
+      "width": 512,
+      "height": 256,
+      "prefix": "workshop-label"
+    },
+    {
+      "file": "docs/v6/production-typography-dbu/textures/workshop-label-01-384x256.png",
+      "width": 384,
+      "height": 256,
+      "prefix": "workshop-label"
+    },
+    {
+      "file": "docs/v6/production-typography-dbu/textures/workshop-label-02-512x160.png",
+      "width": 512,
+      "height": 160,
+      "prefix": "workshop-label"
+    },
+    {
+      "file": "docs/v6/production-typography-dbu/textures/workshop-label-03-512x160.png",
+      "width": 512,
+      "height": 160,
+      "prefix": "workshop-label"
+    },
+    {
+      "file": "docs/v6/production-typography-dbu/textures/workshop-label-04-512x160.png",
+      "width": 512,
+      "height": 160,
+      "prefix": "workshop-label"
+    },
+    {
+      "file": "docs/v6/production-typography-dbu/textures/workshop-label-05-64x64.png",
+      "width": 64,
+      "height": 64,
+      "prefix": "workshop-label"
+    },
+    {
+      "file": "docs/v6/production-typography-dbu/textures/workshop-label-06-512x256.png",
+      "width": 512,
+      "height": 256,
+      "prefix": "workshop-label"
+    },
+    {
+      "file": "docs/v6/production-typography-dbu/textures/workshop-label-07-512x256.png",
+      "width": 512,
+      "height": 256,
+      "prefix": "workshop-label"
+    },
+    {
+      "file": "docs/v6/production-typography-dbu/textures/workshop-label-08-384x256.png",
+      "width": 384,
+      "height": 256,
+      "prefix": "workshop-label"
+    },
+    {
+      "file": "docs/v6/production-typography-dbu/textures/workshop-label-09-384x256.png",
+      "width": 384,
+      "height": 256,
+      "prefix": "workshop-label"
+    },
+    {
+      "file": "docs/v6/production-typography-dbu/textures/workshop-label-10-384x256.png",
+      "width": 384,
+      "height": 256,
+      "prefix": "workshop-label"
+    },
+    {
+      "file": "docs/v6/production-typography-dbu/textures/workshop-label-11-384x256.png",
+      "width": 384,
+      "height": 256,
+      "prefix": "workshop-label"
+    },
+    {
+      "file": "docs/v6/production-typography-dbu/textures/workshop-label-12-384x256.png",
+      "width": 384,
+      "height": 256,
+      "prefix": "workshop-label"
+    },
+    {
+      "file": "docs/v6/production-typography-dbu/textures/workshop-label-13-512x256.png",
+      "width": 512,
+      "height": 256,
+      "prefix": "workshop-label"
+    },
+    {
+      "file": "docs/v6/production-typography-dbu/textures/workshop-label-14-512x160.png",
+      "width": 512,
+      "height": 160,
+      "prefix": "workshop-label"
+    },
+    {
       "file": "docs/v6/production-typography-dbu/textures/label-00-384x256.png",
       "width": 384,
-      "height": 256
+      "height": 256,
+      "prefix": "label"
     },
     {
       "file": "docs/v6/production-typography-dbu/textures/label-01-512x256.png",
       "width": 512,
-      "height": 256
+      "height": 256,
+      "prefix": "label"
     },
     {
       "file": "docs/v6/production-typography-dbu/textures/label-02-512x256.png",
       "width": 512,
-      "height": 256
+      "height": 256,
+      "prefix": "label"
     },
     {
       "file": "docs/v6/production-typography-dbu/textures/label-03-512x256.png",
       "width": 512,
-      "height": 256
+      "height": 256,
+      "prefix": "label"
     },
     {
       "file": "docs/v6/production-typography-dbu/textures/label-04-512x256.png",
       "width": 512,
-      "height": 256
+      "height": 256,
+      "prefix": "label"
     },
     {
       "file": "docs/v6/production-typography-dbu/textures/label-05-512x160.png",
       "width": 512,
-      "height": 160
+      "height": 160,
+      "prefix": "label"
     },
     {
       "file": "docs/v6/production-typography-dbu/textures/label-06-512x160.png",
       "width": 512,
-      "height": 160
+      "height": 160,
+      "prefix": "label"
     },
     {
       "file": "docs/v6/production-typography-dbu/textures/label-07-512x160.png",
       "width": 512,
-      "height": 160
+      "height": 160,
+      "prefix": "label"
     },
     {
       "file": "docs/v6/production-typography-dbu/textures/label-08-64x64.png",
       "width": 64,
-      "height": 64
+      "height": 64,
+      "prefix": "label"
     },
     {
       "file": "docs/v6/production-typography-dbu/textures/label-09-512x256.png",
       "width": 512,
-      "height": 256
+      "height": 256,
+      "prefix": "label"
     },
     {
       "file": "docs/v6/production-typography-dbu/textures/label-10-512x160.png",
       "width": 512,
-      "height": 160
+      "height": 160,
+      "prefix": "label"
     },
     {
       "file": "docs/v6/production-typography-dbu/textures/label-11-512x160.png",
       "width": 512,
-      "height": 160
+      "height": 160,
+      "prefix": "label"
     },
     {
       "file": "docs/v6/production-typography-dbu/textures/label-12-512x160.png",
       "width": 512,
-      "height": 160
+      "height": 160,
+      "prefix": "label"
     },
     {
       "file": "docs/v6/production-typography-dbu/textures/label-13-512x256.png",
       "width": 512,
-      "height": 256
+      "height": 256,
+      "prefix": "label"
     },
     {
       "file": "docs/v6/production-typography-dbu/textures/label-14-384x256.png",
       "width": 384,
-      "height": 256
+      "height": 256,
+      "prefix": "label"
     },
     {
       "file": "docs/v6/production-typography-dbu/textures/label-15-512x160.png",
       "width": 512,
-      "height": 160
+      "height": 160,
+      "prefix": "label"
     },
     {
       "file": "docs/v6/production-typography-dbu/textures/label-16-512x160.png",
       "width": 512,
-      "height": 160
+      "height": 160,
+      "prefix": "label"
     },
     {
       "file": "docs/v6/production-typography-dbu/textures/label-17-512x160.png",
       "width": 512,
-      "height": 160
+      "height": 160,
+      "prefix": "label"
     }
   ]
 }
