@@ -1,0 +1,716 @@
+{
+  "url": "https://govinda-journey.vercel.app/",
+  "auditUrl": "https://govinda-journey.vercel.app/?typography-followup=1796948668942",
+  "results": [
+    {
+      "viewport": "desktop",
+      "name": "signflow-completion-note",
+      "screenshot": "docs/v6/production-typography-dbu/screenshots/desktop-signflow-completion-note.png",
+      "metrics": {
+        "count": 25,
+        "minFont": 10,
+        "horizontalOverflow": [],
+        "verticalOverflow": [],
+        "outside": [],
+        "texts": [
+          "The Journey of Govinda",
+          "Origin courtyard · before the work had a name",
+          "Sound",
+          "Journal",
+          "Pause",
+          "01 · Origin courtyard",
+          "First light",
+          "A beginning, told as a memory",
+          "×",
+          "Sign-Flow and access",
+          "We sign with you",
+          "Match the three signs to their actions.",
+          "Signs",
+          "Open palm",
+          "Open palm",
+          "Pinch",
+          "Pinch",
+          "Closed fist",
+          "Closed fist",
+          "Actions",
+          "Type a word",
+          "Click a small target",
+          "Hold the pointer still",
+          "The system recognized 92.1% of signs correctly across five people it had never seen. Zero wrong words across 1,200 outputs.",
+          "Let the signs carry meaning"
+        ]
+      },
+      "assets": [
+        "https://govinda-journey.vercel.app/assets/index-DBUAVggE.js",
+        "https://govinda-journey.vercel.app/assets/index-BR8XZYJi.css",
+        "https://govinda-journey.vercel.app/assets/V6App-qWHH9Yf7.js",
+        "https://govinda-journey.vercel.app/assets/react-three-fiber.esm-RsOrFQKD.js",
+        "https://govinda-journey.vercel.app/assets/BufferGeometryUtils-ByRdRWCM.js",
+        "https://govinda-journey.vercel.app/assets/three-h7NrvzCW.js",
+        "https://govinda-journey.vercel.app/assets/react-P95ZXT1t.js",
+        "https://govinda-journey.vercel.app/assets/AutoMerge-Dn0ncw_-.js",
+        "https://govinda-journey.vercel.app/assets/V6App-B-vp7k_f.css"
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "name": "workshop-hud-capitalization",
+      "screenshot": "docs/v6/production-typography-dbu/screenshots/desktop-workshop-hud-capitalization.png",
+      "metrics": {
+        "count": 11,
+        "minFont": 10,
+        "horizontalOverflow": [],
+        "verticalOverflow": [],
+        "outside": [],
+        "texts": [
+          "The Journey of Govinda",
+          "Tier-2 / Tier-3 classroom · what comes next",
+          "Sound",
+          "Journal",
+          "Pause",
+          "Workshops and the road ahead",
+          "The open classroom",
+          "Answer three student questions in plain words.",
+          "08 · Tier-2 / Tier-3 classroom",
+          "The open classroom",
+          "Workshops and the road ahead"
+        ]
+      },
+      "assets": [
+        "https://govinda-journey.vercel.app/assets/index-DBUAVggE.js",
+        "https://govinda-journey.vercel.app/assets/index-BR8XZYJi.css",
+        "https://govinda-journey.vercel.app/assets/V6App-qWHH9Yf7.js",
+        "https://govinda-journey.vercel.app/assets/react-three-fiber.esm-RsOrFQKD.js",
+        "https://govinda-journey.vercel.app/assets/BufferGeometryUtils-ByRdRWCM.js",
+        "https://govinda-journey.vercel.app/assets/three-h7NrvzCW.js",
+        "https://govinda-journey.vercel.app/assets/react-P95ZXT1t.js",
+        "https://govinda-journey.vercel.app/assets/AutoMerge-Dn0ncw_-.js",
+        "https://govinda-journey.vercel.app/assets/V6App-B-vp7k_f.css"
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "name": "journal-workshop-capitalization",
+      "screenshot": "docs/v6/production-typography-dbu/screenshots/desktop-journal-workshop-capitalization.png",
+      "metrics": {
+        "count": 49,
+        "minFont": 10,
+        "horizontalOverflow": [],
+        "verticalOverflow": [],
+        "outside": [
+          {
+            "text": "×",
+            "fontSize": 22,
+            "overflowX": false,
+            "overflowY": false,
+            "outside": true
+          },
+          {
+            "text": "Truth-audited journal",
+            "fontSize": 10.5,
+            "overflowX": false,
+            "overflowY": false,
+            "outside": true
+          },
+          {
+            "text": "What the world is allowed to claim",
+            "fontSize": 42,
+            "overflowX": false,
+            "overflowY": false,
+            "outside": true
+          },
+          {
+            "text": "First light",
+            "fontSize": 16,
+            "overflowX": false,
+            "overflowY": false,
+            "outside": true
+          }
+        ],
+        "texts": [
+          "The Journey of Govinda",
+          "Tier-2 / Tier-3 classroom · what comes next",
+          "Sound",
+          "Journal",
+          "Pause",
+          "08 · Tier-2 / Tier-3 classroom",
+          "The open classroom",
+          "Workshops and the road ahead",
+          "×",
+          "Truth-audited journal",
+          "What the world is allowed to claim",
+          "01",
+          "First light",
+          "Origin courtyard",
+          "0%",
+          "A quiet courtyard stands for the beginning. The game does not invent family history or private events. It begins with the first safe metaphor: a lamp, a notebook, and a screen wait",
+          "This chapter is symbolic and does not claim a private biographical event.",
+          "The portfolio and résumé are public sources linked from the chapter gate.",
+          "Portfolio",
+          "Résumé",
+          "Return to this place",
+          "02",
+          "The campus years",
+          "IIT Patna",
+          "locked",
+          "03",
+          "The weekend desk",
+          "Weekend workshop",
+          "locked",
+          "04",
+          "The air you actually breathe",
+          "Delhi street",
+          "locked",
+          "05",
+          "We sign with you",
+          "Sign plaza",
+          "locked",
+          "06",
+          "One model, many machines",
+          "Distributed compute yard",
+          "locked",
+          "07",
+          "The market floor",
+          "Co-Agent studio",
+          "locked",
+          "08",
+          "The open classroom",
+          "Tier-2 / Tier-3 classroom",
+          "locked"
+        ]
+      },
+      "assets": [
+        "https://govinda-journey.vercel.app/assets/index-DBUAVggE.js",
+        "https://govinda-journey.vercel.app/assets/index-BR8XZYJi.css",
+        "https://govinda-journey.vercel.app/assets/V6App-qWHH9Yf7.js",
+        "https://govinda-journey.vercel.app/assets/react-three-fiber.esm-RsOrFQKD.js",
+        "https://govinda-journey.vercel.app/assets/BufferGeometryUtils-ByRdRWCM.js",
+        "https://govinda-journey.vercel.app/assets/three-h7NrvzCW.js",
+        "https://govinda-journey.vercel.app/assets/react-P95ZXT1t.js",
+        "https://govinda-journey.vercel.app/assets/AutoMerge-Dn0ncw_-.js",
+        "https://govinda-journey.vercel.app/assets/V6App-B-vp7k_f.css"
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "name": "workshop-board-title-close",
+      "screenshot": "docs/v6/production-typography-dbu/screenshots/desktop-workshop-board-title-close.png",
+      "metrics": {
+        "count": 8,
+        "minFont": 10,
+        "horizontalOverflow": [],
+        "verticalOverflow": [],
+        "outside": [],
+        "texts": [
+          "The Journey of Govinda",
+          "Tier-2 / Tier-3 classroom · what comes next",
+          "Sound",
+          "Journal",
+          "Pause",
+          "Workshops and the road ahead",
+          "The open classroom",
+          "Answer three student questions in plain words."
+        ]
+      },
+      "assets": [
+        "https://govinda-journey.vercel.app/assets/index-DBUAVggE.js",
+        "https://govinda-journey.vercel.app/assets/index-BR8XZYJi.css",
+        "https://govinda-journey.vercel.app/assets/V6App-qWHH9Yf7.js",
+        "https://govinda-journey.vercel.app/assets/react-three-fiber.esm-RsOrFQKD.js",
+        "https://govinda-journey.vercel.app/assets/BufferGeometryUtils-ByRdRWCM.js",
+        "https://govinda-journey.vercel.app/assets/three-h7NrvzCW.js",
+        "https://govinda-journey.vercel.app/assets/react-P95ZXT1t.js",
+        "https://govinda-journey.vercel.app/assets/AutoMerge-Dn0ncw_-.js",
+        "https://govinda-journey.vercel.app/assets/V6App-B-vp7k_f.css"
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "name": "signflow-gesture-samples-context",
+      "screenshot": "docs/v6/production-typography-dbu/screenshots/desktop-signflow-gesture-samples-context.png",
+      "metrics": {
+        "count": 11,
+        "minFont": 10,
+        "horizontalOverflow": [],
+        "verticalOverflow": [],
+        "outside": [],
+        "texts": [
+          "The Journey of Govinda",
+          "Sign plaza · Oct 2026",
+          "Sound",
+          "Journal",
+          "Pause",
+          "Sign-Flow and access",
+          "We sign with you",
+          "Match the three signs to their actions.",
+          "05 · Sign plaza",
+          "We sign with you",
+          "Sign-Flow and access"
+        ]
+      },
+      "assets": [
+        "https://govinda-journey.vercel.app/assets/index-DBUAVggE.js",
+        "https://govinda-journey.vercel.app/assets/index-BR8XZYJi.css",
+        "https://govinda-journey.vercel.app/assets/V6App-qWHH9Yf7.js",
+        "https://govinda-journey.vercel.app/assets/react-three-fiber.esm-RsOrFQKD.js",
+        "https://govinda-journey.vercel.app/assets/BufferGeometryUtils-ByRdRWCM.js",
+        "https://govinda-journey.vercel.app/assets/three-h7NrvzCW.js",
+        "https://govinda-journey.vercel.app/assets/react-P95ZXT1t.js",
+        "https://govinda-journey.vercel.app/assets/AutoMerge-Dn0ncw_-.js",
+        "https://govinda-journey.vercel.app/assets/V6App-B-vp7k_f.css"
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "name": "ent-first-run-plaque-close",
+      "screenshot": "docs/v6/production-typography-dbu/screenshots/desktop-ent-first-run-plaque-close.png",
+      "metrics": {
+        "count": 11,
+        "minFont": 10,
+        "horizontalOverflow": [],
+        "verticalOverflow": [],
+        "outside": [],
+        "texts": [
+          "The Journey of Govinda",
+          "Distributed compute yard · 2026 research",
+          "Sound",
+          "Journal",
+          "Pause",
+          "Ent and the Model Runtime Router",
+          "One model, many machines",
+          "Balance the model parts across four ordinary machines.",
+          "06 · Distributed compute yard",
+          "One model, many machines",
+          "Ent and the Model Runtime Router"
+        ]
+      },
+      "assets": [
+        "https://govinda-journey.vercel.app/assets/index-DBUAVggE.js",
+        "https://govinda-journey.vercel.app/assets/index-BR8XZYJi.css",
+        "https://govinda-journey.vercel.app/assets/V6App-qWHH9Yf7.js",
+        "https://govinda-journey.vercel.app/assets/react-three-fiber.esm-RsOrFQKD.js",
+        "https://govinda-journey.vercel.app/assets/BufferGeometryUtils-ByRdRWCM.js",
+        "https://govinda-journey.vercel.app/assets/three-h7NrvzCW.js",
+        "https://govinda-journey.vercel.app/assets/react-P95ZXT1t.js",
+        "https://govinda-journey.vercel.app/assets/AutoMerge-Dn0ncw_-.js",
+        "https://govinda-journey.vercel.app/assets/V6App-B-vp7k_f.css"
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "name": "signflow-completion-note",
+      "screenshot": "docs/v6/production-typography-dbu/screenshots/mobile-signflow-completion-note.png",
+      "metrics": {
+        "count": 24,
+        "minFont": 10,
+        "horizontalOverflow": [],
+        "verticalOverflow": [],
+        "outside": [
+          {
+            "text": "Let the signs carry meaning",
+            "fontSize": 15,
+            "overflowX": false,
+            "overflowY": false,
+            "outside": true
+          }
+        ],
+        "texts": [
+          "The Journey of Govinda",
+          "Sound",
+          "Journal",
+          "Pause",
+          "01 · Origin courtyard",
+          "First light",
+          "A beginning, told as a memory",
+          "×",
+          "Sign-Flow and access",
+          "We sign with you",
+          "Match the three signs to their actions.",
+          "Signs",
+          "Open palm",
+          "Open palm",
+          "Pinch",
+          "Pinch",
+          "Closed fist",
+          "Closed fist",
+          "Actions",
+          "Type a word",
+          "Click a small target",
+          "Hold the pointer still",
+          "The system recognized 92.1% of signs correctly across five people it had never seen. Zero wrong words across 1,200 outputs.",
+          "Let the signs carry meaning"
+        ]
+      },
+      "assets": [
+        "https://govinda-journey.vercel.app/assets/index-DBUAVggE.js",
+        "https://govinda-journey.vercel.app/assets/index-BR8XZYJi.css",
+        "https://govinda-journey.vercel.app/assets/V6App-qWHH9Yf7.js",
+        "https://govinda-journey.vercel.app/assets/react-three-fiber.esm-RsOrFQKD.js",
+        "https://govinda-journey.vercel.app/assets/BufferGeometryUtils-ByRdRWCM.js",
+        "https://govinda-journey.vercel.app/assets/three-h7NrvzCW.js",
+        "https://govinda-journey.vercel.app/assets/react-P95ZXT1t.js",
+        "https://govinda-journey.vercel.app/assets/AutoMerge-Dn0ncw_-.js",
+        "https://govinda-journey.vercel.app/assets/V6App-B-vp7k_f.css"
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "name": "workshop-hud-capitalization",
+      "screenshot": "docs/v6/production-typography-dbu/screenshots/mobile-workshop-hud-capitalization.png",
+      "metrics": {
+        "count": 10,
+        "minFont": 10,
+        "horizontalOverflow": [],
+        "verticalOverflow": [],
+        "outside": [],
+        "texts": [
+          "The Journey of Govinda",
+          "Sound",
+          "Journal",
+          "Pause",
+          "Workshops and the road ahead",
+          "The open classroom",
+          "Answer three student questions in plain words.",
+          "08 · Tier-2 / Tier-3 classroom",
+          "The open classroom",
+          "Workshops and the road ahead"
+        ]
+      },
+      "assets": [
+        "https://govinda-journey.vercel.app/assets/index-DBUAVggE.js",
+        "https://govinda-journey.vercel.app/assets/index-BR8XZYJi.css",
+        "https://govinda-journey.vercel.app/assets/V6App-qWHH9Yf7.js",
+        "https://govinda-journey.vercel.app/assets/react-three-fiber.esm-RsOrFQKD.js",
+        "https://govinda-journey.vercel.app/assets/BufferGeometryUtils-ByRdRWCM.js",
+        "https://govinda-journey.vercel.app/assets/three-h7NrvzCW.js",
+        "https://govinda-journey.vercel.app/assets/react-P95ZXT1t.js",
+        "https://govinda-journey.vercel.app/assets/AutoMerge-Dn0ncw_-.js",
+        "https://govinda-journey.vercel.app/assets/V6App-B-vp7k_f.css"
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "name": "journal-workshop-capitalization",
+      "screenshot": "docs/v6/production-typography-dbu/screenshots/mobile-journal-workshop-capitalization.png",
+      "metrics": {
+        "count": 48,
+        "minFont": 10,
+        "horizontalOverflow": [],
+        "verticalOverflow": [],
+        "outside": [
+          {
+            "text": "×",
+            "fontSize": 22,
+            "overflowX": false,
+            "overflowY": false,
+            "outside": true
+          },
+          {
+            "text": "Truth-audited journal",
+            "fontSize": 10.5,
+            "overflowX": false,
+            "overflowY": false,
+            "outside": true
+          },
+          {
+            "text": "What the world is allowed to claim",
+            "fontSize": 28,
+            "overflowX": false,
+            "overflowY": false,
+            "outside": true
+          },
+          {
+            "text": "01",
+            "fontSize": 12,
+            "overflowX": false,
+            "overflowY": false,
+            "outside": true
+          },
+          {
+            "text": "First light",
+            "fontSize": 16,
+            "overflowX": false,
+            "overflowY": false,
+            "outside": true
+          },
+          {
+            "text": "Origin courtyard",
+            "fontSize": 10.5,
+            "overflowX": false,
+            "overflowY": false,
+            "outside": true
+          },
+          {
+            "text": "0%",
+            "fontSize": 10.5,
+            "overflowX": false,
+            "overflowY": false,
+            "outside": true
+          },
+          {
+            "text": "A quiet courtyard stands for the beginning. The game does not invent family history or private events. It begins with the first safe metaphor: a lamp, a notebook, and a screen wait",
+            "fontSize": 13,
+            "overflowX": false,
+            "overflowY": false,
+            "outside": true
+          }
+        ],
+        "texts": [
+          "The Journey of Govinda",
+          "Sound",
+          "Journal",
+          "Pause",
+          "08 · Tier-2 / Tier-3 classroom",
+          "The open classroom",
+          "Workshops and the road ahead",
+          "×",
+          "Truth-audited journal",
+          "What the world is allowed to claim",
+          "01",
+          "First light",
+          "Origin courtyard",
+          "0%",
+          "A quiet courtyard stands for the beginning. The game does not invent family history or private events. It begins with the first safe metaphor: a lamp, a notebook, and a screen wait",
+          "This chapter is symbolic and does not claim a private biographical event.",
+          "The portfolio and résumé are public sources linked from the chapter gate.",
+          "Portfolio",
+          "Résumé",
+          "Return to this place",
+          "02",
+          "The campus years",
+          "IIT Patna",
+          "locked",
+          "03",
+          "The weekend desk",
+          "Weekend workshop",
+          "locked",
+          "04",
+          "The air you actually breathe",
+          "Delhi street",
+          "locked",
+          "05",
+          "We sign with you",
+          "Sign plaza",
+          "locked",
+          "06",
+          "One model, many machines",
+          "Distributed compute yard",
+          "locked",
+          "07",
+          "The market floor",
+          "Co-Agent studio",
+          "locked",
+          "08",
+          "The open classroom",
+          "Tier-2 / Tier-3 classroom",
+          "locked"
+        ]
+      },
+      "assets": [
+        "https://govinda-journey.vercel.app/assets/index-DBUAVggE.js",
+        "https://govinda-journey.vercel.app/assets/index-BR8XZYJi.css",
+        "https://govinda-journey.vercel.app/assets/V6App-qWHH9Yf7.js",
+        "https://govinda-journey.vercel.app/assets/react-three-fiber.esm-RsOrFQKD.js",
+        "https://govinda-journey.vercel.app/assets/BufferGeometryUtils-ByRdRWCM.js",
+        "https://govinda-journey.vercel.app/assets/three-h7NrvzCW.js",
+        "https://govinda-journey.vercel.app/assets/react-P95ZXT1t.js",
+        "https://govinda-journey.vercel.app/assets/AutoMerge-Dn0ncw_-.js",
+        "https://govinda-journey.vercel.app/assets/V6App-B-vp7k_f.css"
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "name": "workshop-board-title-close",
+      "screenshot": "docs/v6/production-typography-dbu/screenshots/mobile-workshop-board-title-close.png",
+      "metrics": {
+        "count": 7,
+        "minFont": 10,
+        "horizontalOverflow": [],
+        "verticalOverflow": [],
+        "outside": [],
+        "texts": [
+          "The Journey of Govinda",
+          "Sound",
+          "Journal",
+          "Pause",
+          "Workshops and the road ahead",
+          "The open classroom",
+          "Answer three student questions in plain words."
+        ]
+      },
+      "assets": [
+        "https://govinda-journey.vercel.app/assets/index-DBUAVggE.js",
+        "https://govinda-journey.vercel.app/assets/index-BR8XZYJi.css",
+        "https://govinda-journey.vercel.app/assets/V6App-qWHH9Yf7.js",
+        "https://govinda-journey.vercel.app/assets/react-three-fiber.esm-RsOrFQKD.js",
+        "https://govinda-journey.vercel.app/assets/BufferGeometryUtils-ByRdRWCM.js",
+        "https://govinda-journey.vercel.app/assets/three-h7NrvzCW.js",
+        "https://govinda-journey.vercel.app/assets/react-P95ZXT1t.js",
+        "https://govinda-journey.vercel.app/assets/AutoMerge-Dn0ncw_-.js",
+        "https://govinda-journey.vercel.app/assets/V6App-B-vp7k_f.css"
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "name": "signflow-gesture-samples-context",
+      "screenshot": "docs/v6/production-typography-dbu/screenshots/mobile-signflow-gesture-samples-context.png",
+      "metrics": {
+        "count": 10,
+        "minFont": 10,
+        "horizontalOverflow": [],
+        "verticalOverflow": [],
+        "outside": [],
+        "texts": [
+          "The Journey of Govinda",
+          "Sound",
+          "Journal",
+          "Pause",
+          "Sign-Flow and access",
+          "We sign with you",
+          "Match the three signs to their actions.",
+          "05 · Sign plaza",
+          "We sign with you",
+          "Sign-Flow and access"
+        ]
+      },
+      "assets": [
+        "https://govinda-journey.vercel.app/assets/index-DBUAVggE.js",
+        "https://govinda-journey.vercel.app/assets/index-BR8XZYJi.css",
+        "https://govinda-journey.vercel.app/assets/V6App-qWHH9Yf7.js",
+        "https://govinda-journey.vercel.app/assets/react-three-fiber.esm-RsOrFQKD.js",
+        "https://govinda-journey.vercel.app/assets/BufferGeometryUtils-ByRdRWCM.js",
+        "https://govinda-journey.vercel.app/assets/three-h7NrvzCW.js",
+        "https://govinda-journey.vercel.app/assets/react-P95ZXT1t.js",
+        "https://govinda-journey.vercel.app/assets/AutoMerge-Dn0ncw_-.js",
+        "https://govinda-journey.vercel.app/assets/V6App-B-vp7k_f.css"
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "name": "ent-first-run-plaque-close",
+      "screenshot": "docs/v6/production-typography-dbu/screenshots/mobile-ent-first-run-plaque-close.png",
+      "metrics": {
+        "count": 10,
+        "minFont": 10,
+        "horizontalOverflow": [],
+        "verticalOverflow": [],
+        "outside": [],
+        "texts": [
+          "The Journey of Govinda",
+          "Sound",
+          "Journal",
+          "Pause",
+          "Ent and the Model Runtime Router",
+          "One model, many machines",
+          "Balance the model parts across four ordinary machines.",
+          "06 · Distributed compute yard",
+          "One model, many machines",
+          "Ent and the Model Runtime Router"
+        ]
+      },
+      "assets": [
+        "https://govinda-journey.vercel.app/assets/index-DBUAVggE.js",
+        "https://govinda-journey.vercel.app/assets/index-BR8XZYJi.css",
+        "https://govinda-journey.vercel.app/assets/V6App-qWHH9Yf7.js",
+        "https://govinda-journey.vercel.app/assets/react-three-fiber.esm-RsOrFQKD.js",
+        "https://govinda-journey.vercel.app/assets/BufferGeometryUtils-ByRdRWCM.js",
+        "https://govinda-journey.vercel.app/assets/three-h7NrvzCW.js",
+        "https://govinda-journey.vercel.app/assets/react-P95ZXT1t.js",
+        "https://govinda-journey.vercel.app/assets/AutoMerge-Dn0ncw_-.js",
+        "https://govinda-journey.vercel.app/assets/V6App-B-vp7k_f.css"
+      ]
+    }
+  ],
+  "textureInfo": [
+    {
+      "file": "docs/v6/production-typography-dbu/textures/label-00-384x256.png",
+      "width": 384,
+      "height": 256
+    },
+    {
+      "file": "docs/v6/production-typography-dbu/textures/label-01-512x256.png",
+      "width": 512,
+      "height": 256
+    },
+    {
+      "file": "docs/v6/production-typography-dbu/textures/label-02-512x256.png",
+      "width": 512,
+      "height": 256
+    },
+    {
+      "file": "docs/v6/production-typography-dbu/textures/label-03-512x256.png",
+      "width": 512,
+      "height": 256
+    },
+    {
+      "file": "docs/v6/production-typography-dbu/textures/label-04-512x256.png",
+      "width": 512,
+      "height": 256
+    },
+    {
+      "file": "docs/v6/production-typography-dbu/textures/label-05-512x160.png",
+      "width": 512,
+      "height": 160
+    },
+    {
+      "file": "docs/v6/production-typography-dbu/textures/label-06-512x160.png",
+      "width": 512,
+      "height": 160
+    },
+    {
+      "file": "docs/v6/production-typography-dbu/textures/label-07-512x160.png",
+      "width": 512,
+      "height": 160
+    },
+    {
+      "file": "docs/v6/production-typography-dbu/textures/label-08-64x64.png",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "file": "docs/v6/production-typography-dbu/textures/label-09-512x256.png",
+      "width": 512,
+      "height": 256
+    },
+    {
+      "file": "docs/v6/production-typography-dbu/textures/label-10-512x160.png",
+      "width": 512,
+      "height": 160
+    },
+    {
+      "file": "docs/v6/production-typography-dbu/textures/label-11-512x160.png",
+      "width": 512,
+      "height": 160
+    },
+    {
+      "file": "docs/v6/production-typography-dbu/textures/label-12-512x160.png",
+      "width": 512,
+      "height": 160
+    },
+    {
+      "file": "docs/v6/production-typography-dbu/textures/label-13-512x256.png",
+      "width": 512,
+      "height": 256
+    },
+    {
+      "file": "docs/v6/production-typography-dbu/textures/label-14-384x256.png",
+      "width": 384,
+      "height": 256
+    },
+    {
+      "file": "docs/v6/production-typography-dbu/textures/label-15-512x160.png",
+      "width": 512,
+      "height": 160
+    },
+    {
+      "file": "docs/v6/production-typography-dbu/textures/label-16-512x160.png",
+      "width": 512,
+      "height": 160
+    },
+    {
+      "file": "docs/v6/production-typography-dbu/textures/label-17-512x160.png",
+      "width": 512,
+      "height": 160
+    }
+  ]
+}
