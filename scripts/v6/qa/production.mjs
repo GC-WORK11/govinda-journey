@@ -1034,6 +1034,7 @@ async function runViewport(viewport, debugPortOffset = 0) {
     await testSavePauseResetMute(cdp, mobile, recorder)
     await playCriticalPath(cdp, mobile, recorder)
     await testFinaleAndFinalJournal(cdp, mobile, recorder)
+    await waitEval(cdp, `!!window.__v6?.perf?.()`, 5000, 'perf governor sample').catch(() => false)
     const governor = await cdp.eval(`(() => {
       const perf = window.__v6?.perf?.() || null
       const canvas = document.querySelector('.v6-canvas canvas')
