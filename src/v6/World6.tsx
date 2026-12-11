@@ -252,7 +252,7 @@ function Backdrop() {
         })
       })
     }
-    for (let i = 0; i < 28; i++) {
+    for (let i = 0; i < 32; i++) {
       const z = -i * 12 - 4
       const side = i % 2 ? 1 : -1
       addCloud(side * (23 + (i % 5) * 3.5), 10.5 + (i % 4) * 1.8, z, 0.78 + (i % 3) * 0.08, i * 0.3, i % 3 !== 0)
@@ -264,7 +264,7 @@ function Backdrop() {
   }, [])
   const hills = useMemo<Transform[]>(() => {
     const items: Transform[] = []
-    for (let i = 0; i < 20; i++) {
+    for (let i = 0; i < 23; i++) {
       const z = -i * 17 - 8
       const side = i % 2 ? 1 : -1
       items.push({
@@ -280,8 +280,8 @@ function Backdrop() {
     <group>
       <InstancedSpheres items={clouds} radius={1} color="#ffffff" segments={12} castShadow={false} receiveShadow={false} basic />
       <InstancedSpheres items={hills} radius={1} color={C.moss} segments={10} />
-      <mesh position={[0, -4.2, -170]} rotation={[-Math.PI / 2, 0, 0]}>
-        <circleGeometry args={[150, 48]} />
+      <mesh position={[0, -4.2, -180]} rotation={[-Math.PI / 2, 0, 0]}>
+        <circleGeometry args={[195, 48]} />
         <meshBasicMaterial color="#d7c6aa" transparent opacity={0.32} />
       </mesh>
     </group>

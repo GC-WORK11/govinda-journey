@@ -57,6 +57,16 @@ export const OBSTACLES: Obstacle[] = [
   { chapter: 'ent', kind: 'circle', x: -8.4, z: 5.8, r: 0.85 },
   { chapter: 'ent', kind: 'circle', x: 8.3, z: 5.7, r: 0.85 },
 
+  { chapter: 'aether', kind: 'box', x: 0, z: -3.45, hx: 1.75, hz: 0.82 },
+  { chapter: 'aether', kind: 'box', x: -4.52, z: -2.5, hx: 0.16, hz: 3.82 },
+  { chapter: 'aether', kind: 'box', x: 4.52, z: -2.5, hx: 0.16, hz: 3.82 },
+  { chapter: 'aether', kind: 'box', x: -3.02, z: -6.16, hx: 1.64, hz: 0.16 },
+  { chapter: 'aether', kind: 'box', x: 3.02, z: -6.16, hx: 1.64, hz: 0.16 },
+  { chapter: 'aether', kind: 'circle', x: -2.85, z: -2.75, r: 0.55 },
+  { chapter: 'aether', kind: 'box', x: 2.9, z: -3.35, hx: 0.92, hz: 0.56 },
+  { chapter: 'aether', kind: 'circle', x: -6.8, z: 0.4, r: 0.72 },
+  { chapter: 'aether', kind: 'circle', x: 6.8, z: 0.4, r: 0.72 },
+
   { chapter: 'coagent', kind: 'box', x: 0.1, z: -3.6, hx: 2.05, hz: 0.86 },
   { chapter: 'coagent', kind: 'box', x: -4.96, z: -2.65, hx: 0.16, hz: 4.08 },
   { chapter: 'coagent', kind: 'box', x: 4.96, z: -2.65, hx: 0.16, hz: 4.08 },

@@ -9,6 +9,7 @@ import DelhiAliveStreetsScene from '../art/environments/DelhiAliveStreets'
 import WeekendBuilderDeskScene from '../art/environments/WeekendBuilderDesk'
 import SignFlowLabScene from '../art/environments/SignFlowLab'
 import EntComputeRoomScene from '../art/environments/EntComputeRoom'
+import AetherLabScene from '../art/environments/AetherLab'
 import CoAgentStudioScene from '../art/environments/CoAgentStudio'
 import HackathonClassroomScene from '../art/environments/HackathonClassroom'
 import FutureHorizonScene from '../art/environments/FutureHorizon'
@@ -27,8 +28,9 @@ import {
 function insideInteriorFootprint(chapterIndex: number, x: number, z: number) {
   if (chapterIndex === 2 || chapterIndex === 4) return Math.abs(x) < 4.85 && z < 1.75 && z > -6.35
   if (chapterIndex === 5) return Math.abs(x) < 5.05 && z < 1.85 && z > -6.85
-  if (chapterIndex === 6) return Math.abs(x) < 5.22 && z < 1.85 && z > -7.0
-  if (chapterIndex === 7) return Math.abs(x) < 4.5 && z < 2.1 && z > -5.1
+  if (chapterIndex === 6) return Math.abs(x) < 4.95 && z < 1.75 && z > -6.4
+  if (chapterIndex === 7) return Math.abs(x) < 5.22 && z < 1.85 && z > -7.0
+  if (chapterIndex === 8) return Math.abs(x) < 4.5 && z < 2.1 && z > -5.1
   return false
 }
 
@@ -138,6 +140,7 @@ function ChapterDetails({ chapter, quality, reducedMotion }: { chapter: ChapterD
     case 'alive': return <AliveDetails quality={quality} reducedMotion={reducedMotion} />
     case 'signflow': return <SignFlowDetails quality={quality} reducedMotion={reducedMotion} />
     case 'ent': return <EntDetails quality={quality} reducedMotion={reducedMotion} />
+    case 'aether': return <AetherDetails quality={quality} reducedMotion={reducedMotion} />
     case 'coagent': return <CoAgentDetails quality={quality} reducedMotion={reducedMotion} />
     case 'workshop': return <WorkshopDetails quality={quality} reducedMotion={reducedMotion} />
   }
@@ -380,13 +383,13 @@ function InteriorArchitecture({ accent }: { accent: string }) {
             <boxGeometry args={[0.14, 0.3, 7.42]} />
             <V6Mat color={C.woodLight} roughness={0.9} />
           </mesh>
-          <mesh position={[x, 3.48, 0]} castShadow>
+          <mesh position={[x, 3.82, 0]} castShadow>
             <boxGeometry args={[0.13, 0.16, 7.42]} />
             <V6Mat color={C.woodLight} roughness={0.9} />
           </mesh>
           {[-3.55, -1.05, 1.45].map((z) => (
-            <mesh key={z} position={[x, 1.78, z]} castShadow>
-              <boxGeometry args={[0.16, 3.1, 0.13]} />
+            <mesh key={z} position={[x, 1.95, z]} castShadow>
+              <boxGeometry args={[0.16, 3.45, 0.13]} />
               <V6Mat color={C.paper} roughness={0.92} />
             </mesh>
           ))}
@@ -397,7 +400,7 @@ function InteriorArchitecture({ accent }: { accent: string }) {
         <V6Mat color={C.woodLight} roughness={0.9} />
       </mesh>
       {[-3.45, -1.75, -0.05, 1.65].map((z, index) => (
-        <mesh key={z} position={[0, 3.58, z]} castShadow>
+        <mesh key={z} position={[0, 3.92, z]} castShadow>
           <boxGeometry args={[9.05, 0.15, index === 1 ? 0.2 : 0.16]} />
           <V6Mat color={C.woodLight} roughness={0.9} />
         </mesh>
@@ -662,6 +665,31 @@ function EntDetails({ quality, reducedMotion }: { quality: QualityLevel; reduced
       <DataPulseCable active={completed} seed={2} color="#5f86a8" points={[[0.8, 0.88, -3.45], [2.9, 0.48, -2.1], [6.85, 1.18, 0.4]]} />
       <Label text="shared across machines" position={[-3.25, 2.48, -5.0]} width={2.55} />
       <DustPoints count={80} seed={42} color="#d8eef2" opacity={0.3} />
+    </group>
+  )
+}
+
+function AetherDetails({ quality, reducedMotion }: { quality: QualityLevel; reducedMotion: boolean }) {
+  const completed = useGame((state) => !!state.chapters.aether)
+  return (
+    <group>
+      <mesh position={[0, 0.02, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[16.2, 15]} />
+        <V6Mat color="#d9cdb9" roughness={0.94} />
+      </mesh>
+      <group position={[0, 0, -2.5]} scale={1.65}>
+        <AutoMerge>
+          <AetherLabScene quality={quality} reducedMotion={reducedMotion} includeCharacters={false} includeLights={false} />
+        </AutoMerge>
+      </group>
+      <InteriorArchitecture accent="#c98b4b" />
+      <ScreenTotem position={[-6.8, 0, 0.4]} title="no markers" color="#f2e6d3" active={completed} />
+      <ScreenTotem position={[6.8, 0, 0.4]} title="1.4% best" color="#e4ecf0" active={completed} />
+      <CompletionWisps chapterId="aether" color="#c98b4b" points={[[-1.8, 1.78, -3.5], [0, 2.04, -3.9], [1.8, 1.78, -3.5]]} />
+      <DataPulseCable active={completed} seed={5} color="#5f86a8" points={[[-2.8, 1.45, -2.75], [-1.3, 1.18, -3.4], [0, 1.5, -3.45]]} />
+      <DataPulseCable active={completed} seed={6} color="#c98b4b" points={[[0, 1.5, -3.45], [1.5, 1.18, -3.4], [2.9, 1.32, -3.35]]} />
+      <Label text="video to simulation" position={[-3.05, 2.48, -5.0]} width={2.35} />
+      <DustPoints count={70} seed={61} color="#f5e6cc" opacity={0.3} />
     </group>
   )
 }

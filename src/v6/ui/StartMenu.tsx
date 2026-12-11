@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { CHAPTERS } from '../story/chapters'
 import { hasSavedJourney, useGame } from '../state'
 import { initAudio } from '../engine/audio'
 
@@ -30,16 +31,16 @@ export function StartMenu() {
   return (
     <div className={`v6-start ${ready ? 'ready' : ''}`}>
       <div className="v6-start-inner">
-        <span className="v6-eyebrow">A first-person story mode</span>
+        <span className="v6-eyebrow">Interactive 3D walkthrough</span>
         <h1>The Journey<br />of Govinda</h1>
         <p className="v6-premise">
-          At 2:17 in the morning, the proof of the work goes quiet. Eight systems wait inside memory:
-          a street that needs cleaner air, hands the computer never learned to hear, machines learning
-          to carry one model together. Walk inside them. Restore the signal. Leave the classroom door open.
+          Walk through Govinda Chauhan’s projects in first person — from IIT Patna and weekend web apps
+          to Delhi street air-quality mapping, hand-sign typing, distributed AI models, AETHER, Co-Agent,
+          and school workshops.
         </p>
         <div className="v6-mission-strip" aria-label="Journey structure">
-          <span>8 signals</span>
-          <span>5 playable systems</span>
+          <span>{CHAPTERS.length} stops</span>
+          <span>5 playable demos</span>
           <span>1 open road</span>
         </div>
         <div className="v6-start-actions">
@@ -70,7 +71,7 @@ export function StartMenu() {
           )}
         </div>
         <small className="v6-truth-note">
-          The missing signal is the game’s symbolic frame. Characters are archetypes, and project claims stay tied to the public résumé and portfolio.
+          Project details and numbers match Govinda’s public portfolio and résumé.
         </small>
       </div>
     </div>
