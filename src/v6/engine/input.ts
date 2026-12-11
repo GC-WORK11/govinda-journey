@@ -92,3 +92,15 @@ export function endTouchMove() {
   input.joyX = 0
   input.joyY = 0
 }
+
+export function relockPointerForDesktop() {
+  if (input.usingTouch || typeof document === 'undefined') return
+  const canvas = document.querySelector<HTMLCanvasElement>('.v6-canvas canvas')
+  if (!canvas || document.pointerLockElement === canvas) return
+  try {
+    const request = canvas.requestPointerLock?.()
+    request?.catch?.(() => {})
+  } catch {
+    // Pointer lock can require a fresh click in some browsers; gameplay still works.
+  }
+}

@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react'
 import { useGame } from '../state'
-import { suppressInteraction } from '../engine/input'
+import { suppressInteraction, relockPointerForDesktop } from '../engine/input'
 
 export function DialogueBox() {
   const dialogue = useGame((state) => state.dialogue)
@@ -12,8 +12,10 @@ export function DialogueBox() {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'e' || event.key === 'E' || event.key === 'Enter' || event.key === ' ') {
         event.preventDefault()
+        const closing = dialogue.index === dialogue.lines.length - 1
         suppressInteraction()
         advance()
+        if (closing) relockPointerForDesktop()
       }
     }
     window.addEventListener('keydown', onKey)
@@ -22,10 +24,15 @@ export function DialogueBox() {
 
   if (!dialogue) return null
   const last = dialogue.index === dialogue.lines.length - 1
+  const advanceAndRelock = () => {
+    suppressInteraction()
+    advance()
+    if (last) relockPointerForDesktop()
+  }
 
   return (
     <div className="v6-dialogue-wrap" role="dialog" aria-live="polite" aria-label={`${dialogue.speaker} dialogue`}>
-      <button className="v6-dialogue" onClick={() => { suppressInteraction(); advance() }}>
+      <button className="v6-dialogue" onClick={advanceAndRelock}>
         <span className="v6-dialogue-speaker">
           {dialogue.speaker}
           {dialogue.role && <small>{dialogue.role}</small>}

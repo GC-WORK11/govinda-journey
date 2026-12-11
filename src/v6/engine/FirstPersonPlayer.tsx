@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { CHAPTERS, ChapterId, InteractionDef, CharacterDef, chapterZ } from '../story/chapters'
-import { input, consumeLookInto } from './input'
+import { input, consumeLookInto, relockPointerForDesktop } from './input'
 import { nearestChapterIndex, resolveMoveInto, gateZ } from './collision'
 import { useGame, type Prompt } from '../state'
 import { playerRuntime } from './playerRuntime'
@@ -52,19 +52,21 @@ const interactionPromptCache = new Map<string, Prompt>()
 const characterPromptCache = new WeakMap<CharacterDef, Prompt>()
 const gatePromptCache = new Map<ChapterDef['id'], Prompt>()
 
-function promptForInteraction(interaction: InteractionDef, chapter: ChapterDef, flags: Record<string, true>) {
+function promptForInteraction(interaction: InteractionDef, chapter: ChapterDef, flags: Record<string, true>, chapterDone: boolean) {
   const trackingFlag = interaction.flag ?? `seen-${interaction.id}`
-  const done = !interaction.mechanic && !!flags[trackingFlag]
+  const done = interaction.mechanic ? chapterDone : !!flags[trackingFlag]
   const cacheKey = done ? `${interaction.id}:done` : interaction.id
   let prompt = interactionPromptCache.get(cacheKey)
   if (!prompt) {
-    const doneLabel = interaction.kind === 'lamp'
-      ? 'Lamp awake'
-      : interaction.kind === 'sensor'
-        ? 'Sensor awake'
-        : interaction.kind === 'artifact'
-          ? 'Signal recovered'
-          : 'Read again'
+    const doneLabel = interaction.mechanic
+      ? 'Run it again'
+      : interaction.kind === 'lamp'
+        ? 'Lamp awake'
+        : interaction.kind === 'sensor'
+          ? 'Sensor awake'
+          : interaction.kind === 'artifact'
+            ? 'Signal recovered'
+            : 'Read again'
     prompt = { id: interaction.id, label: done ? doneLabel : interaction.prompt, chapter: chapter.id, kind: 'interaction' }
     interactionPromptCache.set(cacheKey, prompt)
   }
@@ -165,15 +167,28 @@ export function FirstPersonPlayer() {
         event.preventDefault()
       }
       if (!inputBlocked && key === 'shift') input.sprint = true
-      if (!overlayOpen && state.phase === 'playing' && key === 'j') state.toggleJournal()
+      if (!overlayOpen && state.phase === 'playing' && key === 'j') {
+        state.toggleJournal()
+        if (state.journalOpen) relockPointerForDesktop()
+      }
       if (!overlayOpen && key === 'p') {
         if (state.phase === 'playing') state.pause()
-        else if (state.phase === 'paused') state.resume()
+        else if (state.phase === 'paused') {
+          state.resume()
+          relockPointerForDesktop()
+        }
       }
       if (key === 'escape') {
-        if (state.dialogue) state.closeDialogue()
-        else if (state.mechanic) state.closeMechanic()
-        else if (state.journalOpen) state.toggleJournal(false)
+        if (state.dialogue) {
+          state.closeDialogue()
+          relockPointerForDesktop()
+        } else if (state.mechanic) {
+          state.closeMechanic()
+          relockPointerForDesktop()
+        } else if (state.journalOpen) {
+          state.toggleJournal(false)
+          relockPointerForDesktop()
+        }
       }
     }
     const keyup = (event: KeyboardEvent) => {
@@ -442,13 +457,22 @@ function scanInteractions(
       const radius = interaction.radius ?? 2.8
       if (distance > radius) continue
       targetVec.copy(candidateVec).sub(pos).normalize()
-      if (targetVec.dot(forwardVec) < 0.18 && distance > 1.05) continue
-      if (distance < scanCandidate.distance) {
+      const alignment = targetVec.dot(forwardVec)
+      if (alignment < 0.18 && distance > 1.05) continue
+      const trackingFlag = interaction.flag ?? `seen-${interaction.id}`
+      const chapterDone = !!state.chapters[chapter.id]
+      const progressPenalty = interaction.mechanic
+        ? (chapterDone ? 0.34 : -0.24)
+        : interaction.flag
+          ? (state.flags[trackingFlag] ? 0.32 : -0.2)
+          : 0.18
+      const score = distance - alignment * 1.2 + progressPenalty
+      if (score < scanCandidate.distance) {
         scanCandidate.type = 'interaction'
         scanCandidate.chapter = chapter
         scanCandidate.interaction = interaction
         scanCandidate.character = null
-        scanCandidate.distance = distance
+        scanCandidate.distance = score
       }
     }
 
@@ -458,13 +482,15 @@ function scanInteractions(
       const radius = character.radius ?? 2.9
       if (distance > radius) continue
       targetVec.copy(candidateVec).sub(pos).normalize()
-      if (targetVec.dot(forwardVec) < 0.08 && distance > 1.15) continue
-      if (distance < scanCandidate.distance) {
+      const alignment = targetVec.dot(forwardVec)
+      if (alignment < 0.08 && distance > 1.15) continue
+      const score = distance - alignment * 1.2 + 0.28
+      if (score < scanCandidate.distance) {
         scanCandidate.type = 'character'
         scanCandidate.chapter = chapter
         scanCandidate.interaction = null
         scanCandidate.character = character
-        scanCandidate.distance = distance
+        scanCandidate.distance = score
       }
     }
   }
@@ -490,7 +516,7 @@ function scanInteractions(
   }
 
   if (scanCandidate.type === 'interaction' && scanCandidate.interaction) {
-    state.setPrompt(promptForInteraction(scanCandidate.interaction, scanCandidate.chapter, state.flags))
+    state.setPrompt(promptForInteraction(scanCandidate.interaction, scanCandidate.chapter, state.flags, !!state.chapters[scanCandidate.chapter.id]))
   } else if (scanCandidate.type === 'character' && scanCandidate.character) {
     state.setPrompt(promptForCharacter(scanCandidate.character, scanCandidate.chapter))
   } else if (scanCandidate.type === 'gate') {

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { CHAPTERS, ChapterId, chapterById } from '../story/chapters'
 import { useGame } from '../state'
 import { uiTone } from '../engine/audio'
+import { relockPointerForDesktop } from '../engine/input'
 
 export function MechanicsOverlay() {
   const mechanic = useGame((state) => state.mechanic)
@@ -12,7 +13,7 @@ export function MechanicsOverlay() {
   return (
     <div className="v6-mechanic-wrap" role="dialog" aria-modal="true" aria-label={chapter.title}>
       <div className="v6-mechanic-card">
-        <button className="v6-icon-button v6-mechanic-close" onClick={close} aria-label="Close puzzle">×</button>
+        <button className="v6-icon-button v6-mechanic-close" onClick={() => { close(); relockPointerForDesktop() }} aria-label="Close puzzle">×</button>
         <div className="v6-mechanic-head">
           <span>{chapter.kicker}</span>
           <h2>{chapter.title}</h2>
@@ -30,7 +31,7 @@ export function MechanicsOverlay() {
 
 function FinishButton({ chapterId, children }: { chapterId: ChapterId; children: string }) {
   const completeMechanic = useGame((state) => state.completeMechanic)
-  return <button className="v6-primary" onClick={() => completeMechanic(chapterId)}>{children}</button>
+  return <button className="v6-primary" onClick={() => { completeMechanic(chapterId); if (chapterId !== 'workshop') relockPointerForDesktop() }}>{children}</button>
 }
 
 function BuildOrder({ chapterId }: { chapterId: ChapterId }) {
@@ -77,7 +78,7 @@ function BuildOrder({ chapterId }: { chapterId: ChapterId }) {
         {correct.map((id, index) => (
           <span key={id} className={picked[index] === id ? 'filled' : ''}>
             <i>{index + 1}</i>
-            <b>{id}</b>
+            <b>{picked[index] === id ? id : '·'}</b>
           </span>
         ))}
       </div>

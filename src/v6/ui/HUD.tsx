@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { CHAPTERS, CHAPTER_ORDER, ChapterDef, chapterZ } from '../story/chapters'
 import { chapterProgress, isChapterUnlocked, useGame } from '../state'
 import { audioMuted, setAudioMuted } from '../engine/audio'
+import { relockPointerForDesktop } from '../engine/input'
 import { playerRuntime, spawnYaw } from '../engine/playerRuntime'
 
 export function HUD() {
@@ -21,7 +22,7 @@ export function HUD() {
   const chapters = useGame((state) => state.chapters)
   useEffect(() => {
     setObjectiveExpanded(true)
-    const timer = window.setTimeout(() => setObjectiveExpanded(false), 6200)
+    const timer = window.setTimeout(() => setObjectiveExpanded(false), 10000)
     return () => window.clearTimeout(timer)
   }, [current])
   if (phase === 'menu') return null
@@ -285,7 +286,7 @@ function Finale() {
           <a href="https://github.com/GC-WORK11" target="_blank" rel="noreferrer">GitHub</a>
         </div>
         <div className="v6-pause-actions">
-          <button className="v6-primary" onClick={() => setDismissed(true)}>Keep walking</button>
+          <button className="v6-primary" onClick={() => { setDismissed(true); relockPointerForDesktop() }}>Keep walking</button>
           <button onClick={() => useGame.getState().reset()}>Play again</button>
         </div>
       </div>

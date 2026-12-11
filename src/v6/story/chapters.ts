@@ -194,7 +194,7 @@ export const CHAPTERS: ChapterDef[] = [
     ],
     characters: [
       {
-        id: 'student', name: 'Student', role: 'campus student', position: [4.7, 0, 4.7], color: '#435d78', accent: '#e8d6b8',
+        id: 'student', name: 'Student', role: 'campus student', position: [3.5, 0, 6.2], color: '#435d78', accent: '#e8d6b8',
         lines: [
           'You are not only collecting courses here.',
           'You are learning how much weight an idea can carry before it becomes confusing.',
@@ -226,7 +226,7 @@ export const CHAPTERS: ChapterDef[] = [
     fog: '#f3dfb8',
     brief:
       'Small web products became a training ground: CEO Hunt, Flow Pitch, Delegators Workbench and Doorway IDE, followed by tools like Chalk, Remote, Kairo and Wispr Wrap.',
-    objective: 'Ship one weekend build in the right order: understand, design, build, measure, release.',
+    objective: 'Ship one weekend build in the order a real user would trust.',
     completionLine: 'The desk is clean. The build is out in the world.',
     mechanic: 'build-order',
     requiredFlags: [],
@@ -326,7 +326,7 @@ export const CHAPTERS: ChapterDef[] = [
     ],
     characters: [
       {
-        id: 'commuter', name: 'Commuter', role: 'Delhi commuter archetype', position: [-3.35, 0, 3.0], color: '#4c5963', accent: '#8fc1c9',
+        id: 'commuter', name: 'Commuter', role: 'Delhi commuter archetype', position: [-5.7, 0, 5.2], color: '#4c5963', accent: '#8fc1c9',
         lines: [
           'The city average never tells me what this corner feels like.',
           'If the map can see my street, then the map is useful.',
