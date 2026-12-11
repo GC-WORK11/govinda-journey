@@ -1,0 +1,1632 @@
+{
+  "url": "https://govinda-journey.vercel.app/",
+  "startedAt": "2026-12-11T00:30:56.136Z",
+  "results": [
+    {
+      "viewport": "desktop",
+      "mobile": false,
+      "url": "https://govinda-journey.vercel.app/",
+      "elapsedMs": 188392,
+      "total": 61,
+      "passed": 61,
+      "failed": 0,
+      "checks": [
+        {
+          "viewport": "desktop",
+          "scope": "boot",
+          "name": "production-first-load",
+          "pass": true,
+          "details": {
+            "elapsedMs": 1024,
+            "url": "https://govinda-journey.vercel.app/",
+            "asset": "https://govinda-journey.vercel.app/assets/index-DBUAVggE.js"
+          },
+          "at": "2026-12-11T00:27:48.788Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "boot",
+          "name": "no-student-glb-request-on-default-v6-load",
+          "pass": true,
+          "details": {
+            "studentGlbCount": 0,
+            "studentGlbUrls": [],
+            "v6Request": {
+              "url": "https://govinda-journey.vercel.app/assets/V6App-qWHH9Yf7.js",
+              "timestamp": 26064.740112,
+              "type": "Script",
+              "initiatorType": "script"
+            },
+            "threeRequest": {
+              "url": "https://govinda-journey.vercel.app/assets/three-h7NrvzCW.js",
+              "timestamp": 26064.7406,
+              "type": "Script",
+              "initiatorType": "script"
+            },
+            "startDeltaMs": 0.48800000149640255,
+            "firstAssetRequests": [
+              {
+                "url": "https://govinda-journey.vercel.app/assets/index-DBUAVggE.js",
+                "timestamp": 26064.689234,
+                "type": "Script",
+                "initiatorType": "parser"
+              },
+              {
+                "url": "https://govinda-journey.vercel.app/assets/index-BR8XZYJi.css",
+                "timestamp": 26064.689405,
+                "type": "Stylesheet",
+                "initiatorType": "parser"
+              },
+              {
+                "url": "https://govinda-journey.vercel.app/assets/V6App-qWHH9Yf7.js",
+                "timestamp": 26064.740112,
+                "type": "Script",
+                "initiatorType": "script"
+              },
+              {
+                "url": "https://govinda-journey.vercel.app/assets/react-three-fiber.esm-RsOrFQKD.js",
+                "timestamp": 26064.740259,
+                "type": "Script",
+                "initiatorType": "script"
+              },
+              {
+                "url": "https://govinda-journey.vercel.app/assets/BufferGeometryUtils-ByRdRWCM.js",
+                "timestamp": 26064.740387,
+                "type": "Script",
+                "initiatorType": "script"
+              },
+              {
+                "url": "https://govinda-journey.vercel.app/assets/three-h7NrvzCW.js",
+                "timestamp": 26064.7406,
+                "type": "Script",
+                "initiatorType": "script"
+              },
+              {
+                "url": "https://govinda-journey.vercel.app/assets/react-P95ZXT1t.js",
+                "timestamp": 26064.74076,
+                "type": "Script",
+                "initiatorType": "script"
+              },
+              {
+                "url": "https://govinda-journey.vercel.app/assets/AutoMerge-Dn0ncw_-.js",
+                "timestamp": 26064.740905,
+                "type": "Script",
+                "initiatorType": "script"
+              },
+              {
+                "url": "https://govinda-journey.vercel.app/assets/V6App-B-vp7k_f.css",
+                "timestamp": 26064.741151,
+                "type": "Stylesheet",
+                "initiatorType": "script"
+              }
+            ]
+          },
+          "at": "2026-12-11T00:27:48.789Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "boot",
+          "name": "v6-three-requests-start-in-parallel",
+          "pass": true,
+          "details": {
+            "studentGlbCount": 0,
+            "studentGlbUrls": [],
+            "v6Request": {
+              "url": "https://govinda-journey.vercel.app/assets/V6App-qWHH9Yf7.js",
+              "timestamp": 26064.740112,
+              "type": "Script",
+              "initiatorType": "script"
+            },
+            "threeRequest": {
+              "url": "https://govinda-journey.vercel.app/assets/three-h7NrvzCW.js",
+              "timestamp": 26064.7406,
+              "type": "Script",
+              "initiatorType": "script"
+            },
+            "startDeltaMs": 0.48800000149640255,
+            "firstAssetRequests": [
+              {
+                "url": "https://govinda-journey.vercel.app/assets/index-DBUAVggE.js",
+                "timestamp": 26064.689234,
+                "type": "Script",
+                "initiatorType": "parser"
+              },
+              {
+                "url": "https://govinda-journey.vercel.app/assets/index-BR8XZYJi.css",
+                "timestamp": 26064.689405,
+                "type": "Stylesheet",
+                "initiatorType": "parser"
+              },
+              {
+                "url": "https://govinda-journey.vercel.app/assets/V6App-qWHH9Yf7.js",
+                "timestamp": 26064.740112,
+                "type": "Script",
+                "initiatorType": "script"
+              },
+              {
+                "url": "https://govinda-journey.vercel.app/assets/react-three-fiber.esm-RsOrFQKD.js",
+                "timestamp": 26064.740259,
+                "type": "Script",
+                "initiatorType": "script"
+              },
+              {
+                "url": "https://govinda-journey.vercel.app/assets/BufferGeometryUtils-ByRdRWCM.js",
+                "timestamp": 26064.740387,
+                "type": "Script",
+                "initiatorType": "script"
+              },
+              {
+                "url": "https://govinda-journey.vercel.app/assets/three-h7NrvzCW.js",
+                "timestamp": 26064.7406,
+                "type": "Script",
+                "initiatorType": "script"
+              },
+              {
+                "url": "https://govinda-journey.vercel.app/assets/react-P95ZXT1t.js",
+                "timestamp": 26064.74076,
+                "type": "Script",
+                "initiatorType": "script"
+              },
+              {
+                "url": "https://govinda-journey.vercel.app/assets/AutoMerge-Dn0ncw_-.js",
+                "timestamp": 26064.740905,
+                "type": "Script",
+                "initiatorType": "script"
+              },
+              {
+                "url": "https://govinda-journey.vercel.app/assets/V6App-B-vp7k_f.css",
+                "timestamp": 26064.741151,
+                "type": "Stylesheet",
+                "initiatorType": "script"
+              }
+            ]
+          },
+          "at": "2026-12-11T00:27:48.789Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "boot",
+          "name": "og-image-static-asset",
+          "pass": true,
+          "details": {
+            "url": "https://govinda-journey.vercel.app/og.jpg",
+            "status": 200,
+            "contentType": "image/jpeg",
+            "bytes": 52366,
+            "error": null
+          },
+          "at": "2026-12-11T00:27:48.859Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "system",
+          "name": "hardware-webgl-renderer",
+          "pass": true,
+          "details": {
+            "renderer": "ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)",
+            "context": "webgl2"
+          },
+          "at": "2026-12-11T00:27:48.867Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "system",
+          "name": "perf-read-api-available",
+          "pass": true,
+          "details": {
+            "perf": null,
+            "engine": {
+              "x": 0,
+              "y": 1.62,
+              "z": 10.5,
+              "yaw": 0,
+              "pitch": 0,
+              "grounded": true,
+              "pointerLocked": false,
+              "usingTouch": false,
+              "fixedDt": 0.008333333333333333,
+              "fixedSteps": 22,
+              "alpha": 0.23599999964237528,
+              "accumulator": 0.0019666666636864606
+            }
+          },
+          "at": "2026-12-11T00:27:48.878Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "menu",
+          "name": "first-load-menu",
+          "pass": true,
+          "details": {
+            "visible": true,
+            "primary": "Begin walking",
+            "startOver": false,
+            "controls": [
+              "WASD / arrows — move · Shift — sprint",
+              "Mouse — look · Space — jump",
+              "E — interact · J — journal · P — pause"
+            ],
+            "qualityButtons": [
+              "auto",
+              "high",
+              "balanced",
+              "lite"
+            ]
+          },
+          "at": "2026-12-11T00:27:48.880Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "menu",
+          "name": "control-copy-complete",
+          "pass": true,
+          "details": {
+            "controls": [
+              "WASD / arrows — move · Shift — sprint",
+              "Mouse — look · Space — jump",
+              "E — interact · J — journal · P — pause"
+            ],
+            "mobile": false
+          },
+          "at": "2026-12-11T00:27:48.880Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "menu",
+          "name": "begin-starts-at-origin",
+          "pass": true,
+          "details": {
+            "x": 0,
+            "y": 1.62,
+            "z": 10.5,
+            "yaw": 0
+          },
+          "at": "2026-12-11T00:27:48.966Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "controls",
+          "name": "desktop-keyboard-forward",
+          "pass": true,
+          "details": {
+            "zDelta": -1.5875283983884607
+          },
+          "at": "2026-12-11T00:27:49.494Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "controls",
+          "name": "desktop-space-jump",
+          "pass": true,
+          "details": {
+            "rise": 0.7274999999999996,
+            "endY": 1.62
+          },
+          "at": "2026-12-11T00:27:50.567Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "controls",
+          "name": "desktop-pointer-lock-mouse-look",
+          "pass": true,
+          "details": {
+            "yawDelta": -0.040499999999999994,
+            "pointerLocked": true
+          },
+          "at": "2026-12-11T00:27:50.974Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "controls",
+          "name": "pointer-lock-immediate-reacquire-no-page-error",
+          "pass": true,
+          "details": {
+            "lockedBeforeEscape": true,
+            "exitedPointerLock": true,
+            "errors": []
+          },
+          "at": "2026-12-11T00:27:51.373Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "save",
+          "name": "reload-offers-continue-and-start-over",
+          "pass": true,
+          "details": {
+            "primary": "Continue the journey",
+            "startOver": true
+          },
+          "at": "2026-12-11T00:27:55.025Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "save",
+          "name": "continue-restores-position",
+          "pass": true,
+          "details": {
+            "beforeReload": {
+              "x": 0,
+              "y": 1.62,
+              "z": 8.860000000000001,
+              "yaw": -0.040499999999999994
+            },
+            "resumed": {
+              "x": 0,
+              "y": 1.62,
+              "z": 8.860000000000001,
+              "yaw": -0.040499999999999994
+            }
+          },
+          "at": "2026-12-11T00:27:55.038Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "save",
+          "name": "start-over-clears-save-and-restores-origin",
+          "pass": true,
+          "details": {
+            "flags": 0,
+            "chapters": 0,
+            "x": 0,
+            "z": 10.5,
+            "dialogsSeen": [
+              {
+                "type": "confirm",
+                "message": "Start over and clear the saved journey?"
+              },
+              {
+                "type": "confirm",
+                "message": "Reset the saved journey?"
+              }
+            ]
+          },
+          "at": "2026-12-11T00:27:55.202Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "system",
+          "name": "pause-opens",
+          "pass": true,
+          "details": {
+            "phase": "paused",
+            "pauseHit": {
+              "tag": "BUTTON",
+              "className": "",
+              "text": "Pau e"
+            }
+          },
+          "at": "2026-12-11T00:27:56.150Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "system",
+          "name": "resume-works",
+          "pass": true,
+          "details": {
+            "phase": "playing"
+          },
+          "at": "2026-12-11T00:27:56.389Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "system",
+          "name": "reset-clears-and-restores",
+          "pass": true,
+          "details": {
+            "phase": "playing",
+            "x": 0,
+            "z": 10.5,
+            "dialogsSeen": [
+              {
+                "type": "confirm",
+                "message": "Start over and clear the saved journey?"
+              },
+              {
+                "type": "confirm",
+                "message": "Reset the saved journey?"
+              }
+            ]
+          },
+          "at": "2026-12-11T00:27:57.027Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "audio",
+          "name": "mute-button-persists-localstorage",
+          "pass": true,
+          "details": {
+            "text": "Muted",
+            "stored": "1"
+          },
+          "at": "2026-12-11T00:27:57.477Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "audio",
+          "name": "mute-survives-reload",
+          "pass": true,
+          "details": {
+            "mutedButton": true,
+            "stored": "1"
+          },
+          "at": "2026-12-11T00:27:58.234Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "audio",
+          "name": "unmute-restores-sound-state",
+          "pass": true,
+          "details": {
+            "soundButton": true,
+            "stored": "0"
+          },
+          "at": "2026-12-11T00:27:58.674Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "journal",
+          "name": "initial-open",
+          "pass": true,
+          "details": {},
+          "at": "2026-12-11T00:27:58.976Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "journal",
+          "name": "initial-facts-links",
+          "pass": true,
+          "details": {
+            "sections": 8,
+            "complete": 0,
+            "locked": 7,
+            "facts": 2,
+            "links": [
+              {
+                "href": "https://govinda-01.vercel.app/",
+                "target": "_blank",
+                "rel": "noreferrer"
+              },
+              {
+                "href": "https://govinda-01.vercel.app/Govinda_Chauhan_Resume_Variant_B2.pdf",
+                "target": "_blank",
+                "rel": "noreferrer"
+              }
+            ],
+            "linkCount": 2
+          },
+          "at": "2026-12-11T00:27:58.978Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "journal",
+          "name": "initial-close",
+          "pass": true,
+          "details": {},
+          "at": "2026-12-11T00:27:59.237Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "world",
+          "name": "chapter-data-available",
+          "pass": true,
+          "details": {
+            "count": 8
+          },
+          "at": "2026-12-11T00:27:59.240Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "chapter:origin",
+          "name": "interact:origin-lamp-0",
+          "pass": true,
+          "details": {
+            "attempts": [
+              {
+                "side": "north-close",
+                "nav": true,
+                "prompt": "origin-lamp-0",
+                "x": -6.717929620961614,
+                "z": 4.903308922871637,
+                "distance": 0.7526152554788509,
+                "yaw": -0.040500000000000064
+              }
+            ],
+            "dialogueOpened": true,
+            "closed": true,
+            "flag": "origin-lamp-0",
+            "flagSet": true
+          },
+          "at": "2026-12-11T00:28:03.700Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "chapter:origin",
+          "name": "interact:origin-lamp-1",
+          "pass": true,
+          "details": {
+            "attempts": [
+              {
+                "side": "north-close",
+                "nav": true,
+                "prompt": "origin-lamp-1",
+                "x": -4.588998527937181,
+                "z": 3.3098731152048813,
+                "distance": 0.8599434903757895,
+                "yaw": -0.24075000000000005
+              }
+            ],
+            "dialogueOpened": true,
+            "closed": true,
+            "flag": "origin-lamp-1",
+            "flagSet": true
+          },
+          "at": "2026-12-11T00:28:05.795Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "chapter:origin",
+          "name": "interact:origin-lamp-2",
+          "pass": true,
+          "details": {
+            "attempts": [
+              {
+                "side": "north-close",
+                "nav": true,
+                "prompt": "origin-lamp-2",
+                "x": -2.687531578652664,
+                "z": 1.4469816401958522,
+                "distance": 0.7994260681732233,
+                "yaw": -0.19350000000000003
+              }
+            ],
+            "dialogueOpened": true,
+            "closed": true,
+            "flag": "origin-lamp-2",
+            "flagSet": true
+          },
+          "at": "2026-12-11T00:28:07.655Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "chapter:origin",
+          "name": "interact:younger-echo",
+          "pass": true,
+          "details": {
+            "attempts": [
+              {
+                "side": "north-close",
+                "nav": true,
+                "prompt": "younger-echo",
+                "x": -1.7603409385703637,
+                "z": 5.96683649845883,
+                "distance": 1.021096184325199,
+                "yaw": 6.236999999999999
+              }
+            ],
+            "dialogueOpened": true,
+            "closed": true,
+            "flag": "origin-echo-heard",
+            "flagSet": true
+          },
+          "at": "2026-12-11T00:28:11.686Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "chapter:origin",
+          "name": "chapter-complete",
+          "pass": true,
+          "details": {
+            "interactionsOk": true,
+            "chapter": "origin"
+          },
+          "at": "2026-12-11T00:28:11.687Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "chapter:iit",
+          "name": "interact:iit-artifact-0",
+          "pass": true,
+          "details": {
+            "attempts": [
+              {
+                "side": "north-close",
+                "nav": true,
+                "prompt": "iit-artifact-0",
+                "x": -7.59346959354358,
+                "z": -38.52052712469731,
+                "distance": 0.6858716739954429,
+                "yaw": 12.626999999999997
+              }
+            ],
+            "dialogueOpened": true,
+            "closed": true,
+            "flag": "iit-artifact-0",
+            "flagSet": true
+          },
+          "at": "2026-12-11T00:28:25.293Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "chapter:iit",
+          "name": "interact:iit-artifact-1",
+          "pass": true,
+          "details": {
+            "attempts": [
+              {
+                "side": "north-close",
+                "nav": true,
+                "prompt": "iit-artifact-1",
+                "x": 3.1228468606776327,
+                "z": -48.511117332052116,
+                "distance": 1.0402495020028262,
+                "yaw": 19.140749999999993
+              }
+            ],
+            "dialogueOpened": true,
+            "closed": true,
+            "flag": "iit-artifact-1",
+            "flagSet": true
+          },
+          "at": "2026-12-11T00:28:30.547Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "chapter:iit",
+          "name": "interact:iit-artifact-2",
+          "pass": true,
+          "details": {
+            "attempts": [
+              {
+                "side": "north-close",
+                "nav": true,
+                "prompt": "iit-artifact-2",
+                "x": 7.527839038878688,
+                "z": -39.24532082148203,
+                "distance": 0.981490173935996,
+                "yaw": 31.374
+              }
+            ],
+            "dialogueOpened": true,
+            "closed": true,
+            "flag": "iit-artifact-2",
+            "flagSet": true
+          },
+          "at": "2026-12-11T00:28:36.596Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "chapter:iit",
+          "name": "chapter-complete",
+          "pass": true,
+          "details": {
+            "interactionsOk": true,
+            "chapter": "iit"
+          },
+          "at": "2026-12-11T00:28:36.597Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "chapter:weekend",
+          "name": "mechanic-open:weekend-mechanic",
+          "pass": true,
+          "details": {
+            "attempts": [
+              {
+                "side": "north-close",
+                "nav": true,
+                "prompt": "weekend-mechanic",
+                "x": 0.318535244363798,
+                "z": -90.379674902334,
+                "distance": 1.4556057450291342,
+                "yaw": 44.25974999999998
+              }
+            ],
+            "mechanic": "build-order",
+            "mechanicChapter": "weekend"
+          },
+          "at": "2026-12-11T00:28:52.499Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "chapter:weekend",
+          "name": "mechanic-complete",
+          "pass": true,
+          "details": {
+            "clicked": true,
+            "complete": true,
+            "mechanicOpen": false
+          },
+          "at": "2026-12-11T00:28:53.591Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "chapter:weekend",
+          "name": "chapter-complete",
+          "pass": true,
+          "details": {
+            "interactionsOk": true,
+            "chapter": "weekend"
+          },
+          "at": "2026-12-11T00:28:53.591Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "chapter:alive",
+          "name": "interact:alive-sensor-0",
+          "pass": true,
+          "details": {
+            "attempts": [
+              {
+                "side": "north-close",
+                "nav": true,
+                "prompt": "commuter",
+                "x": -2.8305887243378534,
+                "z": -128.36540374069577,
+                "distance": 0.8516167543948822,
+                "yaw": 56.75399999999999
+              },
+              {
+                "side": "north",
+                "nav": true,
+                "prompt": "commuter",
+                "x": -3.171818063070434,
+                "z": -127.77573325916593,
+                "distance": 1.4345930418914423,
+                "yaw": 56.57399999999999
+              },
+              {
+                "side": "north-east",
+                "nav": true,
+                "prompt": "alive-sensor-0",
+                "x": -2.058899027790547,
+                "z": -128.44417696598043,
+                "distance": 1.20703748850154,
+                "yaw": 57.19949999999999
+              }
+            ],
+            "dialogueOpened": true,
+            "closed": true,
+            "flag": "alive-sensor-0",
+            "flagSet": true
+          },
+          "at": "2026-12-11T00:29:09.440Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "chapter:alive",
+          "name": "interact:alive-sensor-1",
+          "pass": true,
+          "details": {
+            "attempts": [
+              {
+                "side": "north-close",
+                "nav": true,
+                "prompt": "alive-sensor-1",
+                "x": 2.0307062708039347,
+                "z": -138.00844511628958,
+                "distance": 0.7921502439515631,
+                "yaw": 69.03224999999999
+              }
+            ],
+            "dialogueOpened": true,
+            "closed": true,
+            "flag": "alive-sensor-1",
+            "flagSet": true
+          },
+          "at": "2026-12-11T00:29:13.371Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "chapter:alive",
+          "name": "interact:alive-sensor-2",
+          "pass": true,
+          "details": {
+            "attempts": [
+              {
+                "side": "north-close",
+                "nav": true,
+                "prompt": "alive-sensor-2",
+                "x": 3.446793144651219,
+                "z": -127.81958276506951,
+                "distance": 0.8992636847353863,
+                "yaw": 81.47475
+              }
+            ],
+            "dialogueOpened": true,
+            "closed": true,
+            "flag": "alive-sensor-2",
+            "flagSet": true
+          },
+          "at": "2026-12-11T00:29:18.358Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "chapter:alive",
+          "name": "chapter-complete",
+          "pass": true,
+          "details": {
+            "interactionsOk": true,
+            "chapter": "alive"
+          },
+          "at": "2026-12-11T00:29:18.359Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "chapter:signflow",
+          "name": "mechanic-open:signflow-mechanic",
+          "pass": true,
+          "details": {
+            "attempts": [
+              {
+                "side": "north-close",
+                "nav": false,
+                "navDetails": {
+                  "reason": null,
+                  "navigationAttempts": [
+                    {
+                      "attempt": 1,
+                      "plan": "pass",
+                      "rawCells": 216,
+                      "simplified": 29,
+                      "segmentFailure": {
+                        "segment": 1,
+                        "waypoint": {
+                          "x": 1.825000000000001,
+                          "z": -127.82499999999999
+                        },
+                        "driven": {
+                          "pass": false,
+                          "reason": "timeout",
+                          "x": 3.1409663940564183,
+                          "z": -127.8226694819442,
+                          "distance": 1.315968457676801,
+                          "elapsedMs": 2876
+                        }
+                      },
+                      "end": {
+                        "x": 3.1409663940564183,
+                        "y": 1.62,
+                        "z": -127.8226694819442,
+                        "yaw": 95.814
+                      },
+                      "remaining": 50.82249493511122,
+                      "clearRemaining": 50.580698420714526,
+                      "clearEnd": {
+                        "x": 0.2772542485937369,
+                        "z": -178.32223587092622
+                      }
+                    },
+                    {
+                      "attempt": 2,
+                      "plan": "pass",
+                      "rawCells": 216,
+                      "simplified": 29,
+                      "segmentFailure": {
+                        "segment": 1,
+                        "waypoint": {
+                          "x": 1.825000000000001,
+                          "z": -127.82499999999999
+                        },
+                        "driven": {
+                          "pass": false,
+                          "reason": "stalled",
+                          "x": 3.1409663940564183,
+                          "z": -127.8226694819442,
+                          "distance": 1.315968457676801,
+                          "elapsedMs": 2666
+                        }
+                      },
+                      "end": {
+                        "x": 3.1409663940564183,
+                        "y": 1.62,
+                        "z": -127.8226694819442,
+                        "yaw": 95.814
+                      },
+                      "remaining": 50.82249493511122,
+                      "clearRemaining": 50.580698420714526,
+                      "clearEnd": {
+                        "x": 0.2772542485937369,
+                        "z": -178.32223587092622
+                      }
+                    },
+                    {
+                      "attempt": 3,
+                      "plan": "pass",
+                      "rawCells": 216,
+                      "simplified": 29,
+                      "segmentFailure": {
+                        "segment": 1,
+                        "waypoint": {
+                          "x": 1.825000000000001,
+                          "z": -127.82499999999999
+                        },
+                        "driven": {
+                          "pass": false,
+                          "reason": "stalled",
+                          "x": 3.1409663940564183,
+                          "z": -127.8226694819442,
+                          "distance": 1.315968457676801,
+                          "elapsedMs": 2604
+                        }
+                      },
+                      "end": {
+                        "x": 3.1409663940564183,
+                        "y": 1.62,
+                        "z": -127.8226694819442,
+                        "yaw": 95.814
+                      },
+                      "remaining": 50.82249493511122,
+                      "clearRemaining": 50.580698420714526,
+                      "clearEnd": {
+                        "x": 0.2772542485937369,
+                        "z": -178.32223587092622
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "side": "north",
+                "nav": false,
+                "navDetails": {
+                  "reason": null,
+                  "navigationAttempts": [
+                    {
+                      "attempt": 1,
+                      "plan": "pass",
+                      "rawCells": 215,
+                      "simplified": 28,
+                      "segmentFailure": {
+                        "segment": 1,
+                        "waypoint": {
+                          "x": 1.825000000000001,
+                          "z": -127.82499999999999
+                        },
+                        "driven": {
+                          "pass": false,
+                          "reason": "stalled",
+                          "x": 3.1409663940564183,
+                          "z": -127.8226694819442,
+                          "distance": 1.315968457676801,
+                          "elapsedMs": 2608
+                        }
+                      },
+                      "end": {
+                        "x": 3.1409663940564183,
+                        "y": 1.62,
+                        "z": -127.8226694819442,
+                        "yaw": 95.814
+                      },
+                      "remaining": 50.323341114351194,
+                      "clearRemaining": 50.323341114351194,
+                      "clearEnd": {
+                        "x": 0.2,
+                        "z": -178.06
+                      }
+                    },
+                    {
+                      "attempt": 2,
+                      "plan": "pass",
+                      "rawCells": 215,
+                      "simplified": 28,
+                      "segmentFailure": {
+                        "segment": 1,
+                        "waypoint": {
+                          "x": 1.825000000000001,
+                          "z": -127.82499999999999
+                        },
+                        "driven": {
+                          "pass": false,
+                          "reason": "stalled",
+                          "x": 3.1409663940564183,
+                          "z": -127.8226694819442,
+                          "distance": 1.315968457676801,
+                          "elapsedMs": 2608
+                        }
+                      },
+                      "end": {
+                        "x": 3.1409663940564183,
+                        "y": 1.62,
+                        "z": -127.8226694819442,
+                        "yaw": 95.814
+                      },
+                      "remaining": 50.323341114351194,
+                      "clearRemaining": 50.323341114351194,
+                      "clearEnd": {
+                        "x": 0.2,
+                        "z": -178.06
+                      }
+                    },
+                    {
+                      "attempt": 3,
+                      "plan": "pass",
+                      "rawCells": 215,
+                      "simplified": 28,
+                      "segmentFailure": {
+                        "segment": 1,
+                        "waypoint": {
+                          "x": 1.825000000000001,
+                          "z": -127.82499999999999
+                        },
+                        "driven": {
+                          "pass": false,
+                          "reason": "stalled",
+                          "x": 3.1409663940564183,
+                          "z": -127.8226694819442,
+                          "distance": 1.315968457676801,
+                          "elapsedMs": 2607
+                        }
+                      },
+                      "end": {
+                        "x": 3.1409663940564183,
+                        "y": 1.62,
+                        "z": -127.8226694819442,
+                        "yaw": 95.814
+                      },
+                      "remaining": 50.323341114351194,
+                      "clearRemaining": 50.323341114351194,
+                      "clearEnd": {
+                        "x": 0.2,
+                        "z": -178.06
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "side": "north-east",
+                "nav": false,
+                "navDetails": {
+                  "reason": null,
+                  "navigationAttempts": [
+                    {
+                      "attempt": 1,
+                      "plan": "pass",
+                      "rawCells": 216,
+                      "simplified": 30,
+                      "segmentFailure": {
+                        "segment": 1,
+                        "waypoint": {
+                          "x": 2.200000000000001,
+                          "z": -127.82499999999999
+                        },
+                        "driven": {
+                          "pass": false,
+                          "reason": "timeout",
+                          "x": 3.1409663940564183,
+                          "z": -127.8226694819442,
+                          "distance": 0.9409692800819509,
+                          "elapsedMs": 2610
+                        }
+                      },
+                      "end": {
+                        "x": 3.1409663940564183,
+                        "y": 1.62,
+                        "z": -127.8226694819442,
+                        "yaw": 95.814
+                      },
+                      "remaining": 50.96623334010038,
+                      "clearRemaining": 50.544669073085984,
+                      "clearEnd": {
+                        "x": 1.4340323733655778,
+                        "z": -178.33850806705317
+                      }
+                    },
+                    {
+                      "attempt": 2,
+                      "plan": "pass",
+                      "rawCells": 216,
+                      "simplified": 30,
+                      "segmentFailure": {
+                        "segment": 1,
+                        "waypoint": {
+                          "x": 2.200000000000001,
+                          "z": -127.82499999999999
+                        },
+                        "driven": {
+                          "pass": false,
+                          "reason": "stalled",
+                          "x": 3.1409663940564183,
+                          "z": -127.8226694819442,
+                          "distance": 0.9409692800819509,
+                          "elapsedMs": 2666
+                        }
+                      },
+                      "end": {
+                        "x": 3.1409663940564183,
+                        "y": 1.62,
+                        "z": -127.8226694819442,
+                        "yaw": 95.814
+                      },
+                      "remaining": 50.96623334010038,
+                      "clearRemaining": 50.544669073085984,
+                      "clearEnd": {
+                        "x": 1.4340323733655778,
+                        "z": -178.33850806705317
+                      }
+                    },
+                    {
+                      "attempt": 3,
+                      "plan": "pass",
+                      "rawCells": 216,
+                      "simplified": 30,
+                      "segmentFailure": {
+                        "segment": 1,
+                        "waypoint": {
+                          "x": 2.200000000000001,
+                          "z": -127.82499999999999
+                        },
+                        "driven": {
+                          "pass": false,
+                          "reason": "stalled",
+                          "x": 3.1409663940564183,
+                          "z": -127.8226694819442,
+                          "distance": 0.9409692800819509,
+                          "elapsedMs": 2664
+                        }
+                      },
+                      "end": {
+                        "x": 3.1409663940564183,
+                        "y": 1.62,
+                        "z": -127.8226694819442,
+                        "yaw": 95.814
+                      },
+                      "remaining": 50.96623334010038,
+                      "clearRemaining": 50.544669073085984,
+                      "clearEnd": {
+                        "x": 1.4340323733655778,
+                        "z": -178.33850806705317
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "side": "north-west",
+                "nav": false,
+                "navDetails": {
+                  "reason": null,
+                  "navigationAttempts": [
+                    {
+                      "attempt": 1,
+                      "plan": "pass",
+                      "rawCells": 220,
+                      "simplified": 30,
+                      "segmentFailure": {
+                        "segment": 1,
+                        "waypoint": {
+                          "x": 2.116666666666668,
+                          "z": -127.86666666666666
+                        },
+                        "driven": {
+                          "pass": false,
+                          "reason": "timeout",
+                          "x": 3.1409663940564183,
+                          "z": -127.8226694819442,
+                          "distance": 1.025244206905954,
+                          "elapsedMs": 2619
+                        }
+                      },
+                      "end": {
+                        "x": 3.1409663940564183,
+                        "y": 1.62,
+                        "z": -127.8226694819442,
+                        "yaw": 95.77574999999999
+                      },
+                      "remaining": 51.075753672118964,
+                      "clearRemaining": 50.64444610207916,
+                      "clearEnd": {
+                        "x": -0.4659676266344221,
+                        "z": -178.33850806705317
+                      }
+                    },
+                    {
+                      "attempt": 2,
+                      "plan": "pass",
+                      "rawCells": 220,
+                      "simplified": 30,
+                      "segmentFailure": {
+                        "segment": 1,
+                        "waypoint": {
+                          "x": 2.116666666666668,
+                          "z": -127.86666666666666
+                        },
+                        "driven": {
+                          "pass": false,
+                          "reason": "stalled",
+                          "x": 3.1409663940564183,
+                          "z": -127.8226694819442,
+                          "distance": 1.025244206905954,
+                          "elapsedMs": 2663
+                        }
+                      },
+                      "end": {
+                        "x": 3.1409663940564183,
+                        "y": 1.62,
+                        "z": -127.8226694819442,
+                        "yaw": 95.77574999999999
+                      },
+                      "remaining": 51.075753672118964,
+                      "clearRemaining": 50.64444610207916,
+                      "clearEnd": {
+                        "x": -0.4659676266344221,
+                        "z": -178.33850806705317
+                      }
+                    },
+                    {
+                      "attempt": 3,
+                      "plan": "pass",
+                      "rawCells": 220,
+                      "simplified": 30,
+                      "segmentFailure": {
+                        "segment": 1,
+                        "waypoint": {
+                          "x": 2.116666666666668,
+                          "z": -127.86666666666666
+                        },
+                        "driven": {
+                          "pass": false,
+                          "reason": "stalled",
+                          "x": 3.1409663940564183,
+                          "z": -127.8226694819442,
+                          "distance": 1.025244206905954,
+                          "elapsedMs": 2664
+                        }
+                      },
+                      "end": {
+                        "x": 3.1409663940564183,
+                        "y": 1.62,
+                        "z": -127.8226694819442,
+                        "yaw": 95.77574999999999
+                      },
+                      "remaining": 51.075753672118964,
+                      "clearRemaining": 50.64444610207916,
+                      "clearEnd": {
+                        "x": -0.4659676266344221,
+                        "z": -178.33850806705317
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "side": "south-close",
+                "nav": true,
+                "prompt": "signflow-mechanic",
+                "x": -0.04042931811198957,
+                "z": -180.673675361358,
+                "distance": 1.296169426864481,
+                "yaw": 97.51499999999994
+              }
+            ],
+            "mechanic": "sign-match",
+            "mechanicChapter": "signflow"
+          },
+          "at": "2026-12-11T00:30:09.329Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "chapter:signflow",
+          "name": "mechanic-complete",
+          "pass": true,
+          "details": {
+            "clicked": true,
+            "complete": true,
+            "mechanicOpen": false
+          },
+          "at": "2026-12-11T00:30:10.520Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "chapter:signflow",
+          "name": "chapter-complete",
+          "pass": true,
+          "details": {
+            "interactionsOk": true,
+            "chapter": "signflow"
+          },
+          "at": "2026-12-11T00:30:10.521Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "chapter:ent",
+          "name": "mechanic-open:ent-mechanic",
+          "pass": true,
+          "details": {
+            "attempts": [
+              {
+                "side": "north-close",
+                "nav": true,
+                "prompt": "ent-mechanic",
+                "x": 0.21001445981365863,
+                "z": -221.97834691654288,
+                "distance": 1.5256248843548228,
+                "yaw": 113.08724999999994
+              }
+            ],
+            "mechanic": "shard-balance",
+            "mechanicChapter": "ent"
+          },
+          "at": "2026-12-11T00:30:21.774Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "chapter:ent",
+          "name": "mechanic-complete",
+          "pass": true,
+          "details": {
+            "clicked": true,
+            "complete": true,
+            "mechanicOpen": false
+          },
+          "at": "2026-12-11T00:30:23.970Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "chapter:ent",
+          "name": "chapter-complete",
+          "pass": true,
+          "details": {
+            "interactionsOk": true,
+            "chapter": "ent"
+          },
+          "at": "2026-12-11T00:30:23.971Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "chapter:coagent",
+          "name": "mechanic-open:coagent-mechanic",
+          "pass": true,
+          "details": {
+            "attempts": [
+              {
+                "side": "north-close",
+                "nav": true,
+                "prompt": "coagent-mechanic",
+                "x": 0.38654768683884866,
+                "z": -266.39933463119195,
+                "distance": 1.2343852335019747,
+                "yaw": 132.19875000000005
+              }
+            ],
+            "mechanic": "evidence-post",
+            "mechanicChapter": "coagent"
+          },
+          "at": "2026-12-11T00:30:38.999Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "chapter:coagent",
+          "name": "mechanic-complete",
+          "pass": true,
+          "details": {
+            "clicked": true,
+            "complete": true,
+            "mechanicOpen": false
+          },
+          "at": "2026-12-11T00:30:39.954Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "chapter:coagent",
+          "name": "chapter-complete",
+          "pass": true,
+          "details": {
+            "interactionsOk": true,
+            "chapter": "coagent"
+          },
+          "at": "2026-12-11T00:30:39.955Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "chapter:workshop",
+          "name": "mechanic-open:workshop-mechanic",
+          "pass": true,
+          "details": {
+            "attempts": [
+              {
+                "side": "north-close",
+                "nav": true,
+                "prompt": "workshop-mechanic",
+                "x": -0.055555393170034585,
+                "z": -310.6954927640794,
+                "distance": 0.9062117531477039,
+                "yaw": 150.79950000000017
+              }
+            ],
+            "mechanic": "workshop-questions",
+            "mechanicChapter": "workshop"
+          },
+          "at": "2026-12-11T00:30:54.221Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "chapter:workshop",
+          "name": "mechanic-complete",
+          "pass": true,
+          "details": {
+            "clicked": true,
+            "complete": true,
+            "mechanicOpen": false
+          },
+          "at": "2026-12-11T00:30:55.221Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "chapter:workshop",
+          "name": "chapter-complete",
+          "pass": true,
+          "details": {
+            "interactionsOk": true,
+            "chapter": "workshop"
+          },
+          "at": "2026-12-11T00:30:55.222Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "finale",
+          "name": "overlay-visible",
+          "pass": true,
+          "details": {
+            "visible": true,
+            "links": [
+              {
+                "text": "Portfolio",
+                "href": "https://govinda-01.vercel.app/",
+                "target": "_blank",
+                "rel": "noreferrer"
+              },
+              {
+                "text": "Résumé",
+                "href": "https://govinda-01.vercel.app/Govinda_Chauhan_Resume_Variant_B2.pdf",
+                "target": "_blank",
+                "rel": "noreferrer"
+              },
+              {
+                "text": "GitHub",
+                "href": "https://github.com/GC-WORK11",
+                "target": "_blank",
+                "rel": "noreferrer"
+              }
+            ],
+            "buttons": [
+              "Keep walking",
+              "Play again"
+            ]
+          },
+          "at": "2026-12-11T00:30:55.728Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "finale",
+          "name": "overlay-links",
+          "pass": true,
+          "details": {
+            "visible": true,
+            "links": [
+              {
+                "text": "Portfolio",
+                "href": "https://govinda-01.vercel.app/",
+                "target": "_blank",
+                "rel": "noreferrer"
+              },
+              {
+                "text": "Résumé",
+                "href": "https://govinda-01.vercel.app/Govinda_Chauhan_Resume_Variant_B2.pdf",
+                "target": "_blank",
+                "rel": "noreferrer"
+              },
+              {
+                "text": "GitHub",
+                "href": "https://github.com/GC-WORK11",
+                "target": "_blank",
+                "rel": "noreferrer"
+              }
+            ],
+            "buttons": [
+              "Keep walking",
+              "Play again"
+            ]
+          },
+          "at": "2026-12-11T00:30:55.728Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "finale",
+          "name": "overlay-buttons-present",
+          "pass": true,
+          "details": {
+            "visible": true,
+            "links": [
+              {
+                "text": "Portfolio",
+                "href": "https://govinda-01.vercel.app/",
+                "target": "_blank",
+                "rel": "noreferrer"
+              },
+              {
+                "text": "Résumé",
+                "href": "https://govinda-01.vercel.app/Govinda_Chauhan_Resume_Variant_B2.pdf",
+                "target": "_blank",
+                "rel": "noreferrer"
+              },
+              {
+                "text": "GitHub",
+                "href": "https://github.com/GC-WORK11",
+                "target": "_blank",
+                "rel": "noreferrer"
+              }
+            ],
+            "buttons": [
+              "Keep walking",
+              "Play again"
+            ]
+          },
+          "at": "2026-12-11T00:30:55.728Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "finale",
+          "name": "play-again-resets-journey",
+          "pass": true,
+          "details": {
+            "overlayGone": true,
+            "phase": "playing",
+            "finished": false,
+            "flags": 0,
+            "chapters": 0,
+            "x": 0,
+            "z": 10.5
+          },
+          "at": "2026-12-11T00:30:56.105Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "system",
+          "name": "perf-governor-sample-valid",
+          "pass": true,
+          "details": {
+            "fps": 60,
+            "frameMs": 16.68,
+            "worstMs": 17.5,
+            "drawCalls": 46,
+            "triangles": 43076,
+            "geometries": 160,
+            "textures": 28,
+            "quality": "auto",
+            "refreshHz": 60,
+            "canvasWidth": 1440,
+            "canvasHeight": 813,
+            "devicePixelRatio": 1
+          },
+          "at": "2026-12-11T00:30:56.106Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "system",
+          "name": "zero-console-errors",
+          "pass": true,
+          "details": {
+            "consoleErrors": []
+          },
+          "at": "2026-12-11T00:30:56.106Z"
+        },
+        {
+          "viewport": "desktop",
+          "scope": "system",
+          "name": "zero-page-errors",
+          "pass": true,
+          "details": {
+            "pageErrors": []
+          },
+          "at": "2026-12-11T00:30:56.106Z"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "checks": 61,
+    "passed": 61,
+    "failed": 0
+  }
+}
