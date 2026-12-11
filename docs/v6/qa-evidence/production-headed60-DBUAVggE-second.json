@@ -1,0 +1,724 @@
+{
+  "generatedAt": "2026-12-11T00:29:35.871Z",
+  "asset": "https://govinda-journey.vercel.app/assets/index-DBUAVggE.js",
+  "mode": "headed-60hz-desktop",
+  "samples": [
+    {
+      "now": 1759.7999999970198,
+      "perf": null,
+      "renderer": {
+        "calls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "pixelRatio": 1
+      },
+      "canvasWidth": 1432,
+      "canvasHeight": 809,
+      "devicePixelRatio": 1,
+      "phase": "playing"
+    },
+    {
+      "now": 2263.7999999970198,
+      "perf": null,
+      "renderer": {
+        "calls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "pixelRatio": 1
+      },
+      "canvasWidth": 1432,
+      "canvasHeight": 809,
+      "devicePixelRatio": 1,
+      "phase": "playing"
+    },
+    {
+      "now": 2767.7999999970198,
+      "perf": {
+        "fps": 46.2,
+        "frameMs": 21.63,
+        "worstMs": 313.6,
+        "drawCalls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "quality": "auto",
+        "refreshHz": 60
+      },
+      "renderer": {
+        "calls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "pixelRatio": 1
+      },
+      "canvasWidth": 1432,
+      "canvasHeight": 809,
+      "devicePixelRatio": 1,
+      "phase": "playing"
+    },
+    {
+      "now": 3271.699999999255,
+      "perf": {
+        "fps": 46.2,
+        "frameMs": 21.63,
+        "worstMs": 313.6,
+        "drawCalls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "quality": "auto",
+        "refreshHz": 60
+      },
+      "renderer": {
+        "calls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "pixelRatio": 1
+      },
+      "canvasWidth": 1432,
+      "canvasHeight": 809,
+      "devicePixelRatio": 1,
+      "phase": "playing"
+    },
+    {
+      "now": 3775.7999999970198,
+      "perf": {
+        "fps": 46.2,
+        "frameMs": 21.63,
+        "worstMs": 313.6,
+        "drawCalls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "quality": "auto",
+        "refreshHz": 60
+      },
+      "renderer": {
+        "calls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "pixelRatio": 1
+      },
+      "canvasWidth": 1432,
+      "canvasHeight": 809,
+      "devicePixelRatio": 1,
+      "phase": "playing"
+    },
+    {
+      "now": 4280.29999999702,
+      "perf": {
+        "fps": 60,
+        "frameMs": 16.66,
+        "worstMs": 17.4,
+        "drawCalls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "quality": "auto",
+        "refreshHz": 60
+      },
+      "renderer": {
+        "calls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "pixelRatio": 1
+      },
+      "canvasWidth": 1432,
+      "canvasHeight": 809,
+      "devicePixelRatio": 1,
+      "phase": "playing"
+    },
+    {
+      "now": 4783.099999997765,
+      "perf": {
+        "fps": 60,
+        "frameMs": 16.66,
+        "worstMs": 17.4,
+        "drawCalls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "quality": "auto",
+        "refreshHz": 60
+      },
+      "renderer": {
+        "calls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "pixelRatio": 1
+      },
+      "canvasWidth": 1432,
+      "canvasHeight": 809,
+      "devicePixelRatio": 1,
+      "phase": "playing"
+    },
+    {
+      "now": 5286.5,
+      "perf": {
+        "fps": 60,
+        "frameMs": 16.66,
+        "worstMs": 17.4,
+        "drawCalls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "quality": "auto",
+        "refreshHz": 60
+      },
+      "renderer": {
+        "calls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "pixelRatio": 1
+      },
+      "canvasWidth": 1432,
+      "canvasHeight": 809,
+      "devicePixelRatio": 1,
+      "phase": "playing"
+    },
+    {
+      "now": 5790.599999997765,
+      "perf": {
+        "fps": 60,
+        "frameMs": 16.67,
+        "worstMs": 17.7,
+        "drawCalls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "quality": "auto",
+        "refreshHz": 60
+      },
+      "renderer": {
+        "calls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "pixelRatio": 1
+      },
+      "canvasWidth": 1432,
+      "canvasHeight": 809,
+      "devicePixelRatio": 1,
+      "phase": "playing"
+    },
+    {
+      "now": 6294.39999999851,
+      "perf": {
+        "fps": 60,
+        "frameMs": 16.67,
+        "worstMs": 17.7,
+        "drawCalls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "quality": "auto",
+        "refreshHz": 60
+      },
+      "renderer": {
+        "calls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "pixelRatio": 1
+      },
+      "canvasWidth": 1432,
+      "canvasHeight": 809,
+      "devicePixelRatio": 1,
+      "phase": "playing"
+    },
+    {
+      "now": 6797.5,
+      "perf": {
+        "fps": 60,
+        "frameMs": 16.67,
+        "worstMs": 17.7,
+        "drawCalls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "quality": "auto",
+        "refreshHz": 60
+      },
+      "renderer": {
+        "calls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "pixelRatio": 1
+      },
+      "canvasWidth": 1432,
+      "canvasHeight": 809,
+      "devicePixelRatio": 1,
+      "phase": "playing"
+    },
+    {
+      "now": 7301.29999999702,
+      "perf": {
+        "fps": 60,
+        "frameMs": 16.66,
+        "worstMs": 17.6,
+        "drawCalls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "quality": "auto",
+        "refreshHz": 60
+      },
+      "renderer": {
+        "calls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "pixelRatio": 1
+      },
+      "canvasWidth": 1432,
+      "canvasHeight": 809,
+      "devicePixelRatio": 1,
+      "phase": "playing"
+    },
+    {
+      "now": 7803.29999999702,
+      "perf": {
+        "fps": 60,
+        "frameMs": 16.66,
+        "worstMs": 17.6,
+        "drawCalls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "quality": "auto",
+        "refreshHz": 60
+      },
+      "renderer": {
+        "calls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "pixelRatio": 1
+      },
+      "canvasWidth": 1432,
+      "canvasHeight": 809,
+      "devicePixelRatio": 1,
+      "phase": "playing"
+    },
+    {
+      "now": 8307.29999999702,
+      "perf": {
+        "fps": 60,
+        "frameMs": 16.66,
+        "worstMs": 17.6,
+        "drawCalls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "quality": "auto",
+        "refreshHz": 60
+      },
+      "renderer": {
+        "calls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "pixelRatio": 1
+      },
+      "canvasWidth": 1432,
+      "canvasHeight": 809,
+      "devicePixelRatio": 1,
+      "phase": "playing"
+    },
+    {
+      "now": 8809.29999999702,
+      "perf": {
+        "fps": 60,
+        "frameMs": 16.67,
+        "worstMs": 17.6,
+        "drawCalls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "quality": "auto",
+        "refreshHz": 60
+      },
+      "renderer": {
+        "calls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "pixelRatio": 1
+      },
+      "canvasWidth": 1432,
+      "canvasHeight": 809,
+      "devicePixelRatio": 1,
+      "phase": "playing"
+    },
+    {
+      "now": 9313.39999999851,
+      "perf": {
+        "fps": 60,
+        "frameMs": 16.67,
+        "worstMs": 17.6,
+        "drawCalls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "quality": "auto",
+        "refreshHz": 60
+      },
+      "renderer": {
+        "calls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "pixelRatio": 1
+      },
+      "canvasWidth": 1432,
+      "canvasHeight": 809,
+      "devicePixelRatio": 1,
+      "phase": "playing"
+    },
+    {
+      "now": 9817.099999997765,
+      "perf": {
+        "fps": 60,
+        "frameMs": 16.67,
+        "worstMs": 17.6,
+        "drawCalls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "quality": "auto",
+        "refreshHz": 60
+      },
+      "renderer": {
+        "calls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "pixelRatio": 1
+      },
+      "canvasWidth": 1432,
+      "canvasHeight": 809,
+      "devicePixelRatio": 1,
+      "phase": "playing"
+    },
+    {
+      "now": 10320.699999999255,
+      "perf": {
+        "fps": 60,
+        "frameMs": 16.67,
+        "worstMs": 17.5,
+        "drawCalls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "quality": "auto",
+        "refreshHz": 60
+      },
+      "renderer": {
+        "calls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "pixelRatio": 1
+      },
+      "canvasWidth": 1432,
+      "canvasHeight": 809,
+      "devicePixelRatio": 1,
+      "phase": "playing"
+    },
+    {
+      "now": 10824.39999999851,
+      "perf": {
+        "fps": 60,
+        "frameMs": 16.67,
+        "worstMs": 17.5,
+        "drawCalls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "quality": "auto",
+        "refreshHz": 60
+      },
+      "renderer": {
+        "calls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "pixelRatio": 1
+      },
+      "canvasWidth": 1432,
+      "canvasHeight": 809,
+      "devicePixelRatio": 1,
+      "phase": "playing"
+    },
+    {
+      "now": 11329.599999997765,
+      "perf": {
+        "fps": 60,
+        "frameMs": 16.67,
+        "worstMs": 17.5,
+        "drawCalls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "quality": "auto",
+        "refreshHz": 60
+      },
+      "renderer": {
+        "calls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "pixelRatio": 1
+      },
+      "canvasWidth": 1432,
+      "canvasHeight": 809,
+      "devicePixelRatio": 1,
+      "phase": "playing"
+    },
+    {
+      "now": 11832.599999997765,
+      "perf": {
+        "fps": 60,
+        "frameMs": 16.66,
+        "worstMs": 17.5,
+        "drawCalls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "quality": "auto",
+        "refreshHz": 60
+      },
+      "renderer": {
+        "calls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "pixelRatio": 1
+      },
+      "canvasWidth": 1432,
+      "canvasHeight": 809,
+      "devicePixelRatio": 1,
+      "phase": "playing"
+    },
+    {
+      "now": 12336.599999997765,
+      "perf": {
+        "fps": 60,
+        "frameMs": 16.66,
+        "worstMs": 17.5,
+        "drawCalls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "quality": "auto",
+        "refreshHz": 60
+      },
+      "renderer": {
+        "calls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "pixelRatio": 1
+      },
+      "canvasWidth": 1432,
+      "canvasHeight": 809,
+      "devicePixelRatio": 1,
+      "phase": "playing"
+    },
+    {
+      "now": 12840.599999997765,
+      "perf": {
+        "fps": 60,
+        "frameMs": 16.66,
+        "worstMs": 17.5,
+        "drawCalls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "quality": "auto",
+        "refreshHz": 60
+      },
+      "renderer": {
+        "calls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "pixelRatio": 1
+      },
+      "canvasWidth": 1432,
+      "canvasHeight": 809,
+      "devicePixelRatio": 1,
+      "phase": "playing"
+    },
+    {
+      "now": 13344.5,
+      "perf": {
+        "fps": 60,
+        "frameMs": 16.67,
+        "worstMs": 17.9,
+        "drawCalls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "quality": "auto",
+        "refreshHz": 60
+      },
+      "renderer": {
+        "calls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "pixelRatio": 1
+      },
+      "canvasWidth": 1432,
+      "canvasHeight": 809,
+      "devicePixelRatio": 1,
+      "phase": "playing"
+    },
+    {
+      "now": 13849,
+      "perf": {
+        "fps": 60,
+        "frameMs": 16.67,
+        "worstMs": 17.9,
+        "drawCalls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "quality": "auto",
+        "refreshHz": 60
+      },
+      "renderer": {
+        "calls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "pixelRatio": 1
+      },
+      "canvasWidth": 1432,
+      "canvasHeight": 809,
+      "devicePixelRatio": 1,
+      "phase": "playing"
+    },
+    {
+      "now": 14352.599999997765,
+      "perf": {
+        "fps": 60,
+        "frameMs": 16.67,
+        "worstMs": 17.9,
+        "drawCalls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "quality": "auto",
+        "refreshHz": 60
+      },
+      "renderer": {
+        "calls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "pixelRatio": 1
+      },
+      "canvasWidth": 1432,
+      "canvasHeight": 809,
+      "devicePixelRatio": 1,
+      "phase": "playing"
+    },
+    {
+      "now": 14856.699999999255,
+      "perf": {
+        "fps": 60,
+        "frameMs": 16.67,
+        "worstMs": 17.4,
+        "drawCalls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "quality": "auto",
+        "refreshHz": 60
+      },
+      "renderer": {
+        "calls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "pixelRatio": 1
+      },
+      "canvasWidth": 1432,
+      "canvasHeight": 809,
+      "devicePixelRatio": 1,
+      "phase": "playing"
+    },
+    {
+      "now": 15360.699999999255,
+      "perf": {
+        "fps": 60,
+        "frameMs": 16.67,
+        "worstMs": 17.4,
+        "drawCalls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "quality": "auto",
+        "refreshHz": 60
+      },
+      "renderer": {
+        "calls": 178,
+        "triangles": 114134,
+        "geometries": 301,
+        "textures": 9,
+        "pixelRatio": 1
+      },
+      "canvasWidth": 1432,
+      "canvasHeight": 809,
+      "devicePixelRatio": 1,
+      "phase": "playing"
+    }
+  ],
+  "refreshHzValues": [
+    60
+  ],
+  "pixelRatios": [
+    1
+  ],
+  "canvasWidths": [
+    1432
+  ],
+  "fpsValues": [
+    46.2,
+    46.2,
+    46.2,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60
+  ]
+}
