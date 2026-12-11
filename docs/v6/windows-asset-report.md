@@ -126,6 +126,7 @@ Totals: 12,066 triangles, 97 nodes, 89 mesh nodes, 12 named materials. Dimension
 - `manifestTriangles`: 12,066
 - primitive check: every primitive has `POSITION` and a material
 - extensions required: none
+- browser parse smoke test: Three.js `GLTFLoader` in Chrome returned `RUNTIME_OK`, all 8 roots, 89 meshes; WebGL rendering itself is unavailable on this Windows VM because no GPU/OpenGL driver is installed, so visual validation used Blender renders
 
 ## Accessory integration notes
 
