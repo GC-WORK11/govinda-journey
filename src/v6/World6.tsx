@@ -275,6 +275,7 @@ type PerfSample = {
   elapsed: number
   dts: number[]
   minDt: number
+  highHzFrames: number
   worst: number
   lastAdjust: number
   level: number
@@ -296,14 +297,17 @@ function lowerQuartileHz(dts: number[]) {
 function PerfGovernor() {
   const { gl, setDpr, scene } = useThree()
   const quality = useGame((state) => state.quality)
-  const sample = useRef<PerfSample>({ frames: 0, elapsed: 0, dts: [], minDt: Number.POSITIVE_INFINITY, worst: 0, lastAdjust: 0, level: 0 })
+  const sample = useRef<PerfSample>({ frames: 0, elapsed: 0, dts: [], minDt: Number.POSITIVE_INFINITY, highHzFrames: 0, worst: 0, lastAdjust: 0, level: 0 })
 
   useFrame(({ gl: renderer }, dt) => {
     const s = sample.current
     s.frames++
     s.elapsed += dt
     s.dts.push(dt)
-    if (dt > 0) s.minDt = Math.min(s.minDt, dt)
+    if (dt > 0) {
+      s.minDt = Math.min(s.minDt, dt)
+      if (refreshCapHz(dt) >= 120) s.highHzFrames++
+    }
     s.worst = Math.max(s.worst, dt)
     if (s.elapsed < 1.5) return
 
@@ -322,7 +326,7 @@ function PerfGovernor() {
     ;(window as unknown as { __v6SceneStats?: unknown }).__v6SceneStats = { visibleMeshes, mergedMeshes }
     let refreshHz = lowerQuartileHz(s.dts)
     const minHz = refreshCapHz(s.minDt)
-    if (refreshHz <= 60 && minHz >= 120) refreshHz = minHz
+    if (refreshHz <= 60 && minHz >= 120 && s.highHzFrames >= 3) refreshHz = minHz
     ;(window as unknown as { __v6Perf?: unknown }).__v6Perf = {
       fps: Math.round(fps * 10) / 10,
       frameMs: Math.round((s.elapsed / s.frames) * 1000 * 100) / 100,
@@ -357,6 +361,8 @@ function PerfGovernor() {
     s.frames = 0
     s.elapsed = 0
     s.dts = []
+    s.minDt = Number.POSITIVE_INFINITY
+    s.highHzFrames = 0
     s.worst = 0
   })
   return null
