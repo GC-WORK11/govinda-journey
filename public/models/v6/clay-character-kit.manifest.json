@@ -1,0 +1,312 @@
+{
+  "file": "public/models/v6/clay-character-kit.glb",
+  "generator": "scripts/v6/assets/build_clay_character_kit.py",
+  "style": "warm matte procedural clay accessory kit; rounded imperfect handmade forms; no baked text; no external assets",
+  "coordinateNote": "Each accessory is under a named root node. Root offsets spread the kit for inspection; reposition roots in-game as needed. dimensionsMeters use glTF-style Y-up ordering (x width, y height, z depth), local to each root before suggestedScale.",
+  "assets": [
+    {
+      "rootNode": "Asset_ResearcherSpectacles",
+      "kitOffset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensionsMeters": {
+        "x": 0.49,
+        "y": 0.183,
+        "z": 0.221
+      },
+      "triangleCount": 1712,
+      "meshNodes": [
+        "Spectacles_left_hinge",
+        "Spectacles_left_lens",
+        "Spectacles_left_nose_pad",
+        "Spectacles_left_round_rim",
+        "Spectacles_left_temple",
+        "Spectacles_right_hinge",
+        "Spectacles_right_lens",
+        "Spectacles_right_nose_pad",
+        "Spectacles_right_round_rim",
+        "Spectacles_right_temple",
+        "Spectacles_soft_bridge"
+      ],
+      "materials": [
+        "Clay_Amber",
+        "Clay_Ink",
+        "Clay_Sand",
+        "Clay_Water"
+      ],
+      "suggestedUse": "round researcher spectacles for simple clay figures",
+      "suggestedScale": 1.0
+    },
+    {
+      "rootNode": "Asset_EngineerCap",
+      "kitOffset": [
+        1.1,
+        0.0,
+        0.0
+      ],
+      "dimensionsMeters": {
+        "x": 0.45,
+        "y": 0.27,
+        "z": 0.472
+      },
+      "triangleCount": 1376,
+      "meshNodes": [
+        "EngineerCap_brim_underside",
+        "EngineerCap_crown_seam_1",
+        "EngineerCap_crown_seam_2",
+        "EngineerCap_crown_seam_3",
+        "EngineerCap_front_brim",
+        "EngineerCap_lower_band",
+        "EngineerCap_soft_crown",
+        "EngineerCap_top_button"
+      ],
+      "materials": [
+        "Clay_Brick",
+        "Clay_Leaf",
+        "Clay_LeafDark",
+        "Clay_Terracotta"
+      ],
+      "suggestedUse": "small engineer cap",
+      "suggestedScale": 1.0
+    },
+    {
+      "rootNode": "Asset_MentorShawl",
+      "kitOffset": [
+        2.2,
+        0.0,
+        0.0
+      ],
+      "dimensionsMeters": {
+        "x": 0.57,
+        "y": 0.477,
+        "z": 0.353
+      },
+      "triangleCount": 1108,
+      "meshNodes": [
+        "MentorShawl_fringe_1",
+        "MentorShawl_fringe_2",
+        "MentorShawl_fringe_3",
+        "MentorShawl_fringe_4",
+        "MentorShawl_fringe_5",
+        "MentorShawl_fringe_6",
+        "MentorShawl_left_shoulder_roll",
+        "MentorShawl_left_tail",
+        "MentorShawl_left_woven_band_1",
+        "MentorShawl_left_woven_band_2",
+        "MentorShawl_left_woven_band_3",
+        "MentorShawl_neck_wrap",
+        "MentorShawl_right_shoulder_roll",
+        "MentorShawl_right_tail",
+        "MentorShawl_right_woven_band_1",
+        "MentorShawl_right_woven_band_2"
+      ],
+      "materials": [
+        "Clay_Brick",
+        "Clay_Sand",
+        "Clay_Terracotta"
+      ],
+      "suggestedUse": "mentor shawl/scarf with hanging woven tails",
+      "suggestedScale": 1.0
+    },
+    {
+      "rootNode": "Asset_StudentBackpack",
+      "kitOffset": [
+        3.3,
+        0.0,
+        0.0
+      ],
+      "dimensionsMeters": {
+        "x": 0.525,
+        "y": 0.641,
+        "z": 0.382
+      },
+      "triangleCount": 1890,
+      "meshNodes": [
+        "StudentBackpack_front_button",
+        "StudentBackpack_front_pocket",
+        "StudentBackpack_left_shoulder_strap",
+        "StudentBackpack_left_side_pocket",
+        "StudentBackpack_main_soft_pack",
+        "StudentBackpack_pocket_flap",
+        "StudentBackpack_right_shoulder_strap",
+        "StudentBackpack_right_side_pocket",
+        "StudentBackpack_top_flap",
+        "StudentBackpack_top_handle"
+      ],
+      "materials": [
+        "Clay_Amber",
+        "Clay_Ink",
+        "Clay_Leaf",
+        "Clay_LeafDark",
+        "Clay_Sand",
+        "Clay_Terracotta"
+      ],
+      "suggestedUse": "student backpack with straps and pockets",
+      "suggestedScale": 1.0
+    },
+    {
+      "rootNode": "Asset_FounderHeadphones",
+      "kitOffset": [
+        4.4,
+        0.0,
+        0.0
+      ],
+      "dimensionsMeters": {
+        "x": 0.517,
+        "y": 0.539,
+        "z": 0.188
+      },
+      "triangleCount": 2128,
+      "meshNodes": [
+        "FounderHeadphones_inner_band_cushion",
+        "FounderHeadphones_left_cushion",
+        "FounderHeadphones_left_earcup",
+        "FounderHeadphones_left_yoke",
+        "FounderHeadphones_padded_headband",
+        "FounderHeadphones_right_cushion",
+        "FounderHeadphones_right_earcup",
+        "FounderHeadphones_right_yoke",
+        "FounderHeadphones_short_cable"
+      ],
+      "materials": [
+        "Clay_Amber",
+        "Clay_Ink",
+        "Clay_Terracotta"
+      ],
+      "suggestedUse": "founder headphones",
+      "suggestedScale": 1.0
+    },
+    {
+      "rootNode": "Asset_WriterPenNotebook",
+      "kitOffset": [
+        5.5,
+        0.0,
+        0.0
+      ],
+      "dimensionsMeters": {
+        "x": 0.405,
+        "y": 0.112,
+        "z": 0.354
+      },
+      "triangleCount": 1884,
+      "meshNodes": [
+        "WriterNotebook_center_fold",
+        "WriterNotebook_cover_base",
+        "WriterNotebook_left_ink_line_1",
+        "WriterNotebook_left_ink_line_2",
+        "WriterNotebook_left_ink_line_3",
+        "WriterNotebook_left_pages",
+        "WriterNotebook_right_ink_line_1",
+        "WriterNotebook_right_ink_line_2",
+        "WriterNotebook_right_ink_line_3",
+        "WriterNotebook_right_pages",
+        "WriterPen_clay_body",
+        "WriterPen_dark_tip",
+        "WriterPen_end_cap"
+      ],
+      "materials": [
+        "Clay_Amber",
+        "Clay_Ink",
+        "Clay_LeafDark",
+        "Clay_Paper",
+        "Clay_Sand",
+        "Clay_Terracotta"
+      ],
+      "suggestedUse": "writer pen with folded/open pocket notebook",
+      "suggestedScale": 1.0
+    },
+    {
+      "rootNode": "Asset_TinyGpuServerToken",
+      "kitOffset": [
+        6.6,
+        0.0,
+        0.0
+      ],
+      "dimensionsMeters": {
+        "x": 0.42,
+        "y": 0.275,
+        "z": 0.095
+      },
+      "triangleCount": 1084,
+      "meshNodes": [
+        "GpuToken_board",
+        "GpuToken_capacitor_1",
+        "GpuToken_capacitor_2",
+        "GpuToken_chip",
+        "GpuToken_chip_cap",
+        "GpuToken_connector_tooth_1",
+        "GpuToken_connector_tooth_2",
+        "GpuToken_connector_tooth_3",
+        "GpuToken_connector_tooth_4",
+        "GpuToken_connector_tooth_5",
+        "GpuToken_fan_blade_1",
+        "GpuToken_fan_blade_2",
+        "GpuToken_fan_blade_3",
+        "GpuToken_fan_blade_4",
+        "GpuToken_fan_hub",
+        "GpuToken_fan_ring",
+        "GpuToken_tiny_trace_one"
+      ],
+      "materials": [
+        "Clay_Amber",
+        "Clay_Cream",
+        "Clay_Ink",
+        "Clay_LeafDark",
+        "Clay_Sand",
+        "Clay_StoneLight"
+      ],
+      "suggestedUse": "tiny GPU/server collectible token",
+      "suggestedScale": 1.0
+    },
+    {
+      "rootNode": "Asset_WorkshopPointerStick",
+      "kitOffset": [
+        7.7,
+        0.0,
+        0.0
+      ],
+      "dimensionsMeters": {
+        "x": 0.455,
+        "y": 0.66,
+        "z": 0.07
+      },
+      "triangleCount": 884,
+      "meshNodes": [
+        "PointerStick_grip",
+        "PointerStick_leaf_wrap",
+        "PointerStick_slightly_bent_wood",
+        "PointerStick_soft_end_cap",
+        "PointerStick_warm_tip"
+      ],
+      "materials": [
+        "Clay_Amber",
+        "Clay_Ink",
+        "Clay_Leaf",
+        "Clay_Terracotta",
+        "Clay_Wood"
+      ],
+      "suggestedUse": "small workshop pointer stick",
+      "suggestedScale": 1.0
+    }
+  ],
+  "totals": {
+    "assets": 8,
+    "triangles": 12066,
+    "materials": [
+      "Clay_Amber",
+      "Clay_Brick",
+      "Clay_Cream",
+      "Clay_Ink",
+      "Clay_Leaf",
+      "Clay_LeafDark",
+      "Clay_Paper",
+      "Clay_Sand",
+      "Clay_StoneLight",
+      "Clay_Terracotta",
+      "Clay_Water",
+      "Clay_Wood"
+    ]
+  }
+}

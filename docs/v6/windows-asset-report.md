@@ -63,3 +63,70 @@ Suggested usage:
 ## Rough edges
 
 The assets are deliberately stylized miniature clay rather than realistic props. The hand is an expressive sculpture, not an anatomically accurate human hand. The classroom door is stylized and strongly opened so the horizon reads in-game; hinge placement is indicative rather than architectural.
+
+---
+
+# Character accessory/prop kit report
+
+## Deliverables
+
+| File | Purpose |
+|---|---|
+| `public/models/v6/clay-character-kit.glb` | Single optimized accessory GLB, 368,036 bytes uncompressed |
+| `public/models/v6/clay-character-kit.manifest.json` | Accessory node names, dimensions, triangle counts, materials, suggested scales |
+| `public/models/v6/previews-character/researcherspectacles.png` | Blender render preview |
+| `public/models/v6/previews-character/engineercap.png` | Blender render preview |
+| `public/models/v6/previews-character/mentorshawl.png` | Blender render preview |
+| `public/models/v6/previews-character/studentbackpack.png` | Blender render preview |
+| `public/models/v6/previews-character/founderheadphones.png` | Blender render preview |
+| `public/models/v6/previews-character/writerpennotebook.png` | Blender render preview |
+| `public/models/v6/previews-character/tinygpuservertoken.png` | Blender render preview |
+| `public/models/v6/previews-character/workshoppointerstick.png` | Blender render preview |
+| `scripts/v6/assets/build_clay_character_kit.py` | Reproducible procedural Blender generator |
+| `scripts/v6/assets/validate_clay_character_kit.py` | Dependency-free GLB/manifest validator |
+
+SHA-256 for `clay-character-kit.glb`: `17d3268b1e10428afb1c3c7710814b253a76b4367d6c7ee2933d0fdf66e751d8`.
+The existing `clay-story-kit.glb` was not modified; its hash remains `eaeff998f8ba417cac06087ac35239f655ad446498ad2f33da3b4d6ec543dbb1`.
+
+## Accessory roots
+
+| Root node | Triangles | Local dimensions before suggested scale (m) | Suggested scale |
+|---|---:|---:|---:|
+| `Asset_ResearcherSpectacles` | 1,712 | 0.490 × 0.183 × 0.221 | 1.0 |
+| `Asset_EngineerCap` | 1,376 | 0.450 × 0.270 × 0.472 | 1.0 |
+| `Asset_MentorShawl` | 1,108 | 0.570 × 0.477 × 0.353 | 1.0 |
+| `Asset_StudentBackpack` | 1,890 | 0.525 × 0.641 × 0.382 | 1.0 |
+| `Asset_FounderHeadphones` | 2,128 | 0.517 × 0.539 × 0.188 | 1.0 |
+| `Asset_WriterPenNotebook` | 1,884 | 0.405 × 0.112 × 0.354 | 1.0 |
+| `Asset_TinyGpuServerToken` | 1,084 | 0.420 × 0.275 × 0.095 | 1.0 |
+| `Asset_WorkshopPointerStick` | 884 | 0.455 × 0.660 × 0.070 | 1.0 |
+
+Totals: 12,066 triangles, 97 nodes, 89 mesh nodes, 12 named materials. Dimensions use glTF-style Y-up ordering: x width, y height, z depth.
+
+## Character-kit constraints verified
+
+- Procedural Blender geometry and materials only; no external or licensed assets.
+- No realistic humans or faces; these are accessories/props only.
+- No text objects and no baked-in text. Notebook marks are abstract ink lines, not letters.
+- No image textures: GLB has `images: 0`, `textures: 0`.
+- No animations, skins, cameras, or lights exported.
+- Root nodes are separate and named exactly as listed above; child mesh nodes are also named for selective integration.
+- GLB is uncompressed and decoder-free, well below the 1 MB goal.
+- Exported with Blender's glTF Y-up conversion.
+
+## Character-kit validation numbers
+
+`python scripts/v6/assets/validate_clay_character_kit.py` passed with:
+
+- `glbBytes`: 368,036
+- scene roots: all 8 required accessory roots present exactly
+- `nodes`: 97
+- `meshNodes`: 89
+- `materials`: 12
+- `manifestTriangles`: 12,066
+- primitive check: every primitive has `POSITION` and a material
+- extensions required: none
+
+## Accessory integration notes
+
+The eight root nodes are spaced apart inside the kit only for model-viewer inspection. Reposition, rotate, and scale each root when attaching to a figure. `suggestedScale` is intentionally 1.0 for all accessories because their built dimensions are already small prop-scale units; adjust per character rig visually.
