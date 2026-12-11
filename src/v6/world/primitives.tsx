@@ -3,7 +3,8 @@ import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { ChapterDef, ZONE_RX, ZONE_RZ } from '../story/chapters'
 import { useGame } from '../state'
-import { AutoMerge } from '../../v5/world/AutoMerge'
+import { AutoMerge, NoMerge } from '../../v5/world/AutoMerge'
+import { CharacterKitAsset } from './StoryKit'
 
 export const C = {
   cream: '#f3e9da', paper: '#fbf6ee', sand: '#e8d6b8', terracotta: '#d9825b', brick: '#b5654a',
@@ -344,7 +345,7 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
 
 const characterWorldPos = new THREE.Vector3()
 
-export function ClayFigure({ color, accent, scale = 1, speaking = false }: {
+export function ClayFigure({ color, accent, scale = 1, role, speaking = false }: {
   color: string
   accent: string
   scale?: number
@@ -364,6 +365,13 @@ export function ClayFigure({ color, accent, scale = 1, speaking = false }: {
   })
   const skin = '#c99468'
   const pants = '#344048'
+  const roleText = role?.toLowerCase() ?? ''
+  const studentLike = roleText.includes('student')
+  const researcherLike = roleText.includes('technical reflection') || roleText.includes('research archetype')
+  const guideLike = roleText.includes('guide') || roleText.includes('teacher')
+  const judgeLike = roleText.includes('judge')
+  const machineLike = roleText.includes('machine')
+  const customerLike = roleText.includes('customer') || roleText.includes('user archetype')
   return (
     <group ref={group} scale={scale}>
       <AutoMerge>
@@ -407,14 +415,18 @@ export function ClayFigure({ color, accent, scale = 1, speaking = false }: {
         <sphereGeometry args={[0.255, 20, 14]} />
         <V6Mat color={skin} roughness={0.86} />
       </mesh>
-      <mesh position={[0, 1.59, 0.02]} scale={[1.02, 0.53, 0.98]} castShadow>
-        <sphereGeometry args={[0.26, 18, 10]} />
-        <V6Mat color={color} roughness={0.88} />
-      </mesh>
-      <mesh position={[0, 1.53, -0.205]} scale={[0.82, 0.22, 0.32]} castShadow>
-        <sphereGeometry args={[0.18, 14, 8]} />
-        <V6Mat color={color} roughness={0.88} />
-      </mesh>
+      {!machineLike && (
+        <group>
+          <mesh position={[0, 1.59, 0.02]} scale={[1.02, 0.53, 0.98]} castShadow>
+            <sphereGeometry args={[0.26, 18, 10]} />
+            <V6Mat color={color} roughness={0.88} />
+          </mesh>
+          <mesh position={[0, 1.53, -0.205]} scale={[0.82, 0.22, 0.32]} castShadow>
+            <sphereGeometry args={[0.18, 14, 8]} />
+            <V6Mat color={color} roughness={0.88} />
+          </mesh>
+        </group>
+      )}
       {[-0.088, 0.088].map((x) => (
         <mesh key={`eye-${x}`} position={[x, 1.47, -0.232]}>
           <sphereGeometry args={[0.023, 8, 6]} />
@@ -429,6 +441,48 @@ export function ClayFigure({ color, accent, scale = 1, speaking = false }: {
         <boxGeometry args={[0.09, 0.012, 0.012]} />
         <meshBasicMaterial color="#6f4638" />
       </mesh>
+
+      {studentLike && (
+        <NoMerge>
+          <CharacterKitAsset name="Asset_StudentBackpack" position={[0, 0.42, 0.24]} scale={0.68} />
+        </NoMerge>
+      )}
+      {researcherLike && (
+        <NoMerge>
+          <CharacterKitAsset name="Asset_ResearcherSpectacles" position={[0, 1.29, -0.235]} scale={0.62} />
+        </NoMerge>
+      )}
+      {guideLike && (
+        <NoMerge>
+          <CharacterKitAsset name="Asset_MentorShawl" position={[0, 0.68, 0]} rotation={[0, Math.PI, 0]} scale={0.82} />
+          <CharacterKitAsset name="Asset_WorkshopPointerStick" position={[0.31, 0.76, -0.14]} rotation={[0.2, 0, -0.32]} scale={0.52} />
+        </NoMerge>
+      )}
+      {judgeLike && (
+        <group position={[0.31, 0.82, -0.16]} rotation={[0.18, -0.18, -0.12]}>
+          <mesh castShadow>
+            <boxGeometry args={[0.2, 0.28, 0.025]} />
+            <V6Mat color={C.paper} roughness={0.9} />
+          </mesh>
+          {[0.06, 0, -0.06].map((y) => (
+            <mesh key={y} position={[0, y, -0.016]}>
+              <boxGeometry args={[0.13, 0.009, 0.006]} />
+              <meshBasicMaterial color={C.ink} />
+            </mesh>
+          ))}
+        </group>
+      )}
+      {machineLike && (
+        <NoMerge>
+          <CharacterKitAsset name="Asset_EngineerCap" position={[0, 1.57, 0]} rotation={[0, Math.PI, 0]} scale={0.78} />
+          <CharacterKitAsset name="Asset_TinyGpuServerToken" position={[0.29, 0.66, -0.2]} rotation={[0.15, Math.PI - 0.18, 0.12]} scale={0.5} />
+        </NoMerge>
+      )}
+      {customerLike && (
+        <NoMerge>
+          <CharacterKitAsset name="Asset_FounderHeadphones" position={[0, 1.24, 0]} scale={1} />
+        </NoMerge>
+      )}
       </AutoMerge>
     </group>
   )

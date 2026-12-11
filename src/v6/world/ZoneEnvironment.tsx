@@ -439,6 +439,55 @@ function ScreenTotem({ position, title, color, active = false }: { position: [nu
   )
 }
 
+function TeaStall({ position, rotation = [0, 0, 0] }: { position: [number, number, number]; rotation?: [number, number, number] }) {
+  return (
+    <group position={position} rotation={rotation}>
+      <AutoMerge>
+        <mesh position={[0, 0.42, 0]} castShadow>
+          <boxGeometry args={[1.28, 0.2, 0.72]} />
+          <V6Mat color={C.woodLight} roughness={0.88} />
+        </mesh>
+        <mesh position={[0, 0.2, 0]} castShadow>
+          <boxGeometry args={[1.12, 0.38, 0.58]} />
+          <V6Mat color={C.wood} roughness={0.9} />
+        </mesh>
+        {[-0.52, 0.52].map((x) => [-0.25, 0.25].map((z) => (
+          <mesh key={`${x}:${z}`} position={[x, 0.17, z]} castShadow>
+            <boxGeometry args={[0.09, 0.34, 0.09]} />
+            <V6Mat color={C.wood} roughness={0.9} />
+          </mesh>
+        )))}
+        {[-0.52, 0.52].map((x) => (
+          <mesh key={x} position={[x, 0.95, -0.22]} castShadow>
+            <cylinderGeometry args={[0.025, 0.035, 1.15, 7]} />
+            <V6Mat color={C.wood} roughness={0.9} />
+          </mesh>
+        ))}
+        <mesh position={[0, 1.48, 0.02]} rotation={[0.08, 0, 0]} castShadow>
+          <boxGeometry args={[1.52, 0.09, 0.92]} />
+          <V6Mat color={C.terracotta} roughness={0.88} />
+        </mesh>
+        {[-0.48, 0, 0.48].map((x) => (
+          <mesh key={x} position={[x, 1.535, 0.03]} rotation={[0.08, 0, 0]}>
+            <boxGeometry args={[0.16, 0.022, 0.9]} />
+            <V6Mat color={C.paper} roughness={0.9} />
+          </mesh>
+        ))}
+        <mesh position={[-0.32, 0.6, 0.02]} castShadow>
+          <cylinderGeometry args={[0.12, 0.1, 0.16, 12]} />
+          <V6Mat color={C.ink} roughness={0.72} metalness={0.08} />
+        </mesh>
+        {[0.03, 0.22, 0.41].map((x, index) => (
+          <mesh key={x} position={[x, 0.59, -0.12 + (index % 2) * 0.18]} castShadow>
+            <cylinderGeometry args={[0.055, 0.045, 0.1, 10]} />
+            <V6Mat color={C.paper} roughness={0.86} />
+          </mesh>
+        ))}
+      </AutoMerge>
+    </group>
+  )
+}
+
 function AliveDetails({ quality, reducedMotion }: { quality: QualityLevel; reducedMotion: boolean }) {
   const flags = useGame((state) => state.flags)
   const placed = ['alive-sensor-0', 'alive-sensor-1', 'alive-sensor-2'].filter((flag) => flags[flag]).length
@@ -455,7 +504,8 @@ function AliveDetails({ quality, reducedMotion }: { quality: QualityLevel; reduc
           <meshBasicMaterial vertexColors transparent opacity={placed / 3 * 0.95} depthWrite={false} toneMapped={false} />
         </mesh>
       </group>
-      <StoryKitAsset name="Asset_AirSensor" position={[4.75, 0, -2.35]} rotation={[0, -0.28, 0]} scale={0.64} />
+      <TeaStall position={[-3.15, 0, -4.65]} rotation={[0, 0.22, 0]} />
+      <StoryKitAsset name="Asset_AirSensor" position={[-1.65, 0, -3.05]} rotation={[0, -0.28, 0]} scale={0.64} />
       <HazeVeil width={10.5} height={1.9} opacity={0.24 * hazeScale} position={[0, 1.15, -8.2]} />
       <HazeVeil width={9.0} height={1.45} opacity={0.17 * hazeScale} position={[0, 1.05, 4.2]} />
       <Label text="street by street" position={[0, 3.15, -5.6]} width={2.35} />
@@ -558,7 +608,7 @@ function WorkshopDetails({ quality, reducedMotion }: { quality: QualityLevel; re
         </AutoMerge>
       </group>
       <CompletionWisps chapterId="workshop" color="#d9825b" points={[[-1.25, 1.45, -10.25], [0, 1.86, -10.75], [1.25, 1.45, -10.25]]} />
-      <StoryKitAsset name="Asset_ClassroomHorizon" position={[3.35, 0, -5.85]} rotation={[0, -0.34, 0]} scale={0.72} />
+      <StoryKitAsset name="Asset_ClassroomHorizon" position={[2.62, 0, -2.35]} rotation={[0, -0.34, 0]} scale={0.7} />
       <HorizonSunrise active={completed} />
       <Label text="the open classroom" position={[-3.25, 2.72, -6.1]} width={2.25} />
       <DustPoints count={85} seed={72} color="#fff0ce" opacity={0.34} />

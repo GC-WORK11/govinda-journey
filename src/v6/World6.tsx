@@ -141,11 +141,12 @@ function Lights() {
 
   return (
     <group>
-      <hemisphereLight args={[C.paper, '#8a6748', 1.9]} />
+      <hemisphereLight args={[C.paper, '#8a6748', 1.48]} />
       <directionalLight
         ref={light}
         position={[12, 18, z + 8]}
-        intensity={quality === 'lite' ? 1.25 : 1.55}
+        color="#ffe2c2"
+        intensity={quality === 'lite' ? 1.25 : 1.72}
         castShadow={shadows}
         shadow-mapSize-width={1024}
         shadow-mapSize-height={1024}
@@ -158,7 +159,7 @@ function Lights() {
         shadow-normalBias={0.025}
       />
       <group ref={target} position={[0, 0, z - 3]} />
-      <ambientLight intensity={0.45} />
+      <ambientLight intensity={0.26} />
     </group>
   )
 }
@@ -175,6 +176,14 @@ function Backdrop() {
         rotation: [0, i * 0.3, 0],
         color: i % 3 ? '#fbf6ee' : '#f3e9da',
       })
+      if (i % 2 === 0) {
+        items.push({
+          position: [side * (4.5 + (i % 4) * 2.2), 9.2 + (i % 3) * 1.15, z - 5],
+          scale: [2.0 + (i % 3) * 0.55, 0.42 + (i % 2) * 0.14, 0.78 + (i % 4) * 0.16],
+          rotation: [0, -i * 0.22, 0],
+          color: i % 4 ? '#fbf6ee' : '#f7edde',
+        })
+      }
     }
     return items
   }, [])

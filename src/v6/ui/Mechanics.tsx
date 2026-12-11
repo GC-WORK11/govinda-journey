@@ -175,10 +175,10 @@ const PARTS: Part[] = [
   { id: 'stream', label: 'Token stream', weight: 1 },
 ]
 const MACHINES = [
-  { id: 'linux-gpu', label: 'Linux GPU', capacity: 8 },
-  { id: 'windows-cpu', label: 'Windows CPU', capacity: 7 },
+  { id: 'linux-gpu', label: 'Linux GPU', capacity: 7 },
+  { id: 'windows-cpu', label: 'Windows CPU', capacity: 6 },
   { id: 'linux-cpu', label: 'Linux CPU', capacity: 7 },
-  { id: 'windows-gpu', label: 'Windows GPU', capacity: 8 },
+  { id: 'windows-gpu', label: 'Windows GPU', capacity: 7 },
 ]
 
 function ShardBalance({ chapterId }: { chapterId: ChapterId }) {
@@ -241,7 +241,7 @@ function ShardBalance({ chapterId }: { chapterId: ChapterId }) {
       <p className="v6-mechanic-note">
         {done
           ? 'Latest résumé run: 35B Qwen across four machines, 212.7 tokens a second on two graphics cards, 120/120 matching answers.'
-          : 'Select a model part, then choose a machine that still has room.'}
+          : 'Select a model part, then choose a machine. Every machine must end exactly full.'}
       </p>
       {done && <FinishButton chapterId={chapterId}>Run the distributed model</FinishButton>}
     </div>
@@ -328,30 +328,55 @@ const QUESTIONS = [
 
 function WorkshopQuestions({ chapterId }: { chapterId: ChapterId }) {
   const [answers, setAnswers] = useState<Record<number, number>>({})
+  const [current, setCurrent] = useState(0)
+  const [wrong, setWrong] = useState<number | null>(null)
+  const [advancing, setAdvancing] = useState(false)
   const done = QUESTIONS.every((_, index) => answers[index] === QUESTIONS[index].correct)
-  const answer = (question: number, option: number) => {
-    uiTone(option === QUESTIONS[question].correct ? 'select' : 'error')
-    setAnswers({ ...answers, [question]: option })
+  const question = QUESTIONS[current]
+
+  const answer = (option: number) => {
+    if (done || advancing) return
+    const correct = option === question.correct
+    uiTone(correct ? 'select' : 'error')
+    if (!correct) {
+      setWrong(option)
+      window.setTimeout(() => setWrong(null), 520)
+      return
+    }
+    setAnswers({ ...answers, [current]: option })
+    setAdvancing(true)
+    window.setTimeout(() => {
+      setAdvancing(false)
+      if (current < QUESTIONS.length - 1) setCurrent(current + 1)
+    }, 720)
   }
+
   return (
     <div className="v6-workshop-q">
-      {QUESTIONS.map((question, qIndex) => {
-        const chosen = answers[qIndex]
-        const correct = chosen === question.correct
-        return (
-          <section key={question.q} className="v6-question">
-            <h3>{question.q}</h3>
-            <div className="v6-answer-row">
-              {question.options.map((option, optionIndex) => (
-                <button key={option} className={`${chosen === optionIndex ? (optionIndex === question.correct ? 'correct' : 'wrong') : ''}`} onClick={() => answer(qIndex, optionIndex)}>
-                  {option}
-                </button>
-              ))}
-            </div>
-            {correct && <p>{question.why}</p>}
-          </section>
-        )
-      })}
+      <div className="v6-question-progress" aria-label={`Question ${current + 1} of ${QUESTIONS.length}`}>
+        {QUESTIONS.map((_, index) => (
+          <span key={index} className={answers[index] === QUESTIONS[index].correct ? 'done' : index === current ? 'current' : ''}>{index + 1}</span>
+        ))}
+      </div>
+      <section className="v6-question single">
+        <small>Student question {current + 1}</small>
+        <h3>{question.q}</h3>
+        <div className="v6-answer-row">
+          {question.options.map((option, optionIndex) => {
+            const chosen = answers[current] === optionIndex
+            return (
+              <button
+                key={option}
+                className={`${chosen ? 'correct' : ''} ${wrong === optionIndex ? 'wrong' : ''}`}
+                onClick={() => answer(optionIndex)}
+              >
+                {option}
+              </button>
+            )
+          })}
+        </div>
+        {advancing && <p>{question.why}</p>}
+      </section>
       {done && <FinishButton chapterId={chapterId}>Open the horizon</FinishButton>}
     </div>
   )

@@ -14,10 +14,16 @@ export function HUD() {
   const journalOpen = useGame((state) => state.journalOpen)
   const finished = useGame((state) => state.finished)
   const [soundOn, setSoundOn] = useState(!audioMuted())
+  const [objectiveExpanded, setObjectiveExpanded] = useState(true)
   const coarsePointer = useMemo(() => typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches, [])
   const chapter = CHAPTERS[current]
   const flags = useGame((state) => state.flags)
   const chapters = useGame((state) => state.chapters)
+  useEffect(() => {
+    setObjectiveExpanded(true)
+    const timer = window.setTimeout(() => setObjectiveExpanded(false), 6200)
+    return () => window.clearTimeout(timer)
+  }, [current])
   if (phase === 'menu') return null
   const mission = missionStatus(chapter, flags, chapters)
 
@@ -38,7 +44,7 @@ export function HUD() {
 
       {!dialogueOpen && !mechanicOpen && !journalOpen && phase === 'playing' && (
         <>
-          <div className="v6-objective">
+          <div className={`v6-objective ${objectiveExpanded ? 'expanded' : 'compact'}`}>
             <span>{chapter.kicker}</span>
             <strong>{chapter.title}</strong>
             <p>{chapter.objective}</p>
@@ -122,19 +128,25 @@ function ProgressRail() {
 
 function CompletionToast() {
   const chapters = useGame((state) => state.chapters)
-  const [toast, setToast] = useState<string | null>(null)
+  const [toast, setToast] = useState<{ line: string; final: boolean } | null>(null)
   const previous = useRef(chapters)
   useEffect(() => {
     const old = previous.current
     const newly = CHAPTERS.find((chapter) => chapters[chapter.id] && !old[chapter.id])
     previous.current = chapters
     if (!newly) return
-    setToast(newly.completionLine)
+    setToast({ line: newly.completionLine, final: newly.id === 'workshop' })
     const timer = window.setTimeout(() => setToast(null), 3800)
     return () => window.clearTimeout(timer)
   }, [chapters])
   if (!toast) return null
-  return <div className="v6-completion">{toast}</div>
+  return (
+    <div className="v6-completion">
+      <span>Signal restored</span>
+      <strong>{toast.line}</strong>
+      <em>{toast.final ? 'The road is open.' : 'The next gate is open.'}</em>
+    </div>
+  )
 }
 
 function ChapterTitleCard() {
