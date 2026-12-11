@@ -48,15 +48,25 @@ type ScanCandidate = {
 }
 
 const scanCandidate: ScanCandidate = { type: 'none', chapter: CHAPTERS[0], interaction: null, character: null, distance: Infinity }
-const interactionPromptCache = new WeakMap<InteractionDef, Prompt>()
+const interactionPromptCache = new Map<string, Prompt>()
 const characterPromptCache = new WeakMap<CharacterDef, Prompt>()
 const gatePromptCache = new Map<ChapterDef['id'], Prompt>()
 
-function promptForInteraction(interaction: InteractionDef, chapter: ChapterDef) {
-  let prompt = interactionPromptCache.get(interaction)
+function promptForInteraction(interaction: InteractionDef, chapter: ChapterDef, flags: Record<string, true>) {
+  const trackingFlag = interaction.flag ?? `seen-${interaction.id}`
+  const done = !interaction.mechanic && !!flags[trackingFlag]
+  const cacheKey = done ? `${interaction.id}:done` : interaction.id
+  let prompt = interactionPromptCache.get(cacheKey)
   if (!prompt) {
-    prompt = { id: interaction.id, label: interaction.prompt, chapter: chapter.id, kind: 'interaction' }
-    interactionPromptCache.set(interaction, prompt)
+    const doneLabel = interaction.kind === 'lamp'
+      ? 'Lamp awake'
+      : interaction.kind === 'sensor'
+        ? 'Sensor awake'
+        : interaction.kind === 'artifact'
+          ? 'Signal recovered'
+          : 'Read again'
+    prompt = { id: interaction.id, label: done ? doneLabel : interaction.prompt, chapter: chapter.id, kind: 'interaction' }
+    interactionPromptCache.set(cacheKey, prompt)
   }
   return prompt
 }
@@ -480,7 +490,7 @@ function scanInteractions(
   }
 
   if (scanCandidate.type === 'interaction' && scanCandidate.interaction) {
-    state.setPrompt(promptForInteraction(scanCandidate.interaction, scanCandidate.chapter))
+    state.setPrompt(promptForInteraction(scanCandidate.interaction, scanCandidate.chapter, state.flags))
   } else if (scanCandidate.type === 'character' && scanCandidate.character) {
     state.setPrompt(promptForCharacter(scanCandidate.character, scanCandidate.chapter))
   } else if (scanCandidate.type === 'gate') {
@@ -488,13 +498,19 @@ function scanInteractions(
   }
 }
 
+let hintTimer: number | undefined
+function showHint(state: ReturnType<typeof useGame.getState>, text: string, duration = 2800) {
+  if (hintTimer) window.clearTimeout(hintTimer)
+  state.setHint(text)
+  hintTimer = window.setTimeout(() => useGame.getState().setHint(null), duration)
+}
+
 function triggerPrompt(state: ReturnType<typeof useGame.getState>) {
   const candidate = scanCandidate
   if (candidate.type === 'none') return
 
   if (candidate.type === 'gate') {
-    state.setHint(candidate.chapter.objective)
-    window.setTimeout(() => useGame.getState().setHint(null), 3200)
+    showHint(state, candidate.chapter.objective, 3200)
     return
   }
 
@@ -537,5 +553,9 @@ function triggerPrompt(state: ReturnType<typeof useGame.getState>) {
       : interaction.body
   chime('interact')
   playerRuntime.impact(completionNow ? 0.02 : 0.01)
+  if (interaction.kind === 'lamp' || interaction.kind === 'sensor' || interaction.kind === 'artifact') {
+    showHint(state, lines[0], completionNow ? 3000 : 2500)
+    return
+  }
   state.openDialogue({ speaker: interaction.title, role: chapter.place, lines })
 }

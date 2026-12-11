@@ -3,7 +3,7 @@ import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { ChapterDef, ZONE_RX, ZONE_RZ } from '../story/chapters'
 import { useGame } from '../state'
-import { AutoMerge, NoMerge } from '../../v5/world/AutoMerge'
+import { AutoMerge } from '../../v5/world/AutoMerge'
 import { CharacterKitAsset } from './StoryKit'
 
 export const C = {
@@ -443,20 +443,24 @@ export function ClayFigure({ color, accent, scale = 1, role, speaking = false }:
       </mesh>
 
       {studentLike && (
-        <NoMerge>
+        <>
           <CharacterKitAsset name="Asset_StudentBackpack" position={[0, 0.42, 0.24]} scale={0.68} />
-        </NoMerge>
+          {[-0.13, 0.13].map((x) => (
+            <mesh key={`backpack-strap-${x}`} position={[x, 0.98, -0.238]} rotation={[0.04, 0, x > 0 ? -0.1 : 0.1]} castShadow>
+              <boxGeometry args={[0.052, 0.43, 0.026]} />
+              <V6Mat color="#536a50" roughness={0.9} />
+            </mesh>
+          ))}
+        </>
       )}
       {researcherLike && (
-        <NoMerge>
           <CharacterKitAsset name="Asset_ResearcherSpectacles" position={[0, 1.29, -0.235]} scale={0.62} />
-        </NoMerge>
       )}
       {guideLike && (
-        <NoMerge>
-          <CharacterKitAsset name="Asset_MentorShawl" position={[0, 0.68, 0]} rotation={[0, Math.PI, 0]} scale={0.82} />
+        <>
+          <CharacterKitAsset name="Asset_MentorShawl" position={[0, 0.76, 0]} rotation={[0, Math.PI, 0]} scale={1} />
           <CharacterKitAsset name="Asset_WorkshopPointerStick" position={[0.31, 0.76, -0.14]} rotation={[0.2, 0, -0.32]} scale={0.52} />
-        </NoMerge>
+        </>
       )}
       {judgeLike && (
         <group position={[0.31, 0.82, -0.16]} rotation={[0.18, -0.18, -0.12]}>
@@ -473,15 +477,13 @@ export function ClayFigure({ color, accent, scale = 1, role, speaking = false }:
         </group>
       )}
       {machineLike && (
-        <NoMerge>
+        <>
           <CharacterKitAsset name="Asset_EngineerCap" position={[0, 1.57, 0]} rotation={[0, Math.PI, 0]} scale={0.78} />
           <CharacterKitAsset name="Asset_TinyGpuServerToken" position={[0.29, 0.66, -0.2]} rotation={[0.15, Math.PI - 0.18, 0.12]} scale={0.5} />
-        </NoMerge>
+        </>
       )}
       {customerLike && (
-        <NoMerge>
-          <CharacterKitAsset name="Asset_FounderHeadphones" position={[0, 1.24, 0]} scale={1} />
-        </NoMerge>
+          <CharacterKitAsset name="Asset_FounderHeadphones" position={[0, 1.18, 0]} scale={1.22} />
       )}
       </AutoMerge>
     </group>

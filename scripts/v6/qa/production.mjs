@@ -262,7 +262,7 @@ async function waitPlaying(cdp, timeoutMs = 8000) {
   return waitEval(cdp, `window.__v6?.state?.()?.phase === 'playing'`, timeoutMs, 'playing phase')
 }
 async function gameState(cdp) {
-  return cdp.eval(`(() => { const s = window.__v6?.state?.(); return s ? { phase: s.phase, flags: s.flags, chapters: s.chapters, currentChapter: s.currentChapter, furthestChapter: s.furthestChapter, prompt: s.prompt, dialogue: s.dialogue, mechanic: s.mechanic, mechanicChapter: s.mechanicChapter, journalOpen: s.journalOpen, finished: s.finished, quality: s.quality } : null })()`)
+  return cdp.eval(`(() => { const s = window.__v6?.state?.(); return s ? { phase: s.phase, flags: s.flags, chapters: s.chapters, currentChapter: s.currentChapter, furthestChapter: s.furthestChapter, prompt: s.prompt, dialogue: s.dialogue, hint: s.hint, mechanic: s.mechanic, mechanicChapter: s.mechanicChapter, journalOpen: s.journalOpen, finished: s.finished, quality: s.quality } : null })()`)
 }
 async function position(cdp) {
   return cdp.eval('window.__v6?.position?.()')
@@ -664,13 +664,14 @@ async function interactTarget(cdp, mobile, chapter, target, recorder, scope, opt
       recorder.record(scope, `mechanic-open:${target.id}`, pass, { attempts, mechanic: state?.mechanic, mechanicChapter: state?.mechanicChapter })
       return pass
     }
-    const dialogueOpened = !!state?.dialogue
-    const closed = await closeDialogue(cdp, mobile)
+    const lightweightFeedback = target.kind === 'lamp' || target.kind === 'sensor' || target.kind === 'artifact'
+    const feedbackShown = lightweightFeedback ? !!state?.hint : !!state?.dialogue
+    const closed = lightweightFeedback ? true : await closeDialogue(cdp, mobile)
     state = await gameState(cdp)
     const trackingFlag = target.flag || `seen-${target.id}`
     const expectedFlag = target.id === 'younger-echo' ? 'origin-echo-heard' : trackingFlag
-    const pass = dialogueOpened && closed && (!expectedFlag || !!state?.flags?.[expectedFlag])
-    recorder.record(scope, `interact:${target.id}`, pass, { attempts, dialogueOpened, closed, flag: expectedFlag, flagSet: !!state?.flags?.[expectedFlag] })
+    const pass = feedbackShown && closed && (!expectedFlag || !!state?.flags?.[expectedFlag])
+    recorder.record(scope, `interact:${target.id}`, pass, { attempts, feedbackShown, lightweightFeedback, closed, flag: expectedFlag, flagSet: !!state?.flags?.[expectedFlag] })
     return pass
   }
   recorder.record(scope, `${target.mechanic ? 'mechanic-open' : 'interact'}:${target.id}`, false, { attempts, reason: 'prompt-not-found', target: center })

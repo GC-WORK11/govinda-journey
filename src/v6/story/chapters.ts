@@ -140,7 +140,7 @@ export const CHAPTERS: ChapterDef[] = [
         afterLines: ['The lamps are lit. The path forward is open.'],
       },
       {
-        id: 'teacher-echo', name: 'Teacher echo', role: 'a symbolic guide', position: [8.2, 0, -6.2], color: '#5c5148', accent: '#d9825b',
+        id: 'teacher-echo', name: 'Teacher echo', role: 'a symbolic guide', position: [8.2, 0, -6.2], color: '#5c5148', accent: '#e8d6b8',
         lines: [
           'A tool is finished when another person can use it without you standing beside them.',
           'Remember that when the work becomes larger.',
