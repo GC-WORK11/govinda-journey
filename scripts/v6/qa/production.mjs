@@ -740,7 +740,7 @@ async function solveMechanic(cdp, mobile, chapter, target, recorder, scope) {
       'No. It is software that can learn patterns and help with tasks.',
       'Yes. Start with one small problem, one tool, and one person who needs it.',
       'Use it, but check the important parts before acting.',
-    ], 120)
+    ], 900)
     return (await finishMechanic(cdp, mobile, chapter.id, 'Open the horizon', recorder, scope)) && sequencePass
   }
   return false
