@@ -259,6 +259,18 @@
   .v6-prompt kbd { display: none; }
 }
 
+@media (max-height: 780px) and (min-width: 761px) {
+  .v6-mechanic-card, .v6-journal, .v6-pause, .v6-finale { max-height: 88vh; padding-top: 22px; padding-bottom: 22px; }
+  .v6-mechanic-head { margin-bottom: 12px; }
+  .v6-mechanic-head h2, .v6-journal h2, .v6-pause h2, .v6-finale h2 { font-size: clamp(26px, 3.2vw, 34px); }
+  .v6-sign-choice { min-height: 64px; margin-bottom: 7px; }
+  .v6-action-choice { min-height: 52px; margin-bottom: 7px; }
+  .v6-choice-card { min-height: 78px; padding: 10px 12px; }
+  .v6-post-preview { margin: 8px auto 10px; padding: 10px 14px; }
+  .v6-post-preview p { margin: 6px 0; font-size: 12.5px; line-height: 1.38; }
+  .v6-mechanic-note { margin: 10px 0; }
+}
+
 @media (max-width: 760px) {
   .v6-topline { left: 14px; right: 14px; grid-template-columns: 1fr auto; }
   .v6-progress { display: none; }
